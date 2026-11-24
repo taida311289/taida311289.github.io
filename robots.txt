@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://taida311289.com/sitemap.xml
