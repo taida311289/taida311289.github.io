@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://taida311289.com/phonics/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>60 分鐘學會自然發音｜26 個字母發音｜台金大門國小英文</title>
+<meta name="description" content="台金大門文理補習班 國小英文 拼音基礎班：薛寶老師 26 個字母自然發音動畫，點一下字母就能聽發音。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf9f6,#1a1817);--card:light-dark(#fff,#24211f);--ink:light-dark(#26221f,#f3efea);--mute:light-dark(#6c645d,#b5aca4);--line:light-dark(#e6dfd6,#3a3531);--brand:#f2793a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+.back{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;margin-bottom:10px}
+.back:hover{color:var(--ink)}
+header{text-align:center;margin:6px 0 22px}
+.tag{display:inline-block;background:#ffd34d;color:#3a2a00;font-weight:900;font-size:15px;padding:3px 12px;border-radius:999px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.2;margin:10px 0 6px;font-weight:900}
+.sub{color:var(--mute);margin:0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;max-width:760px;margin:0 auto}
+.lt{position:relative;border:0;border-radius:12px;padding:8px 4px 6px;cursor:pointer;font:inherit;color:#fff;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.14);transition:transform .12s,box-shadow .12s;background:var(--c)}
+.lt:hover{transform:translateY(-6px) scale(1.25);box-shadow:0 10px 0 rgba(0,0,0,.14);z-index:2}
+.lt:active{transform:scale(1.2)}
+.lt.pop{animation:ltpop .5s cubic-bezier(.3,1.6,.5,1);z-index:3}
+@keyframes ltpop{0%{transform:scale(1)}35%{transform:scale(2.15) rotate(-6deg)}60%{transform:scale(1.85) rotate(4deg)}80%{transform:scale(2.05) rotate(-2deg)}100%{transform:scale(2)}}
+@media(prefers-reduced-motion:reduce){.lt.pop{animation:none}}
+.lt .big{display:block;font-size:28px;font-weight:900;line-height:1;font-family:"Arial Rounded MT Bold","Nunito",system-ui,sans-serif;letter-spacing:2px}
+.lt .play{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;background:rgba(255,255,255,.25);padding:1px 10px;border-radius:999px}
+.lt.wait{background:light-dark(#ece7e0,#2e2a27);color:var(--mute);box-shadow:none;cursor:default}
+.lt.wait:hover{transform:none}
+.lt.wait .play{background:transparent}
+.note{margin:22px 0 0;text-align:center;color:var(--mute);font-size:14px}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.dlg.on{display:flex}
+.box{width:min(900px,100%);background:#111;border-radius:16px;overflow:hidden;position:relative}
+.box video{display:block;width:100%;max-height:78vh;background:#000}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;color:#fff}
+.bar b{font-size:20px}
+.bar button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;background:#333;color:#fff}
+.bar button:disabled{opacity:.35;cursor:default}
+.bar .x{background:var(--brand)}
+.nav{display:flex;gap:6px}
+footer{text-align:center;color:var(--mute);font-size:13px;margin-top:36px}
+.az{max-width:760px;margin-left:auto!important;margin-right:auto!important;margin-top:28px!important;background:linear-gradient(135deg,#ff6a3d,#ffb02e);border-radius:20px;padding:14px;margin:0 0 22px;box-shadow:0 10px 24px -14px rgba(200,70,20,.7)}.azh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;color:#fff;margin:0 4px 10px}.azt{font-size:24px;font-weight:900}.azs{font-size:15px;font-weight:700;opacity:.95}.az video{display:block;width:100%;border-radius:12px;background:#000;aspect-ratio:16/9}.gh{font-size:20px;font-weight:900;margin:0 0 12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" id="bk" href="/">← 回上一頁</a>
+<header>
+<span class="tag">拼音基礎班・薛寶老師</span>
+<h1>60 分鐘學會自然發音</h1>
+<p class="sub">點一下字母，聽字母的故事、學會發音</p>
+</header>
+<h2 class="gh">👇 點字母，聽每個字母的故事</h2><div class="grid" id="g"></div>
+<p class="note">A～Z 26 個字母故事全部上線，按「下一個」可以一路聽完</p><section class="az"><div class="azh"><span class="azt">🎵 總複習｜A → Z 口訣快板</span><span class="azs">26 個字母故事都聽完了嗎？最後用快板一口氣複習！</span></div><video src="letters/AZ.mp4" poster="letters/AZ.jpg" controls playsinline preload="metadata"></video></section>
+<footer>台金大門文理補習班・國小英文</footer>
+</div>
+
+<div class="dlg" id="d" role="dialog" aria-modal="true" aria-label="字母發音影片">
+<div class="box">
+<video id="v" controls playsinline preload="metadata"></video>
+<div class="bar">
+<b id="t"></b>
+<div class="nav"><button id="pv">◀ 上一個</button><button id="nx">下一個 ▶</button><button class="x" id="cl">關閉</button></div>
+</div>
+</div>
+</div>
+
+<script>
+// 已上線的字母：把字母加進這個清單，並上傳 letters/<字母>.mp4
+const READY = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
+const COLORS=['#f2793a','#e8a317','#4f9d69','#3f7fa6','#8a6aa0','#d0605e'];
+const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const g=document.getElementById('g'),d=document.getElementById('d'),v=document.getElementById('v'),t=document.getElementById('t');
+const pv=document.getElementById('pv'),nx=document.getElementById('nx');
+let cur=-1;
+L.forEach((ch,i)=>{
+  const ok=READY.includes(ch);
+  const b=document.createElement('button');
+  b.className='lt'+(ok?'':' wait');
+  b.style.setProperty('--c',COLORS[i%COLORS.length]);
+  b.innerHTML=`<span class="big">${ch}${ch.toLowerCase()}</span><span class="play">${ok?'▶ 聽故事':'製作中'}</span>`;
+  b.setAttribute('aria-label',ok?`播放 ${ch} 的故事`:`${ch} 製作中`);
+  if(ok) b.onclick=()=>{b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');setTimeout(()=>{openL(ch);b.classList.remove('pop')},480)}; else b.disabled=true;
+  g.appendChild(b);
+});
+function openL(ch){
+  cur=READY.indexOf(ch);
+  t.textContent=`${ch} ${ch.toLowerCase()} 的故事`;
+  v.src=`letters/${ch}.mp4`;
+  d.classList.add('on');
+  v.play().catch(()=>{});
+  pv.disabled=cur<=0; nx.disabled=cur>=READY.length-1;
+}
+function close_(){v.pause();v.removeAttribute('src');v.load();d.classList.remove('on')}
+pv.onclick=()=>{if(cur>0)openL(READY[cur-1])};
+nx.onclick=()=>{if(cur<READY.length-1)openL(READY[cur+1])};
+document.getElementById('cl').onclick=close_;
+d.onclick=e=>{if(e.target===d)close_()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('on'))close_()});
+</script>
+<script>(()=>{const r=document.referrer,b=document.getElementById("bk");try{const u=new URL(r);if(u.host===location.host&&u.pathname!==location.pathname){b.href=u.pathname;b.textContent=u.pathname.includes("jh-eleng")?"← 回 金湖國小英文":u.pathname.includes("jc-eleng")?"← 回 金城國小英文":"← 回上一頁";}else{b.textContent="← 回首頁";}}catch(e){b.textContent="← 回首頁";}})();</script>
+</body>
+</html>
