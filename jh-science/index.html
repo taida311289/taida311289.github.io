@@ -147,7 +147,7 @@ footer{padding:18px 0 30px;text-align:center;color:var(--mute);font-size:14px}
 .honor-row{display:flex;gap:12px;align-items:flex-start}.honor-row figure{margin:0;min-width:0}.honor-row img{display:block;width:100%;border-radius:10px;border:1px solid var(--line);box-shadow:0 8px 18px -12px rgba(0,0,0,.5);cursor:zoom-in}.honor-row figcaption{margin-top:6px;text-align:center;font-size:14px;font-weight:800;color:var(--mute)}.hr-tip{margin:6px 0 0;text-align:right;font-size:13px;color:var(--mute)}@media(max-width:700px){.honor-row{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.honor-row figure{flex:0 0 auto!important;scroll-snap-align:start}.honor-row img{height:300px;width:auto}}#lb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:8px}
 </style>
 <style>.ph{border:2px dashed #d8c9bd;border-radius:16px;padding:26px 18px;text-align:center;color:#9a8678;background:rgba(255,255,255,.5);font-weight:700}.ph small{display:block;font-weight:400;margin-top:4px}.phgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.phgrid .ph{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center}.phgrid .ph.v{aspect-ratio:4/5}@media(max-width:700px){.phgrid{grid-template-columns:1fr 1fr}}.todo{color:#c0531c;font-weight:900}</style>
-<style>:root{--c:#5f7a96;--c2:#7189a3}</style>
+<style>:root{--c:#5f7a96;--c2:#7189a3}.phgrid .ph.v{aspect-ratio:4/3!important}.tcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tcard{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border:1px solid #ece4da;border-radius:18px;padding:18px}.tph{aspect-ratio:1;border-radius:50%;border:3px dashed var(--c,#5f7a96);display:grid;place-items:center;text-align:center;color:#9a8678;font-weight:700}.tcard b{font-size:22px;font-weight:900;display:block}.tcl{display:inline-block;background:var(--c,#5f7a96);color:#fff;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px;margin:4px 0}.tcard p{margin:6px 0 0}.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cgrid.c1{grid-template-columns:minmax(0,1fr)}.cbox{background:#fff;border:1px solid #ece4da;border-radius:18px;padding:16px 18px}.cbox h3{margin:0 0 8px;font-size:20px;font-weight:900}.cbox ul{margin:0;padding-left:20px}.cbox li{margin:4px 0}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.flow div{background:#eef2f7;border-radius:14px;padding:12px;text-align:center;font-weight:900}.flow b{display:block;font-size:22px;color:var(--c,#5f7a96)}@media(max-width:700px){.tcards,.cgrid{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.tcard{grid-template-columns:84px minmax(0,1fr)}}.tcards.c1{grid-template-columns:minmax(0,560px)}.teacher{display:flex;align-items:center;gap:12px}.tav{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--c,#5f7a96);flex:none}.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:stretch}.tgrid .tcard,.tgrid .tcards{height:100%}.xhpics{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.xhpics img{object-position:center 30%;width:100%;height:100%;min-height:180px;max-height:260px;object-fit:cover;border-radius:14px;display:block}@media(max-width:700px){.tgrid{grid-template-columns:1fr}.xhpics img{max-height:200px}}</style>
 </head>
 <body>
 <div class="wrap crumb"><a href="https://taida311289.com/">← 台金大門首頁</a>　/　國中部　/　金湖・國中自然</div>
@@ -168,6 +168,20 @@ footer{padding:18px 0 30px;text-align:center;color:var(--mute);font-size:14px}
   <div id="panel"></div>
  </section>
 
+
+ <section id="teacher">
+  <h2>授課老師</h2>
+  <div class="tgrid">
+  <div class="tcards c1"><div class="tcard"><img class="tph" src="/xiaohao.jpg" alt="小豪老師" style="width:100%;object-fit:cover;border-style:solid"><div><b>小豪老師</b><span class="tcl">7年級 生物</span><p>🎓 中正大學 碩士</p><p>✨ 分析小朋友的學習盲點，針對狀況做加強</p></div></div></div>
+ <div class="xhpics"><img src="/xh_a.jpg" alt="小豪老師黑板前上課" loading="lazy"><img src="/xh_b.jpg" alt="小豪老師板書講解" loading="lazy"><img src="/xh_c.jpg" alt="小豪老師黑板前上課" loading="lazy"></div></div>
+ </section>
+
+ <section id="course">
+  <h2>課程內容</h2>
+  <div class="cgrid c1"><div class="cbox"><h3>7年級・生物</h3><ul><li><b>上學期</b>：第1章 生命的特性、第2章 養分、第3章 生物的運輸與防禦、第4章 生物的協調作用、第5章 生物的恆定性</li><li><b>下學期</b>：第1章 生殖、第2章 遺傳、第3章 地球上的生物、第4章 生態系、第5章 人類與環境</li><li><b>教材</b>：康軒版《百試達》</li></ul></div></div>
+  <div class="flow"><div><b>①</b>觀念講解</div><div><b>②</b>實驗・圖解</div><div><b>③</b>隨堂小考</div><div><b>④</b>段考題型練習</div></div>
+ </section>
+
  <section>
   <h2>學費</h2>
   <div class="fee">
@@ -179,7 +193,7 @@ footer{padding:18px 0 30px;text-align:center;color:var(--mute);font-size:14px}
 
  <section>
   <h2>上課特色</h2>
-  <div class="feat"><div class="f"><span class="ic">🧬</span><b>7年級生物・小豪老師</b><p>素材待補</p></div><div class="f"><span class="ic">📝</span><b>段考題型練習</b><p>素材待補</p></div><div class="f"><span class="ic">⏱️</span><b>隨堂考分段進行</b><p>每段 10 分鐘內，考完馬上檢討</p></div><div class="f"><span class="ic">🎥</span><b>每堂課全程錄影</b><p>請假、缺課都能看影片補課</p></div><div class="f"><span class="ic">📵</span><b>上課全面收手機</b><p>專心上課，下課再歸還</p></div><div class="f"><span class="ic">🏆</span><b>金門唯一・獎學金 15 年不間斷</b><p>每一次段考都發</p></div></div>
+  <div class="feat"><div class="f"><span class="ic">🧬</span><b>7年級生物・小豪老師</b><p>分析學習盲點，針對狀況做加強</p></div><div class="f"><span class="ic">📝</span><b>段考題型練習</b><p>針對段考常考題型反覆練習</p></div><div class="f"><span class="ic">⏱️</span><b>隨堂考分段進行</b><p>每段 10 分鐘內，考完馬上檢討</p></div><div class="f"><span class="ic">🎥</span><b>每堂課全程錄影</b><p>請假、缺課都能看影片補課</p></div><div class="f"><span class="ic">📵</span><b>上課全面收手機</b><p>專心上課，下課再歸還</p></div><div class="f"><span class="ic">🏆</span><b>金門唯一・獎學金 15 年不間斷</b><p>每一次段考都發</p></div></div>
   <div class="schol">
    <div class="sh"><b>段考獎學金</b><span>每次段考都發</span></div>
    <div class="sgrid">
@@ -215,9 +229,9 @@ footer{padding:18px 0 30px;text-align:center;color:var(--mute);font-size:14px}
 
 <script>
 {
-const G={'7':[{name:'7年級・生物',t:'小豪老師',n:'一學期 34 堂・每堂 90 分鐘'}]};
+const G={'7':[{name:'7年級・生物',t:'小豪老師',img:'/xiaohao.jpg',m:'康軒版《百試達》',time:'即將開班（Coming soon）',n:'一學期 34 堂・每堂 90 分鐘'}]};
 const todo='<span class="todo">待填</span>';
-const card=c=>`<div class="cls"><h3>${c.name}</h3><div class="teacher"><div><b>授課老師</b><span>${c.t||todo}</span></div></div><dl class="rows"><div><dt>上課時間</dt><dd>${todo}</dd></div><div><dt>上課地點</dt><dd>金湖・市港路 138 號 2 樓</dd></div><div><dt>堂數</dt><dd>${c.n||todo}</dd></div><div><dt>教材</dt><dd>${todo}</dd></div></dl></div>`;
+const card=c=>`<div class="cls"><h3>${c.name}</h3><div class="teacher">${c.img?`<img class="tav" src="${c.img}" alt="">`:''}<div><b>授課老師</b><span>${c.t||todo}</span></div></div><dl class="rows"><div><dt>上課時間</dt><dd>${c.time||todo}</dd></div><div><dt>上課地點</dt><dd>金湖・市港路 138 號 2 樓</dd></div><div><dt>堂數</dt><dd>${c.n||todo}</dd></div><div><dt>教材</dt><dd>${c.m||todo}</dd></div></dl></div>`;
 const panel=document.getElementById('panel'),tabs=[...document.querySelectorAll('.tabs button')];
 const show=g=>{tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.g===g));panel.innerHTML=`<div class="classes one">${G[g].map(card).join('')}</div>`};
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.g)));
