@@ -55,6 +55,7 @@ h1{text-shadow:0 0 18px rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.8)}
     <button class="gb" data-g="8" aria-pressed="false">八年級</button>
     <button class="gb" data-g="9" aria-pressed="false">九年級</button>
   </div>
+  <div class="nowbar" id="nowbar" style="margin-top:18px"></div>
 </header>
 
 <style>
@@ -70,6 +71,12 @@ h1{text-shadow:0 0 18px rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.8)}
 .tb.has small{color:var(--g);font-weight:700}
 .tb[aria-pressed=true]{background:var(--g);border-color:transparent;color:#fff}
 .tb[aria-pressed=true] small{color:rgba(255,255,255,.92)}
+.tb{position:relative}
+.tb.now{border:2px solid #f2652d;box-shadow:0 0 0 4px rgba(242,101,45,.18)}
+.tb.now::before{content:"本次段考";position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#f2652d;color:#fff;font-size:12px;font-weight:700;padding:1px 9px;border-radius:99px;white-space:nowrap}
+.nowbar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 18px;max-width:560px;background:#f2652d;color:#fff;border-radius:16px;padding:10px 16px;font-weight:700;box-shadow:0 10px 26px rgba(242,101,45,.3)}
+.nowbar button{border:0;background:#fff;color:#f2652d;font-weight:900;border-radius:99px;padding:6px 14px;min-height:36px}
+.terms{margin-top:30px}
 </style>
 <main class="wrap">
   <section class="panel terms" id="terms" aria-label="選段考"></section>
@@ -139,17 +146,20 @@ const V=[
 const COL={7:['#2f9e8f','#9fdccf'],8:['#4a7fd4','#a9c7f2'],9:['#8a6fd1','#cdbdf3']};
 const GN={7:'七',8:'八',9:'九'},TN={1:'上學期',2:'下學期'},EN={1:'第一次段考',2:'第二次段考',3:'第三次段考'},ES={1:'一段',2:'二段',3:'三段'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S={g:7,t:1,e:2};
+/* 本次段考：每次段考前改這一行（t:1 上學期、2 下學期；e:1～3 段） */
+const NOW={t:1,e:3};
+let S={g:7,t:NOW.t,e:NOW.e};
 const $=id=>document.getElementById(id);
 
-function parse(){const m=location.hash.match(/^#g([789])-t([12])-e([123])$/);if(m)S={g:+m[1],t:+m[2],e:+m[3]};else{try{const s=JSON.parse(localStorage.getItem('mv-last')||'null');if(s&&COL[s.g])S=s}catch(_){}}}
+function parse(){const m=location.hash.match(/^#g([789])-t([12])-e([123])$/);if(m)S={g:+m[1],t:+m[2],e:+m[3]};else{try{const s=JSON.parse(localStorage.getItem('mv-last')||'null');if(s&&COL[s.g])S.g=s.g}catch(_){}}}
 function cnt(g,t,e){return V.filter(v=>v.g===g&&v.t===t&&v.e===e).length}
 
 function render(){
   const r=document.documentElement.style;r.setProperty('--g',COL[S.g][0]);r.setProperty('--g2',COL[S.g][1]);
   $('bg').style.backgroundImage=`url(${BG[S.g]})`;
   document.querySelectorAll('.gb').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.g));
-  $('terms').innerHTML=[1,2].map(t=>`<div class="term"><h2>${GN[S.g]}年級・${TN[t]}</h2><div class="tabs">${[1,2,3].map(e=>{const n=cnt(S.g,t,e);return `<button class="tb${n?' has':''}" data-t="${t}" data-e="${e}" aria-pressed="${S.t===t&&S.e===e}"><b>${ES[e]}</b><small>${n?n+' 部影片':'即將上線'}</small></button>`}).join('')}</div></div>`).join('');
+  $('terms').innerHTML=[1,2].map(t=>`<div class="term"><h2>${GN[S.g]}年級・${TN[t]}</h2><div class="tabs">${[1,2,3].map(e=>{const n=cnt(S.g,t,e);return `<button class="tb${n?' has':''}${t===NOW.t&&e===NOW.e?' now':''}" data-t="${t}" data-e="${e}" aria-pressed="${S.t===t&&S.e===e}"><b>${ES[e]}</b><small>${n?n+' 部影片':'即將上線'}</small></button>`}).join('')}</div></div>`).join('');
+  const nn=cnt(S.g,NOW.t,NOW.e);$('nowbar').innerHTML=`<span>📣 現在是${TN[NOW.t]}${EN[NOW.e]}，${GN[S.g]}年級複習影片 ${nn} 部</span>${(S.t===NOW.t&&S.e===NOW.e)?'':'<button id="gonow">馬上看</button>'}`;
   const L=V.filter(v=>v.g===S.g&&v.t===S.t&&v.e===S.e);
   const head=`<h2>${GN[S.g]}年級${TN[S.t]}・${EN[S.e]}</h2><p class="meta">${L.length?`共 ${L.length} 部解題影片，點影片就會打開 YouTube 播放。`:''}</p>`;
   $('list').innerHTML=head+(L.length?`<div class="grid">${L.map((v,i)=>card(v,i)).join('')}</div>`:`<div class="panel empty"><b>即將上線</b>這次段考的解題影片還在製作中，敬請期待！</div>`);
@@ -164,6 +174,7 @@ document.querySelector('.grades').addEventListener('click',ev=>{const b=ev.targe
   const f=[[1,1],[1,2],[1,3],[2,1],[2,2],[2,3]].find(([t,e])=>cnt(S.g,t,e));if(f&&!cnt(S.g,S.t,S.e)){[S.t,S.e]=f}go()});
 $('terms').addEventListener('click',ev=>{const b=ev.target.closest('.tb');if(!b)return;S.t=+b.dataset.t;S.e=+b.dataset.e;go();$('list').scrollIntoView({behavior:'smooth',block:'start'})});
 function go(){const h=`#g${S.g}-t${S.t}-e${S.e}`;try{if(location.hash!==h)history.replaceState(null,'',h)}catch(_){}render()}
+$('nowbar').addEventListener('click',ev=>{if(ev.target.id!=='gonow')return;S.t=NOW.t;S.e=NOW.e;go();$('list').scrollIntoView({behavior:'smooth',block:'start'})});
 window.addEventListener('hashchange',()=>{parse();render()});
 parse();render();
 }
