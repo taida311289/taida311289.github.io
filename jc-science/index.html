@@ -153,6 +153,10 @@ footer{padding:18px 0 30px;text-align:center;color:var(--mute);font-size:14px}
 .svr.a{grid-template-columns:minmax(0,290px) minmax(0,290px) minmax(0,340px)}.svr.a .pg{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);margin-bottom:30px}
 .svr.b{grid-template-columns:minmax(0,300px) minmax(0,175px)}.svr.b .pg{grid-template-rows:repeat(3,1fr);margin-bottom:30px}
 @media(max-width:700px){.svr.a{grid-template-columns:1fr 1fr}.svr.a .pg{grid-column:1/-1;grid-template-columns:repeat(3,1fr);grid-template-rows:none;margin:0}.svr.a .pg a{aspect-ratio:1}.svr.b{grid-template-columns:1.6fr 1fr}}
+.s90{margin-top:16px}.s90 h3{margin:0 0 10px;font-size:18px;font-weight:900}
+.s90g{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.s90g img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;cursor:zoom-in;display:block}
+@media(max-width:700px){.s90g{grid-template-columns:repeat(3,1fr);gap:6px}.s90 h3{font-size:16px}}
+#lb90{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;cursor:zoom-out}#lb90.on{display:flex}#lb90 img{max-width:94%;max-height:94%;border-radius:8px}
 </style></head>
 <body>
 <div class="wrap crumb"><a href="https://taida311289.com/">← 台金大門首頁</a>　/　國中部　/　金城・國中自然</div>
@@ -206,6 +210,7 @@ footer{padding:18px 0 30px;text-align:center;color:var(--mute);font-size:14px}
  <section id="honor">
   <h2>榮譽榜</h2>
   <div class="sci7"><div class="sv"><video src="sci7_reward.mp4" poster="sci7_reward.jpg" controls muted playsinline preload="metadata"></video><p>🎉 7年級自然・期中考全班達標，小豪老師請喝星冰樂</p></div><div class="sr"><a href="sci7_rank.jpg" target="_blank"><img src="sci7_rank.jpg" alt="7年級自然班成績優秀榜" loading="lazy"></a><p>🏆 7年級自然 成績優秀榜・班級中位數 87.5 分</p></div></div>
+  <div class="s90"><h3>🎖️ 7年級自然・段考 90 分以上・領取段考獎學金</h3><div class="s90g"><img src="sci7_90_1.jpg" alt="7年級自然 段考90分以上 段考獎學金" loading="lazy"><img src="sci7_90_2.jpg" alt="7年級自然 段考90分以上 段考獎學金" loading="lazy"><img src="sci7_90_3.jpg" alt="7年級自然 段考90分以上 段考獎學金" loading="lazy"><img src="sci7_90_4.jpg" alt="7年級自然 段考90分以上 段考獎學金" loading="lazy"><img src="sci7_90_5.jpg" alt="7年級自然 段考90分以上 段考獎學金" loading="lazy"><img src="sci7_90_6.jpg" alt="7年級自然 段考90分以上 段考獎學金" loading="lazy"></div></div>
  </section>
 
  <section>
@@ -236,5 +241,6 @@ show('7');
 }
 </script>
 <a class="cta float" href="https://docs.google.com/forms/d/e/1FAIpQLSdfO-eIhpXQUaUyAAOvbuTWOEvRe9YBgZn6A7vcaWnRmomjDQ/viewform?usp=pp_url&entry.1693760751=%E5%9C%8B%E4%B8%AD%E8%87%AA%E7%84%B6&entry.1145171037=%E9%87%91%E5%9F%8E" target="_blank" rel="noopener" aria-label="點我報名">👉 點我報名</a>
-<script>(()=>{const bs=[...document.querySelectorAll(".cbox[data-g]")];if(!bs.length)return;const gr=bs[0].parentElement;gr.classList.add("one");const u=()=>{const s=document.querySelector('.tabs button[aria-selected="true"]');const g=s?s.dataset.g:bs[0].dataset.g;bs.forEach(b=>b.style.display=b.dataset.g===g?"":"none")};document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>setTimeout(u,0)));u()})()</script></body>
+<script>(()=>{const bs=[...document.querySelectorAll(".cbox[data-g]")];if(!bs.length)return;const gr=bs[0].parentElement;gr.classList.add("one");const u=()=>{const s=document.querySelector('.tabs button[aria-selected="true"]');const g=s?s.dataset.g:bs[0].dataset.g;bs.forEach(b=>b.style.display=b.dataset.g===g?"":"none")};document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>setTimeout(u,0)));u()})()</script><div id="lb90"><img alt=""></div><script>(function(){var b=document.getElementById("lb90"),m=b.querySelector("img");document.querySelectorAll(".s90g img").forEach(function(x){x.onclick=function(){m.src=x.src;b.classList.add("on")}});b.onclick=function(){b.classList.remove("on")}})();</script>
+</body>
 </html>
