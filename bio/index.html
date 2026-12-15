@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>臟寶抱走戰</title>
+<meta name="claude:search" content="臟寶抱走戰：七年級自然（生物）第三次段考闖關遊戲，範圍神經、內分泌、感應、體溫、呼吸、血糖、排泄共七關。學生答對選擇題就把輸送帶上的原創小角色抱回基地，答錯會被橡皮怪偷走並重複出題，含收集圖鑑、排行榜和老師後台。">
+<meta name="description" content="七年級自然第三次段考闖關：答對就抱走臟寶，答錯會被橡皮怪偷走！">
+<meta property="og:type" content="website"><meta property="og:url" content="https://taida311289.com/bio/"><meta property="og:site_name" content="台金大門文理補習班"><meta property="og:title" content="臟寶抱走戰"><meta property="og:description" content="七年級自然第三次段考：答對就抱走臟寶，答錯會被橡皮怪偷走！"><meta property="og:image" content="https://taida311289.com/bio/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#49c5f1;--sky2:#a6e4fb;--ground:#57c266;--paper:#fff7e0;--card:#fff;--ink:#1d1b3a;--sub:#565a78;--line:#1d1b3a;--soft:#e7ebf5;--mute:#e3e6ef;--mute2:#c9cede;--skin:#ffe6d1;--brand:#ff5a4f;--acc:#2a6fe0;--ok:#1f9d55;--bad:#e0342b;--warn:#d98200;--gold:#f2a900;--chip:#e9f6ff;--chip2:#fff1bf;--paper2:#fff;
+--sans:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Noto Sans CJK TC',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--sky:#14304f;--sky2:#1d4468;--ground:#1f5a3a;--paper:#1d2440;--card:#232a48;--ink:#f3f1ff;--sub:#b3b8d8;--line:#0b0d1c;--soft:#323a60;--mute:#4a5278;--mute2:#5d668f;--skin:#8a6a5c;--ok:#35c274;--bad:#ff6a5f;--acc:#6ea8ff;--chip:#2b3a66;--chip2:#4a4020}}
+:root[data-theme=dark]{color-scheme:dark;--sky:#14304f;--sky2:#1d4468;--ground:#1f5a3a;--paper:#1d2440;--card:#232a48;--ink:#f3f1ff;--sub:#b3b8d8;--line:#0b0d1c;--soft:#323a60;--mute:#4a5278;--mute2:#5d668f;--skin:#8a6a5c;--ok:#35c274;--bad:#ff6a5f;--acc:#6ea8ff;--chip:#2b3a66;--chip2:#4a4020}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
+body{font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.5;color:var(--ink);min-height:100vh;-webkit-tap-highlight-color:transparent;background:linear-gradient(var(--sky),var(--sky2) 70%) fixed}
+button,input{font-family:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 12px 100px}
+header{max-width:640px;margin:0 auto;padding:10px 12px 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.brand{white-space:nowrap;font-size:13px;font-weight:700}h1{margin:0;font-size:30px;font-weight:900;line-height:1.1;color:#fff;-webkit-text-stroke:6px #1d1b3a;paint-order:stroke fill;letter-spacing:.02em}
+.who{font-size:14px;text-align:right}.nm{font-weight:900}.tag{background:var(--brand);color:#fff;border-radius:99px;padding:1px 8px;font-size:13px}
+.linkbtn{background:none;border:0;color:inherit;font-size:14px;padding:6px 4px;text-decoration:underline}
+.card{background:var(--card);border:3px solid var(--line);border-radius:20px;box-shadow:0 5px 0 var(--line);padding:14px}
+.btn{border:3px solid var(--line);border-radius:16px;background:var(--acc);color:#fff;font-weight:900;font-size:17px;padding:11px 16px;box-shadow:0 5px 0 var(--line)}
+:root .btn{color:#fff}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}.btn.ghost{background:var(--card);color:var(--ink)}.btn.red{background:#e8453a}.btn.big{width:100%;font-size:19px}
+.sec{display:none}.sec.on{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+label{display:block;font-weight:900;margin:12px 0 6px}
+input{width:100%;font-size:18px;padding:11px 12px;border-radius:14px;border:3px solid var(--line);background:var(--paper)}
+.clsgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.clsgrid button{padding:12px 4px;border-radius:14px;border:3px solid var(--line);background:var(--paper);font-size:16px;font-weight:900}.clsgrid button.sel{background:var(--gold);color:#1d1b3a}
+.err{color:var(--bad);font-size:14px;font-weight:700;min-height:22px;margin-top:4px}
+.hero{display:flex;align-items:center;gap:14px}.hero .pet{width:84px;flex:none}
+.bubble{position:relative;background:var(--chip);border:2.5px solid var(--line);border-radius:16px;padding:8px 12px;font-size:15px;font-weight:700}
+.parade{display:flex;justify-content:center;align-items:flex-end;margin:6px 0 -7px}.parade .pet{width:21%;max-width:120px;margin:0 -1.5%}.parade .pet:nth-child(3){width:28%;max-width:156px;z-index:1}
+.pet{overflow:visible;display:block}.pet.idle{animation:bob 2.2s ease-in-out infinite}.pet.jump{animation:jump .5s}.pet.shake{animation:shake .4s}.pet.droop{animation:droop .6s forwards}
+@keyframes bob{50%{transform:translateY(-4px)}}@keyframes jump{40%{transform:translateY(-18px) scale(1.08)}}@keyframes shake{20%{transform:translateX(-6px) rotate(-6deg)}50%{transform:translateX(6px) rotate(6deg)}80%{transform:translateX(-3px)}}@keyframes droop{to{transform:rotate(-8deg) translateY(4px)}}
+.sech{font-size:20px;font-weight:900;margin:20px 0 8px;display:flex;align-items:center;gap:8px}
+.levels{display:grid;gap:11px;margin-top:12px}
+.lv{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:10px;text-align:left;border:3px solid var(--line);border-radius:20px;background:var(--card);padding:8px 12px 8px 8px;box-shadow:0 5px 0 var(--line)}
+.lv .no{width:62px;height:62px;border-radius:14px;border:2.5px solid #1d1b3a;padding:3px}.lv .t{font-weight:900;font-size:17px;line-height:1.3}.lv .d{font-size:13px;color:var(--sub)}.lv .st{font-size:17px;color:var(--gold);white-space:nowrap}
+.mem{height:9px;border-radius:9px;background:var(--soft);margin-top:4px;overflow:hidden}.mem i{display:block;height:100%;background:var(--ok)}
+.lv:disabled{filter:grayscale(.9);opacity:.6}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.slot{border:3px solid var(--line);border-radius:16px;background:var(--card);padding:6px 4px;text-align:center;font-size:13px;font-weight:900;line-height:1.25}.slot .pet{width:66%;margin:0 auto 2px}.slot .r{display:inline-block;border-radius:99px;padding:0 8px;font-size:13px;margin-top:3px;color:#1d1b3a}
+.slot.r0 .pet{filter:brightness(0);opacity:.28}.slot.r0 .r{background:var(--soft);color:var(--ink)}.slot.r1 .r{background:#cfd8e6}.slot.r2{background:#d9f5cf}.slot.r2 .r{background:#7bd85e}.slot.r3{background:#cfe6ff}.slot.r3 .r{background:#6db6ff}.slot.r4{background:#ffe3f1}.slot.r4 .r{background:#ff8ac4}.slot.r5{background:#ffe27a}.slot.r5 .r{background:#ff9f1a}
+.slot.r2,.slot.r3,.slot.r4,.slot.r5{color:#1d1b3a}
+.badges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.bdg{background:var(--card);border:2.5px solid var(--line);border-radius:14px;padding:6px 2px;text-align:center;font-size:13px;font-weight:700;line-height:1.2}.bdg .ic{font-size:24px;display:block}.bdg.off{opacity:.45;filter:grayscale(1)}
+/* 口訣卡 */
+.prep{margin-top:8px;text-align:center}.prep h2{margin:2px 0 8px;font-size:22px;font-weight:900}.trio{display:flex;justify-content:center;gap:6px}.trio .pet{width:76px}
+.kj{display:grid;gap:8px;margin:10px 0 14px}.kj div{background:var(--chip2);border:2.5px solid var(--line);border-radius:14px;padding:8px 10px;font-weight:900;font-size:17px;line-height:1.45}
+/* 輸送帶 */
+.stage{position:relative;height:126px;margin-top:6px;border:3px solid var(--line);border-radius:18px;background:var(--chip);overflow:hidden}
+.belt{position:absolute;left:0;right:0;bottom:0;height:22px;border-top:3px solid #1d1b3a;background:repeating-linear-gradient(110deg,#5a5f80 0 16px,#454a69 16px 32px);background-size:34px 100%;animation:belt 1s linear infinite}@keyframes belt{to{background-position:34px 0}}
+.home{position:absolute;left:6px;bottom:16px;width:58px}#runner{position:absolute;left:66px;bottom:17px;width:66px}#monster{position:absolute;right:4px;bottom:14px;width:74px}
+#runner.home1{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .45s;transform:translate(-58px,-4px) scale(.35)!important;opacity:.2}#runner.gone{transition:transform .45s,opacity .45s;opacity:0}
+#monster.grab{animation:grab .5s}@keyframes grab{40%{transform:translateX(-70px) scale(1.15) rotate(-10deg)}}
+#say{position:absolute;left:8px;top:5px;font-size:14px;font-weight:900;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:0 8px;z-index:3}
+.stage.gold{background:#ffe27a}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 6px;font-weight:900;font-size:15px}.score{font-family:var(--mono);font-size:19px}.hearts{letter-spacing:-1px}
+.tbar{height:13px;background:var(--card);border:2.5px solid var(--line);border-radius:99px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--ok)}.tbar.hurry i{background:var(--bad)}
+.playbox{margin-top:9px;padding:11px 12px 14px}.qhead{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--sub)}.qtag{border-radius:99px;padding:0 9px;background:var(--chip2);color:var(--ink)}.qtag.re{background:#e8453a;color:#fff}
+.q{font-size:20px;font-weight:900;line-height:1.4;text-align:center;margin:6px 0 2px;text-wrap:balance}
+.fig{display:block;margin:4px auto;width:auto;max-width:100%;height:156px}.explain .fig{height:140px}.fig text{font-family:var(--sans)}.scene{font-size:50px;line-height:1.25;text-align:center}
+.fig.low{height:auto;width:100%;max-width:420px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:8px}.opts.one{grid-template-columns:minmax(0,1fr)}
+.opt{border:3px solid var(--line);border-radius:15px;background:var(--paper);min-height:54px;padding:6px 8px;font-size:18px;font-weight:900;line-height:1.3;box-shadow:0 4px 0 var(--line)}.opts.one .opt{font-size:16.5px;min-height:46px}.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt.right{background:#1f9d55;color:#fff}.opt.wrong{background:#d8342b;color:#fff}
+.quick{margin-top:10px;text-align:center;font-weight:900;font-size:16px;background:var(--chip2);border-radius:12px;padding:8px 10px}
+.explain{margin-top:12px;background:var(--chip2);border:2.5px solid var(--line);border-radius:16px;padding:10px 12px;text-align:center}.explain .ans{font-size:20px;font-weight:900}.explain .why{font-size:17px;font-weight:700;margin-top:2px}
+.cmp{margin:8px auto 2px;border-collapse:collapse;background:var(--card);font-size:15px;font-weight:700}.cmp th,.cmp td{border:2px solid var(--line);padding:4px 8px;position:static;background:none;text-align:center;white-space:normal;cursor:auto}
+.pop{position:fixed;left:50%;top:36%;font-weight:900;font-size:32px;color:#fff;-webkit-text-stroke:7px #1d1b3a;paint-order:stroke fill;z-index:50;pointer-events:none;white-space:nowrap;animation:pop .9s forwards}.pop.bad{color:#ffb3ac}.pop.combo{color:#ffd33d;font-size:38px}@keyframes pop{0%{opacity:0;transform:translate(-50%,0) scale(.6)}25%{opacity:1;transform:translate(-50%,-40%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-130%)}}
+body.quake .wrap{animation:shake .35s}body.danger .playbox{border-color:var(--bad)}
+.res{text-align:center;margin-top:8px}.stamp{display:inline-grid;place-items:center;width:100px;height:100px;border-radius:50%;border:7px solid var(--bad);color:var(--bad);font-size:56px;font-weight:900;transform:rotate(-12deg);animation:stamp .5s cubic-bezier(.2,1.6,.5,1)}.stamp.C{border-color:var(--sub);color:var(--sub)}@keyframes stamp{from{transform:scale(3);opacity:0}}
+.rstars{font-size:32px;color:var(--gold)}.rscore{font-family:var(--mono);font-size:30px;font-weight:700}.rmsg{font-weight:900;font-size:18px;margin:4px 0}
+.rlist{text-align:left;margin-top:10px}.rlist div{display:flex;gap:8px;padding:6px 2px;border-top:2px dashed var(--soft);font-size:15px}.rbtns{display:grid;gap:11px;margin-top:14px}.up{font-size:14px;margin-top:8px;color:var(--sub)}.up.ok{color:var(--ok);font-weight:900}.up.bad{color:var(--bad);font-weight:900}
+.ftabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.ftabs button{border:2.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:900}.ftabs button.on{background:var(--gold);color:#1d1b3a}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:6px;margin:14px 0 8px;text-align:center}.pd .bar{border:3px solid var(--line);border-radius:12px 12px 0 0;color:#1d1b3a;font-weight:900;font-size:24px;display:grid;place-items:center}.pd .nm{word-break:break-all}.pd .cl{font-size:13px}.pd .v{font-size:14px;font-weight:900}.p1 .bar{height:96px;background:#ffd33d}.p2 .bar{height:70px;background:#d5dbe6}.p3 .bar{height:52px;background:#eaa46b}.crown{font-size:24px;display:block}
+.lb{display:grid;gap:6px}.lbr{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border:2.5px solid var(--line);border-radius:14px;padding:7px 10px}.lbr .rk,.lbr .v{font-family:var(--mono);font-weight:700}.lbr .sm{font-size:13px;color:var(--sub)}.lbr.me{background:var(--chip2)}.you{background:var(--brand);color:#fff;border-radius:6px;font-size:13px;padding:0 5px;margin-left:4px}.demo{background:var(--warn);color:#fff;font-size:13px;border-radius:6px;padding:1px 6px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}.stat{background:var(--card);border:2.5px solid var(--line);border-radius:14px;padding:8px 2px;text-align:center}.stat b{display:block;font-size:20px}.stat span{font-size:13px}
+.tblw{overflow-x:auto;border:2.5px solid var(--line);border-radius:14px;background:var(--card)}.tblw table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}.tblw th,.tblw td{padding:7px 8px;border-bottom:1px solid var(--soft);text-align:center}.tblw th{cursor:pointer;background:var(--chip)}.tblw td:first-child,.tblw th:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+.g{color:var(--ok);font-weight:900}.y{color:var(--warn);font-weight:900}.r{font-weight:900}td.r{color:var(--bad)}
+.bars{display:grid;gap:6px}.brow{display:grid;grid-template-columns:130px minmax(0,1fr) 42px;gap:6px;align-items:center;font-size:13px}.tr{height:14px;background:var(--soft);border-radius:99px;overflow:hidden}.tr i{display:block;height:100%;background:var(--bad)}
+.small{font-size:14px;font-weight:700}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;gap:6px;background:var(--card);border-top:3px solid var(--line);padding:7px 10px calc(7px + env(safe-area-inset-bottom))}nav button{flex:1;max-width:200px;border:0;background:none;border-radius:14px;padding:9px 4px;font-weight:900;font-size:16px}nav button.on{background:var(--gold);color:#1d1b3a}nav[hidden],nav button[hidden]{display:none}
+@media (min-width:560px){nav{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:3px solid var(--line)}.wrap{padding-bottom:40px}}
+footer{text-align:center;font-size:13px;font-weight:700;margin-top:24px}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.ov{position:fixed;inset:0;z-index:70;background:rgba(15,14,36,.8);display:none;place-items:center;padding:20px}.ov.on{display:grid}.bpop{position:relative;text-align:center;color:#fff;z-index:0}.rays{position:absolute;z-index:-1;left:50%;top:40%;width:420px;height:420px;margin:-210px;background:repeating-conic-gradient(rgba(255,211,61,.3) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}.nb{font-weight:900;font-size:20px;color:#ffd33d}.bpop .ic{font-size:84px;line-height:1.2}.bn{font-size:28px;font-weight:900}.bd{margin:2px 0 14px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#1d1b3a;color:#fff;padding:10px 16px;border-radius:14px;font-weight:900;z-index:80;width:max-content;max-width:90vw;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style></head><body>
+<header><div><div class="brand">七年級自然・第三次段考</div><h1>臟寶抱走戰</h1></div><div class="who" id="who"></div></header>
+<nav id="nav" hidden><button data-tab="map">闖關</button><button data-tab="board">排行榜</button><button data-tab="admin" id="navAdmin" hidden>後台</button></nav>
+<div class="wrap">
+<section id="login" class="sec"><div class="parade" id="parade"></div><div class="card">
+<div class="small" style="text-align:center;font-size:16px">答對就<b>抱走</b>臟寶！答錯，橡皮怪會把牠偷走！</div>
+<label for="nm">你的名字</label><input type="text" id="nm" maxlength="12" placeholder="例如：王小明" autocomplete="off">
+<label>你的班級</label><div class="clsgrid" id="clsg"></div><div class="err" id="loginErr"></div>
+<button class="btn big red" id="goBtn">開始抱臟寶</button>
+<div style="text-align:center;margin-top:14px"><button class="linkbtn" id="admOpen">管理員登入</button><div id="admBox" hidden><input type="password" id="pw" placeholder="管理員密碼" aria-label="管理員密碼"><button class="btn ghost" id="pwGo" style="width:100%;margin-top:8px">登入後台</button><div class="err" id="pwErr"></div></div></div></div></section>
+<section id="map" class="sec"><div class="card" style="margin-top:8px"><div class="hero"><div id="mapBud"></div><div class="bubble" id="mapSay"></div></div></div>
+<div class="levels" id="levels"></div>
+<button class="btn big red" id="revBtn" style="margin-top:16px"></button>
+<div class="sech">我的臟寶基地 <span class="small" id="dexN"></span></div><div class="dex" id="dex"></div>
+<div class="sech">徽章 <span class="small" id="bcount"></span></div><div class="badges" id="bwall"></div></section>
+<section id="prep" class="sec"><div class="card prep" id="prepBox"></div></section>
+<section id="play" class="sec"><div class="stage" id="stage"><div id="say"></div><div class="belt"></div>
+<svg class="home" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 46 L50 12 L88 46 V96 H12Z" fill="#ffd33d" stroke="#1d1b3a" stroke-width="5" stroke-linejoin="round"/><path d="M4 50 L50 8 L96 50" fill="none" stroke="#e8453a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 96 V70 Q34 56 50 56 Q66 56 66 70 V96Z" fill="#1d1b3a"/><path d="M50 44 C42 32 30 42 50 54 C70 42 58 32 50 44Z" fill="#e8453a"/></svg>
+<div id="runner"></div><div id="thief"></div></div><div id="playArea"></div></section>
+<section id="result" class="sec"><div class="card res" id="resBox"></div></section>
+<section id="board" class="sec"><div class="sech">臟寶排行榜 <span id="demoTag"></span></div><div class="hero"><div id="lbBud"></div><div class="bubble" id="lbSay">讀取中…</div></div><div class="ftabs" id="lbCls"></div><div class="ftabs" id="lbMet"></div><div class="podium" id="podium"></div><div class="lb" id="lbList"></div><div class="small" style="text-align:center;margin-top:8px">本週答對：每週一重新起算</div></section>
+<section id="admin" class="sec"><div class="sech" style="justify-content:space-between">老師後台 <button class="linkbtn" id="admRefresh">重新整理</button></div><div class="ftabs" id="adCls"></div><div class="stats" id="adStats"></div><div class="tblw" id="adTable"></div><div class="sech">哪個觀念最容易錯？</div><div class="card"><div class="bars" id="adBars"></div></div><div class="small" id="adAt" style="text-align:center;margin-top:8px"></div></section>
+<footer><button class="linkbtn" id="sndBtn"></button><br>台金大門・七年級自然</footer></div>
+<canvas id="cf"></canvas>
+<div class="ov" id="bov"><div class="bpop"><div class="rays"></div><div class="nb">拿到新徽章！</div><div class="ic" id="bIc"></div><div class="bn" id="bNm"></div><div class="bd" id="bDs"></div><button class="btn red" id="bOk">太棒了！</button></div></div>
+<script>
+'use strict';
+/* ===== 題庫：七上自然 第三次段考（4-1～5-4），全部自編 =====
+   [觀念編號, 題目, 正解, [三個錯誤選項], 為什麼, 題目圖, 解說圖] */
+const BANK=[
+/* ---------- 第1關 4-1 神經系統 ---------- */
+[
+[0,'圖中打「?」的部位是？','大腦',['小腦','腦幹','脊髓'],'最大、皺皺的那一塊就是大腦，管思考、記憶、感覺。','cns:0'],
+[0,'圖中打「?」的部位是？','小腦',['大腦','腦幹','脊髓'],'在大腦後下方、小小一顆的是小腦，管平衡。','cns:1'],
+[0,'圖中打「?」的部位是？','腦幹',['大腦','小腦','脊髓'],'連著脊髓的那一段是腦幹，管呼吸和心跳。','cns:2'],
+[0,'圖中打「?」的部位是？','脊髓',['大腦','小腦','腦幹'],'沿著背部往下的長條是脊髓，管脖子以下的反射。','cns:3'],
+[0,'背英文單字時，最主要靠哪裡工作？','大腦',['小腦','腦幹','脊髓'],'記憶、思考、語言都歸大腦管。','e:📖🧠','cnsx:0'],
+[0,'單腳站立不跌倒，最主要靠誰協調？','小腦',['大腦','腦幹','脊髓'],'平衡、協調肌肉 → 小腦。','e:🤸','cnsx:1'],
+[0,'睡著了還會自動呼吸，是誰在值班？','腦幹',['大腦','小腦','脊髓'],'呼吸、心跳 → 腦幹，所以叫「生命中樞」。','e:😴💤','cnsx:2'],
+[0,'哪個部位又叫「生命中樞」？','腦幹',['大腦','小腦','脊髓'],'腦幹管呼吸和心跳，一停就沒命。','','cnsx:2'],
+[0,'「好痛！」這種感覺是在哪裡產生的？','大腦',['皮膚','脊髓','感覺神經元'],'受器只負責接收，感覺一定是大腦產生的。','e:🤕','cnsx:0'],
+[0,'中樞神經系統包含哪兩個？','腦和脊髓',['腦和腦神經','脊髓和脊神經','腦神經和脊神經'],'中樞＝腦＋脊髓；周圍＝腦神經＋脊神經。','','cnsx:9'],
+[0,'腦神經有 12 對，脊神經有幾對？','31 對',['12 對','24 對','33 對'],'口訣：腦 12、脊 31。','','cnsx:9'],
+[1,'赤腳踩到圖釘，腳「馬上」縮回，由誰下命令？','脊髓',['大腦','小腦','腦幹'],'脖子以下的反射 → 脊髓。','e:🦶📌','arc:9'],
+[1,'灰塵飛進鼻子，忍不住打噴嚏，由誰下命令？','腦幹',['大腦','小腦','脊髓'],'脖子以上的反射（打噴嚏、眨眼、瞳孔縮放）→ 腦幹。','e:🤧','cnsx:2'],
+[1,'手電筒一照，瞳孔立刻縮小，由誰控制？','腦幹',['大腦','小腦','脊髓'],'瞳孔反射 → 腦幹。','e:🔦👁️','cnsx:2'],
+[1,'敲膝蓋下方，小腿自動踢起來，由誰控制？','脊髓',['大腦','小腦','腦幹'],'膝跳反射 → 脊髓。','e:🦵🔨','arc:9'],
+[1,'下面哪一個是「反射」？','手碰到熱鍋馬上縮回',['看到球飛來伸手接住','聽到上課鐘走回教室','覺得癢用手抓一抓'],'反射不經過大腦思考；接球、走路、抓癢都是大腦下的命令。','','arc:9'],
+[1,'反射動作的路徑，「?」是什麼？','感覺神經元',['運動神經元','腦神經','大腦'],'受器 →「感覺」神經元 → 脊髓 →「運動」神經元 → 動器。','arc:1','arc:9'],
+[1,'反射動作的路徑，「?」是什麼？','運動神經元',['感覺神經元','大腦','受器'],'中樞的命令由「運動」神經元送到動器。','arc:3','arc:9'],
+[1,'反射動作的路徑，「?」是什麼？','脊髓',['大腦','小腦','動器'],'縮手反射由脊髓直接下命令，不用等大腦。','arc:2','arc:9'],
+[1,'看到球飛來，伸手接住。「?」是什麼？','大腦',['小腦','腦幹','受器'],'看到再決定 → 一定經過大腦。','arcb:2','arcb:9'],
+[1,'為什麼反射動作比接球還快？','路徑短，不用等大腦',['肌肉比較有力','神經元比較多','受器比較大'],'反射由脊髓或腦幹直接下令，路短所以快。','','arc:9'],
+[2,'負責「接收」刺激的構造叫什麼？','受器',['動器','中樞','運動神經元'],'受器接收刺激，動器做出反應。','e:👂👀👃','arc:9'],
+[2,'接到命令後「做出反應」的動器，通常是？','肌肉或腺體',['皮膚或眼睛','腦或脊髓','骨骼或血液'],'肌肉會動、腺體會分泌 → 都是動器。','','arc:9'],
+[2,'把訊息「傳向」中樞的是哪一種神經元？','感覺神經元',['運動神經元','動器','受器'],'進中樞＝感覺；出中樞＝運動。','','arc:9'],
+[2,'把命令從中樞「送出去」的是哪一種神經元？','運動神經元',['感覺神經元','動器','受器'],'進中樞＝感覺；出中樞＝運動。','','arc:9'],
+[2,'神經系統的基本單位是什麼？','神經元',['肌肉細胞','血球','激素'],'神經元＝神經細胞，有細胞本體和神經纖維。','neu:'],
+[2,'進廚房久了，就聞不到炒菜味，這是？','嗅覺疲勞',['嗅覺喪失','視覺暫留','反射作用'],'同一種刺激太久，感覺會變遲鈍，叫感覺疲勞。','e:👃🍳'],
+[2,'翻頁動畫看起來會動，是因為？','視覺暫留',['視覺疲勞','瞳孔反射','嗅覺疲勞'],'影像在腦中停留一下下，接起來就像會動。','e:🎞️'],
+[2,'盯著紅色方塊 30 秒，再看白牆，會看到什麼顏色？','綠色',['紅色','黃色','藍色'],'視覺疲勞 → 看到互補色：紅↔綠、藍↔黃、黑↔白。','e:🟥➡️⬜'],
+[2,'左手泡熱水、右手泡冰水，再一起放進溫水，左手覺得？','冷',['熱','痛','沒感覺'],'感覺是「比較」出來的：從熱的換到溫的，就覺得冷。','e:🖐️♨️🧊'],
+],
+/* ---------- 第2關 4-2 內分泌系統 ---------- */
+[
+[3,'圖中打「?」的腺體是？','腦垂腺',['甲狀腺','腎上腺','胰島'],'藏在腦部下方的小豆子 → 腦垂腺。','gl:0','glx:0'],
+[3,'圖中打「?」的腺體是？','甲狀腺',['腦垂腺','腎上腺','胰島'],'脖子前面、像蝴蝶 → 甲狀腺。','gl:1','glx:1'],
+[3,'圖中打「?」的腺體是？','腎上腺',['甲狀腺','副甲狀腺','胰島'],'戴在腎臟上面的小帽子 → 腎上腺。','gl:3','glx:3'],
+[3,'圖中打「?」的腺體是？','胰島',['腎上腺','甲狀腺','腦垂腺'],'胰島在胰臟裡，胃的後方。','gl:4','glx:4'],
+[3,'我像樂團指揮，會叫其他腺體開工，我是誰？','腦垂腺',['甲狀腺','腎上腺','胰島'],'腦垂腺分泌促進激素，指揮其他腺體。','e:🎼','glx:0'],
+[3,'哪個腺體的激素可以調節血液中的「鈣」？','副甲狀腺',['甲狀腺','腎上腺','胰島'],'副甲狀腺 ↔ 鈣；甲狀腺 ↔ 碘、代謝。','e:🦴','glx:2'],
+[3,'胰島會分泌哪兩種激素？','胰島素和升糖素',['胰島素和腎上腺素','升糖素和甲狀腺素','生長激素和升糖素'],'一個降血糖、一個升血糖，都來自胰島。','','glx:4'],
+[3,'生長激素是誰分泌的？','腦垂腺',['甲狀腺','腎上腺','胰島'],'長高靠腦垂腺的生長激素。','e:📏','glx:0'],
+[3,'哪種激素可以「加快細胞代謝」？','甲狀腺素',['副甲狀腺素','胰島素','生長激素'],'甲狀腺素 ＝ 身體的油門。','e:🔥','glx:1'],
+[3,'女生的雌性激素主要由誰分泌？','卵巢',['子宮','腦垂腺','腎上腺'],'卵巢 → 雌性激素；睪丸 → 雄性激素。','','glx:5'],
+[3,'男生變聲、長鬍子，和誰分泌的激素最有關？','睪丸',['甲狀腺','胰島','腎上腺'],'睪丸分泌雄性激素 → 男性第二性徵。','e:🧔','glx:5'],
+[4,'突然被狗追，心跳變快、力氣變大，是哪種激素？','腎上腺素',['胰島素','生長激素','甲狀腺素'],'緊急狀況 → 腎上腺素。','e:🐕💨','glx:3'],
+[4,'小時候生長激素太少，會變成？','侏儒症',['巨人症','糖尿病','大脖子'],'生長激素：太少侏儒、太多巨人。','e:📉','glx:0'],
+[4,'小時候生長激素太多，會變成？','巨人症',['侏儒症','糖尿病','大脖子'],'生長激素：太少侏儒、太多巨人。','e:📈','glx:0'],
+[4,'長期缺「碘」，哪個腺體會腫大？','甲狀腺',['副甲狀腺','腎上腺','腦垂腺'],'碘是做甲狀腺素的原料，缺碘 → 大脖子。','e:🧂','glx:1'],
+[4,'吃很多卻一直瘦、又緊張煩躁，可能是什麼過多？','甲狀腺素',['胰島素','升糖素','副甲狀腺素'],'代謝太快 → 消瘦、煩躁。','e:😖','glx:1'],
+[4,'肌肉常常抽筋，因為血鈣失調，問題在哪個腺體？','副甲狀腺',['甲狀腺','胰島','腦垂腺'],'副甲狀腺管血鈣，鈣亂了就抽筋。','e:🦵⚡','glx:2'],
+[4,'胰島素長期不足，最可能得到什麼病？','糖尿病',['侏儒症','巨人症','大脖子'],'胰島素不足 → 血糖降不下來。','e:🍰','glx:4'],
+[5,'激素靠什麼送到全身？','血液',['導管','神經','淋巴結'],'內分泌腺沒有導管，激素直接進血液。','e:🩸','cmp:'],
+[5,'下面哪一個「不是」內分泌腺？','唾腺',['甲狀腺','腎上腺','腦垂腺'],'唾腺用導管送唾液 → 不是內分泌腺。','','cmp:'],
+[5,'汗腺、淚腺靠什麼把分泌物送出去？','導管',['血液','神經','淋巴'],'有導管：汗、淚、唾；沒導管：激素。','e:💧','cmp:'],
+[5,'比賽搶答！神經 vs 內分泌，誰先做出反應？','神經系統',['內分泌系統','同時到','要看年齡'],'神經：快、短、局部。內分泌：慢、久、廣泛。','','cmp:'],
+[5,'誰的作用比較「持久」？','內分泌系統',['神經系統','一樣久','都很短暫'],'神經：快、短、局部。內分泌：慢、久、廣泛。','','cmp:'],
+[5,'誰的影響範圍比較「廣泛」？','內分泌系統',['神經系統','範圍一樣','都只有局部'],'激素隨血液流到全身，所以範圍廣。','','cmp:'],
+[5,'關於激素的量，哪個正確？','少量就有效，太多太少都不好',['越多對身體越好','要很大量才有用','一輩子都固定不變'],'激素重點是「剛剛好」。','','cmp:'],
+[5,'哪個器官「又分泌消化液、又分泌激素」？','胰臟',['食道','大腸','膀胱'],'胰臟分泌胰液，裡面的胰島分泌激素。','','glx:4'],
+],
+/* ---------- 第3關 4-3 生物的感應 ---------- */
+[
+[6,'窗邊的小苗往窗戶彎，這叫什麼？','向光性',['向地性','趨光性','向觸性'],'植物用「向」，動物用「趨」。莖朝光長 → 向光性。','pl:light'],
+[6,'花盆橫放在暗箱裡，莖往上彎，是受到什麼影響？','地球引力',['光線','水分','溫度'],'暗箱沒有光 → 是引力。莖背地長、根向地長。','pl:side'],
+[6,'花盆橫放後，根會往哪裡長？','往下，順著地球引力',['往上，背著地球引力','往左，朝著葉子','不會再生長'],'根：向下；莖：向上。','pl:root','pl:side'],
+[6,'絲瓜的卷鬚碰到竹竿就纏上去，這叫？','向觸性',['向光性','向地性','觸發運動'],'碰到東西就繞著它長 → 向觸性。','pl:touch'],
+[6,'莖的向地性是哪一種？','負向地性',['正向地性','沒有向地性','正向觸性'],'莖背離地球引力 → 負向地性。','','pl:side'],
+[6,'根的向地性是哪一種？','正向地性',['負向地性','沒有向地性','負向觸性'],'根朝著地球引力 → 正向地性。','','pl:side'],
+[6,'莖彎向光源，對植物有什麼好處？','得到更多光，多做光合作用',['吸收更多水','躲開天敵','讓根長更快'],'向光 → 多曬太陽 → 多製造養分。','pl:light'],
+[6,'想證明「莖會向光」，光應該怎麼照？','只從一側照',['從上下左右一起照','完全不照光','一下開一下關'],'只有一側有光，才看得出有沒有彎過去。','','pl:light'],
+[6,'做「向地性」實驗，為什麼要放在暗室？','排除光的影響',['讓溫度升高','讓水分變多','讓植物睡覺'],'一次只能看一個因素，所以要把光拿掉。','pl:side'],
+[6,'向性的動作為什麼比較慢？','因為是靠「生長」造成的',['因為植物在睡覺','因為神經比較細','因為沒有水分'],'向性＝生長出來的，要好幾天。','','pl:light'],
+[7,'手一碰含羞草，小葉馬上合起來，叫什麼？','觸發運動',['向觸性','向光性','趨性'],'很快、和方向無關 → 觸發運動。','pl:mimosa'],
+[7,'酢漿草到了晚上葉子會垂下來，叫什麼？','睡眠運動',['觸發運動','向地性','向光性'],'日開夜合 → 睡眠運動。','e:🍀🌙'],
+[7,'捕蠅草突然夾住蒼蠅，叫什麼？','捕蟲運動',['向觸性','睡眠運動','趨性'],'夾蟲 → 捕蟲運動，屬於快速的運動。','e:🪰🌿'],
+[7,'含羞草閉合，是因為細胞裡什麼改變了？','水分',['光線','養分','激素'],'水分進出讓細胞脹或縮 → 葉子開合。','pl:mimosa'],
+[7,'下面哪個反應「最快」？','含羞草被碰後閉合',['小苗彎向窗戶','根往下長','卷鬚纏住竹竿'],'觸發運動靠水分變化（秒），向性靠生長（天）。','','pl:mimosa'],
+[7,'向觸性和觸發運動，差在哪裡？','向觸性是生長，和方向有關',['觸發運動比較慢','兩個完全一樣','向觸性只有動物有'],'向觸性：慢、有方向；觸發運動：快、沒方向。','','pl:touch'],
+[7,'植物有神經系統嗎？','沒有，但還是能感應環境',['有，在根部','有，在葉脈裡','沒有，所以不會感應'],'植物沒有神經系統，但一樣有感應。','e:🌱❓'],
+[7,'晚上開燈讓植物照光更久，可能會改變什麼？','開花的時間',['葉脈的形狀','根的數目','莖的顏色'],'白天黑夜的長短會影響開花時機。','e:💡🌼'],
+[8,'飛蛾一直繞著路燈飛，叫什麼？','趨光性',['向光性','觸發運動','向觸性'],'動物用「趨」→ 趨光性。','e:🦋💡'],
+[8,'蚯蚓一照到光就往土裡鑽，叫什麼？','負趨光性',['正趨光性','負向光性','正向地性'],'背離光 → 負；動物 → 趨。','e:🪱☀️'],
+[8,'「動物朝向或遠離刺激移動」叫什麼？','趨性',['向性','反射','睡眠運動'],'動物＝趨性；植物＝向性。','e:🐜'],
+[8,'下面哪個是「學習」來的行為？','小狗聽到口令會坐下',['嬰兒吸奶','飛蛾撲火','碰到熱的縮手'],'要練習才會 → 學習；天生就會 → 本能。','e:🐶'],
+[8,'下面哪個是「天生就會」的行為？','蜘蛛結網',['海豚跳火圈','鸚鵡說你好','小孩騎腳踏車'],'蜘蛛結網不用教 → 本能。','e:🕸️'],
+[8,'動物學習能力強不強，和哪裡發達最有關？','大腦',['小腦','腦幹','脊髓'],'學習、記憶 → 大腦。','e:🐒','cnsx:0'],
+[8,'捕蚊燈能抓到蚊子，是利用蚊子的？','正趨光性',['負趨光性','正向光性','學習行為'],'蚊子會飛向光 → 正趨光性。','e:🦟💡'],
+[8,'春天公鳥唱歌求偶，除了神經，還和什麼有關？','性激素',['胰島素','升糖素','副甲狀腺素'],'求偶行為由神經＋內分泌一起控制。','e:🐦🎵','glx:5'],
+],
+/* ---------- 第4關 5-1 體溫恆定 ---------- */
+[
+[9,'外面再冷再熱，身體裡面都能保持穩定，叫？','恆定性',['適應性','遺傳性','趨性'],'體溫、血糖、水分、氣體都要「恆定」。','e:⚖️'],
+[9,'甲、乙兩條線，哪一條是「內溫動物」？','甲',['乙','兩條都是','兩條都不是'],'環境再怎麼變，體溫都差不多 → 內溫動物。','tmp:'],
+[9,'乙的體溫跟著環境跑，乙可能是？','壁虎',['麻雀','小狗','海豚'],'爬蟲類是外溫動物。','tmp:'],
+[9,'下面哪一個是「內溫動物」？','企鵝',['烏龜','青蛙','吳郭魚'],'只有鳥類和哺乳類是內溫動物。','e:🐧🐢🐸🐟','tmp:'],
+[9,'下面哪一個是「外溫動物」？','蛇',['老鷹','鯨魚','貓咪'],'魚、兩生、爬蟲、昆蟲 → 外溫。','e:🐍🦅🐋🐱','tmp:'],
+[9,'哪兩類動物是內溫動物？','鳥類和哺乳類',['魚類和兩生類','爬蟲類和鳥類','昆蟲和哺乳類'],'口訣：鳥＋哺乳 ＝ 內溫。','','tmp:'],
+[9,'貓咪身上的「冷氣遙控器」，藏在哪裡？','腦',['心臟','皮膚','肌肉'],'腦就像身體的冷氣遙控器。','','cnsx:9'],
+[9,'小鳥的身體熱熱的，這些熱從哪來？','自己代謝產生的熱',['曬太陽','地面的熱','水裡的熱'],'內溫＝熱從「內」來；外溫＝熱從「外」來。','','tmp:'],
+[9,'蜥蜴早上趴在石頭上曬太陽，是為了？','吸收熱量提高體溫',['降低體溫','排出水分','吸收氧氣'],'外溫動物靠「行為」調節體溫。','e:🦎☀️','tmp:'],
+[9,'中午太熱，蜥蜴躲到石縫裡，是為了？','避免體溫太高',['產生更多熱','尋找伴侶','幫助消化'],'外溫動物靠「行為」調節體溫。','e:🦎🪨','tmp:'],
+[9,'哪個不用維持恆定？','每天走路的步數',['體溫','血糖','血液中的二氧化碳'],'恆定的是體內環境，不是活動量。','e:👣'],
+[10,'圖中皮膚的狀態，代表天氣是？','很熱，正在散熱',['很冷，正在保溫','和天氣無關','正在睡覺'],'血管變粗＋流汗 → 散熱。','sk:hot'],
+[10,'天氣熱時，皮膚的微血管會怎樣？','擴張（變粗）',['收縮（變細）','不會變','消失'],'熱 → 血管擴張，血多 → 散熱。','','sk:hot'],
+[10,'跑完步滿臉通紅，是因為？','流到皮膚的血液變多',['流到皮膚的血液變少','心臟停下來','體溫降太低'],'血管擴張 → 臉紅 → 散熱。','e:🥵🏃','sk:hot'],
+[10,'流汗為什麼會變涼？','汗水蒸發帶走熱',['汗水會產生冷氣','汗水讓血管消失','汗水擋住太陽'],'蒸發會帶走熱量。','e:💦','sk:hot'],
+[10,'天氣很熱的時候，食慾通常會？','變小',['變大','不會變','完全消失'],'少吃 → 少產熱。','e:🥵🍽️','sk:hot'],
+[10,'下面哪個「不能」幫助散熱？','肌肉發抖',['流汗','皮膚血管擴張','躲到陰涼處'],'發抖是在「產熱」。','','sk:hot'],
+[10,'沒有汗腺的人，最怕哪一種天氣？','大熱天',['下雨天','寒流來','颱風天'],'不能流汗 → 很難散熱。','e:🌞','sk:hot'],
+[11,'圖中皮膚的狀態，代表天氣是？','很冷，正在保溫',['很熱，正在散熱','和天氣無關','剛跑完步'],'血管變細、不流汗 → 減少散熱。','sk:cold'],
+[11,'天氣冷時，皮膚的微血管會怎樣？','收縮（變細）',['擴張（變粗）','不會變','破裂'],'冷 → 血管收縮，血少 → 少散熱。','','sk:cold'],
+[11,'冬天手腳冰冷、臉色發白，是因為？','流到皮膚的血液變少',['流到皮膚的血液變多','流太多汗','吃太飽'],'血管收縮 → 熱留在身體裡面。','e:🥶','sk:cold'],
+[11,'冷到發抖，對身體有什麼用？','肌肉收縮產生熱',['幫忙排汗','讓血管擴張','趕走蚊子'],'發抖 ＝ 肌肉在產熱。','e:🥶','sk:cold'],
+[11,'冬天特別想吃東西，主要是為了？','得到能量來產熱',['幫助散熱','減少喝水','讓體溫下降'],'多吃 → 多產熱。','e:🍲','sk:cold'],
+[11,'天氣冷時，哪個「不會」發生？','汗流滿面',['肌肉發抖','皮膚血管收縮','食慾變好'],'流汗是散熱用的，冷的時候不會。','e:❄️','sk:cold'],
+[11,'北極熊厚厚的脂肪，主要功能是？','減少熱量散失',['幫忙流汗','產生氧氣','排出廢物'],'脂肪和毛髮像棉被，幫忙保溫。','e:🐻‍❄️','sk:cold'],
+],
+/* ---------- 第5關 5-2 呼吸與氣體恆定 ---------- */
+[
+[12,'圖中正在做什麼？','吸氣',['呼氣','憋氣','吞嚥'],'肋骨上舉、橫膈下降、胸腔變大 → 吸氣。','br:in'],
+[12,'圖中正在做什麼？','呼氣',['吸氣','憋氣','吞嚥'],'肋骨下降、橫膈上升、胸腔變小 → 呼氣。','br:out'],
+[12,'吸氣時，橫膈會往哪裡動？','下降',['上升','不動','左右移動'],'吸氣：肋骨「上」、橫膈「下」。','','br:in'],
+[12,'吸氣時，肋骨會怎樣？','上舉',['下降','不動','變短'],'吸氣：肋骨「上」、橫膈「下」。','','br:in'],
+[12,'呼氣時，胸腔的體積會？','變小',['變大','不變','先大再更大'],'呼氣：胸腔變小，把空氣擠出去。','','br:out'],
+[12,'呼氣時，橫膈會往哪裡動？','上升',['下降','不動','左右移動'],'呼氣：肋骨「下」、橫膈「上」。','','br:out'],
+[12,'肺自己會用力收縮嗎？','不會，肺沒有肌肉',['會，肺肌肉很強','會，但只有吸氣時','只有運動時會'],'肺是被胸腔「帶著」變大變小。','','br:in'],
+[12,'吸氣時，哪一個先發生？','胸腔先變大',['空氣先衝進來','肺先用力','心跳先停'],'胸腔變大 → 肺變大 → 壓力變小 → 空氣進來。','','br:in'],
+[12,'憋氣憋到受不了，是因為血液中什麼太多？','二氧化碳',['氧氣','氮氣','水'],'二氧化碳升高 → 刺激腦幹 → 加快呼吸。','e:🤐💨','cnsx:2'],
+[12,'二氧化碳變多時，會刺激哪裡讓呼吸變快？','腦幹',['大腦','小腦','脊髓'],'呼吸中樞在腦幹。','','cnsx:2'],
+[12,'跑步後呼吸變快，主要是為了？','排出過多的二氧化碳',['排出過多的氧氣','讓體溫上升','讓血糖上升'],'運動 → 二氧化碳變多 → 呼吸加快排掉它。','e:🏃💨','cnsx:2'],
+[13,'空氣進入人體的順序，哪個正確？','鼻→咽→喉→氣管→支氣管→肺',['鼻→喉→咽→氣管→支氣管→肺','鼻→咽→氣管→喉→支氣管→肺','鼻→咽→喉→支氣管→氣管→肺'],'口訣：鼻、咽、喉、氣、支、肺。','','br:in'],
+[13,'肺裡面真正交換氣體的地方是？','肺泡',['氣管','咽','橫膈'],'肺泡壁薄、又包滿微血管。','e:🫁'],
+[13,'肺泡和血液之間，氣體靠什麼交換？','擴散作用',['光合作用','消化作用','過濾作用'],'從濃度高跑到濃度低 → 擴散。','e:🫁'],
+[13,'蝗蟲用什麼構造呼吸？','氣管',['肺','鰓','皮膚'],'昆蟲 → 氣管。','e:🦗'],
+[13,'蚯蚓用什麼構造呼吸？','溼潤的皮膚',['肺','鰓','氣管'],'蚯蚓 → 皮膚，所以要保持溼潤。','e:🪱'],
+[13,'小蝌蚪用什麼構造呼吸？','鰓',['肺','氣管','口腔'],'蝌蚪在水裡 → 鰓；長大變青蛙 → 肺＋皮膚。','e:🐸'],
+[13,'鯨魚住在海裡，用什麼呼吸？','肺',['鰓','皮膚','氣管'],'鯨魚是哺乳類 → 肺，所以要浮上來換氣。','e:🐋'],
+[13,'葉子靠哪個構造和外界交換氣體？','氣孔',['根毛','葉脈','花瓣'],'葉 → 氣孔；樹幹 → 皮孔。','e:🍃'],
+[13,'老樹幹上的小裂孔，可以交換氣體，叫什麼？','皮孔',['氣孔','肺泡','毛孔'],'葉 → 氣孔；樹幹 → 皮孔。','e:🌳'],
+[14,'藍色氯化亞鈷試紙碰到水，會變成？','粉紅色',['黃色','綠色','黑色'],'測水：藍 → 粉紅。','test:co','test:cox'],
+[14,'要檢驗二氧化碳，應該用什麼？','澄清石灰水',['碘液','本氏液','氯化亞鈷試紙'],'石灰水變混濁 → 有二氧化碳。','','test:lime'],
+[14,'對著澄清石灰水吹氣，會變怎樣？','變白色混濁',['變粉紅色','變藍黑色','完全不變'],'呼出的氣有二氧化碳 → 混濁。','e:😮‍💨🧪','test:lime'],
+[14,'氯化亞鈷試紙是用來檢驗什麼？','水',['二氧化碳','氧氣','澱粉'],'氯化亞鈷 ↔ 水；石灰水 ↔ 二氧化碳。','','test:cox'],
+[14,'細胞進行呼吸作用，主要目的是？','產生能量',['產生氧氣','製造葡萄糖','排出汗水'],'養分＋氧氣 → 能量＋二氧化碳＋水。','e:⚡'],
+[14,'呼吸作用主要在細胞的哪裡進行？','粒線體',['葉綠體','細胞壁','液泡'],'粒線體＝細胞的發電廠。','e:🔋'],
+[14,'白天有光時，植物會進行什麼？','光合作用和呼吸作用都有',['只有光合作用','只有呼吸作用','兩種都沒有'],'呼吸作用 24 小時都在做。','e:🌿☀️'],
+[14,'發芽的種子比乾種子，呼吸作用怎樣？','比較旺盛',['比較弱','一樣','發芽的不呼吸'],'發芽要很多能量 → 呼吸作用旺盛。','e:🌱'],
+],
+/* ---------- 第6關 5-3 血糖恆定 ---------- */
+[
+[15,'哪一種激素會讓血糖「下降」？','胰島素',['升糖素','腎上腺素','甲狀腺素'],'降血糖只有一個：胰島素。','','sw:'],
+[15,'哪兩種激素會讓血糖「上升」？','升糖素和腎上腺素',['胰島素和升糖素','胰島素和腎上腺素','生長激素和胰島素'],'升血糖兩個：升糖素、腎上腺素。','','sw:'],
+[15,'胰島素和升糖素，都是誰分泌的？','胰島',['肝臟','腎臟','腎上腺'],'兩個都來自胰島，效果相反。','','glx:4'],
+[15,'圖中「甲」這段血糖下降，是誰的功勞？','胰島素',['升糖素','腎上腺素','甲狀腺素'],'吃飽血糖升高 → 胰島素把它降下來。','su:b','su:x'],
+[15,'圖中「甲」這段血糖上升，是因為？','食物消化吸收成葡萄糖',['胰島素大量分泌','葡萄糖進入細胞','尿液變多'],'吃飯後，醣類變成葡萄糖進入血液。','su:a','su:x'],
+[15,'「胰島素」做的事，哪個正確？','讓葡萄糖進入細胞',['讓肝糖分解','讓心跳加快','讓血糖升高'],'葡萄糖進細胞或變成肝糖 → 血糖下降。','','sw:'],
+[15,'「升糖素」做的事，哪個正確？','讓肝糖分解成葡萄糖',['讓葡萄糖變成肝糖','讓葡萄糖進細胞','讓血糖降低'],'肝糖 → 葡萄糖 → 血糖上升。','','sw:'],
+[15,'葡萄糖變成肝糖存起來，是誰在指揮？','胰島素',['升糖素','腎上腺素','副甲狀腺素'],'存起來 → 血糖下降 → 胰島素。','e:🏦','sw:'],
+[15,'「血糖」指的是血液裡的什麼？','葡萄糖',['肝糖','蔗糖','澱粉'],'血糖＝血液中的葡萄糖。','e:🩸🍬'],
+[16,'剛吃完一大碗滷肉飯，哪種激素會增加？','胰島素',['升糖素','腎上腺素','生長激素'],'吃飽 → 血糖高 → 胰島素出動。','e:🍚','sw:'],
+[16,'早餐沒吃，到了中午，哪種激素會增加？','升糖素',['胰島素','甲狀腺素','雌性激素'],'肚子餓 → 血糖低 → 升糖素出動。','e:😫','sw:'],
+[16,'上台前超緊張，哪種激素讓血糖上升？','腎上腺素',['胰島素','升糖素','生長激素'],'緊張、緊急 → 腎上腺素。','e:😱🎤','sw:'],
+[16,'百米賽跑時，哪種激素讓肌肉得到更多能量？','腎上腺素',['胰島素','副甲狀腺素','雄性激素'],'劇烈運動 → 腎上腺素升高血糖。','e:🏃⚡','sw:'],
+[16,'血糖太低時，最常有什麼感覺？','飢餓',['口渴','想睡午覺','很熱'],'血糖低 → 餓；水分少 → 渴。','e:🫃'],
+[16,'吃飯前先吃蛋糕，結果吃不下飯，因為？','血糖已經升高',['血糖變低','胃不見了','水分太少'],'血糖高 → 不覺得餓。','e:🍰🚫','su:x'],
+[16,'睡了一整晚沒吃東西，血糖靠什麼維持？','肝糖分解成葡萄糖',['尿液變成糖','空氣中的氧','骨頭裡的鈣'],'升糖素讓肝臟的肝糖變回葡萄糖。','e:😴','sw:'],
+[16,'吃飽後胰島素增加，接著血糖會？','慢慢回到正常',['一直升高','降到零','完全不變'],'這就是血糖的恆定。','su:x'],
+[17,'肝糖主要存在哪兩個地方？','肝臟和肌肉',['肝臟和腎臟','胃和小腸','心臟和肺'],'肝糖的倉庫：肝臟、肌肉。','e:💪'],
+[17,'血液裡的葡萄糖，大部分是吃什麼來的？','食物中的醣類',['食物中的鈣','喝下的水','吸進的氧氣'],'飯、麵、麵包 → 消化成葡萄糖。','e:🍞🍜'],
+[17,'糖尿病患者的尿裡，可能會出現？','葡萄糖',['澱粉','肝糖','胰島素結晶'],'血糖太高，腎臟來不及收回 → 尿裡有糖。','e:🧪'],
+[17,'要檢驗尿液有沒有葡萄糖，用什麼？','本氏液',['碘液','石灰水','氯化亞鈷試紙'],'本氏液加熱 → 橙、紅色就是有糖。','e:🧪🔥'],
+[17,'胰島素打太多，會發生什麼危險？','血糖太低，可能昏迷',['血糖太高','長得太高','骨頭變硬'],'胰島素會降血糖，太多就降過頭。','e:💉','sw:'],
+[17,'為什麼糖尿病患者要注意胰島素？','胰島素不足，血糖降不下來',['胰島素會讓血糖上升','胰島素會讓人長高','胰島素會分解肝糖'],'缺胰島素 → 糖留在血液裡。','','sw:'],
+[17,'糖尿病和哪個腺體最有關？','胰島',['甲狀腺','腦垂腺','腎上腺'],'胰島素來自胰島。','','glx:4'],
+[17,'一罐含糖飲料下肚，1 小時內血糖會？','先上升再下降',['先下降再上升','一直不變','一路下降'],'吸收 → 上升；胰島素 → 下降。','e:🥤','su:x'],
+],
+/* ---------- 第7關 5-4 排泄與水分恆定 ---------- */
+[
+[18,'蛋白質代謝後，先產生哪種有毒廢物？','氨',['尿素','尿酸','尿液'],'蛋白質 → 氨（最毒）。','','wa:9'],
+[18,'圖中「?」是哪個器官？','肝臟',['腎臟','胰臟','膀胱'],'肝臟把很毒的氨變成比較不毒的尿素。','wa:1','wa:9'],
+[18,'圖中「?」是哪個器官？','腎臟',['肝臟','膀胱','大腸'],'腎臟把尿素濾出來，形成尿液。','wa:3','wa:9'],
+[18,'圖中「?」是哪種物質？','尿素',['尿酸','葡萄糖','氧氣'],'氨 → 肝臟 → 尿素 → 腎臟 → 尿液。','wa:2','wa:9'],
+[18,'毒性由大到小，哪個正確？','氨＞尿素＞尿酸',['尿酸＞尿素＞氨','尿素＞氨＞尿酸','氨＞尿酸＞尿素'],'越毒越需要大量的水來沖淡。','','wa:9'],
+[18,'麻雀和蝗蟲排出的含氮廢物是？','尿酸',['尿素','氨','尿液中的葡萄糖'],'鳥和昆蟲 → 尿酸，混在糞便排出，最省水。','e:🐦🦗'],
+[18,'草履蟲住在水裡，含氮廢物怎麼排？','直接以氨擴散出去',['變成尿素','變成尿酸','存在身體裡'],'水很多 → 氨直接排，不用轉換。','e:💧'],
+[18,'人類和兔子排出的含氮廢物，主要是？','尿素',['尿酸','氨','肝糖'],'哺乳類 → 尿素。','e:🐰'],
+[18,'吃哪種食物，產生的含氮廢物最多？','雞胸肉',['白飯','西瓜','地瓜'],'只有蛋白質含「氮」→ 肉、蛋、豆、魚。','e:🍗','wa:9'],
+[19,'這四個動作裡，哪一個叫「排遺」？','排便',['排尿','排汗','呼出二氧化碳'],'糞便是沒消化的食物殘渣 → 排遺；其他三個才是排泄。','e:🚽'],
+[19,'圖中打「?」的構造是？','腎臟',['膀胱','輸尿管','尿道'],'像蠶豆、左右各一 → 腎臟，過濾血液。','ur:0','ur:9'],
+[19,'圖中打「?」的構造是？','輸尿管',['腎臟','膀胱','尿道'],'連接腎臟和膀胱的長管子。','ur:1','ur:9'],
+[19,'圖中打「?」的構造是？','膀胱',['腎臟','輸尿管','尿道'],'暫時存放尿液的袋子。','ur:2','ur:9'],
+[19,'尿液流出來的順序，哪個正確？','腎臟→輸尿管→膀胱→尿道',['膀胱→腎臟→輸尿管→尿道','腎臟→尿道→膀胱→輸尿管','腎臟→膀胱→輸尿管→尿道'],'口訣：腎、輸、膀、道。','','ur:9'],
+[19,'過濾血液、形成尿液的是哪個器官？','腎臟',['肝臟','膀胱','大腸'],'腎臟＝身體的濾水器。','','ur:9'],
+[19,'健康的人，尿液裡「不應該」有什麼？','蛋白質',['水','尿素','鹽類'],'血球、蛋白質、葡萄糖都不該出現在尿裡。','e:🧪','ur:9'],
+[19,'二氧化碳主要從哪裡排出去？','肺',['腎臟','大腸','膀胱'],'肺排二氧化碳和水氣。','e:😮‍💨'],
+[19,'汗水裡除了水和鹽，還有一點點什麼廢物？','尿素',['澱粉','氧氣','肝糖'],'皮膚也是排泄器官。','e:💦'],
+[19,'「洗腎」的機器，是代替腎臟做什麼？','濾掉血液中的廢物',['製造血球','分泌胰島素','消化食物'],'腎臟壞了，尿素排不掉 → 要靠機器過濾。','e:🏥','ur:9'],
+[20,'流很多汗又沒喝水，尿液會怎樣？','變少、變濃',['變多、變淡','變多、變濃','不會改變'],'缺水 → 腎臟把水留下來。','e:🥵💧'],
+[20,'一口氣喝下一大瓶水，尿液會怎樣？','變多、變淡',['變少、變濃','變少、變淡','不會改變'],'水太多 → 腎臟把多的水排掉。','e:🚰'],
+[20,'「好渴！」的感覺是哪裡產生的？','腦',['舌頭','腎臟','膀胱'],'水分不足 → 腦產生口渴的感覺。','e:😵‍💫','cnsx:9'],
+[20,'冬天常常跑廁所，因為？','排汗變少，水從尿液排出',['膀胱變小','腎臟變多','喝水變甜'],'流汗少 → 尿就多。','e:❄️🚽'],
+[20,'下面哪個構造「不能」防止水分散失？','植物的根毛',['葉子的角質層','昆蟲的外骨骼','蛇的鱗片'],'根毛是用來「吸水」的。','e:🌵'],
+[20,'昆蟲身體靠什麼防止水分散失？','外骨骼',['鱗片','羽毛','角質層'],'昆蟲 → 外骨骼；爬蟲 → 鱗片；葉 → 角質層。','e:🐞'],
+[20,'清晨葉子邊緣冒出小水珠，代表？','根吸水多，蒸散作用少',['葉子在流汗降溫','葉子破掉了','氣孔開太多'],'夜裡溼度高，水從葉緣泌出來。','e:🍃💧'],
+[20,'天氣乾熱時，植物怎麼減少水分散失？','關閉氣孔',['打開所有氣孔','長出更多花','讓根停止吸水'],'水主要從氣孔蒸散出去，關起來就省水。','e:🌵☀️'],
+]
+];
+
+/* ===== 臟寶（21 隻原創角色，每個觀念一隻）＋忘光光橡皮怪 ===== */
+const K='#1d1b3a',SK=' stroke="#1d1b3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" ';
+const FACES={
+ idle:'<circle cx="-9" cy="0" r="3.6" fill="#1d1b3a"/><circle cx="9" cy="0" r="3.6" fill="#1d1b3a"/><path d="M-5 8 Q0 13 5 8"'+SK+'fill="none"/>',
+ happy:'<path d="M-14 1 Q-9 -7 -4 1 M4 1 Q9 -7 14 1"'+SK+'fill="none"/><path d="M-8 6 Q0 20 8 6 Z" fill="#ff5a4f"'+SK+'/>',
+ panic:'<circle cx="-9" cy="0" r="6.5" fill="#fff"'+SK+'/><circle cx="9" cy="0" r="6.5" fill="#fff"'+SK+'/><circle cx="-8" cy="1" r="2" fill="#1d1b3a"/><circle cx="10" cy="1" r="2" fill="#1d1b3a"/><path d="M-8 14 Q-4 9 0 14 Q4 19 8 14"'+SK+'fill="none"/>',
+ sad:'<path d="M-14 -3 L-5 0 M14 -3 L5 0"'+SK+'/><path d="M-6 13 Q0 6 6 13"'+SK+'fill="none"/><path d="M-12 5 q3 8 0 10 q-4 -2 0 -10z" fill="#49c5f1"/>'
+};
+const P=(d,f)=>'<path d="'+d+'" fill="'+f+'"'+SK+'/>',E=(x,y,a,b,f)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+f+'"'+SK+'/>',L=(d,w,c)=>'<path d="'+d+'" fill="none" stroke="'+(c||K)+'" stroke-width="'+(w||3)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+const feet=(y,c)=>E(39,y,7,4,c)+E(61,y,7,4,c);
+const RECT=(x,y,w,h,r,f)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"'+SK+'/>';
+/* [名字, 臉x, 臉y, 圖] */
+const PETS=[
+['腦袋瓜瓜',50,62,()=>feet(93,'#1f8a4c')+E(50,56,38,34,'#39b86b')+P('M18 42 Q14 22 32 20 Q38 6 50 14 Q64 6 70 20 Q88 22 82 42 Q66 50 50 44 Q34 50 18 42Z','#ff9db5')+L('M50 14 V43 M32 22 Q40 28 34 36 M69 22 Q60 28 67 36',2.5,'#c9486b')],
+['咻咻縮手蟹',50,60,()=>L('M22 70 L12 80 M30 78 L22 90 M78 70 L88 80 M70 78 L78 90',5,'#d6452f')+P('M20 48 L8 34 Q0 14 18 16 L16 28 L28 20 Q32 36 26 46Z','#ff7a59')+P('M80 48 L92 34 Q100 14 82 16 L84 28 L72 20 Q68 36 74 46Z','#ff7a59')+E(50,62,32,24,'#ff7a59')],
+['神經麵條哥',50,42,()=>L('M50 64 V92 M50 78 L34 94 M50 78 L66 94',7,'#f2a900')+L('M18 18 L32 32 M82 18 L68 32 M12 46 H26 M88 46 H74 M50 6 V20',6,'#f2a900')+E(50,44,28,25,'#ffd33d')],
+['腺腺外送員',50,62,()=>feet(94,'#8a5a00')+E(50,62,30,30,'#8fd3ff')+P('M22 44 Q24 20 50 20 Q76 20 78 44 Z','#ff5a4f')+P('M18 44 H82 V50 H18Z','#fff')+RECT(70,66,24,22,4,'#e8a44a')+L('M70 74 H94',2.5)],
+['失控激素雞',50,52,()=>L('M42 84 V94 M58 84 V94',4,'#f28c00')+P('M38 18 Q42 4 48 14 Q52 2 58 14 Q66 8 64 22Z','#ff5a4f')+E(50,54,31,33,'#fff')+P('M19 54 Q4 44 10 66 Q16 76 24 70Z','#ffe9b0')+P('M81 54 Q96 44 90 66 Q84 76 76 70Z','#ffe9b0')],
+['慢吞吞血液龜',72,56,()=>E(26,84,8,6,'#5fc46e')+E(58,84,8,6,'#5fc46e')+E(74,58,20,18,'#7fdc8c')+P('M8 76 Q10 34 42 34 Q68 36 66 76 Z','#e23b4e')+P('M38 44 q12 16 0 20 q-12 -4 0 -20z','#ffb3bc')],
+['彎彎苗苗',50,70,()=>P('M28 60 H72 L66 94 H34Z','#e08a4a')+P('M24 54 H76 V64 H24Z','#f0a566')+L('M50 54 Q50 36 66 26',5,'#2f9e55')+P('M66 26 Q70 6 92 10 Q90 30 66 26Z','#7fdc5c')+P('M54 38 Q36 36 34 20 Q52 18 54 38Z','#7fdc5c')],
+['含羞草莓',50,56,()=>P('M50 94 Q12 70 18 40 Q30 24 50 32 Q70 24 82 40 Q88 70 50 94Z','#ff5a7a')+P('M50 34 L28 30 L38 20 L34 8 L50 16 L66 8 L62 20 L72 30Z','#4cc26a')+L('M30 48 v3 M70 48 v3 M36 76 v3 M64 76 v3 M50 84 v2',3,'#fff')],
+['撲燈蛾蛾頭',50,56,()=>P('M34 50 Q4 20 6 54 Q10 82 36 70Z','#c9a6ff')+P('M66 50 Q96 20 94 54 Q90 82 64 70Z','#c9a6ff')+L('M42 32 Q36 14 24 14 M58 32 Q64 14 76 14',3)+E(50,60,22,30,'#f3e3c3')+E(50,22,9,10,'#ffd33d')],
+['恆溫電鍋',50,62,()=>feet(92,'#555')+P('M16 46 H84 V74 Q84 90 68 90 H32 Q16 90 16 74Z','#ff6f61')+P('M14 46 Q18 24 50 24 Q82 24 86 46Z','#fff')+E(50,20,7,5,'#1d1b3a')+L('M8 56 H16 M84 56 H92',6)],
+['爆汗辣椒',46,52,()=>P('M26 36 Q22 24 44 24 Q74 24 72 48 Q70 82 92 92 Q40 100 26 36Z','#ff3d2e')+P('M30 28 Q34 16 46 18 Q48 6 60 6 Q56 16 58 20 Q68 22 70 32 Q50 24 30 28Z','#3aa655')+P('M14 42 q8 12 0 16 q-8 -4 0 -16z','#49c5f1')+P('M84 40 q8 12 0 16 q-8 -4 0 -16z','#49c5f1')],
+['發抖雪糕',50,46,()=>RECT(43,74,14,22,6,'#e8c08a')+RECT(24,10,52,68,24,'#a8e6ff')+P('M24 34 V34 Q24 10 50 10 Q76 10 76 34 Q68 42 62 32 Q54 44 48 32 Q38 44 34 32 Q28 40 24 34Z','#fff')+L('M10 34 l5 6 l-5 6 l5 6 M90 34 l-5 6 l5 6 l-5 6',3)],
+['氣噗噗河豚',50,56,()=>P('M84 56 L98 42 V72Z','#ffb13d')+L('M50 12 V22 M22 24 L29 31 M78 24 L71 31 M10 54 H18 M24 86 L30 79 M76 86 L70 79 M50 98 V90',4,'#c97a00')+E(50,56,33,33,'#ffcf5a')+P('M22 70 Q50 96 78 70 Q66 89 50 89 Q34 89 22 70Z','#fff')],
+['肺泡奶茶',50,52,()=>L('M58 28 L66 4',7,'#ff5a4f')+P('M22 28 H78 L70 94 H30Z','#e9b98a')+P('M18 20 H82 V32 H18Z','#fff')+[[38,82],[50,86],[62,82],[44,74],[57,75]].map(c=>'<circle cx="'+c[0]+'" cy="'+c[1]+'" r="4.5" fill="#3b2417"/>').join('')],
+['發電粒線糖',50,50,()=>P('M22 50 L4 34 V66Z','#ffd33d')+P('M78 50 L96 34 V66Z','#ffd33d')+E(50,50,31,25,'#ff8ac4')+L('M28 38 q8 8 0 16 M72 38 q-8 8 0 16',3,'#fff')+P('M52 76 L42 90 H50 L46 100 L62 84 H53Z','#ffd33d')],
+['胰島島主',50,58,()=>P('M4 78 Q50 62 96 78 Q90 96 50 96 Q10 96 4 78Z','#49c5f1')+P('M16 78 Q22 42 50 42 Q78 42 84 78 Q50 88 16 78Z','#ffd98a')+L('M66 44 Q70 28 64 16',6,'#9a6230')+P('M64 18 Q46 2 36 18 Q52 14 64 18 Q70 2 92 12 Q78 14 64 18Z','#3ab56a')],
+['餓餓熱狗',50,50,()=>RECT(10,38,80,44,22,'#f0b25e')+RECT(4,32,92,34,17,'#e2543e')+L('M14 40 q6 -6 12 0 t12 0 t12 0 t12 0 t12 0 t12 0',4,'#ffd33d')],
+['肝糖罐罐',50,60,()=>RECT(20,28,60,64,12,'#d9f3ff')+RECT(24,12,52,18,6,'#b5533c')+P('M22 76 H78 V82 Q78 90 70 90 H30 Q22 90 22 82Z','#ff9db5')+E(34,80,6,5,'#ffd33d')+E(66,81,6,5,'#7fdc5c')+E(50,83,6,5,'#fff')],
+['阿摩尼鴨',44,36,()=>L('M44 88 V96 M62 88 V96',4,'#f28c00')+P('M20 62 Q40 48 60 56 Q80 62 94 48 Q96 88 56 90 Q22 90 20 62Z','#ffe14d')+E(44,38,25,24,'#ffe14d')+L('M78 26 q6 -6 0 -12 M88 30 q6 -6 0 -12',3,'#7bbf3a')],
+['腎豆先生',42,50,()=>feet(94,'#7a1f2b')+P('M30 14 Q70 4 80 34 Q84 48 70 52 Q64 58 72 66 Q84 78 66 88 Q34 98 20 64 Q10 28 30 14Z','#c8434f')+P('M28 16 H60 V10 H54 V-2 H34 V10 H28Z','#1d1b3a')],
+['水水仙人掌',50,50,()=>P('M34 74 H66 L62 94 H38Z','#e08a4a')+P('M28 60 Q10 60 12 36 Q18 30 22 36 Q22 48 32 48Z','#48b86a')+P('M72 54 Q90 54 88 28 Q82 22 78 28 Q78 42 68 42Z','#48b86a')+RECT(28,14,44,62,22,'#5fd07f')+P('M50 2 Q60 2 58 14 Q50 20 42 14 Q40 2 50 2Z','#ff8ac4')]
+];
+function petSVG(i,id,mood){const p=PETS[i];return '<svg class="pet" '+(id?'id="'+id+'" ':'')+'viewBox="-2 -4 104 106" aria-hidden="true">'+p[3]()+'<g transform="translate('+p[1]+' '+p[2]+')"><g class="bface">'+FACES[mood||'idle']+'</g></g></svg>';}
+const THIEF='<svg id="monster" viewBox="0 0 110 110" aria-hidden="true">'+P('M66 46 Q108 34 104 76 Q98 100 70 92Z','#b98a5a')+L('M78 46 q4 -8 12 -6',4,'#7a5532')+P('M14 24 L66 12 L78 78 L26 92 Z','#fff')+P('M14 24 L66 12 L71 40 L19 53 Z','#3f7de0')+L('M24 44 L34 47 M62 34 L52 41',4)+'<circle cx="33" cy="56" r="5" fill="'+K+'"/><circle cx="57" cy="50" r="5" fill="'+K+'"/>'+P('M32 70 Q48 60 64 62 Q60 78 48 80 Q38 82 32 70Z','#8a1030')+P('M40 66 l4 6 l4 -8z M52 62 l3 6 l5 -7z','#fff')+L('M30 92 L26 104 M64 84 L68 100',5)+'</svg>';
+
+/* ===== 教學圖（全部自己畫） ===== */
+const T=(x,y,t,o)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+((o&&o.a)||'middle')+'" font-size="'+((o&&o.s)||14)+'" font-weight="900" fill="'+((o&&o.c)||'var(--ink)')+'">'+t+'</text>';
+const V=(w,h,s)=>'<svg class="fig" viewBox="0 0 '+w+' '+h+'">'+s+'</svg>';
+const HI='#ff5a4f',S2=' stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" ';
+const QM=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="12" fill="#1d1b3a"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="17" font-weight="900" fill="#ffd33d">?</text>';
+function cns(h,lab){const c=i=>(h===i||h===9)?['#ff9db5','#ffd33d','#7fd6ff','#9be08a'][i]:'var(--mute)';
+ const n=['大腦','小腦','腦幹','脊髓'],job=['想、記、感覺','平衡','呼吸心跳','脖子以下反射'];
+ let s='<path d="M92 8 Q36 8 34 62 L24 84 L36 88 L38 112 Q52 118 68 112 L72 150 H136 L134 104 Q162 84 154 46 Q142 8 92 8Z" fill="var(--skin)"'+S2+'/>'+
+ '<path d="M112 88 Q122 112 118 150 H106 Q108 112 100 90Z" fill="'+c(3)+'"'+S2+'/>'+
+ '<path d="M54 56 Q48 22 88 20 Q140 18 142 54 Q142 70 122 70 Q92 78 74 72 Q58 72 54 56Z" fill="'+c(0)+'"'+S2+'/><path d="M72 30 q10 8 2 18 M96 24 q-6 12 6 20 M120 30 q-8 10 2 20 M82 60 q12 -8 22 0" fill="none"'+S2+'opacity=".55"/>'+
+ '<ellipse cx="128" cy="80" rx="14" ry="10" fill="'+c(1)+'"'+S2+'/><path d="M92 72 Q106 70 112 74 L116 98 Q108 102 100 96Z" fill="'+c(2)+'"'+S2+'/>';
+ const at=[[98,44],[128,80],[104,86],[113,126]],out=[[98,46],[132,80],[104,86],[114,128]],ly=lab&&h===9?[22,62,98,134]:[34,78,102,134];
+ for(let i=0;i<4;i++){if(lab){if(h===9||h===i)s+='<path d="M'+(out[i][0]+(i===0?30:6))+' '+out[i][1]+' L176 '+ly[i]+'" fill="none" stroke="var(--ink)" stroke-width="1.6"/>'+T(180,ly[i]+(h===9?0:5),n[i],{a:'start',s:16,c:h===9?'var(--ink)':HI})+T(180,ly[i]+(h===9?14:21),job[i],{a:'start',s:11.5});}
+  else if(h===i)s+='<path d="M'+(at[i][0]+10)+' '+at[i][1]+' L176 '+ly[i]+'" stroke="'+HI+'" stroke-width="2.5"/>'+QM(188,ly[i]);}
+ return V(lab?270:220,154,s);}
+function chain(names,h,cols){const n=names.length,w=62,g=8;let s='';names.forEach((t,i)=>{const x=4+i*(w+g);const q=h===i;s+='<rect x="'+x+'" y="10" width="'+w+'" height="50" rx="12" fill="'+(q?'#1d1b3a':cols[i])+'" stroke="var(--ink)" stroke-width="2.5"/>'+(q?'<text x="'+(x+w/2)+'" y="45" text-anchor="middle" font-size="28" font-weight="900" fill="#ffd33d">?</text>':t.split('|').map((z,j,a)=>T(x+w/2,(a.length>1?32:40)+j*17,z,{s:14,c:'#1d1b3a'})).join(''));if(i<n-1)s+='<path d="M'+(x+w-1)+' 35 h'+(g+1)+'" stroke="'+HI+'" stroke-width="4"/><path d="M'+(x+w+g-4)+' 29 l6 6 l-6 6z" fill="'+HI+'"/>';});return V(8+n*w+(n-1)*g,70,s);}
+const CO=['#ffe08a','#bfe9ff','#ffb9c6','#c9f0b8','#ffd0a8','#e0ccff'];
+const arc=h=>chain(['受器','感覺|神經元','脊髓','運動|神經元','動器'],h,[CO[0],CO[1],CO[2],CO[3],CO[4]]);
+const arcb=h=>chain(['眼睛|受器','感覺|神經元','大腦','脊髓','運動|神經元','手|動器'],h,[CO[0],CO[1],CO[2],CO[5],CO[3],CO[4]]);
+function gland(h,lab){const pos=[[70,25],[70,62],[70,62],[70,112],[74,122],[70,160]],nm=['腦垂腺','甲狀腺','副甲狀腺','腎上腺','胰島','卵巢／睪丸'],jb=['生長激素、指揮別人','代謝（需要碘）','調節血鈣','緊急！力氣變大','胰島素、升糖素','第二性徵'];
+ const c=i=>h===i?HI:'var(--mute2)';
+ let s='<path d="M70 4 Q92 4 92 28 Q92 46 80 50 L82 62 Q112 66 116 92 L122 150 L108 152 L102 104 L100 180 H40 L38 104 L32 152 L18 150 L24 92 Q28 66 58 62 L60 50 Q48 46 48 28 Q48 4 70 4Z" fill="var(--skin)"'+S2+'/>';
+ s+='<path d="M54 22 Q54 10 70 10 Q86 10 86 22 Q80 26 70 24 Q60 26 54 22Z" fill="#ffc9d6"'+S2+'/><circle cx="70" cy="30" r="5" fill="'+c(0)+'"'+S2+'/><path d="M70 64 Q60 52 58 62 Q58 74 68 70 L70 67 L72 70 Q82 74 82 62 Q80 52 70 64Z" fill="'+c(1)+'"'+S2+'/>';
+ if(h===2)s+=[[62,60],[62,69],[78,60],[78,69]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="'+HI+'" stroke="var(--ink)" stroke-width="1.2"/>').join('');
+ s+='<path d="M50 112 q-8 10 2 20 q8 -2 6 -10 q2 -10 -8 -10z M90 112 q8 10 -2 20 q-8 -2 -6 -10 q-2 -10 8 -10z" fill="#e59a86"'+S2+'/><path d="M46 113 q6 -11 12 0z M82 113 q6 -11 12 0z" fill="'+c(3)+'"'+S2+'/>'+
+ '<path d="M58 140 Q66 132 84 138 Q80 148 64 147 Q56 146 58 140Z" fill="#ffd98a"'+S2+'/>'+[[66,141],[72,139],[77,141]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.4" fill="'+c(4)+'"/>').join('')+
+ '<circle cx="60" cy="168" r="5" fill="'+c(5)+'"'+S2+'/><circle cx="80" cy="168" r="5" fill="'+c(5)+'"'+S2+'/>';
+ const to=[[76,30],[83,64],[81,68],[95,109],[84,141],[86,168]][h],y=[27,60,66,104,141,158][h];
+ s+='<path d="M'+to[0]+' '+to[1]+' L136 '+y+'" stroke="'+HI+'" stroke-width="2.5"/>'+(lab?T(140,y+2,nm[h],{a:'start',s:17,c:HI})+T(140,y+19,jb[h],{a:'start',s:12}):QM(148,y));
+ return V(lab?262:200,184,s);}
+const tbl=(hd,rows)=>'<table class="cmp"><tr>'+hd.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map((x,i)=>i?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('')+'</table>';
+const cmp=()=>tbl(['','神經','內分泌'],[['靠什麼送','神經元','血液（激素）'],['速度','⚡ 快','🐢 慢'],['時間','短暫','持久'],['範圍','局部','廣泛']]);
+function pl(k){const pot=(x,y,r)=>'<g transform="translate('+x+' '+y+') rotate('+(r||0)+')"><path d="M-22 0 H22 L16 34 H-16Z" fill="#e08a4a"'+S2+'/></g>';const leaf=(x,y,r)=>'<path transform="translate('+x+' '+y+') rotate('+r+')" d="M0 0 Q10 -14 26 -4 Q14 10 0 0Z" fill="#6fd05c"'+S2+'/>';const st='fill="none" stroke="#2f9e55" stroke-width="6" stroke-linecap="round"';
+ if(k==='light')return V(260,130,'<rect x="8" y="14" width="62" height="74" rx="4" fill="#bfe9ff"'+S2+'/><path d="M39 14 V88 M8 51 H70"'+S2+'/><circle cx="26" cy="32" r="10" fill="#ffd33d"'+S2+'/><path d="M80 36 H112 M80 54 H112" stroke="#f2a900" stroke-width="5" stroke-dasharray="9 7" stroke-linecap="round"/>'+pot(190,90)+'<path d="M190 90 Q190 54 150 40" '+st+'/>'+leaf(150,40,190)+leaf(180,62,-30));
+ if(k==='side'||k==='root')return V(260,130,'<rect x="6" y="6" width="248" height="118" rx="10" fill="#2b2950"'+S2+'/>'+T(40,28,'暗箱',{c:'#ffd33d'})+'<g transform="translate(96 72) rotate(90)"><path d="M-22 0 H22 L16 34 H-16Z" fill="#e08a4a" stroke="#fff" stroke-width="2"/></g><path d="M96 72 Q146 72 152 34" '+st+'/>'+leaf(152,34,-60)+leaf(134,62,-70)+(k==='root'?'<path d="M62 72 H50" stroke="#f3e3c3" stroke-width="5"/>'+QM(40,78):'<path d="M62 72 Q44 72 40 108" fill="none" stroke="#f3e3c3" stroke-width="5" stroke-linecap="round"/>')+'<path d="M216 34 V88" stroke="#ff5a4f" stroke-width="6"/><path d="M206 84 L216 102 L226 84Z" fill="#ff5a4f"/>'+T(216,26,'引力',{c:'#fff',s:13}));
+ if(k==='touch')return V(260,130,'<rect x="150" y="6" width="12" height="118" rx="5" fill="#d8b36a"'+S2+'/>'+pot(70,90)+'<path d="M70 90 Q74 58 112 60 Q146 64 148 78 Q170 86 164 70 Q146 58 148 50 Q170 56 164 42 Q146 32 150 24 Q168 26 166 14" '+st+' stroke-width="5"/>'+leaf(86,66,-60)+leaf(112,60,-20));
+ const fr=(x,o)=>{let s='<path d="M'+x+' 112 V24" '+st+' stroke-width="5"/>';for(let i=0;i<5;i++){const y=30+i*15;s+=o?'<ellipse cx="'+(x-18)+'" cy="'+y+'" rx="15" ry="5" fill="#6fd05c"'+S2+'/><ellipse cx="'+(x+18)+'" cy="'+y+'" rx="15" ry="5" fill="#6fd05c"'+S2+'/>':'<ellipse transform="rotate(-72 '+(x-5)+' '+(y-6)+')" cx="'+(x-5)+'" cy="'+(y-6)+'" rx="12" ry="4" fill="#6fd05c"'+S2+'/><ellipse transform="rotate(72 '+(x+5)+' '+(y-6)+')" cx="'+(x+5)+'" cy="'+(y-6)+'" rx="12" ry="4" fill="#6fd05c"'+S2+'/>';}return s;};
+ return V(260,124,fr(62,1)+fr(200,0)+'<path d="M108 66 H146" stroke="#ff5a4f" stroke-width="6"/><path d="M142 56 L160 66 L142 76Z" fill="#ff5a4f"/>'+T(131,50,'碰一下！',{s:15,c:HI}));}
+const tmp=()=>V(270,150,'<path d="M38 10 V122 H258" fill="none"'+S2+'/><path d="M44 50 Q100 44 150 47 T250 44" fill="none" stroke="#ff5a4f" stroke-width="5"/><path d="M46 112 L246 22" stroke="#2a7de0" stroke-width="5"/>'+T(60,40,'甲',{s:18,c:HI})+T(100,112,'乙',{s:18,c:'#2a7de0'})+T(148,143,'環境溫度（低 → 高）',{s:13})+'<text transform="translate(22 68) rotate(-90)" text-anchor="middle" font-size="13" font-weight="900" fill="var(--ink)">體溫</text>');
+function sk(h){const hot=h==='hot';return V(260,130,'<rect x="6" y="44" width="248" height="80" rx="8" fill="var(--skin)"'+S2+'/><path d="M6 62 H254" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/>'+
+ '<path d="M14 112 H70 Q84 112 86 92 Q90 74 130 74 Q170 74 174 92 Q176 112 190 112 H246" fill="none" stroke="#b3132b" stroke-width="'+(hot?24:9)+'" stroke-linecap="round"/><path d="M14 112 H70 Q84 112 86 92 Q90 74 130 74 Q170 74 174 92 Q176 112 190 112 H246" fill="none" stroke="#ff7a7a" stroke-width="'+(hot?16:4)+'" stroke-linecap="round"/>'+
+ (hot?[40,100,160,220].map(x=>'<path d="M'+x+' 14 q10 16 0 22 q-10 -6 0 -22z" fill="#49c5f1"'+S2+'/>').join(''):[60,120,180].map(x=>'<path d="M'+x+' 43 q4 -20 12 -26" fill="none"'+S2+'/>').join(''))+T(222,88,'微血管',{s:13}));}
+function br(k){const i=k==='in';const a=i?0:10;return V(250,164,
+ '<path d="M118 4 V34 M118 34 L92 54 M118 34 L144 54" fill="none" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/><path d="M118 4 V34 M118 34 L92 54 M118 34 L144 54" fill="none" stroke="#bfe9ff" stroke-width="4" stroke-linecap="round"/>'+
+ (i?'<path d="M104 38 Q60 34 48 92 Q46 124 100 118 Q108 78 104 38Z M132 38 Q176 34 188 92 Q190 124 136 118 Q128 78 132 38Z':'<path d="M104 44 Q74 42 68 84 Q66 104 102 98 Q108 70 104 44Z M132 44 Q162 42 168 84 Q170 104 134 98 Q128 70 132 44Z')+'" fill="#ff9db5"'+S2+'/>'+
+ [0,1,2].map(n=>{const y=50+n*23,w=i?84:64,e=i?y+6:y+26,m=i?y-12:y+2;return [-1,1].map(d=>{const q='M'+(118+d*12)+' '+y+' Q'+(118+d*w*.8)+' '+m+' '+(118+d*w)+' '+e;return '<path d="'+q+'" fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/><path d="'+q+'" fill="none" stroke="#fff6dd" stroke-width="5.5" stroke-linecap="round"/>';}).join('');}).join('')+
+ '<path d="M30 '+(i?136:134)+' Q118 '+(i?132:92)+' 206 '+(i?136:134)+'" fill="none" stroke="#b3132b" stroke-width="8" stroke-linecap="round"/>'+T(118,156,'橫膈',{s:13})+
+ '<path d="M224 '+(i?86:54)+' V'+(i?62:78)+'" stroke="#2a7de0" stroke-width="6"/><path d="M214 '+(i?64:76)+' L224 '+(i?48:92)+' L234 '+(i?64:76)+'Z" fill="#2a7de0"/>'+T(224,i?104:110,'肋骨',{s:13})+
+ '<path d="M224 '+(i?124:142)+' V'+(i?138:130)+'" stroke="#ff5a4f" stroke-width="6"/><path d="M214 '+(i?138:132)+' L224 '+(i?154:116)+' L234 '+(i?138:132)+'Z" fill="#ff5a4f"/>');}
+const neu=()=>V(260,90,'<path d="M44 44 L14 16 M44 44 L10 46 M44 44 L18 76 M44 44 L52 10 M44 44 L56 80" '+S2+' stroke-width="5"/><path d="M60 44 H214 M214 44 L240 24 M214 44 L246 44 M214 44 L240 66" fill="none" stroke="#f2a900" stroke-width="8" stroke-linecap="round"/><circle cx="46" cy="44" r="20" fill="#ffd33d"'+S2+'/><circle cx="46" cy="44" r="7" fill="#ff5a4f"/>'+T(46,90,'',{s:12}));
+function test(k){const strip=(x,c,t)=>'<rect x="'+x+'" y="14" width="34" height="78" rx="5" fill="'+c+'"'+S2+'/>'+T(x+17,112,t,{s:14});const tube=(x,c,t,dots)=>'<path d="M'+x+' 14 V74 Q'+x+' 94 '+(x+20)+' 94 Q'+(x+40)+' 94 '+(x+40)+' 74 V14" fill="var(--card)"'+S2+'/><path d="M'+(x+2)+' 40 V74 Q'+(x+2)+' 92 '+(x+20)+' 92 Q'+(x+38)+' 92 '+(x+38)+' 74 V40Z" fill="'+c+'"/>'+(dots||'')+T(x+20,112,t,{s:14});const ar=t=>'<path d="M100 54 H146" stroke="#ff5a4f" stroke-width="6"/><path d="M142 44 L160 54 L142 64Z" fill="#ff5a4f"/>'+T(126,40,t,{s:14,c:HI});
+ if(k==='lime')return V(260,120,tube(40,'#d8f2ff','澄清')+ar('二氧化碳')+tube(184,'#c9c9c9','混濁',[[194,60],[206,74],[212,56],[200,84]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#fff"/>').join('')));
+ return V(260,120,strip(46,'#4a8fe8','藍色')+ar('碰到水')+(k==='co'?strip(188,'#1d1b3a','')+'<text x="205" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#ffd33d">?</text>':strip(188,'#ff9db5','粉紅色')));}
+function su(k){return V(270,146,'<path d="M36 8 V116 H260" fill="none"'+S2+'/><path d="M38 82 H256" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 5" opacity=".6"/><path d="M40 84 H70 Q96 84 108 44 Q118 18 134 34 Q154 66 180 80 Q206 86 250 82" fill="none" stroke="#ff5a4f" stroke-width="5"/>'+T(66,104,'吃飯',{s:13})+'<path d="M66 92 V86" stroke="var(--ink)" stroke-width="2"/>'+T(150,138,'時間 →',{s:13})+T(234,74,'正常',{s:12})+'<text transform="translate(22 62) rotate(-90)" text-anchor="middle" font-size="13" font-weight="900" fill="var(--ink)">血糖</text>'+
+ (k==='a'?'<path d="M76 84 Q97 80 110 40" fill="none" stroke="#1d1b3a" stroke-width="9" opacity=".28"/>'+T(80,52,'甲',{s:20}):k==='b'?'<path d="M134 34 Q154 66 178 79" fill="none" stroke="#1d1b3a" stroke-width="9" opacity=".28"/>'+T(170,46,'甲',{s:20}):T(84,30,'消化吸收↑',{s:13})+T(190,42,'胰島素↓',{s:15,c:'#2a7de0'})));}
+const sw=()=>tbl(['激素','血糖','什麼時候出動'],[['胰島素','⬇️ 下降','吃飽、血糖太高'],['升糖素','⬆️ 上升','肚子餓、血糖太低'],['腎上腺素','⬆️ 上升','緊張、激烈運動']]);
+const wa=h=>chain(['氨|（很毒）','肝臟','尿素','腎臟','尿液'],h,[CO[4],CO[2],CO[0],CO[2],CO[1]]);
+function ur(h){const lab=h===9,c=i=>(lab||h===i)?['#ff8a7a','#ffd33d','#8fd3ff','#c9f0b8'][i]:'var(--mute)';
+ let s='<path d="M52 18 Q20 18 24 46 Q28 74 52 70 Q62 62 54 48 Q56 36 60 28 Q60 20 52 18Z M128 18 Q160 18 156 46 Q152 74 128 70 Q118 62 126 48 Q124 36 120 28 Q120 20 128 18Z" fill="'+c(0)+'"'+S2+'/>'+
+ '<path d="M56 48 Q74 70 76 108 M124 48 Q106 70 104 108" fill="none" stroke="var(--ink)" stroke-width="9"/><path d="M56 48 Q74 70 76 108 M124 48 Q106 70 104 108" fill="none" stroke="'+c(1)+'" stroke-width="5"/>'+
+ '<path d="M84 136 H96 V164 H84Z" fill="'+c(3)+'"'+S2+'/><path d="M66 112 Q66 100 90 102 Q114 100 114 112 Q114 140 90 142 Q66 140 66 112Z" fill="'+c(2)+'"'+S2+'/>';
+ const to=[[154,40],[112,82],[112,122],[96,156]],y=[40,82,122,156],n=['腎臟','輸尿管','膀胱','尿道'];
+ if(lab)n.forEach((t,i)=>{s+='<path d="M'+to[i][0]+' '+to[i][1]+' L174 '+y[i]+'" stroke="var(--ink)" stroke-width="1.6"/>'+T(178,y[i]+6,(i+1)+' '+t,{a:'start',s:16});});
+ else s+='<path d="M'+to[h][0]+' '+to[h][1]+' L178 '+y[h]+'" stroke="'+HI+'" stroke-width="2.5"/>'+QM(190,y[h]);
+ return V(lab?250:214,170,s);}
+function FIG(k){if(!k)return '';const i=k.indexOf(':'),n=k.slice(0,i),a=k.slice(i+1);
+ if(n==='e')return '<div class="scene">'+a+'</div>';
+ return ({cns:()=>cns(+a),cnsx:()=>cns(+a,1),arc:()=>arc(+a),arcb:()=>arcb(+a),gl:()=>gland(+a),glx:()=>gland(+a,1),cmp,pl:()=>pl(a),tmp,sk:()=>sk(a),br:()=>br(a),neu,test:()=>test(a),su:()=>su(a),sw,wa:()=>wa(+a),ur:()=>ur(+a)})[n]();}
+
+const CLASSES=['金城7年級自然','金湖7年級自然'];   // ★ 要和 Code.gs 一字不差
+const API='https://script.google.com/macros/s/AKfycbwwdMItmcx0YTAj8afABh56ZRsTynL7bw_6XpkWoMMC8M3pLTUaq9EmUl9Whjh58WwPHQ/exec';   // 收成績的 Google 後端
+const GAS=API.startsWith('https://')&&/(^|\.)taida311289\.com$/.test(location.hostname);
+/* 21 個觀念：[名稱, 必背口訣] 每 3 個一關 */
+const TYPES=[['腦和脊髓分工','大腦想、小腦平衡、腦幹保命'],['反射路徑','脖子以上腦幹管，以下脊髓管'],['受器和感覺','受器收、動器做；進＝感覺，出＝運動'],
+['腺體和激素','腦垂管大家、甲狀管代謝、副甲狀管鈣'],['激素失調','生長少侏儒、多巨人；缺碘大脖子'],['神經比內分泌','神經：快短小；內分泌：慢久廣'],
+['植物的向性','莖向光背地，根向地'],['植物的快動作','碰到合＝觸發，晚上合＝睡眠'],['動物的行為','動物用「趨」，植物用「向」'],
+['內溫和外溫','鳥和哺乳＝內溫，其他都外溫'],['太熱要散熱','熱：血管粗、流汗、吃得少'],['太冷要保溫','冷：血管細、發抖、吃得多'],
+['呼吸運動','吸氣：肋上、膈下、胸腔大'],['呼吸器官','昆蟲氣管、蚯蚓皮膚、蝌蚪鰓、鯨魚肺'],['呼吸作用和檢驗','氯化亞鈷測水變粉紅，石灰水測二氧化碳變濁'],
+['血糖升降激素','胰島素降；升糖素、腎上腺素升'],['血糖生活題','吃飽胰島素、肚子餓升糖素、緊張腎上腺素'],['肝糖和糖尿病','肝糖住在肝臟和肌肉'],
+['含氮廢物','氨 → 肝臟 → 尿素 → 腎臟 → 尿液'],['泌尿系統','腎臟→輸尿管→膀胱→尿道；排便不是排泄'],['水分的恆定','水少：尿少又濃；水多：尿多又淡']];
+const LVS=[['神經系統','4-1','#ffb9c6'],['內分泌系統','4-2','#bfe9ff'],['生物的感應','4-3','#c9f0b8'],['體溫的恆定','5-1','#ffd0a8'],['呼吸與氣體','5-2','#ffe08a'],['血糖的恆定','5-3','#e0ccff'],['排泄與水分','5-4','#a8f0e6']];
+const NL=7,N=21,LN=['一','二','三','四','五','六','七'],QN=10,SEC=20,RARE=['還沒抱到','普通','稀有','史詩','傳說','神級'];
+const BADGES=[{id:'first',ic:'🏠',n:'基地開張',d:'完成第一輪'},{id:'combo5',ic:'🔥',n:'五連抱',d:'一輪連對 5 題'},{id:'p3',ic:'🎯',n:'一隻不漏',d:'一輪 10 題全對'},{id:'flash',ic:'⚡',n:'閃電手',d:'一輪有 5 題在 6 秒內答對'},{id:'back',ic:'🦸',n:'搶回來了',d:'搶回被偷走的臟寶'},{id:'half',ic:'🧠',n:'協調高手',d:'通過第 1～3 關'},{id:'master',ic:'👑',n:'臟寶之王',d:'7 關全部通過'},{id:'star1',ic:'🌟',n:'神級臟寶',d:'任一隻練到神級'},{id:'r10',ic:'💪',n:'苦練十輪',d:'玩滿 10 輪'},{id:'allstar',ic:'🏆',n:'滿滿基地',d:'21 隻全部神級'}];
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const ssGet=k=>{try{return sessionStorage.getItem(k);}catch(e){return null;}},ssSet=(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v);}catch(e){}};
+function toast(m,ms){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),ms||2200);}
+function pop(t,c){const d=document.createElement('div');d.className='pop '+(c||'');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),900);}
+async function call(fn,arg){if(!GAS)throw new Error('preview');const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const o=await fetch(API,{method:'POST',body:JSON.stringify({fn,arg}),signal:c.signal}).then(r=>r.json());if(!o.ok)throw new Error(o.error);return o.data;}finally{clearTimeout(t);}}
+/* 每題一個固定編號，記錄這題練到哪裡 */
+const qid=q=>{let h=5381;const s=q[1]+q[2]+q[5];for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36);};
+const ALL=BANK.map((b,L)=>b.map(q=>({id:qid(q),L,t:q[0],q:q[1],a:q[2],w:q[3],why:q[4],f:q[5],x:q[6]||(q[5][0]==='e'?'':q[5])})));
+/* 音效 */
+let AC=null,SOUND=lsGet('zbSound',true);
+function tone(f,d,ty,v,when){if(!SOUND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v||.1,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);}catch(e){}}
+const SFX={ok:()=>{tone(784,.14);tone(1047,.2,'sine',.08,.09);},bad:()=>{tone(392,.18,'sine',.09);tone(330,.26,'sine',.08,.13);},heart:()=>{tone(80,.1,'sine',.18);tone(72,.12,'sine',.15,.15);},combo:()=>[0,1,2].forEach(i=>tone(880+i*220,.1,'sine',.07,i*.06)),win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.3,'sine',.09,i*.12)),badge:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.3,'sine',.08,i*.09))};
+/* 背景音樂：音樂庫 YT_兒童_有趣_Toys Are Us (Blue Deer Studio) */
+const BGM_URL='bgm.mp3';let BGM=null;
+function bgmPlay(){if(!SOUND||document.hidden)return;try{if(!BGM){BGM=new Audio(BGM_URL);BGM.loop=true;BGM.volume=.26;}BGM.play().catch(()=>{});}catch(e){}}
+function bgmStop(){try{if(BGM)BGM.pause();}catch(e){}}
+document.addEventListener('click',bgmPlay,{once:true});document.addEventListener('visibilitychange',()=>document.hidden?bgmStop():bgmPlay());
+function face(id,m,an){const s=$(id);if(!s)return;s.querySelector('.bface').innerHTML=FACES[m]||FACES.idle;s.classList.remove('jump','shake','droop','idle');void s.getBoundingClientRect();s.classList.add(an||'idle');}
+const say=t=>{$('say').textContent=t;};
+/* 進度 */
+let USER=lsGet('zbUser',null),REC=null,ADMIN=ssGet('zbPw');
+const recKey=()=>'zb73|'+USER.cls+'|'+USER.name;
+function loadRec(){const r=lsGet(recKey(),null)||{};REC={lv:{cleared:0,best:Array(NL).fill(0),hi:Array(NL).fill(0)},st:Array(N).fill(0),q:{},badges:[],rounds:0,right:0};if(r.lv&&Array.isArray(r.st)&&r.st.length===N)Object.assign(REC,r);}
+function saveRec(){if(USER&&REC)lsSet(recKey(),REC);}
+const starSum=()=>REC.st.reduce((a,b)=>a+b,0),streak=id=>REC.q[id]===undefined?-1:REC.q[id];
+const stolen=()=>ALL.flat().filter(q=>streak(q.id)===0);
+const memo=L=>ALL[L].filter(q=>streak(q.id)>=2).length;
+let PLAYING=false;const BQ=[];
+
+function award(id){if(!REC||REC.badges.includes(id))return;REC.badges.push(id);saveRec();BQ.push(id);if(!PLAYING)flushBadges();}
+function flushBadges(){if(PLAYING||$('bov').classList.contains('on')||!BQ.length)return;const b=BADGES.find(x=>x.id===BQ.shift());if(!b)return flushBadges();$('bIc').textContent=b.ic;$('bNm').textContent=b.n;$('bDs').textContent=b.d;$('bov').classList.add('on');SFX.badge();confetti(80);}
+$('bOk').onclick=()=>{$('bov').classList.remove('on');setTimeout(flushBadges,200);};
+function checkStarBadges(){if(REC.st.some(s=>s>=5))award('star1');if(REC.st.every(s=>s>=5))award('allstar');}
+
+/* ===== 彩帶 ===== */
+const CF=$('cf'),cx=CF.getContext('2d');let parts=[],cfOn=false;
+function confetti(n){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;CF.width=innerWidth;CF.height=innerHeight;const cols=['#c0392b','#2a6fdb','#e0a800','#1e9e5a','#7b4ddb','#ff6b9d'];for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,r:Math.random()*6+4,c:pick(cols),a:Math.random()*6,life:120});if(!cfOn){cfOn=true;requestAnimationFrame(cfLoop);}}
+function cfLoop(){cx.clearRect(0,0,CF.width,CF.height);parts=parts.filter(p=>p.life-->0&&p.y<CF.height+20);parts.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore();});if(parts.length)requestAnimationFrame(cfLoop);else{cfOn=false;cx.clearRect(0,0,CF.width,CF.height);}}
+
+/* ===== 畫面切換 ===== */
+let TIMERS=[];
+function clearTimers(){TIMERS.forEach(t=>{clearInterval(t);clearTimeout(t);});TIMERS=[];document.body.classList.remove('danger','feveron');}
+function show(id){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id||(id!=='board'&&id!=='admin'&&b.dataset.tab==='map'&&USER)));window.scrollTo(0,0);}
+function abortPlay(){if(PLAYING){clearTimers();PLAYING=false;toast('這一輪沒有完成，不算成績喔');flushBadges();}}
+function renderWho(){const w=$('who');let h='';if(USER)h+='<div><span class="nm">'+esc(USER.name)+'</span> · '+esc(USER.cls)+' <button class="linkbtn" id="swapBtn">換人</button></div>';if(ADMIN)h+='<div><span class="tag">管理員</span> <button class="linkbtn" id="admOut">登出管理員</button></div>';w.innerHTML=h;
+  const sb=$('swapBtn');if(sb)sb.onclick=()=>{abortPlay();USER=null;lsSet('zbUser',null);REC=null;renderWho();goLogin();};
+  const ao=$('admOut');if(ao)ao.onclick=()=>{ADMIN=null;ssSet('zbPw',null);renderWho();if(USER)goMap();else goLogin();};
+  $('nav').hidden=!(USER||ADMIN);$('navAdmin').hidden=!ADMIN;}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{abortPlay();clearTimers();const t=b.dataset.tab;if(t==='map'){USER?goMap():goLogin();}else if(t==='board')goBoard();else if(t==='admin')goAdmin();});
+
+/* ===== 登入 ===== */
+let selCls=null;
+function goLogin(){show('login');$('parade').innerHTML=[0,4,13,18,16].map(i=>petSVG(i,null,'happy')).join('');const g=$('clsg');g.innerHTML='';CLASSES.forEach(c=>{const b=document.createElement('button');b.textContent=c;if(c===selCls)b.className='sel';b.onclick=()=>{selCls=c;[...g.children].forEach(x=>x.classList.toggle('sel',x===b));};g.appendChild(b);});}
+$('goBtn').onclick=()=>{const nm=$('nm').value.trim().slice(0,12);if(!nm){$('loginErr').textContent='請先輸入你的名字';return;}if(!selCls){$('loginErr').textContent='請選你的班級';return;}$('loginErr').textContent='';USER={name:nm,cls:selCls};lsSet('zbUser',USER);loadRec();renderWho();goMap();tone(1,.01);};
+$('admOpen').onclick=()=>{$('admBox').hidden=!$('admBox').hidden;};
+$('pwGo').onclick=async()=>{const pw=$('pw').value;$('pwErr').textContent='驗證中…';try{await fetchAdmin(pw);ADMIN=pw;ssSet('zbPw',pw);$('pw').value='';$('pwErr').textContent='';$('admBox').hidden=true;renderWho();goAdmin();}catch(e){$('pwErr').textContent='密碼錯誤';}};
+
+
+/* ===== 地圖 ===== */
+function goMap(){if(!USER)return goLogin();if(!REC)loadRec();show('map');const c=REC.lv.cleared,st=stolen();$('mapBud').innerHTML=petSVG(13,'mb','happy');
+  $('mapSay').textContent=c>=NL?'七關全破！把臟寶都練到神級吧！':c===0&&!REC.rounds?'先從第 1 關開始，把臟寶抱回家！':'下一關：第 '+(c+1)+' 關「'+LVS[c][0]+'」，衝！';
+  $('levels').innerHTML=(GAS?'':'<div class="small" style="text-align:center">測試版：七關都可以直接玩（正式版要一關一關過）</div>')+LVS.map((l,i)=>{const lock=GAS&&i>c,b=REC.lv.best[i],m=memo(i),n=ALL[i].length;return '<button class="lv" data-i="'+i+'"'+(lock?' disabled':'')+'><div class="no" style="background:'+l[2]+'">'+petSVG(i*3+(i%3))+'</div><div><div class="t">第 '+(i+1)+' 關 '+l[0]+'</div><div class="d">課本 '+l[1]+'・記住 '+m+' / '+n+' 題</div><div class="mem"><i style="width:'+m/n*100+'%"></i></div></div><div class="st">'+(lock?'🔒':'★'.repeat(b)+'☆'.repeat(3-b))+'</div></button>';}).join('');
+  $('levels').querySelectorAll('.lv').forEach(b=>b.onclick=()=>setMode(+b.dataset.i));
+  const rb=$('revBtn');rb.hidden=!st.length;rb.style.display=st.length?'':'none';rb.textContent='搶回被偷走的 '+st.length+' 題';rb.onclick=()=>startFill(-1);
+  $('dexN').textContent=REC.st.filter(x=>x).length+' / '+N+' 隻';
+  $('dex').innerHTML=TYPES.map((t,i)=>{const s=REC.st[i];return '<div class="slot r'+s+'">'+petSVG(i,null,s>3?'happy':'idle')+(s?PETS[i][0]:'？？？')+'<div style="font-weight:700">'+t[0]+'</div><span class="r">'+RARE[s]+'</span></div>';}).join('');
+  $('bcount').textContent=REC.badges.length+' / '+BADGES.length;$('bwall').innerHTML=BADGES.map(b=>'<div class="bdg '+(REC.badges.includes(b.id)?'':'off')+'" title="'+b.d+'"><span class="ic">'+b.ic+'</span>'+b.n+'</div>').join('');flushBadges();}
+/* 進關前：先看 3 句必背口訣 */
+function setMode(i){if(!USER)return goLogin();if(GAS&&i>REC.lv.cleared){goMap();toast('先通過第 '+(REC.lv.cleared+1)+' 關，才能玩這一關喔！');return;}
+  clearTimers();show('prep');const t=[0,1,2].map(k=>i*3+k);
+  $('prepBox').innerHTML='<div class="trio">'+t.map(k=>petSVG(k)).join('')+'</div><h2>第 '+(i+1)+' 關 '+LVS[i][0]+'</h2><div class="small">先把這 3 句唸一遍，再出發！</div><div class="kj">'+t.map(k=>'<div>'+TYPES[k][1]+'</div>').join('')+'</div><button class="btn big red" id="pGo">記住了，出發！</button>';$('pGo').onclick=()=>startFill(i);}
+/* 出題：答錯過的最常出現，記熟的少出現；三個觀念都要出到 */
+function draw(L){const W=s=>s===-1?5:s===0?9:s===1?4:s===2?2:1;let pool=ALL[L].slice(),out=[];
+  const take=f=>{const c=pool.filter(f);if(!c.length)return;let r=Math.random()*c.reduce((a,q)=>a+W(streak(q.id)),0),k=0;while(k<c.length-1&&(r-=W(streak(c[k].id)))>0)k++;out.push(c[k]);pool=pool.filter(q=>q!==c[k]);};
+  [0,1,2].forEach(k=>{take(q=>q.t===L*3+k);take(q=>q.t===L*3+k);});while(out.length<QN&&pool.length)take(()=>true);return shuf(out);}
+let G=null;
+function startFill(L){const rev=L<0,list=rev?shuf(stolen()).slice(0,QN):draw(L);if(!list.length)return goMap();PLAYING=true;show('play');
+  G={L,rev,queue:list.map(q=>({q})),total:list.length,qi:0,done:0,hearts:3,score:0,combo:0,r:0,w:0,back:0,fast:0,tri:Array.from({length:N},()=>[0,0]),list:[]};nextFill();}
+const bonusQ=()=>!G.cur.re&&!G.rev&&(G.done===5||G.done===10);
+function nextFill(){clearTimers();if(!G.queue.length||(!G.rev&&G.hearts<=0))return endFill();
+  const it=G.queue.shift(),q=it.q;G.cur=it;G.locked=false;if(!it.re)G.done++;const gold=bonusQ();
+  $('stage').classList.toggle('gold',gold);$('runner').className='';$('runner').style.transform='';$('runner').innerHTML=petSVG(q.t,'pb');face('pb','idle');$('thief').innerHTML=THIEF;
+  say(it.re?PETS[q.t][0]+'：快把我搶回來！':gold?'黃金'+PETS[q.t][0]+'！分數兩倍':PETS[q.t][0]+'來了！');
+  G.opts=shuf([q.a].concat(q.w));const one=G.opts.some(o=>o.length>8);
+  $('playArea').innerHTML='<div class="hud"><span class="hearts">'+hearts()+'</span><span>'+(it.re?'搶回來！':'第 '+G.done+' / '+G.total+' 隻')+'</span><span class="score" id="sc">'+G.score+'</span></div><div class="tbar" id="tb"><i id="ti"></i></div><div class="card playbox"><div class="qhead"><span>'+TYPES[q.t][0]+'</span><span class="qtag '+(it.re?'re':'')+'">'+(it.re?'剛剛被偷走的':gold?'黃金臟寶 ×2':'抱走牠！')+'</span></div>'+FIG(q.f)+'<div class="q">'+q.q+'</div><div class="opts'+(one?' one':'')+'" id="opts">'+G.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o+'</button>').join('')+'</div><div id="fb"></div></div>';fitFig();
+  document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>answerFill(+b.dataset.i));
+  const t0=Date.now(),run=$('runner'),dist=$('stage').clientWidth-66-66-70;let last=SEC;
+  TIMERS.push(setInterval(()=>{const left=Math.max(0,SEC-(Date.now()-t0)/1000),f=left/SEC;G.left=left;$('ti').style.width=f*100+'%';run.style.transform='translateX('+(1-f)*dist+'px)';
+    if(left<=4){$('tb').classList.add('hurry');document.body.classList.add('danger');const s=Math.ceil(left);if(s<last){last=s;SFX.heart();face('pb','panic','shake');say(pick(['救命，快抱我！','橡皮怪要抓到我了！','快快快！']));}}
+    if(left<=0)answerFill(-1);},50));}
+const hearts=()=>G.rev?'特訓中':'❤️'.repeat(G.hearts)+'🤍'.repeat(3-G.hearts);
+function fitFig(){document.querySelectorAll('.fig').forEach(s=>{const b=s.viewBox.baseVal;if(b.width/b.height>3)s.classList.add('low');});}
+function answerFill(i){if(G.locked)return;G.locked=true;clearTimers();const it=G.cur,q=it.q,ok=i>=0&&G.opts[i]===q.a,run=$('runner'),gold=bonusQ();
+  document.querySelectorAll('#opts .opt').forEach((b,j)=>{b.disabled=true;if(G.opts[j]===q.a)b.classList.add('right');else if(j===i)b.classList.add('wrong');});
+  const s=streak(q.id);if(ok)REC.q[q.id]=it.re?1:Math.min(4,Math.max(0,s)+(s===-1?2:1));else REC.q[q.id]=0;
+  if(!it.re){G.tri[q.t][ok?0:1]++;G.list.push({ok,q});ok?(G.r++,REC.right++):G.w++;REC.st[q.t]=Math.max(0,Math.min(5,REC.st[q.t]+(ok?1:-1)));}
+  if(ok){let p=G.rev?0:it.re?50:100+Math.round(300*(G.left||0)/SEC);if(gold)p*=2;G.score+=p;if(it.re){G.back++;award('back');}else{G.combo++;if(G.left>=SEC-6)G.fast++;}
+    $('sc').textContent=G.score;face('pb','happy');run.classList.add('home1');say(pick(['抱走！','回家囉！','好耶，到家了！']));SFX.ok();pop(G.rev?'搶回來了！':'+'+p);
+    if(!it.re&&G.combo>=3){setTimeout(()=>{pop(G.combo+' 連抱！','combo');SFX.combo();},260);if(G.combo%5===0)confetti(50);}if(G.combo>=5)award('combo5');
+    $('fb').innerHTML='<div class="quick">'+q.why+'</div>';TIMERS.push(setTimeout(nextFill,1700));}
+  else{G.combo=0;if(!it.re&&!G.rev)G.hearts--;if(!it.re||G.rev)G.queue.splice(Math.min(2,G.queue.length),0,{q,re:true});
+    $('monster').classList.add('grab');face('pb','sad');run.classList.add('gone');run.style.transform='translateX('+($('stage').clientWidth-150)+'px) scale(.4)';document.body.classList.add('quake');setTimeout(()=>document.body.classList.remove('quake'),400);SFX.bad();say(i<0?'時間到，被偷走了！':'啊！被橡皮怪偷走了！');pop(i<0?'時間到！':'被偷走了！','bad');document.querySelector('.hearts').textContent=hearts();
+    const end=!G.rev&&G.hearts<=0;$('fb').innerHTML='<div class="explain"><div class="ans">答案：'+q.a+'</div><div class="why">'+q.why+'</div>'+(q.x===q.f?'':FIG(q.x))+'</div><button class="btn big" id="nx" style="margin-top:14px">'+(end?'看結果':'記住了，繼續！')+'</button>';fitFig();$('nx').onclick=nextFill;$('fb').scrollIntoView({block:'nearest',behavior:'smooth'});}
+  saveRec();}
+function endFill(){clearTimers();const g=G.rev?'R':G.hearts<=0?'C':G.w===0?'S':G.w===1?'A':'B';if(!G.rev){if(g==='S')award('p3');if(G.fast>=5)award('flash');}finish(g);}
+function finish(g){PLAYING=false;const i=G.L,rev=G.rev,stars={S:3,A:2,B:1}[g]||0,pass=stars>0,next=pass&&i+1<NL;
+  if(!rev){if(pass&&i===REC.lv.cleared)REC.lv.cleared++;REC.lv.best[i]=Math.max(REC.lv.best[i],stars);REC.lv.hi[i]=Math.max(REC.lv.hi[i],G.score);REC.rounds++;award('first');if(REC.rounds>=10)award('r10');if(REC.lv.cleared>=3)award('half');if(REC.lv.cleared>=NL)award('master');}
+  checkStarBadges();saveRec();show('result');const bad=G.list.filter(x=>!x.ok),st=stolen().length;
+  $('resBox').innerHTML=(rev?'<div class="trio">'+petSVG(0,'rb')+'</div><div class="rmsg">'+(st?'搶回來了！還有 '+st+' 題等你救。':'全部搶回來了！')+'</div>':'<div class="trio">'+petSVG(i*3+(i%3),'rb')+'</div><div class="small">第 '+(i+1)+' 關 '+LVS[i][0]+'</div><div class="stamp '+g+'">'+g+'</div><div class="rstars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div><div class="rscore">'+G.score+' 分</div><div class="rmsg">'+(pass?'抱回 '+G.r+' 隻臟寶，過關！':'愛心用完了！最多只能錯 2 題，再來一次！')+'</div>')+
+   (bad.length?'<div class="rlist"><b>再看一眼，下次就會了：</b>'+bad.map(x=>'<div><span>❌</span><span>'+x.q.why+'</span></div>').join('')+'</div>':'')+(rev?'':'<div class="up" id="upst">成績上傳中…</div>')+
+   '<div class="rbtns">'+(next?'<button class="btn big red" id="rNext">前往第 '+(i+2)+' 關</button>':'')+(rev?(st?'<button class="btn big red" id="rAgain">繼續搶</button>':''):'<button class="btn big '+(next?'ghost':'red')+'" id="rAgain">再玩一次（題目會換）</button>')+'<button class="btn ghost" id="rMap">回臟寶基地</button>'+(rev?'':'<button class="btn ghost" id="rBoard">看排行榜</button>')+'</div>';
+  face('rb',pass||rev?'happy':'sad',pass||rev?'jump':'droop');const on=(id,f)=>{const b=$(id);if(b)b.onclick=f;};on('rNext',()=>setMode(i+1));on('rAgain',()=>startFill(rev?-1:i));on('rMap',goMap);on('rBoard',goBoard);
+  if(pass||rev){SFX.win();confetti(g==='S'?140:70);}else SFX.bad();
+  if(!rev)upload({name:USER.name,cls:USER.cls,mode:'s'+(i+1),r:G.r,w:G.w,score:G.score,tri:G.tri,stars:starSum(),badges:REC.badges.length});setTimeout(flushBadges,900);}
+function upload(p){const st=()=>$('upst');if(!GAS){st().textContent='（測試版不會上傳成績）';return;}let n=0;const go=()=>call('saveRound',p).then(()=>{if(st()){st().className='up ok';st().textContent='成績已上傳給老師 ✓';}LB=null;}).catch(()=>{if(++n<=2)setTimeout(go,1500*n);else if(st()){st().className='up bad';st().textContent='上傳失敗！請截圖這個畫面給老師';}});go();}
+
+/* ===== 排行榜 ===== */
+let LB=null,lbCls=null,lbMet='stars';
+const METS=[['stars','臟寶星星','顆星'],['wr','本週答對','題'],['r','總答對','題']].concat(LVS.map((l,i)=>['s'+(i+1),'第'+(i+1)+'關','分']));
+function demoLB(){const nm=['王小明','林小美','陳大華','張家豪','李宜庭','黃子軒','吳欣妤','劉冠宇','蔡佩珊','鄭宇翔','許書瑜','楊承恩'];return {rows:nm.map((n,i)=>(Object.assign({name:n,cls:CLASSES[i%CLASSES.length],r:120-i*8,wr:60-i*4,stars:98-i*7,badges:10-(i%8)},Object.fromEntries(LVS.map((l,j)=>['s'+(j+1),Math.max(0,3600-i*170-j*60)]))))),demo:true};}
+async function goBoard(){show('board');$('lbBud').innerHTML=petSVG(13,'lbb');if(!lbCls)lbCls=USER?USER.cls:'全部';
+  if(!LB){$('lbSay').textContent='讀取中…';if(GAS){try{LB=await call('getLeaderboard');}catch(e){$('lbSay').textContent='讀取失敗，等一下再試';return;}}else LB=demoLB();}
+  if(USER&&!GAS&&REC&&!LB.rows.some(r=>r.name===USER.name&&r.cls===USER.cls))LB.rows.push(Object.assign({name:USER.name,cls:USER.cls,r:REC.right,wr:REC.right,stars:starSum(),badges:REC.badges.length},Object.fromEntries(REC.lv.hi.map((v,i)=>['s'+(i+1),v]))));
+  $('demoTag').innerHTML=LB.demo?'<span class="demo">範例</span>':'';renderBoard();}
+function renderBoard(){const cl=$('lbCls');const opts=(USER?[USER.cls]:[]).concat(CLASSES.filter(c=>!USER||c!==USER.cls)).concat(['全部']);
+  cl.innerHTML=opts.map(c=>'<button class="'+(c===lbCls?'on':'')+'" data-c="'+esc(c)+'">'+esc(c)+(USER&&c===USER.cls?'（我的班）':'')+'</button>').join('');
+  cl.querySelectorAll('button').forEach(b=>b.onclick=()=>{lbCls=b.dataset.c;renderBoard();});
+  $('lbMet').innerHTML=METS.map(m=>'<button class="'+(m[0]===lbMet?'on':'')+'" data-m="'+m[0]+'">'+m[1]+'</button>').join('');
+  $('lbMet').querySelectorAll('button').forEach(b=>b.onclick=()=>{lbMet=b.dataset.m;renderBoard();});
+  const met=METS.find(m=>m[0]===lbMet);const rows=LB.rows.filter(r=>lbCls==='全部'||r.cls===lbCls).map(r=>Object.assign({},r,{v:Number(r[lbMet])||0})).sort((a,b)=>b.v-a.v||b.r-a.r);
+  const isMe=r=>USER&&r.name===USER.name&&r.cls===USER.cls;
+  const top=rows.slice(0,3);const order=[1,0,2];
+  $('podium').innerHTML=order.map(i=>{const r=top[i];if(!r)return '<div></div>';return '<div class="pd p'+(i+1)+'">'+(i===0?'<span class="crown">👑</span>':'')+'<div class="nm">'+esc(r.name)+(isMe(r)?'<span class="you">你</span>':'')+'</div><div class="cl">'+esc(r.cls)+'</div><div class="v">'+r.v+' '+met[2]+'</div><div class="bar">'+(i+1)+'</div></div>';}).join('');
+  $('lbList').innerHTML=rows.slice(3).map((r,i)=>'<div class="lbr'+(isMe(r)?' me':'')+'"><span class="rk">'+(i+4)+'</span><span><b>'+esc(r.name)+'</b>'+(isMe(r)?'<span class="you">你</span>':'')+' <span class="sm">'+esc(r.cls)+'・⭐'+(r.stars||0)+'・🏅'+(r.badges||0)+'</span></span><span class="v">'+r.v+'</span></div>').join('')||(rows.length?'':'<div class="small" style="text-align:center">還沒有人上榜，快去搶第一！</div>');
+  const mi=rows.findIndex(isMe);let t;
+  if(!USER)t='登入後就能看到自己的名次！';else if(mi<0)t='你還沒上榜，玩完一輪就會出現！';else if(mi===0){t='你是第 1 名！臟寶之王！';confetti(60);}else{const up=rows[mi-1],gap=up.v-rows[mi].v+1;t='你是第 '+(mi+1)+' 名！再 '+gap+' '+met[2]+'就能超過 '+up.name+'！';if(mi<3)confetti(40);}
+  $('lbSay').textContent=t;face('lbb',mi>=0&&mi<3?'happy':'idle',mi>=0&&mi<3?'jump':null);}
+
+/* ===== 老師後台 ===== */
+let AD=null,adCls='全部',adSort='last',adDir=-1,adTimer=null;
+function demoData(){const out=[],now=Date.now();['王小明','林小美','陳大華','張家豪','李宜庭','黃子軒'].forEach((n,i)=>{LN.forEach((lv,j)=>{const tri=Array.from({length:N},(_,z)=>Math.floor(z/3)===j?[R(2,4),R(0,1)]:[0,0]);const r=tri.reduce((a,x)=>a+x[0],0),w=tri.reduce((a,x)=>a+x[1],0);out.push([now-(i*3+j)*3600000,CLASSES[i%CLASSES.length],n,lv,r,w,R(100,3000),JSON.stringify(tri),R(15,80),R(1,8)]);});});return out;}
+async function fetchAdmin(pw){if(GAS){AD=await call('getData',pw);}else{if(pw!=='1234')throw new Error('密碼錯誤');AD=demoData();}return AD;}
+async function goAdmin(){if(!ADMIN)return USER?goMap():goLogin();show('admin');if(!AD){$('adTable').innerHTML='<div class="small" style="padding:12px">讀取中…</div>';try{await fetchAdmin(ADMIN);}catch(e){ADMIN=null;ssSet('kkPw',null);renderWho();toast('密碼錯誤，請重新登入');return goLogin();}}
+  renderAdmin();clearInterval(adTimer);adTimer=setInterval(async()=>{if(!$('admin').classList.contains('on')||!ADMIN)return;try{await fetchAdmin(ADMIN);renderAdmin();}catch(e){}},60000);}
+$('admRefresh').onclick=async()=>{try{await fetchAdmin(ADMIN);renderAdmin();toast('已更新');}catch(e){toast('更新失敗');}};
+function renderAdmin(){const cls=['全部'].concat(CLASSES);$('adCls').innerHTML=cls.map(c=>'<button class="'+(c===adCls?'on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('');$('adCls').querySelectorAll('button').forEach(b=>b.onclick=()=>{adCls=b.dataset.c;renderAdmin();});
+  const rows=AD.filter(r=>adCls==='全部'||r[1]===adCls);const S={};const typeAgg=Array.from({length:N},()=>[0,0]);const today=new Date().toDateString();
+  rows.forEach(r=>{const k=r[1]+'|'+r[2];const s=S[k]||(S[k]={name:r[2],cls:r[1],r:0,w:0,lv:Object.fromEntries(LN.map(z=>[z,[0,0]])),tri:Array.from({length:N},()=>[0,0]),stars:0,badges:0,rounds:0,last:0});
+    s.r+=r[4];s.w+=r[5];if(s.lv[r[3]]){s.lv[r[3]][0]+=r[4];s.lv[r[3]][1]+=r[5];}s.rounds++;let tri=[];try{tri=JSON.parse(r[7]);}catch(e){}
+    if(Array.isArray(tri))tri.forEach((x,i)=>{if(i<N&&x){s.tri[i][0]+=+x[0]||0;s.tri[i][1]+=+x[1]||0;typeAgg[i][0]+=+x[0]||0;typeAgg[i][1]+=+x[1]||0;}});
+    if(r[0]>=s.last){s.last=r[0];s.stars=r[8];s.badges=r[9];}});
+  const st=Object.values(S);const pct=(a,b)=>a+b?Math.round(a*100/(a+b)):null;
+  st.forEach(s=>{s.acc=pct(s.r,s.w);LN.forEach((z,i)=>s['a'+(i+1)]=pct(...s.lv[z]));let wi=-1,wr=-1;s.tri.forEach((x,i)=>{const n=x[0]+x[1];if(n>=2){const e=x[1]/n;if(e>wr){wr=e;wi=i;}}});s.weak=wi>=0&&wr>0?TYPES[wi][0]:'—';});
+  const tr=st.reduce((a,s)=>a+s.r,0),tw=st.reduce((a,s)=>a+s.w,0);
+  $('adStats').innerHTML=[[st.length,'學生數'],[(pct(tr,tw)??'—')+(tr+tw?'%':''),'全體答對率'],[tr+tw,'總作答題數'],[st.filter(s=>new Date(s.last).toDateString()===today).length,'今天有練習']].map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+  const cols=[['name','姓名'],['cls','班級'],['acc','答對率'],...LN.map((z,i)=>['a'+(i+1),'第'+(i+1)+'關']),['weak','最弱觀念'],['stars','星星'],['badges','徽章'],['rounds','輪數'],['last','最後練習']];
+  st.sort((a,b)=>{const x=a[adSort],y=b[adSort];if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*adDir;});
+  const cc=v=>v==null?'':v>=80?'g':v>=60?'y':'r';const pf=v=>v==null?'—':v+'%';
+  const fmt=t=>{const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
+  $('adTable').innerHTML=st.length?'<table><thead><tr>'+cols.map(c=>'<th data-k="'+c[0]+'">'+c[1]+(adSort===c[0]?(adDir>0?' ▲':' ▼'):'')+'</th>').join('')+'</tr></thead><tbody>'+st.map(s=>'<tr><td><b>'+esc(s.name)+'</b></td><td>'+esc(s.cls)+'</td><td class="'+cc(s.acc)+'">'+pf(s.acc)+'</td>'+LN.map((z,i)=>'a'+(i+1)).map(k=>'<td class="'+cc(s[k])+'">'+pf(s[k])+'</td>').join('')+'<td>'+esc(s.weak)+'</td><td>'+s.stars+'</td><td>'+s.badges+'</td><td>'+s.rounds+'</td><td>'+fmt(s.last)+'</td></tr>').join('')+'</tbody></table>':'<div class="small" style="padding:12px">這個班還沒有人玩過。</div>';
+  $('adTable').querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(adSort===k)adDir*=-1;else{adSort=k;adDir=(k==='name'||k==='cls'||k==='weak')?1:-1;}renderAdmin();});
+  $('adBars').innerHTML=typeAgg.map((x,i)=>({i,n:x[0]+x[1],e:x[0]+x[1]?x[1]/(x[0]+x[1]):0})).sort((a,b)=>b.e-a.e).map(o=>'<div class="brow"><span>'+(o.i+1)+'. '+TYPES[o.i][0]+'</span><span class="tr"><i style="width:'+Math.round(o.e*100)+'%"></i></span><span>'+(o.n?Math.round(o.e*100)+'%':'—')+'</span></div>').join('');
+  $('adAt').textContent='錯誤率＝答錯 ÷ 作答次數・更新時間 '+new Date().toLocaleTimeString()+'・每分鐘自動更新'+(GAS?'':'（預覽範例資料）');}
+
+
+const sndT=()=>{$('sndBtn').textContent='音樂和音效：'+(SOUND?'開':'關');};sndT();$('sndBtn').onclick=()=>{SOUND=!SOUND;lsSet('zbSound',SOUND);sndT();SOUND?bgmPlay():bgmStop();};
+window.addEventListener('pagehide',saveRec);
+if(USER&&CLASSES.includes(USER.cls)){loadRec();renderWho();goMap();}else{USER=null;renderWho();goLogin();}
+</script></body></html>
