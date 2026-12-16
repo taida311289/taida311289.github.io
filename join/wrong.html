@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的錯題本｜台金大門文理補習班</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--o1:#f39a3d;--o2:#e8604c;--ink:#2b2522;--mute:#7a6e66;--line:#efe3d8;--bg:#fbf6f1;--國文:#8e5bd6;--社會:#2f8fd8;--自然:#2fa86a}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
+.hero{background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;padding:24px 18px 70px;text-align:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -10% -60px -10%;height:110px;background:var(--bg);border-radius:50% 50% 0 0}
+.hero img{width:64px;height:64px;border-radius:50%;background:#fff}
+.hero h1{margin:8px 0 4px;font-size:clamp(26px,6vw,34px);font-weight:900}.hero p{margin:0;font-size:16px;opacity:.95}
+main{max-width:640px;margin:-50px auto 40px;padding:0 14px;position:relative;z-index:1}
+.card{background:#fff;border-radius:20px;box-shadow:0 16px 40px -24px rgba(120,60,20,.45);padding:18px;margin-bottom:14px}
+#gate{text-align:center}
+#gate input{width:100%;font:900 30px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;text-align:center;padding:12px;border:2px solid var(--line);border-radius:14px;margin:10px 0}
+.go{width:100%;min-height:56px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;font:900 20px inherit;cursor:pointer}
+.err{color:#c0392b;font-weight:800;min-height:1.2em;margin:8px 0 0}
+.who{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}.who span{flex:1}
+.who button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:800 14px inherit;cursor:pointer}
+.tabs{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:90px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 6px;font:900 17px inherit;cursor:pointer}
+.tabs button b{display:block;font-size:24px;line-height:1.1}
+.tabs button.on{color:#fff;border-color:transparent}
+.sum{display:flex;gap:10px;margin:12px 0}
+.sum div{flex:1;background:#fff7ef;border-radius:14px;padding:10px;text-align:center;font-weight:800;color:var(--mute)}
+.sum div b{display:block;font-size:28px;color:var(--ink)}
+.play{display:block;text-align:center;text-decoration:none;color:#fff;font:900 19px inherit;padding:15px;border-radius:16px;margin:6px 0 4px}
+.play.off{background:#ccc!important;pointer-events:none}
+.rule{color:var(--mute);font-size:14px;margin:6px 2px 0;line-height:1.5}
+.les{margin-top:14px}.les h3{margin:0 0 6px;font-size:17px;display:flex;gap:8px;align-items:center}
+.les h3 small{color:var(--mute);font-weight:700}
+.q{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:16px;line-height:1.5}
+.q .m{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:14px;color:var(--mute);font-weight:700;flex-wrap:wrap}
+.q .tag{border-radius:999px;padding:2px 9px;font-weight:900;font-size:13px;color:#fff;background:#d8342b}
+.q.ok{opacity:.55}.q.ok .tag{background:#1f9d55}
+.q button{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font:800 13px inherit;cursor:pointer}
+.ans{display:none;margin-top:6px;font-weight:900;color:#1f9d55}.q.show .ans{display:block}
+.empty{text-align:center;color:var(--mute);font-weight:800;padding:18px 0}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;margin-top:10px}
+.seg button{border:0;background:#fff;padding:6px 12px;font:800 14px inherit;cursor:pointer}.seg button.on{background:var(--ink);color:#fff}
+.demo{background:#fff3c4;color:#7a5a00;text-align:center;font-weight:800;padding:6px;font-size:14px}
+</style></head><body>
+<div class="demo" id="demo" hidden>預覽模式：資料都是假的。試試 金城 7 年級 王小明，密碼 4829</div>
+<header class="hero"><img src="../logo.png" alt=""><h1>📕 我的錯題本</h1><p>闖關答錯的題目都會自動收進來<br>隔天再答對，才算真正記牢</p></header>
+<main>
+<div class="card" id="gate"><b style="font-size:19px">選你的名字，打 4 位數密碼</b>
+ <div id="accBox"></div>
+ <button class="go" id="go">打開錯題本</button><p class="err" id="err"></p>
+ <p class="rule">還沒有密碼？<a href="./">先去報名</a></p></div>
+<div id="app" hidden>
+ <div class="card"><div class="who"><span id="who"></span><button id="out">換人</button></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="body"></div></div>
+</div>
+</main>
+<script src="api.js"></script><script src="acc-game.js"></script>
+<script>
+const $=id=>document.getElementById(id),S=['國文','社會','自然'],IC={'國文':'📜','社會':'🧭','自然':'🔬'};
+const GAME={'國文':{name:'蘇軾圈',url:g=>'../guowen/?g='+g+'&wrong=1'},'社會':{name:'史帝寶',url:g=>'../steve/?g='+g+'&wrong=1'},'自然':{name:'阿米寶',url:g=>'../bio/?g='+g+'&wrong=1'}};
+if(window.ACC_DEMO)$('demo').hidden=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=null,CUR=null,SHOW='待練';
+async function open_(c){$('err').textContent='';$('go').disabled=true;
+ try{D=await accCall('wrongList',c);localStorage.setItem('accUser',JSON.stringify(c));$('gate').hidden=true;$('app').hidden=false;render();}
+ catch(e){$('err').textContent=e.message;}finally{$('go').disabled=false;}}
+$('go').onclick=()=>{let c;try{c=accGame.readLogin()}catch(e){$('err').textContent=e.message;return}open_(c)};
+accGame.mountLogin($('accBox'),{join:'./',onEnter:()=>$('go').click()});
+$('out').onclick=()=>{localStorage.removeItem('accUser');location.reload()};
+function render(){
+ $('who').textContent=D.name+'｜'+D.campus+' '+D.grade+' 年級';
+ const subs=S.filter(s=>(D.open[s]||[]).includes(D.grade)||(D.open[s]||[]).includes(D.campus+D.grade));
+ if(!CUR||!subs.includes(CUR))CUR=subs.slice().sort((a,b)=>todo(b)-todo(a))[0];
+ $('tabs').innerHTML=subs.map(s=>'<button data-s="'+s+'" class="'+(s===CUR?'on':'')+'" style="'+(s===CUR?'background:var(--'+s+')':'color:var(--'+s+')')+'"><b>'+todo(s)+'</b>'+IC[s]+' '+s+'</button>').join('');
+ $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{CUR=b.dataset.s;render()});
+ const L=D.list.filter(x=>x.subj===CUR),t=L.filter(x=>x.st==='待練'),ok=L.filter(x=>x.st==='記牢'),G=GAME[CUR];
+ let h='<div class="sum"><div><b>'+t.length+'</b>還要練</div><div><b>'+ok.length+'</b>已經記牢</div></div>';
+ h+=G.url?'<a class="play'+(t.length?'':' off')+'" style="background:var(--'+CUR+')" href="'+G.url(D.grade)+'">▶ 去'+G.name+'練錯題（'+t.length+' 題）</a>':'<a class="play off">'+G.name+' 即將上線</a>';
+ h+='<p class="rule">答錯的題目會留在「還要練」。今天練對了，要<b>明天以後再答對一次</b>才會移到「已經記牢」，這樣才是真的記住了。</p>';
+ h+='<div class="seg" id="seg"><button data-v="待練" class="'+(SHOW==='待練'?'on':'')+'">還要練</button><button data-v="記牢" class="'+(SHOW==='記牢'?'on':'')+'">已經記牢</button></div>';
+ const show=SHOW==='待練'?t:ok;
+ if(!show.length)h+='<p class="empty">'+(SHOW==='待練'?(L.length?'🎉 全部記牢了！':'還沒有錯題，去闖關吧！'):'還沒有記牢的題目')+'</p>';
+ else{const by={};show.forEach(x=>(by[x.lesson]=by[x.lesson]||[]).push(x));
+  Object.keys(by).sort((a,b)=>by[b].length-by[a].length).forEach(k=>{
+   h+='<div class="les"><h3>'+esc(k||'其他')+' <small>'+by[k].length+' 題</small></h3>'+by[k].sort((a,b)=>b.n-a.n).map(x=>'<div class="q'+(x.st==='記牢'?' ok':'')+'">'+esc(x.q)+'<div class="ans">答案：'+esc(x.a)+'</div><div class="m"><span class="tag">'+(x.st==='記牢'?'記牢了':'錯 '+x.n+' 次')+'</span><button>看答案</button></div></div>').join('')+'</div>';});}
+ $('body').innerHTML=h;
+ $('body').querySelectorAll('.q button').forEach(b=>b.onclick=()=>{const q=b.closest('.q');q.classList.toggle('show');b.textContent=q.classList.contains('show')?'藏答案':'看答案';});
+ $('seg').querySelectorAll('button').forEach(b=>b.onclick=()=>{SHOW=b.dataset.v;render()});
+}
+function todo(s){return D.list.filter(x=>x.subj===s&&x.st==='待練').length}
+const saved=accGame.saved();if(saved&&saved.pw&&saved.name)open_(saved);
+</script></body></html>

@@ -126,10 +126,9 @@ h1 .en{font-family:var(--mono);font-size:22px;-webkit-text-stroke:5px #1d1b3a}
 <div class="wrap">
 <section id="login" class="sec"><div class="parade" id="parade"></div><div class="card">
 <div class="small" style="text-align:center;font-size:16px"><b>這一輪：<span id="rdName"></span></b><br>答對 1 題拿 1 分，<b>每 20 分領一個獎品</b>！<br>隔天還記得，史帝寶才會長大，一路上學、工作、結婚、買車、買房！</div>
-<label>你是幾年級？</label><div class="clsgrid grg" id="grg"></div>
-<label for="nm">你的名字</label><input type="text" id="nm" maxlength="12" placeholder="例如：王小明" autocomplete="off">
-<label>你的班級</label><div class="clsgrid" id="clsg"></div><div class="err" id="loginErr"></div>
-<button class="btn big red" id="goBtn">開始養成史帝寶</button>
+<div class="clsgrid grg" id="grg" hidden></div>
+<div id="accBox"></div><div class="err" id="loginErr"></div>
+<button class="btn big red" id="goBtn">開始養成史帝寶</button><div class="small" style="text-align:center;margin-top:10px">還沒有密碼？<a href="../join/" style="color:inherit;font-weight:700">先報名拿密碼</a>・<a href="../join/wrong.html" style="color:inherit;font-weight:700">📕 我的錯題本</a></div>
 <div style="text-align:center;margin-top:14px"><button class="linkbtn" id="admOpen">管理員登入</button><div id="admBox" hidden><input type="password" id="pw" placeholder="管理員密碼" aria-label="管理員密碼"><button class="btn ghost" id="pwGo" style="width:100%;margin-top:8px">登入後台</button><div class="err" id="pwErr"></div></div></div></div></section>
 <section id="pick" class="sec"><div class="card" id="pickBox" style="margin-top:8px"></div></section>
 <section id="map" class="sec"><div class="card" id="babyBox" style="margin-top:8px"></div><div class="card" style="margin-top:12px"><div class="hero"><div id="mapBud"></div><div class="bubble" id="mapSay"></div></div></div>
@@ -147,6 +146,7 @@ h1 .en{font-family:var(--mono);font-size:22px;-webkit-text-stroke:5px #1d1b3a}
 <footer><button class="linkbtn" id="sndBtn"></button><br>台金大門・<span id="ftG"></span>年級社會</footer></div>
 <canvas id="cf"></canvas>
 <div class="ov" id="bov"><div class="bpop"><div class="rays"></div><div class="nb">拿到新徽章！</div><div class="ic" id="bIc"></div><div class="bn" id="bNm"></div><div class="bd" id="bDs"></div><button class="btn red" id="bOk">太棒了！</button></div></div>
+<script src="../join/api.js"></script><script src="../join/acc-game.js"></script>
 <script>
 'use strict';
 /* ===== 史帝寶 Steve 養成日記：康軒 7、8、9 年級社會 第三次段考（地理、歷史、公民 第5、6課），題目全部自編 ===== */
@@ -1106,7 +1106,7 @@ function clearTimers(){TIMERS.forEach(t=>{clearInterval(t);clearTimeout(t);});TI
 function show(id){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id||(id!=='board'&&id!=='admin'&&b.dataset.tab==='map'&&USER)));window.scrollTo(0,0);}
 function abortPlay(){if(PLAYING){clearTimers();PLAYING=false;toast('這一輪沒有完成，不算成績喔');flushBadges();}}
 function renderWho(){const w=$('who');let h='';if(USER)h+='<div><span class="nm">'+esc(USER.name)+'</span> · '+esc(USER.cls)+' <button class="linkbtn" id="swapBtn">換人</button></div>';if(ADMIN)h+='<div><span class="tag">管理員</span> <button class="linkbtn" id="admOut">登出管理員</button></div>';w.innerHTML=h;
-  const sb=$('swapBtn');if(sb)sb.onclick=()=>{abortPlay();USER=null;lsSet('sd'+GR+'User',null);REC=null;renderWho();goLogin();};
+  const sb=$('swapBtn');if(sb)sb.onclick=()=>{abortPlay();accGame.logout();USER=null;lsSet('sd'+GR+'User',null);REC=null;renderWho();goLogin();};
   const ao=$('admOut');if(ao)ao.onclick=()=>{ADMIN=null;ssSet('sdPw',null);renderWho();if(USER)goMap();else goLogin();};
   $('nav').hidden=!(USER||ADMIN);$('navAdmin').hidden=!ADMIN;}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{abortPlay();clearTimers();const t=b.dataset.tab;if(t==='map'){USER?goMap():goLogin();}else if(t==='board')goBoard();else if(t==='admin')goAdmin();});
@@ -1115,8 +1115,8 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{abortPlay();cl
 function renderGrade(){const g=$('grg');g.innerHTML=['7','8','9'].map(x=>'<button class="'+(x===GR?'sel':'')+'" data-g="'+x+'">'+x+' 年級</button>').join('');g.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.g===GR)return;try{localStorage.setItem('sdGrade',JSON.stringify(b.dataset.g));}catch(e){}const u=new URL(location.href);u.searchParams.set('g',b.dataset.g);location.href=u.toString();});
   $('brandLine').textContent=GR+'年級社會・第三次段考';$('ftG').textContent=GR;$('rdName').textContent=$('rdName2').textContent=ROUND_NAME;}
 let selCls=null;
-function goLogin(){show('login');$('parade').innerHTML=[0,7,N,12,16].map(i=>petSVG(i,null,'happy')).join('');renderGrade();const g=$('clsg');g.innerHTML='';CLASSES.forEach(c=>{const b=document.createElement('button');b.textContent=c;if(c===selCls)b.className='sel';b.onclick=()=>{selCls=c;[...g.children].forEach(x=>x.classList.toggle('sel',x===b));};g.appendChild(b);});}
-$('goBtn').onclick=()=>{const nm=$('nm').value.trim().slice(0,12);if(!nm){$('loginErr').textContent='請先輸入你的名字';return;}if(!selCls){$('loginErr').textContent='請選你的班級';return;}$('loginErr').textContent='';USER={name:nm,cls:selCls};lsSet('sd'+GR+'User',USER);loadRec();renderWho();goMap();syncLoad();tone(1,.01);};
+function goLogin(msg){show('login');$('parade').innerHTML=[0,7,N,12,16].map(i=>petSVG(i,null,'happy')).join('');renderGrade();accGame.mountLogin($('accBox'),{grade:GR,onEnter:()=>$('goBtn').click()});$('loginErr').textContent=msg||'';}
+$('goBtn').onclick=async()=>{let c;try{c=accGame.readLogin();}catch(e){$('loginErr').textContent=e.message;return;}const bt=$('goBtn');bt.disabled=true;$('loginErr').textContent='登入中…';try{const d=await accGame.login('社會',c);if(!ALLCLASSES.includes(d.cls))throw new Error(d.campus+d.grade+' 年級的社會闖關還在準備中，先玩別科吧！');const U={name:d.name,cls:d.cls,acc:c};if(d.grade!==GR){lsSet('sd'+d.grade+'User',U);try{localStorage.setItem('sdGrade',JSON.stringify(d.grade));}catch(e){}const u=new URL(location.href);u.searchParams.set('g',d.grade);location.href=u.toString();return;}$('loginErr').textContent='';USER=U;lsSet('sd'+GR+'User',USER);loadRec();renderWho();goMap();syncLoad();tone(1,.01);}catch(e){$('loginErr').textContent=e.message||'連線失敗，請再試一次';}finally{bt.disabled=false;}};
 $('admOpen').onclick=()=>{$('admBox').hidden=!$('admBox').hidden;};
 $('pwGo').onclick=async()=>{const pw=$('pw').value;$('pwErr').textContent='驗證中…';try{await fetchAdmin(pw);ADMIN=pw;ssSet('sdPw',pw);$('pw').value='';$('pwErr').textContent='';$('admBox').hidden=true;renderWho();goAdmin();}catch(e){$('pwErr').textContent='密碼錯誤';}};
 
@@ -1126,7 +1126,7 @@ function goMap(){if(!USER)return goLogin();if(!REC)loadRec();if(!REC.look)return
   $('mapSay').textContent=st.length?'有 '+st.length+' 題快忘了，先搶救記憶，再闖關！':c>=NL?'6 關全破！把小夥伴都練到神級吧！':c===0&&!REC.rounds?'先從第 1 關開始，答對就拿分，養大史帝寶！':'下一關：第 '+(c+1)+' 關「'+LVS[c][0]+'」，衝！';
   $('levels').innerHTML=(GAS?'':'<div class="small" style="text-align:center">測試版：6 關都可以直接玩（正式版要拿到 2 顆星以上才開下一關）</div>')+LVS.map((l,i)=>{const lock=GAS&&i>c,b=REC.lv.best[i],m=memo(i),n=ALL[i].length;return '<button class="lv" data-i="'+i+'"'+(lock?' disabled':'')+'><div class="no" style="background:'+l[2]+'">'+petSVG(i*3+(i%3))+'</div><div><div class="t">第 '+(i+1)+' 關 '+l[0]+'</div><div class="d">'+l[1]+'・記牢 '+m+' / '+n+' 題</div><div class="mem"><i style="width:'+m/n*100+'%"></i></div></div><div class="st">'+(lock?'🔒':'★'.repeat(b)+'☆'.repeat(3-b))+'</div></button>';}).join('');
   const bl=!GAS||c>=2;$('levels').insertAdjacentHTML('beforeend','<button class="lv boss" id="bossBtn"'+(bl?'':' disabled')+'><div class="no" style="background:#ff9c8f;display:grid;place-items:center;font-size:36px">👹</div><div><div class="t">段考魔王</div><div class="d">'+(bl?'20 題混合模擬考，算出你的預估段考分數':'通過 2 關後解鎖')+'</div></div><div class="st">'+(bl?(REC.boss?REC.boss+'分':'挑戰'):'🔒')+'</div></button>');
-  $('levels').querySelectorAll('.lv').forEach(b=>b.onclick=()=>b.id==='bossBtn'?startBoss():setMode(+b.dataset.i));
+  const wq=wrongQs();if(wq.length)$('levels').insertAdjacentHTML('afterbegin','<button class="lv boss" id="wbBtn"><div class="no" style="background:#ffd36b;display:grid;place-items:center;font-size:34px">📕</div><div><div class="t">我的錯題本</div><div class="d">'+wq.length+' 題還沒記牢，再練一次（隔天以後答對才算記牢）</div></div><div class="st">練 '+Math.min(10,wq.length)+' 題</div></button>');$('levels').querySelectorAll('.lv').forEach(b=>b.onclick=()=>b.id==='bossBtn'?startBoss():b.id==='wbBtn'?startWrong():setMode(+b.dataset.i));
   const rb=$('revBtn');rb.hidden=!st.length;rb.style.display=st.length?'':'none';rb.textContent='🚨 有 '+st.length+' 題快忘了！快搶救記憶（'+Math.min(5,st.length)+' 題）';rb.onclick=()=>startFill(-1);
   const db=$('dayBtn');db.style.display=GAS?'none':'';db.onclick=()=>{DAYOFF++;lsSet('sdDayOff',DAYOFF);goMap();toast('已經是「隔天」了，看看哪些題目要搶救');};
   $('dexN').textContent=REC.st.filter(x=>x).length+' / '+N+' 隻';
@@ -1148,6 +1148,10 @@ function startBoss(){if(!USER)return goLogin();const lv=GAS?Math.min(REC.lv.clea
   const Ls=[...Array(lv).keys()],bq=shuf(BOSSQ.filter(q=>Ls.includes(q.L))).slice(0,8),d=drawer(Ls.flatMap(L=>ALL[L]));while(d.out.length<20-bq.length&&d.left())d.take(()=>true);
   begin(shuf(bq.concat(d.out)),{L:-2,boss:true,sec:30});}
 let G=null;
+/* 錯題本：只練帳號錯題本裡還沒記牢的題目 */
+function wrongQs(){return accGame.pick(ALL.flat().concat(BOSSQ));}
+function startWrong(){if(!USER)return goLogin();const l=wrongQs();if(!l.length){toast('錯題本是空的，太棒了！');return;}begin(shuf(l).slice(0,10),{L:-1,rev:true,wb:true});}
+accGame.onchange=()=>{if(!USER)return;if(accGame.wantWrong){accGame.wantWrong=false;if(!PLAYING&&wrongQs().length)return startWrong();}if(!PLAYING&&$('map').classList.contains('on'))goMap();};
 function startFill(L){const rev=L<0;let list;if(rev){const d=due();list=shuf(d.filter(q=>streak(q.id)===0)).concat(shuf(d.filter(q=>streak(q.id)>0))).slice(0,5);}else list=draw(L);begin(list,{L,rev});}
 function begin(list,o){if(!list.length)return goMap();PLAYING=true;show('play');
   G=Object.assign({queue:list.map(q=>({q})),total:list.length,qi:0,done:0,hearts:3,score:0,combo:0,r:0,w:0,back:0,fast:0,tri:Array.from({length:N},()=>[0,0]),list:[],used:new Set(list.map(q=>q.id)),sec:SEC},o);nextFill();}
@@ -1164,7 +1168,7 @@ const hearts=()=>G.boss?'👹 <span class="hp"><i style="width:'+Math.round((G.t
 function fitFig(){document.querySelectorAll('.fig').forEach(s=>{const b=s.viewBox.baseVal;if(b.width/b.height>3)s.classList.add('low');});}
 function answerFill(i){if(G.locked)return;G.locked=true;clearTimers();const it=G.cur,q=it.q,ok=i>=0&&G.opts[i]===q.a,run=$('runner'),gold=bonusQ(),SEC=G.sec;
   document.querySelectorAll('#opts .opt').forEach((b,j)=>{b.disabled=true;if(G.opts[j]===q.a)b.classList.add('right');else if(j===i)b.classList.add('wrong');});
-  const s0=streak(q.id),mm=mark(q,ok,!!it.re);refreshSt();let gp=0,prz=null;if(ok&&!it.rescue){gp=1+(s0>=1&&streak(q.id)>s0?1:0);prz=addPts(gp);G.pts=(G.pts||0)+gp;}
+  const s0=streak(q.id),mm=mark(q,ok,!!it.re);refreshSt();accGame.record(LVS[q.L][0]+' '+LVS[q.L][1],q,ok);let gp=0,prz=null;if(ok&&!it.rescue){gp=1+(s0>=1&&streak(q.id)>s0?1:0);prz=addPts(gp);G.pts=(G.pts||0)+gp;}
   if(!it.re&&!it.rescue){G.tri[q.t][ok?0:1]++;G.list.push({ok,q});ok?(G.r++,REC.right++):G.w++;}
   if(ok){let p=G.rev||it.rescue||G.boss?0:it.re?50:200+Math.round(100*(G.left||0)/SEC);if(gold)p*=2;G.score+=p;let heal=false;if(it.rescue)G.rescueOk=true;else if(it.re){G.back++;award('back');if(!G.rev&&G.hearts<3){G.hearts++;heal=true;}}else{G.combo++;if(Date.now()-(G.t0||0)<=6000)G.fast++;}
     $('sc').textContent=G.score;document.querySelector('.hearts').innerHTML=hearts();face('pb','happy');run.classList.add('home1');say(pick(['記住了！','回家囉！','好耶，寫進日記！']));if($('pbar'))$('pbar').innerHTML=pbarHTML();if(prz)setTimeout(()=>{pop('🎁 領到'+prz[0]+'！','combo');SFX.combo();confetti(70);},700);SFX.ok();pop(it.rescue?'過關！':G.boss?'命中魔王！':G.rev?'搶回來了！':'+'+p+(heal?' ❤️+1':''));
@@ -1251,5 +1255,5 @@ function renderAdmin(){const cls=['全部'].concat(CLASSES);$('adCls').innerHTML
 
 const sndT=()=>{$('sndBtn').textContent='音樂和音效：'+(SOUND?'開':'關');};sndT();$('sndBtn').onclick=()=>{SOUND=!SOUND;lsSet('sdSound',SOUND);sndT();SOUND?bgmPlay():bgmStop();};
 window.addEventListener('pagehide',saveRec);
-if(USER&&CLASSES.includes(USER.cls)){loadRec();renderWho();goMap();syncLoad();}else{USER=null;renderWho();goLogin();}
+if(USER&&USER.acc&&CLASSES.includes(USER.cls)){accGame.resume('社會',USER.acc,m=>{USER=null;lsSet('sd'+GR+'User',null);REC=null;renderWho();goLogin(m);});loadRec();renderWho();goMap();syncLoad();}else{USER=null;renderWho();goLogin();}
 </script></body></html>

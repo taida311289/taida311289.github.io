@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>闖關成績後台｜台金大門</title><meta name="robots" content="noindex">
+<style>
+:root{--o1:#f39a3d;--o2:#e8604c;--ink:#2b2522;--mute:#7a6e66;--line:#efe3d8;--bg:#fbf6f1;--gw:#8e5bd6;--so:#2f8fd8;--na:#2fa86a}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:22px;font-weight:900}header .sp{flex:1}
+header button{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:7px 14px;font:800 15px inherit;cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:16px 14px 40px}
+.card{background:#fff;border-radius:18px;box-shadow:0 12px 30px -22px rgba(120,60,20,.5);padding:18px}
+#gate{max-width:380px;margin:60px auto;text-align:center}
+#gate input{width:100%;font:inherit;font-size:20px;padding:12px;border:2px solid var(--line);border-radius:14px;text-align:center;margin:12px 0}
+.btn{border:0;border-radius:14px;background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;font:900 18px inherit;padding:12px 20px;cursor:pointer}
+.err{color:#c0392b;font-weight:800;min-height:1.2em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 24px -20px rgba(120,60,20,.6)}
+.stat b{display:block;font-size:30px;line-height:1.1}.stat small{color:var(--mute);font-weight:800}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;background:#fff;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;padding:7px 12px;font:800 15px inherit;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--ink);color:#fff}
+.bar input{font:inherit;font-size:15px;padding:8px 12px;border:2px solid var(--line);border-radius:999px;min-width:140px}
+.tw{overflow:auto;background:#fff;border-radius:16px;box-shadow:0 12px 30px -22px rgba(120,60,20,.5)}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#fff7ef;position:sticky;top:0;font-weight:900;cursor:pointer;white-space:nowrap}
+td.n{font-weight:900;white-space:nowrap}td.m{color:var(--mute);white-space:nowrap}
+.sc{min-width:150px}.sc b{font-size:17px}.sc small{display:block;color:var(--mute);font-weight:700;line-height:1.35}
+.no{color:#c0392b;font-weight:900}.na{color:#bbb}
+.t-國文{color:var(--gw)}.t-社會{color:var(--so)}.t-自然{color:var(--na)}
+.pwc{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:900;letter-spacing:.06em}
+.mini{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 8px;font:700 13px inherit;cursor:pointer;margin:2px 2px 0 0}
+tr.off td{opacity:.45}
+.note{color:var(--mute);font-size:14px;margin:10px 2px}
+.wr{display:inline-block;margin-top:3px;border-radius:999px;padding:1px 8px;font-size:12.5px;font-weight:900;background:#fdecea;color:#c0392b}.wr.z{background:#e9f7ef;color:#1f9d55}
+td.n{cursor:pointer}td.n u{text-decoration:none;border-bottom:1px dashed #bbb}
+.det td{background:#fffaf4;font-size:14px}.det b{margin-right:4px}
+h2.sec{font-size:20px;margin:22px 2px 8px}
+.tops td.q{min-width:260px}.tops td.k{font-weight:900;white-space:nowrap}
+.demo{background:#fff3c4;color:#7a5a00;text-align:center;font-weight:800;padding:6px;font-size:14px}
+</style></head><body>
+<div class="demo" id="demo" hidden>預覽模式：後台密碼 1234，資料都是假的</div>
+<header><h1>📊 闖關成績後台（國文・社會・自然）</h1><span class="sp"></span><button id="reload" hidden>重新整理</button><button id="csv" hidden>下載 Excel</button><button id="out" hidden>登出</button></header>
+<main>
+<div class="card" id="gate"><div style="font-size:44px">🔒</div><b style="font-size:20px">老師後台</b>
+ <input type="password" id="pw" placeholder="後台密碼" inputmode="numeric"><button class="btn" id="go" style="width:100%">登入</button><p class="err" id="gerr"></p></div>
+<div id="app" hidden>
+ <div class="stats" id="stats"></div>
+ <div id="msg" hidden style="position:sticky;top:8px;z-index:5;background:#2b2522;color:#fff;font-weight:900;font-size:18px;padding:12px 16px;border-radius:14px;margin-bottom:12px"></div>
+ <div class="bar">
+  <div class="seg" id="fc"></div><div class="seg" id="fg"></div><div class="seg" id="fs"></div><div class="seg" id="fp"></div>
+  <input id="q" placeholder="🔍 找名字">
+ </div>
+ <div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+ <p class="note">「進入」＝用密碼登入遊戲的次數；「玩」＝打完的關數；「最高分合計」＝每一關最高分加起來。各科成績直接讀各遊戲自己的成績表，這裡不會改到成績。點欄位標題可以排序。</p>
+ <p class="note" id="errs"></p>
+ <h2 class="sec">📕 全班最常錯的題目 <small id="topsub" style="font-size:14px;color:var(--mute)"></small></h2>
+ <div class="tw"><table class="tops" style="min-width:640px"><thead><tr><th>科目・課</th><th>題目</th><th>答案</th><th>幾人錯</th><th>還沒記牢</th></tr></thead><tbody id="tops"></tbody></table></div>
+ <p class="note">學生在遊戲裡答錯的題目會自動收進他自己的錯題本；隔天以後再答對才算「記牢」。這裡依上面選的年級、科目篩選，上課可以直接挑來講。點學生名字可以看他最常錯哪幾課。</p>
+</div>
+</main>
+<script src="api.js"></script>
+<script>
+const $=id=>document.getElementById(id),S=['國文','社會','自然'];
+if(window.ACC_DEMO)$('demo').hidden=false;
+let PW=sessionStorage.getItem('accPw'),D=null,F={c:'全部',g:'全部',s:'全部',p:'全部',q:''},SORT={k:'t',d:-1};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ago=t=>{if(!t)return '';const m=(Date.now()-t)/60e3;return m<60?Math.max(1,Math.round(m))+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'};
+async function load(){$('tb').innerHTML='<tr><td colspan="9">讀取中…</td></tr>';D=await accCall('adminData',{pw:PW});build();render();}
+$('go').onclick=async()=>{PW=$('pw').value.trim();$('gerr').textContent='';try{await load();sessionStorage.setItem('accPw',PW);show();}catch(e){$('gerr').textContent=e.message;$('gate').hidden=false;$('app').hidden=true;}};
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+$('out').onclick=()=>{sessionStorage.removeItem('accPw');location.reload()};
+$('reload').onclick=()=>load().catch(e=>msg(e.message));
+function show(){$('gate').hidden=true;$('app').hidden=false;['reload','csv','out'].forEach(i=>$(i).hidden=false);}
+let ROWS=[];
+function build(){
+ ROWS=D.acc.map(a=>{const r={...a,s:{}};S.forEach(sub=>{const open=(D.open[sub]||[]).includes(a.grade)||(D.open[sub]||[]).includes(a.campus+a.grade),cls=a.campus+a.grade+'年級'+sub,g=(D.games[sub]||{rows:{}}).rows[cls+'|'+a.name]||null,enter=D.logs[a.name+'|'+a.campus+'|'+a.grade+'|'+sub]||0;const w=((D.wr||{})[a.name+'|'+a.campus+'|'+a.grade]||{})[sub]||null;r.s[sub]={open,want:a.subs.includes(sub),g,enter,w}});return r});
+ const tot=ROWS.length,act=ROWS.filter(r=>r.st==='啟用');
+ $('stats').innerHTML='<div class="stat"><b>'+tot+'</b><small>報名人數</small></div>'+S.map(sub=>{const w=act.filter(r=>r.s[sub].want).length,p=act.filter(r=>r.s[sub].g).length;return '<div class="stat"><b class="t-'+sub+'">'+p+'<span style="font-size:17px;color:var(--mute)"> / '+w+'</span></b><small>'+sub+'：有玩 / 想玩</small></div>'}).join('')+'<div class="stat"><b>'+ROWS.filter(r=>r.last&&Date.now()-r.last<864e5).length+'</b><small>今天有登入</small></div>';
+ const seg=(id,key,opts)=>{$(id).innerHTML=opts.map(o=>'<button data-v="'+o+'" class="'+(F[key]===o?'on':'')+'">'+o+'</button>').join('');$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{F[key]=b.dataset.v;build();render();})};
+ seg('fc','c',['全部','金城','金湖']);seg('fg','g',['全部','7','8','9']);seg('fs','s',['全部',...S]);seg('fp','p',['全部','還沒玩']);
+ const errs=Object.keys(D.errs||{}).map(k=>k+'：'+D.errs[k]);$('errs').textContent=errs.length?'⚠️ '+errs.join('；'):'';
+}
+$('q').oninput=e=>{F.q=e.target.value.trim();render()};
+function list(){return ROWS.filter(r=>(F.c==='全部'||r.campus===F.c)&&(F.g==='全部'||r.grade===F.g)&&(!F.q||r.name.includes(F.q))&&(F.s==='全部'?true:r.s[F.s].open&&(r.s[F.s].want||r.s[F.s].g||r.s[F.s].enter))&&(F.p==='全部'||(F.s==='全部'?S.every(x=>!r.s[x].g):!r.s[F.s].g)))}
+const key=(r,k)=>k==='t'?r.t:k==='name'?r.name:k==='cg'?r.campus+r.grade:k==='last'?r.last:(r.s[k].g?r.s[k].g.top:-1);
+function render(){
+ const cols=[['name','姓名'],['cg','校區・年級'],...S.filter(s=>F.s==='全部'||F.s===s).map(s=>[s,s]),['last','最後登入'],['pw','密碼']];
+ $('th').innerHTML='<tr>'+cols.map(c=>'<th data-k="'+c[0]+'" class="'+(S.includes(c[0])?'t-'+c[0]:'')+'">'+c[1]+(SORT.k===c[0]?(SORT.d>0?' ▲':' ▼'):'')+'</th>').join('')+'</tr>';
+ $('th').querySelectorAll('th').forEach(h=>h.onclick=()=>{const k=h.dataset.k;if(k==='pw')return;SORT.d=SORT.k===k?-SORT.d:(k==='name'||k==='cg'?1:-1);SORT.k=k;render();});
+ const L=list().sort((a,b)=>{const x=key(a,SORT.k),y=key(b,SORT.k);return (x>y?1:x<y?-1:0)*SORT.d});
+ $('tb').innerHTML=L.length?L.map(r=>'<tr class="'+(r.st==='啟用'?'':'off')+'"><td class="n" data-k="'+esc(r.pw)+'"><u>'+esc(r.name)+'</u>'+(r.st==='啟用'?'':' <small>(停用)</small>')+'</td><td class="m">'+esc(r.campus)+' '+esc(r.grade)+' 年級</td>'+
+  S.filter(s=>F.s==='全部'||F.s===s).map(s=>{const x=r.s[s];if(!x.open)return '<td class="sc na">未開放</td>';
+   const wl=x.w?'<br><span class="wr'+(x.w.todo?'':' z')+'">錯題 待練 '+x.w.todo+'・記牢 '+x.w.done+'</span>':'';
+   if(!x.g)return '<td class="sc">'+(x.want||x.enter?'<span class="no">還沒玩</span>':'<span class="na">沒報這科</span>')+(x.enter?'<small>進入 '+x.enter+' 次</small>':'')+wl+'</td>';
+   const g=x.g,rate=g.r+g.w?Math.round(g.r*100/(g.r+g.w)):0;
+   return '<td class="sc"><b class="t-'+s+'">'+g.top.toLocaleString()+'</b> 分<small>玩 '+g.n+' 次・'+g.lv+' 關・答對 '+rate+'%</small><small>進入 '+x.enter+' 次・'+ago(g.last)+'</small>'+wl+'</td>'}).join('')+
+  '<td class="m">'+(r.last?ago(r.last):'<span class="na">還沒登入</span>')+'</td><td><span class="pwc">'+esc(r.pw)+'</span><br><button class="mini" data-a="toggle" data-k="'+esc(r.pw)+'">'+(r.st==='啟用'?'停用':'啟用')+'</button><button class="mini" data-a="newpw" data-k="'+esc(r.pw)+'">換新密碼</button></td></tr>').join(''):'<tr><td colspan="9" class="m">沒有符合的學生</td></tr>';
+ $('tb').querySelectorAll('td.n').forEach(td=>td.onclick=()=>{const tr=td.parentNode,nx=tr.nextSibling;if(nx&&nx.classList&&nx.classList.contains('det')){nx.remove();return;}
+  const r=ROWS.find(x=>x.pw===td.dataset.k),parts=S.filter(s=>r.s[s].w).map(s=>{const l=r.s[s].w.les,ks=Object.keys(l).sort((a,b)=>l[b]-l[a]).slice(0,3);return '<b class="t-'+s+'">'+s+'</b>最常錯：'+ks.map(k=>esc(k)+'（'+l[k]+' 次）').join('、')});
+  const d=document.createElement('tr');d.className='det';d.innerHTML='<td colspan="9">'+(parts.length?parts.join('<br>'):'這位學生還沒有錯題紀錄')+'</td>';tr.after(d);});
+ renderTops();
+ $('tb').querySelectorAll('button.mini').forEach(b=>b.onclick=async()=>{const r=ROWS.find(x=>x.pw===b.dataset.k);
+  if(b.dataset.a==='newpw'&&!b.dataset.sure){b.dataset.sure=1;b.textContent='再按一次確定換';return;}
+  try{const o=await accCall('adminSet',{pw:PW,act:b.dataset.a,key:b.dataset.k});if(o.st)r.st=o.st;if(o.pw){msg(r.name+' 的新密碼：'+o.pw+'（舊密碼已失效）');D.acc.find(a=>a.pw===b.dataset.k).pw=o.pw;}
+   D.acc.find(a=>a.name===r.name&&a.campus===r.campus&&a.grade===r.grade).st=r.st;build();render();}catch(e){msg(e.message)}});
+}
+function renderTops(){const T=(D.tops||[]).filter(t=>(F.s==='全部'||t.subj===F.s)&&(F.g==='全部'||t.grades.split('、').includes(F.g))).slice(0,20);
+ $('topsub').textContent=(F.g==='全部'?'':F.g+' 年級・')+(F.s==='全部'?'三科':F.s)+'，前 '+T.length+' 題';
+ $('tops').innerHTML=T.length?T.map(t=>'<tr><td class="k"><span class="t-'+t.subj+'">'+t.subj+'</span><br><small style="color:var(--mute)">'+esc(t.lesson)+'</small></td><td class="q">'+esc(t.q)+'</td><td>'+esc(t.a)+'</td><td><b>'+t.who+'</b> 人<small style="display:block;color:var(--mute)">共錯 '+t.n+' 次</small></td><td>'+t.todo+' 人</td></tr>').join(''):'<tr><td colspan="5" class="m">還沒有錯題紀錄</td></tr>';}
+function msg(t){const m=$('msg');m.textContent=t;m.hidden=false;clearTimeout(msg.t);msg.t=setTimeout(()=>m.hidden=true,9000);}
+$('csv').onclick=()=>{const head=['姓名','校區','年級','想玩科目','密碼','狀態',...S.flatMap(s=>[s+'最高分合計',s+'玩幾次',s+'進入次數',s+'錯題待練'])];
+ const rows=list().map(r=>[r.name,r.campus,r.grade,r.subs,"'"+r.pw,r.st,...S.flatMap(s=>{const x=r.s[s];return x.open?[x.g?x.g.top:0,x.g?x.g.n:0,x.enter,x.w?x.w.todo:0]:['未開放','','','']})]);
+ const csv='﻿'+[head,...rows].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='闖關成績_'+new Date().toISOString().slice(0,10)+'.csv';a.click();};
+if(PW)load().then(show).catch(()=>{sessionStorage.removeItem('accPw');PW=null});
+</script></body></html>

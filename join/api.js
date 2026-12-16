@@ -1,0 +1,99 @@
+/* 台金大門 闖關帳號中心 — 前端共用（報名頁、後台、各遊戲都可用） */
+window.ACC_API = 'https://script.google.com/macros/s/AKfycbw4zcJ-BVaxeMGRfrmUQafKK5TgLCVjMinRKdgnLYJz45-9-DrynPVpubtdmRwZCf2bgQ/exec';
+window.ACC_DEMO = (function () {   /* 網址加 ?demo=1 就是預覽模式（假資料），同一個分頁裡換頁也維持 */
+  try { if (/[?&]demo=1/.test(location.search)) sessionStorage.setItem('accDemo', '1'); return sessionStorage.getItem('accDemo') === '1'; }
+  catch (e) { return /[?&]demo=1/.test(location.search); }
+})();
+window.accCall = async function (fn, arg) {
+  if (window.ACC_DEMO) return window.accDemo(fn, arg);
+  const r = await fetch(window.ACC_API, { method: 'POST', body: JSON.stringify({ fn: fn, arg: arg }) });
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || '連線失敗'); return j.data;
+};
+/* ===== 預覽用假資料（不會寫進任何試算表） ===== */
+(function () {
+  const now = Date.now(), H = 3600e3, D = 24 * H;
+  const acc = [
+    ['王小明', '金城', '7', '國文、社會、自然', '4829', '啟用', now - 2 * H],
+    ['林語晴', '金城', '7', '社會、自然', '7302', '啟用', now - 5 * H],
+    ['陳柏宇', '金湖', '7', '自然', '6158', '啟用', 0],
+    ['黃于恩', '金城', '8', '國文、社會', '2084', '啟用', now - D],
+    ['張家豪', '金湖', '8', '社會', '9341', '停用', now - 3 * D],
+    ['李欣妤', '金城', '9', '國文、社會、自然', '5719', '啟用', now - 30 * 60e3]
+  ].map(function (r, i) { return { t: now - (10 - i) * D, name: r[0], campus: r[1], grade: r[2], subs: r[3], pw: r[4], st: r[5], last: r[6] }; });
+  const g = function (n, r, w, lv, top, ago) { return { n: n, r: r, w: w, lv: lv, top: top, last: now - ago }; };
+  const data = {
+    acc: acc,
+    logs: { '王小明|金城|7|國文': 3, '王小明|金城|7|社會': 6, '王小明|金城|7|自然': 4, '林語晴|金城|7|社會': 2, '林語晴|金城|7|自然': 7, '黃于恩|金城|8|國文': 1, '黃于恩|金城|8|社會': 3, '張家豪|金湖|8|社會': 1, '李欣妤|金城|9|社會': 2 },
+    games: {
+      '國文': { title: '蘇軾圈', rows: { '金城7年級國文|王小明': g(5, 98, 22, 3, 2650, 2 * H), '金城8年級國文|黃于恩': g(1, 15, 9, 1, 520, D) } },
+      '社會': { title: '史帝寶 Steve 養成日記', rows: { '金城7年級社會|王小明': g(12, 230, 41, 6, 7420, 3 * H), '金城7年級社會|林語晴': g(4, 70, 30, 2, 1880, 5 * H), '金城8年級社會|黃于恩': g(6, 120, 25, 4, 4100, D), '金湖8年級社會|張家豪': g(1, 8, 14, 1, 300, 3 * D), '金城9年級社會|李欣妤': g(3, 61, 9, 3, 2900, H) } },
+      '自然': { title: '阿米寶 Amy 養成日記', rows: { '金城7年級自然|王小明': g(8, 160, 33, 5, 5600, 4 * H), '金城7年級自然|林語晴': g(15, 301, 19, 7, 9050, 6 * H) } }
+    },
+    errs: {}, open: { '國文': ['7', '8', '9'], '社會': ['7', '8', '9'], '自然': ['7', '金城8', '金城9'] }
+  };
+  /* 錯題假資料：[科目, 姓名, 校區, 年級, 課, 題目ID, 題目, 正解, 錯幾次, 幾天前, 狀態] */
+  const W = function (sj, nm, c, gr, les, id, q, a, n, ago, st) { return { subj: sj, name: nm, campus: c, grade: gr, lesson: les, qid: id, q: q, a: a, n: n, last: now - ago * D, st: st }; };
+  const wr = [
+    W('自然', '王小明', '金城', '7', '神經系統 4-1', '99gvyq', '哪個部位又叫「生命中樞」？', '腦幹', 2, 1, '待練'),
+    W('自然', '王小明', '金城', '7', '內分泌系統 4-2', '17r88rn', '胰島會分泌哪兩種激素？', '胰島素和升糖素', 1, 2, '待練'),
+    W('自然', '王小明', '金城', '7', '呼吸與氣體 5-2', '4a0e7r', '吸氣時，橫膈會往哪裡動？', '下降', 1, 3, '記牢'),
+    W('自然', '林語晴', '金城', '7', '神經系統 4-1', '99gvyq', '哪個部位又叫「生命中樞」？', '腦幹', 1, 0, '待練'),
+    W('自然', '林語晴', '金城', '7', '血糖的恆定 5-3', '1pfukt5', '哪一種激素會讓血糖「下降」？', '胰島素', 3, 1, '待練'),
+    W('自然', '陳柏宇', '金湖', '7', '神經系統 4-1', '99gvyq', '哪個部位又叫「生命中樞」？', '腦幹', 1, 4, '待練'),
+    W('社會', '王小明', '金城', '7', '臺灣的氣候 地理 第5課', '1p5fsia', '「臺北冬季常溼冷多雨」屬於？', '氣候', 2, 1, '待練'),
+    W('社會', '王小明', '金城', '7', '清代的農商發展 歷史 第5課', 'w0ktzw', '八堡圳位於今天哪裡？', '彰化', 1, 5, '記牢'),
+    W('社會', '林語晴', '金城', '7', '臺灣的氣候 地理 第5課', '1p5fsia', '「臺北冬季常溼冷多雨」屬於？', '氣候', 1, 0, '待練'),
+    W('社會', '黃于恩', '金城', '8', '西力衝擊與晚清變革 歷史 第5課', '64yjd4', '鴉片戰爭前，清廷只開放哪個港口與西方通商？', '廣州', 2, 2, '待練')
+  ];
+  window.accDemo = async function (fn, a) {
+    await new Promise(function (r) { setTimeout(r, 350); });
+    if (fn === 'register') {
+      const name = String(a.name || '').trim();
+      if (name.length < 2) throw new Error('請填你的真實姓名');
+      if (data.acc.some(function (x) { return x.name === name && x.campus === a.campus && x.grade === a.grade; })) throw new Error('「' + name + '」已經報名過了。忘記密碼請問刀哥或班導；如果是同名的不同人，請在名字後面加上座號（例如 ' + name + '2）');
+      let pw; do { pw = String(1000 + Math.floor(Math.random() * 9000)); } while (data.acc.some(function (u) { return u.pw === pw; }));
+      data.acc.push({ t: Date.now(), name: name, campus: a.campus, grade: a.grade, subs: a.subjects.join('、'), pw: pw, st: '啟用', last: 0 });
+      return { name: name, campus: a.campus, grade: a.grade, subjects: a.subjects, pw: pw };
+    }
+    const me = function () {
+      if (!a.name) throw new Error('請先選你的名字');
+      if (String(a.pw || '').length !== 4) throw new Error('密碼是 4 位數字喔');
+      const x = data.acc.find(function (u) { return u.name === a.name && u.campus === a.campus && u.grade === a.grade && u.pw === String(a.pw); });
+      if (!x) throw new Error('名字或密碼不對，請再看一次（忘記密碼請問刀哥或班導）');
+      if (x.st !== '啟用') throw new Error('這組密碼已停用，請問刀哥或班導');
+      return x;
+    };
+    if (fn === 'roster') return { names: data.acc.filter(function (u) { return u.campus === a.campus && u.grade === a.grade && u.st === '啟用'; }).map(function (u) { return u.name; }).sort(function (x, y) { return x.localeCompare(y, 'zh-Hant'); }) };
+    if (fn === 'login') {
+      const x = me();
+      if (data.open[a.subj].indexOf(x.grade) < 0 && data.open[a.subj].indexOf(x.campus + x.grade) < 0) throw new Error(x.campus + x.grade + ' 年級的' + a.subj + '闖關還沒開放，先玩別科吧！');
+      return { name: x.name, campus: x.campus, grade: x.grade, cls: x.campus + x.grade + '年級' + a.subj };
+    }
+    if (fn === 'wrongList' || fn === 'record') {
+      const u = me();
+      const mine = function (w) { return w.name === u.name && w.campus === u.campus && w.grade === u.grade; };
+      if (fn === 'wrongList') return { name: u.name, campus: u.campus, grade: u.grade, open: data.open, list: wr.filter(function (w) { return mine(w) && (!a.subj || w.subj === a.subj); }).map(function (w) { return Object.assign({}, w); }) };
+      const w = wr.find(function (x) { return mine(x) && x.subj === a.subj && x.qid === a.qid; });
+      if (!a.ok) { if (w) { w.n++; w.st = '待練'; w.last = Date.now(); } else wr.push(W(a.subj, u.name, u.campus, u.grade, a.lesson || '', a.qid, a.q || '', a.a || '', 1, 0, '待練')); return { st: '待練' }; }
+      if (w && w.st === '待練' && new Date(w.last).toDateString() !== new Date().toDateString()) { w.st = '記牢'; return { st: '記牢' }; }
+      return { st: w ? w.st : '', same: !!w && w.st === '待練' };
+    }
+    if (String(a.pw) !== '1234') throw new Error('密碼錯誤');
+    if (fn === 'adminData') {
+      const o = JSON.parse(JSON.stringify(data)), top = {}; o.wr = {};
+      wr.forEach(function (r) {
+        const k = r.name + '|' + r.campus + '|' + r.grade, todo = r.st === '待練', p = ((o.wr[k] = o.wr[k] || {})[r.subj] = o.wr[k][r.subj] || { todo: 0, done: 0, les: {} });
+        todo ? p.todo++ : p.done++; p.les[r.lesson] = (p.les[r.lesson] || 0) + r.n;
+        const t = (top[r.subj + '|' + r.qid] = top[r.subj + '|' + r.qid] || { subj: r.subj, lesson: r.lesson, q: r.q, a: r.a, who: 0, n: 0, todo: 0, grades: {} });
+        t.who++; t.n += r.n; if (todo) t.todo++; t.grades[r.grade] = 1;
+      });
+      o.tops = Object.keys(top).map(function (k) { const t = top[k]; t.grades = Object.keys(t.grades).sort().join('、'); return t; }).sort(function (x, y) { return y.who - x.who || y.n - x.n; });
+      return o;
+    }
+    if (fn === 'adminSet') {
+      const x = data.acc.find(function (u) { return u.pw === a.key; });
+      if (a.act === 'toggle') { x.st = x.st === '啟用' ? '停用' : '啟用'; return { st: x.st }; }
+      x.pw = String(100000 + Math.floor(Math.random() * 900000)); return { pw: x.pw };
+    }
+  };
+})();
