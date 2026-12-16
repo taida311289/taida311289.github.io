@@ -972,7 +972,7 @@ function drawer(src){const W=s=>s===-1?5:s===0?9:s===1?4:s===2?2:1;let pool=src.
 function draw(L){const d=drawer(ALL[L]);[0,1,2].forEach(k=>{d.take(q=>q.t===L*3+k);d.take(q=>q.t===L*3+k);});while(d.out.length<QN&&d.left())d.take(()=>true);return shuf(d.out);}
 /* 答錯時，換同一個觀念的另一題再問一次（真的懂，不是背位置） */
 function alt(q){const c=BYT[q.t].filter(x=>x.id!==q.id&&!G.used.has(x.id)).sort((a,b)=>streak(a.id)-streak(b.id));return c.length?pick(c.slice(0,3)):q;}
-/* 段考魔王：已過關的單元混在一起，20 題，每題 30 秒 */
+/* 段考魔王：已過關的單元混在一起，20 題（不限時） */
 function startBoss(){if(!USER)return goLogin();const lv=GAS?Math.min(REC.lv.cleared,NL):NL;if(lv<2){toast('通過 2 關後，段考魔王才會出現！');return;}
   const Ls=[...Array(lv).keys()],bq=shuf(BOSSQ.filter(q=>Ls.includes(q.L))).slice(0,8),d=drawer(Ls.flatMap(L=>ALL[L]));while(d.out.length<20-bq.length&&d.left())d.take(()=>true);
   begin(shuf(bq.concat(d.out)),{L:-2,boss:true,sec:30});}
@@ -986,19 +986,16 @@ function nextFill(){clearTimers();if(!G.queue.length||(!G.rev&&!G.boss&&G.hearts
   $('stage').classList.toggle('gold',gold);$('runner').className='';$('runner').style.transform='';$('runner').innerHTML=petSVG(q.t,'pb');face('pb','idle');$('thief').innerHTML=THIEF;
   say(it.rescue?'最後 1 題！答對就過關！':G.boss&&G.done===1?'段考魔王出招！':it.re?PETS[q.t][0]+'：快把我搶回來！':gold?'黃金'+PETS[q.t][0]+'！分數兩倍':PETS[q.t][0]+'來了！');
   G.opts=shuf([q.a].concat(q.w));const one=G.opts.some(o=>o.length>8);
-  $('playArea').innerHTML='<div class="hud"><span class="hearts">'+hearts()+'</span><span>'+(it.rescue?'補救題':it.re?'搶回來！':(G.boss?'第 '+G.done+' / '+G.total+' 題':'第 '+G.done+' / '+G.total+' 題'))+'</span><span class="score" id="sc">'+G.score+'</span></div><div class="tbar" id="tb"><i id="ti"></i></div><div class="pbar" id="pbar">'+pbarHTML()+'</div><div class="card playbox"><div class="qhead"><span>'+TYPES[q.t][0]+'</span><span class="qtag '+(it.re||it.rescue?'re':'')+'">'+(it.rescue?'補救題：答對就過關':alt2?'同一個觀念，換個問法':it.re?'剛剛被擦掉的':gold?'黃金題 ×2':G.boss?'段考題':'帶牠回家！')+'</span></div>'+FIG(q.f)+'<div class="q">'+q.q+'</div><div class="opts'+(one?' one':'')+'" id="opts">'+G.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o+'</button>').join('')+'</div><div id="fb"></div></div>';fitFig();
+  $('playArea').innerHTML='<div class="hud"><span class="hearts">'+hearts()+'</span><span>'+(it.rescue?'補救題':it.re?'搶回來！':(G.boss?'第 '+G.done+' / '+G.total+' 題':'第 '+G.done+' / '+G.total+' 題'))+'</span><span class="score" id="sc">'+G.score+'</span></div><div class="pbar" id="pbar">'+pbarHTML()+'</div><div class="card playbox"><div class="qhead"><span>'+TYPES[q.t][0]+'</span><span class="qtag '+(it.re||it.rescue?'re':'')+'">'+(it.rescue?'補救題：答對就過關':alt2?'同一個觀念，換個問法':it.re?'剛剛被擦掉的':gold?'黃金題 ×2':G.boss?'段考題':'帶牠回家！')+'</span></div>'+FIG(q.f)+'<div class="q">'+q.q+'</div><div class="opts'+(one?' one':'')+'" id="opts">'+G.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o+'</button>').join('')+'</div><div id="fb"></div></div>';fitFig();
   document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>answerFill(+b.dataset.i));
-  const t0=Date.now(),run=$('runner'),dist=$('stage').clientWidth-66-66-70;let last=SEC;
-  TIMERS.push(setInterval(()=>{const left=Math.max(0,SEC-(Date.now()-t0)/1000),f=left/SEC;G.left=left;$('ti').style.width=f*100+'%';run.style.transform='translateX('+(1-f)*dist+'px)';
-    if(left<=4){$('tb').classList.add('hurry');document.body.classList.add('danger');const s=Math.ceil(left);if(s<last){last=s;SFX.heart();face('pb','panic','shake');say(pick(['快救我！','橡皮怪要擦掉我了！','快快快！']));}}
-    if(left<=0)answerFill(-1);},50));}
+  G.t0=Date.now();G.left=0;}
 const hearts=()=>G.boss?'👹 <span class="hp"><i style="width:'+Math.round((G.total-G.r)/G.total*100)+'%"></i></span>':G.rev?'搶救中':'❤️'.repeat(G.hearts)+'🤍'.repeat(3-G.hearts);
 function fitFig(){document.querySelectorAll('.fig').forEach(s=>{const b=s.viewBox.baseVal;if(b.width/b.height>3)s.classList.add('low');});}
 function answerFill(i){if(G.locked)return;G.locked=true;clearTimers();const it=G.cur,q=it.q,ok=i>=0&&G.opts[i]===q.a,run=$('runner'),gold=bonusQ(),SEC=G.sec;
   document.querySelectorAll('#opts .opt').forEach((b,j)=>{b.disabled=true;if(G.opts[j]===q.a)b.classList.add('right');else if(j===i)b.classList.add('wrong');});
   const s0=streak(q.id),mm=mark(q,ok,!!it.re);refreshSt();let gp=0,prz=null;if(ok&&!it.rescue){gp=1+(s0>=1&&streak(q.id)>s0?1:0);prz=addPts(gp);G.pts=(G.pts||0)+gp;}
   if(!it.re&&!it.rescue){G.tri[q.t][ok?0:1]++;G.list.push({ok,q});ok?(G.r++,REC.right++):G.w++;}
-  if(ok){let p=G.rev||it.rescue||G.boss?0:it.re?50:200+Math.round(100*(G.left||0)/SEC);if(gold)p*=2;G.score+=p;let heal=false;if(it.rescue)G.rescueOk=true;else if(it.re){G.back++;award('back');if(!G.rev&&G.hearts<3){G.hearts++;heal=true;}}else{G.combo++;if(G.left>=SEC-6)G.fast++;}
+  if(ok){let p=G.rev||it.rescue||G.boss?0:it.re?50:200+Math.round(100*(G.left||0)/SEC);if(gold)p*=2;G.score+=p;let heal=false;if(it.rescue)G.rescueOk=true;else if(it.re){G.back++;award('back');if(!G.rev&&G.hearts<3){G.hearts++;heal=true;}}else{G.combo++;if(Date.now()-(G.t0||0)<=6000)G.fast++;}
     $('sc').textContent=G.score;document.querySelector('.hearts').innerHTML=hearts();face('pb','happy');run.classList.add('home1');say(pick(['記住了！','回家囉！','好耶，寫進日記！']));if($('pbar'))$('pbar').innerHTML=pbarHTML();if(prz)setTimeout(()=>{pop('🎁 領到'+prz[0]+'！','combo');SFX.combo();confetti(70);},700);SFX.ok();pop(it.rescue?'過關！':G.boss?'命中魔王！':G.rev?'搶回來了！':'+'+p+(heal?' ❤️+1':''));
     if(!it.re&&G.combo>=3){setTimeout(()=>{pop(G.combo+' 連對！','combo');SFX.combo();},260);if(G.combo%5===0)confetti(50);}if(G.combo>=5)award('combo5');
     $('fb').innerHTML='<div class="quick">'+q.why+ccFig(q.t,'sm')+(gp?'<div class="ptsl">⭐ 養成分 +'+gp+(gp>1?'（隔天還記得，加倍！）':'')+(prz?'　🎁 領到'+prz[1]+prz[0]+'！':'')+'</div>':'')+(mm?'<div style="margin-top:4px;color:var(--ok)">'+mm+'</div>':'')+(heal?'<div style="margin-top:4px">換個問法也答對，愛心回來 1 顆！</div>':'')+'</div>';TIMERS.push(setTimeout(nextFill,2600));}
