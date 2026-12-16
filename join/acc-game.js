@@ -32,10 +32,11 @@
         const k = pick.campus + pick.grade; sel.innerHTML = '<option value="">名單載入中…</option>';
         try {
           if (!rosters[k]) rosters[k] = (await window.accCall('roster', { campus: pick.campus, grade: pick.grade })).names;
+          if (pick.campus + pick.grade !== k) return;   // 中途又換了校區或年級，用比較新的那次
           const ns = rosters[k];
           sel.innerHTML = ns.length ? '<option value="">選你的名字</option>' + ns.map(n => '<option>' + esc(n) + '</option>').join('') : '<option value="">這個年級還沒有人報名</option>';
           if (keep && ns.indexOf(keep) >= 0) sel.value = keep;
-        } catch (e) { sel.innerHTML = '<option value="">名單載入失敗，請再點一次年級</option>'; }
+        } catch (e) { if (pick.campus + pick.grade === k) sel.innerHTML = '<option value="">名單載入失敗，請再點一次年級</option>'; }
       };
       el.querySelectorAll('.accp').forEach(p => p.onclick = e => { const b = e.target.closest('button'); if (!b) return; pick[p.dataset.k] = b.dataset.v; fill(''); });
       pwI.oninput = () => { pwI.value = pwI.value.replace(/\D/g, '').slice(0, 4); };
