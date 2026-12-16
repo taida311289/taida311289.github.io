@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>臟寶抱走戰</title>
-<meta name="claude:search" content="臟寶抱走戰：七年級自然（生物）第三次段考闖關遊戲，範圍神經、內分泌、感應、體溫、呼吸、血糖、排泄共七關。學生答對選擇題就把輸送帶上的原創小角色抱回基地，答錯會被橡皮怪偷走並重複出題，含收集圖鑑、排行榜和老師後台。">
-<meta name="description" content="七年級自然第三次段考闖關：答對就抱走臟寶，答錯會被橡皮怪偷走！">
-<meta property="og:type" content="website"><meta property="og:url" content="https://taida311289.com/bio/"><meta property="og:site_name" content="台金大門文理補習班"><meta property="og:title" content="臟寶抱走戰"><meta property="og:description" content="七年級自然第三次段考：答對就抱走臟寶，答錯會被橡皮怪偷走！"><meta property="og:image" content="https://taida311289.com/bio/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<title>阿米寶 Amy 養成日記</title>
+<meta name="claude:search" content="阿米寶 Amy 養成日記：七年級自然（生物）第三次段考的寶寶養成闖關遊戲，範圍神經、內分泌、感應、體溫、呼吸、血糖、排泄共七關。學生答對選擇題累積成長點數，每 20 分領一個人生獎品，寶寶從光溜溜長大到有房有車；隔天還記得的題目加倍給分。含寶寶看板、排行榜和老師後台。">
+<meta name="description" content="七年級自然第三次段考闖關：答題養寶寶，每 20 分領一個人生獎品！">
+<meta property="og:type" content="website"><meta property="og:url" content="https://taida311289.com/bio/"><meta property="og:site_name" content="台金大門文理補習班"><meta property="og:title" content="阿米寶 Amy 養成日記"><meta property="og:description" content="七年級自然第三次段考：答題養寶寶，每 20 分領一個人生獎品！"><meta property="og:image" content="https://taida311289.com/bio/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +46,8 @@ input{width:100%;font-size:18px;padding:11px 12px;border-radius:14px;border:3px 
 .badges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.bdg{background:var(--card);border:2.5px solid var(--line);border-radius:14px;padding:6px 2px;text-align:center;font-size:13px;font-weight:700;line-height:1.2}.bdg .ic{font-size:24px;display:block}.bdg.off{opacity:.45;filter:grayscale(1)}
 /* 口訣卡 */
 .prep{margin-top:8px;text-align:center}.prep h2{margin:2px 0 8px;font-size:22px;font-weight:900}.trio{display:flex;justify-content:center;gap:6px}.trio .pet{width:76px}
-.kj{display:grid;gap:8px;margin:10px 0 14px}.kj div{background:var(--chip2);border:2.5px solid var(--line);border-radius:14px;padding:8px 10px;font-weight:900;font-size:17px;line-height:1.45}
+.kj{display:grid;gap:8px;margin:10px 0 14px}.kj .kjb{display:grid;gap:2px;background:var(--chip2);border:2.5px solid var(--line);border-radius:14px;padding:8px 10px;font-size:17px;line-height:1.45}.kjb span{color:var(--sub);font-size:15px;font-weight:700}.kjb.open span{color:var(--ink);font-size:17px;font-weight:900}
+.hp{display:inline-block;width:90px;height:12px;border:2px solid var(--line);border-radius:99px;overflow:hidden;vertical-align:middle;background:var(--card)}.hp i{display:block;height:100%;background:#e8453a}.kj div{background:var(--chip2);border:2.5px solid var(--line);border-radius:14px;padding:8px 10px;font-weight:900;font-size:17px;line-height:1.45}
 /* 輸送帶 */
 .stage{position:relative;height:126px;margin-top:6px;border:3px solid var(--line);border-radius:18px;background:var(--chip);overflow:hidden}
 .belt{position:absolute;left:0;right:0;bottom:0;height:22px;border-top:3px solid #1d1b3a;background:repeating-linear-gradient(110deg,#5a5f80 0 16px,#454a69 16px 32px);background-size:34px 100%;animation:belt 1s linear infinite}@keyframes belt{to{background-position:34px 0}}
@@ -65,6 +66,8 @@ input{width:100%;font-size:18px;padding:11px 12px;border-radius:14px;border:3px 
 .opt{border:3px solid var(--line);border-radius:15px;background:var(--paper);min-height:54px;padding:6px 8px;font-size:18px;font-weight:900;line-height:1.3;box-shadow:0 4px 0 var(--line)}.opts.one .opt{font-size:16.5px;min-height:46px}.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .opt.right{background:#1f9d55;color:#fff}.opt.wrong{background:#d8342b;color:#fff}
 .quick{margin-top:10px;text-align:center;font-weight:900;font-size:16px;background:var(--chip2);border-radius:12px;padding:8px 10px}
+.fig.cc{height:150px;background:#fffdf4;border:2.5px solid var(--line);border-radius:16px;padding:4px;box-sizing:border-box;max-width:340px;width:100%}.fig.cc.sm{height:118px;margin-top:8px}.explain .fig.cc{height:150px;margin-top:8px}.kjb .fig.cc{height:112px;margin:6px auto 0}.kj>.kjr{display:grid;gap:4px;background:var(--chip2);border:2.5px solid var(--line);border-radius:14px;padding:8px 10px;font-size:17px;font-weight:900}.kjr .fig.cc{height:112px}
+.baby{display:block;width:150px;height:107px;flex:none;background:#fffdf4;border:2.5px solid var(--line);border-radius:16px}.baby.big{width:252px;height:180px;margin:4px auto}.bnext{display:flex;gap:10px;align-items:center;margin-top:10px;background:var(--chip);border:2.5px solid var(--line);border-radius:14px;padding:8px 10px;text-align:left}.bnic{font-size:46px;line-height:1;animation:bob 1.6s ease-in-out infinite;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15))}@keyframes bob{50%{transform:translateY(-5px) rotate(-6deg)}}.bnl{font-size:16px;font-weight:900}.bpg{height:12px;background:var(--card);border:2px solid var(--line);border-radius:99px;overflow:hidden;margin:5px 0 3px}.bpg i{display:block;height:100%;background:linear-gradient(90deg,#ffd33d,#ff8a3d)}.bsoon{font-size:20px;margin-left:4px;opacity:.75}.bit.nx{background:#fff4c2;opacity:1;border-style:dashed}.bexam{font-size:13px;font-weight:900;color:#2a6fdb;margin-top:4px;line-height:1.35}.bgain{font-weight:900;font-size:17px;color:#1e9e5a;margin-bottom:4px}.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.kid{background:var(--card);border:2.5px solid var(--line);border-radius:16px;padding:8px;text-align:center;font:inherit;color:inherit}.kid.me{background:var(--chip2)}.kid .baby.kb{width:100%;height:auto;aspect-ratio:300/214}.kn{font-weight:900;font-size:16px;margin-top:4px}.kc{font-size:13px;color:var(--sub);font-weight:700}.ka{font-weight:900;font-size:14px;color:#c0392b}.kall{font-size:18px;margin-top:4px;line-height:1.4}.kall[hidden]{display:none}.bhero{display:flex;gap:12px;align-items:center}.bt{font-weight:900;font-size:18px}.bstat{font-size:14px;font-weight:700;color:var(--sub);margin-top:2px}.bgoal{font-size:15px;font-weight:700;margin-top:6px;background:var(--chip);border:2px solid var(--line);border-radius:12px;padding:6px 8px;line-height:1.4}.bshelf{margin-top:10px;display:grid;gap:6px}.bshelf[hidden]{display:none}.bsh{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.bsl{font-size:13px;font-weight:900;width:52px;color:var(--sub)}.bit{font-size:13px;font-weight:700;padding:3px 8px;border-radius:10px;background:var(--mute);border:2px solid var(--line);opacity:.55}.bit.on{background:var(--chip2);opacity:1}.bnews{margin:10px 0;padding:10px;border:2.5px dashed var(--line);border-radius:16px;text-align:center}.bgift{font-weight:900;font-size:16px;margin-top:4px}
 .explain{margin-top:12px;background:var(--chip2);border:2.5px solid var(--line);border-radius:16px;padding:10px 12px;text-align:center}.explain .ans{font-size:20px;font-weight:900}.explain .why{font-size:17px;font-weight:700;margin-top:2px}
 .cmp{margin:8px auto 2px;border-collapse:collapse;background:var(--card);font-size:15px;font-weight:700}.cmp th,.cmp td{border:2px solid var(--line);padding:4px 8px;position:static;background:none;text-align:center;white-space:normal;cursor:auto}
 .pop{position:fixed;left:50%;top:36%;font-weight:900;font-size:32px;color:#fff;-webkit-text-stroke:7px #1d1b3a;paint-order:stroke fill;z-index:50;pointer-events:none;white-space:nowrap;animation:pop .9s forwards}.pop.bad{color:#ffb3ac}.pop.combo{color:#ffd33d;font-size:38px}@keyframes pop{0%{opacity:0;transform:translate(-50%,0) scale(.6)}25%{opacity:1;transform:translate(-50%,-40%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-130%)}}
@@ -72,7 +75,7 @@ body.quake .wrap{animation:shake .35s}body.danger .playbox{border-color:var(--ba
 .res{text-align:center;margin-top:8px}.stamp{display:inline-grid;place-items:center;width:100px;height:100px;border-radius:50%;border:7px solid var(--bad);color:var(--bad);font-size:56px;font-weight:900;transform:rotate(-12deg);animation:stamp .5s cubic-bezier(.2,1.6,.5,1)}.stamp.C{border-color:var(--sub);color:var(--sub)}@keyframes stamp{from{transform:scale(3);opacity:0}}
 .rstars{font-size:32px;color:var(--gold)}.rscore{font-family:var(--mono);font-size:30px;font-weight:700}.rmsg{font-weight:900;font-size:18px;margin:4px 0}
 .rlist{text-align:left;margin-top:10px}.rlist div{display:flex;gap:8px;padding:6px 2px;border-top:2px dashed var(--soft);font-size:15px}.rbtns{display:grid;gap:11px;margin-top:14px}.up{font-size:14px;margin-top:8px;color:var(--sub)}.up.ok{color:var(--ok);font-weight:900}.up.bad{color:var(--bad);font-weight:900}
-.ftabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.ftabs button{border:2.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:900}.ftabs button.on{background:var(--gold);color:#1d1b3a}
+.cprev{display:flex;gap:6px;justify-content:center;margin:8px 0 2px}.cprev>div{flex:1;min-width:0;text-align:center}.baby.cp{width:100%;height:auto;aspect-ratio:300/214}.ftabs button.sw{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:2px 4px;font-size:13px}.ftabs button.sw i{display:block;width:40px;height:40px;border-radius:50%;border:2.5px solid var(--line)}.ftabs button.sw.on{background:none;color:inherit}.ftabs button.sw.on i{box-shadow:0 0 0 4px var(--gold)}#chOk:disabled{opacity:.45}.ftabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.ftabs button{border:2.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:900}.ftabs button.on{background:var(--gold);color:#1d1b3a}
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:6px;margin:14px 0 8px;text-align:center}.pd .bar{border:3px solid var(--line);border-radius:12px 12px 0 0;color:#1d1b3a;font-weight:900;font-size:24px;display:grid;place-items:center}.pd .nm{word-break:break-all}.pd .cl{font-size:13px}.pd .v{font-size:14px;font-weight:900}.p1 .bar{height:96px;background:#ffd33d}.p2 .bar{height:70px;background:#d5dbe6}.p3 .bar{height:52px;background:#eaa46b}.crown{font-size:24px;display:block}
 .lb{display:grid;gap:6px}.lbr{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border:2.5px solid var(--line);border-radius:14px;padding:7px 10px}.lbr .rk,.lbr .v{font-family:var(--mono);font-weight:700}.lbr .sm{font-size:13px;color:var(--sub)}.lbr.me{background:var(--chip2)}.you{background:var(--brand);color:#fff;border-radius:6px;font-size:13px;padding:0 5px;margin-left:4px}.demo{background:var(--warn);color:#fff;font-size:13px;border-radius:6px;padding:1px 6px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}.stat{background:var(--card);border:2.5px solid var(--line);border-radius:14px;padding:8px 2px;text-align:center}.stat b{display:block;font-size:20px}.stat span{font-size:13px}
@@ -88,26 +91,28 @@ footer{text-align:center;font-size:13px;font-weight:700;margin-top:24px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#1d1b3a;color:#fff;padding:10px 16px;border-radius:14px;font-weight:900;z-index:80;width:max-content;max-width:90vw;text-align:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style></head><body>
-<header><div><div class="brand">七年級自然・第三次段考</div><h1>臟寶抱走戰</h1></div><div class="who" id="who"></div></header>
-<nav id="nav" hidden><button data-tab="map">闖關</button><button data-tab="board">排行榜</button><button data-tab="admin" id="navAdmin" hidden>後台</button></nav>
+<header><div><div class="brand">七年級自然・第三次段考</div><h1 id="gTitle">阿米寶 Amy 養成日記</h1></div><div class="who" id="who"></div></header>
+<nav id="nav" hidden><button data-tab="map">闖關</button><button data-tab="kids">寶寶看板</button><button data-tab="board">排行榜</button><button data-tab="admin" id="navAdmin" hidden>後台</button></nav>
 <div class="wrap">
 <section id="login" class="sec"><div class="parade" id="parade"></div><div class="card">
-<div class="small" style="text-align:center;font-size:16px">答對就<b>抱走</b>臟寶！答錯，橡皮怪會把牠偷走！</div>
+<div class="small" style="text-align:center;font-size:16px">答題養寶寶！每 <b>20 分</b>領一個人生獎品，<br>看你的寶寶能長到多大！</div>
 <label for="nm">你的名字</label><input type="text" id="nm" maxlength="12" placeholder="例如：王小明" autocomplete="off">
 <label>你的班級</label><div class="clsgrid" id="clsg"></div><div class="err" id="loginErr"></div>
-<button class="btn big red" id="goBtn">開始抱臟寶</button>
+<button class="btn big red" id="goBtn">開始養寶寶</button><button class="btn ghost" id="kidsOpen" style="width:100%;margin-top:10px">👀 看大家的寶寶</button>
 <div style="text-align:center;margin-top:14px"><button class="linkbtn" id="admOpen">管理員登入</button><div id="admBox" hidden><input type="password" id="pw" placeholder="管理員密碼" aria-label="管理員密碼"><button class="btn ghost" id="pwGo" style="width:100%;margin-top:8px">登入後台</button><div class="err" id="pwErr"></div></div></div></div></section>
-<section id="map" class="sec"><div class="card" style="margin-top:8px"><div class="hero"><div id="mapBud"></div><div class="bubble" id="mapSay"></div></div></div>
+<section id="map" class="sec"><div class="card" id="babyBox" style="margin-top:8px"></div><div class="card" style="margin-top:12px"><div class="hero"><div id="mapBud"></div><div class="bubble" id="mapSay"></div></div></div>
 <div class="levels" id="levels"></div>
-<button class="btn big red" id="revBtn" style="margin-top:16px"></button>
-<div class="sech">我的臟寶基地 <span class="small" id="dexN"></span></div><div class="dex" id="dex"></div>
+<button class="btn big red" id="revBtn" style="margin-top:16px"></button><button class="linkbtn" id="dayBtn" style="display:block;margin:6px auto 0">（測試用）假裝過了一天</button>
+<div class="sech">我的觀念精靈 <span class="small" id="dexN"></span></div><div class="small" style="margin:-4px 0 8px">答對＝抓到；<b>隔天再答對＝抱回家</b>。抱回家的題目越多，精靈越稀有！</div><div class="dex" id="dex"></div>
 <div class="sech">徽章 <span class="small" id="bcount"></span></div><div class="badges" id="bwall"></div></section>
+<section id="choose" class="sec"><div class="card chs"><div class="sech" style="justify-content:center">先決定你的寶寶</div><div class="small" style="text-align:center">你的寶寶會一路長大到老，先替他決定這三件事！</div><div class="cprev" id="chPrev"></div><div class="small" id="chSay" style="text-align:center;margin:4px 0 6px"></div><label>性別</label><div class="ftabs" id="chG"></div><label>膚色</label><div class="ftabs" id="chS"></div><label>出生地</label><div class="ftabs" id="chL"></div><button class="btn big red" id="chOk" style="margin-top:12px">就決定是這個寶寶！</button></div></section>
 <section id="prep" class="sec"><div class="card prep" id="prepBox"></div></section>
 <section id="play" class="sec"><div class="stage" id="stage"><div id="say"></div><div class="belt"></div>
 <svg class="home" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 46 L50 12 L88 46 V96 H12Z" fill="#ffd33d" stroke="#1d1b3a" stroke-width="5" stroke-linejoin="round"/><path d="M4 50 L50 8 L96 50" fill="none" stroke="#e8453a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 96 V70 Q34 56 50 56 Q66 56 66 70 V96Z" fill="#1d1b3a"/><path d="M50 44 C42 32 30 42 50 54 C70 42 58 32 50 44Z" fill="#e8453a"/></svg>
 <div id="runner"></div><div id="thief"></div></div><div id="playArea"></div></section>
 <section id="result" class="sec"><div class="card res" id="resBox"></div></section>
-<section id="board" class="sec"><div class="sech">臟寶排行榜 <span id="demoTag"></span></div><div class="hero"><div id="lbBud"></div><div class="bubble" id="lbSay">讀取中…</div></div><div class="ftabs" id="lbCls"></div><div class="ftabs" id="lbMet"></div><div class="podium" id="podium"></div><div class="lb" id="lbList"></div><div class="small" style="text-align:center;margin-top:8px">本週答對：每週一重新起算</div></section>
+<section id="kids" class="sec"><div class="sech">寶寶看板・<span id="kidExam"></span> <span id="kidTag"></span></div><div class="small">這次段考，大家的寶寶長到哪、領到哪些獎品。點一下看全部獎品。</div><div class="ftabs" id="kidCls"></div><div class="kids" id="kidList"></div><div style="text-align:center;margin-top:12px"><button class="btn ghost" id="kidBack">回去</button></div></section>
+<section id="board" class="sec"><div class="sech">排行榜 <span id="demoTag"></span></div><div class="hero"><div id="lbBud"></div><div class="bubble" id="lbSay">讀取中…</div></div><div class="ftabs" id="lbCls"></div><div class="ftabs" id="lbMet"></div><div class="bubble" id="lbVs" style="text-align:center;margin:6px 0"></div><div class="podium" id="podium"></div><div class="lb" id="lbList"></div><div class="small" style="text-align:center;margin-top:8px">記憶星星：隔天還記得的題目越多，星星越多<br>本週答對：每週一重新起算</div></section>
 <section id="admin" class="sec"><div class="sech" style="justify-content:space-between">老師後台 <button class="linkbtn" id="admRefresh">重新整理</button></div><div class="ftabs" id="adCls"></div><div class="stats" id="adStats"></div><div class="tblw" id="adTable"></div><div class="sech">哪個觀念最容易錯？</div><div class="card"><div class="bars" id="adBars"></div></div><div class="small" id="adAt" style="text-align:center;margin-top:8px"></div></section>
 <footer><button class="linkbtn" id="sndBtn"></button><br>台金大門・七年級自然</footer></div>
 <canvas id="cf"></canvas>
@@ -144,7 +149,7 @@ const BANK=[
 [2,'接到命令後「做出反應」的動器，通常是？','肌肉或腺體',['皮膚或眼睛','腦或脊髓','骨骼或血液'],'肌肉會動、腺體會分泌 → 都是動器。','','arc:9'],
 [2,'把訊息「傳向」中樞的是哪一種神經元？','感覺神經元',['運動神經元','動器','受器'],'進中樞＝感覺；出中樞＝運動。','','arc:9'],
 [2,'把命令從中樞「送出去」的是哪一種神經元？','運動神經元',['感覺神經元','動器','受器'],'進中樞＝感覺；出中樞＝運動。','','arc:9'],
-[2,'神經系統的基本單位是什麼？','神經元',['肌肉細胞','血球','激素'],'神經元＝神經細胞，有細胞本體和神經纖維。','neu:'],
+[2,'神經系統構造和功能上的基本單位是？','神經元',['細胞本體','神經纖維','受器'],'神經元＝神經細胞；細胞本體和神經纖維都只是它的一部分。','','neu:'],
 [2,'進廚房久了，就聞不到炒菜味，這是？','嗅覺疲勞',['嗅覺喪失','視覺暫留','反射作用'],'同一種刺激太久，感覺會變遲鈍，叫感覺疲勞。','e:👃🍳'],
 [2,'翻頁動畫看起來會動，是因為？','視覺暫留',['視覺疲勞','瞳孔反射','嗅覺疲勞'],'影像在腦中停留一下下，接起來就像會動。','e:🎞️'],
 [2,'盯著紅色方塊 30 秒，再看白牆，會看到什麼顏色？','綠色',['紅色','黃色','藍色'],'視覺疲勞 → 看到互補色：紅↔綠、藍↔黃、黑↔白。','e:🟥➡️⬜'],
@@ -176,7 +181,7 @@ const BANK=[
 [5,'比賽搶答！神經 vs 內分泌，誰先做出反應？','神經系統',['內分泌系統','同時到','要看年齡'],'神經：快、短、局部。內分泌：慢、久、廣泛。','','cmp:'],
 [5,'誰的作用比較「持久」？','內分泌系統',['神經系統','一樣久','都很短暫'],'神經：快、短、局部。內分泌：慢、久、廣泛。','','cmp:'],
 [5,'誰的影響範圍比較「廣泛」？','內分泌系統',['神經系統','範圍一樣','都只有局部'],'激素隨血液流到全身，所以範圍廣。','','cmp:'],
-[5,'關於激素的量，哪個正確？','少量就有效，太多太少都不好',['越多對身體越好','要很大量才有用','一輩子都固定不變'],'激素重點是「剛剛好」。','','cmp:'],
+[5,'關於激素的量，哪個正確？','微量就能發揮作用',['分泌越多越健康','要大量才會有效','分泌量一輩子固定'],'激素只要微量就有作用，太多太少都會生病。','','cmp:'],
 [5,'哪個器官「又分泌消化液、又分泌激素」？','胰臟',['食道','大腸','膀胱'],'胰臟分泌胰液，裡面的胰島分泌激素。','','glx:4'],
 ],
 /* ---------- 第3關 4-3 生物的感應 ---------- */
@@ -187,16 +192,16 @@ const BANK=[
 [6,'絲瓜的卷鬚碰到竹竿就纏上去，這叫？','向觸性',['向光性','向地性','觸發運動'],'碰到東西就繞著它長 → 向觸性。','pl:touch'],
 [6,'莖的向地性是哪一種？','負向地性',['正向地性','沒有向地性','正向觸性'],'莖背離地球引力 → 負向地性。','','pl:side'],
 [6,'根的向地性是哪一種？','正向地性',['負向地性','沒有向地性','負向觸性'],'根朝著地球引力 → 正向地性。','','pl:side'],
-[6,'莖彎向光源，對植物有什麼好處？','得到更多光，多做光合作用',['吸收更多水','躲開天敵','讓根長更快'],'向光 → 多曬太陽 → 多製造養分。','pl:light'],
+[6,'莖彎向光源，對植物有什麼好處？','照到更多光，製造更多養分',['吸收更多水，長得比較快','避開強光，減少水分散失','讓根往下長，抓地更穩'],'向光 → 多曬太陽 → 多製造養分。','pl:light'],
 [6,'想證明「莖會向光」，光應該怎麼照？','只從一側照',['從上下左右一起照','完全不照光','一下開一下關'],'只有一側有光，才看得出有沒有彎過去。','','pl:light'],
 [6,'做「向地性」實驗，為什麼要放在暗室？','排除光的影響',['讓溫度升高','讓水分變多','讓植物睡覺'],'一次只能看一個因素，所以要把光拿掉。','pl:side'],
-[6,'向性的動作為什麼比較慢？','因為是靠「生長」造成的',['因為植物在睡覺','因為神經比較細','因為沒有水分'],'向性＝生長出來的，要好幾天。','','pl:light'],
+[6,'向性的動作為什麼比較慢？','因為是靠「生長」造成的',['因為要等到晚上才會動','因為植物的受器反應很慢','因為靠細胞吸水來推動'],'向性＝生長出來的，要好幾天。','','pl:light'],
 [7,'手一碰含羞草，小葉馬上合起來，叫什麼？','觸發運動',['向觸性','向光性','趨性'],'很快、和方向無關 → 觸發運動。','pl:mimosa'],
 [7,'酢漿草到了晚上葉子會垂下來，叫什麼？','睡眠運動',['觸發運動','向地性','向光性'],'日開夜合 → 睡眠運動。','e:🍀🌙'],
 [7,'捕蠅草突然夾住蒼蠅，叫什麼？','捕蟲運動',['向觸性','睡眠運動','趨性'],'夾蟲 → 捕蟲運動，屬於快速的運動。','e:🪰🌿'],
 [7,'含羞草閉合，是因為細胞裡什麼改變了？','水分',['光線','養分','激素'],'水分進出讓細胞脹或縮 → 葉子開合。','pl:mimosa'],
 [7,'下面哪個反應「最快」？','含羞草被碰後閉合',['小苗彎向窗戶','根往下長','卷鬚纏住竹竿'],'觸發運動靠水分變化（秒），向性靠生長（天）。','','pl:mimosa'],
-[7,'向觸性和觸發運動，差在哪裡？','向觸性是生長，和方向有關',['觸發運動比較慢','兩個完全一樣','向觸性只有動物有'],'向觸性：慢、有方向；觸發運動：快、沒方向。','','pl:touch'],
+[7,'向觸性和觸發運動，差在哪裡？','向觸性是生長，和方向有關',['觸發運動是生長，和方向有關','向觸性比觸發運動快很多','兩個都和刺激方向無關'],'向觸性：慢、有方向；觸發運動：快、沒方向。','','pl:touch'],
 [7,'植物有神經系統嗎？','沒有，但還是能感應環境',['有，在根部','有，在葉脈裡','沒有，所以不會感應'],'植物沒有神經系統，但一樣有感應。','e:🌱❓'],
 [7,'晚上開燈讓植物照光更久，可能會改變什麼？','開花的時間',['葉脈的形狀','根的數目','莖的顏色'],'白天黑夜的長短會影響開花時機。','e:💡🌼'],
 [8,'飛蛾一直繞著路燈飛，叫什麼？','趨光性',['向光性','觸發運動','向觸性'],'動物用「趨」→ 趨光性。','e:🦋💡'],
@@ -217,24 +222,24 @@ const BANK=[
 [9,'下面哪一個是「外溫動物」？','蛇',['老鷹','鯨魚','貓咪'],'魚、兩生、爬蟲、昆蟲 → 外溫。','e:🐍🦅🐋🐱','tmp:'],
 [9,'哪兩類動物是內溫動物？','鳥類和哺乳類',['魚類和兩生類','爬蟲類和鳥類','昆蟲和哺乳類'],'口訣：鳥＋哺乳 ＝ 內溫。','','tmp:'],
 [9,'貓咪身上的「冷氣遙控器」，藏在哪裡？','腦',['心臟','皮膚','肌肉'],'腦就像身體的冷氣遙控器。','','cnsx:9'],
-[9,'小鳥的身體熱熱的，這些熱從哪來？','自己代謝產生的熱',['曬太陽','地面的熱','水裡的熱'],'內溫＝熱從「內」來；外溫＝熱從「外」來。','','tmp:'],
-[9,'蜥蜴早上趴在石頭上曬太陽，是為了？','吸收熱量提高體溫',['降低體溫','排出水分','吸收氧氣'],'外溫動物靠「行為」調節體溫。','e:🦎☀️','tmp:'],
+[9,'小鳥的身體熱熱的，這些熱從哪來？','自己代謝產生的熱',['曬太陽吸收的熱','從地面傳來的熱','羽毛自己發出的熱'],'內溫＝熱從「內」來；外溫＝熱從「外」來。','','tmp:'],
+[9,'蜥蜴早上趴在石頭上曬太陽，是為了？','吸收熱量提高體溫',['讓體溫降低散熱','排出身體多餘水分','用皮膚吸收氧氣'],'外溫動物靠「行為」調節體溫。','e:🦎☀️','tmp:'],
 [9,'中午太熱，蜥蜴躲到石縫裡，是為了？','避免體溫太高',['產生更多熱','尋找伴侶','幫助消化'],'外溫動物靠「行為」調節體溫。','e:🦎🪨','tmp:'],
 [9,'哪個不用維持恆定？','每天走路的步數',['體溫','血糖','血液中的二氧化碳'],'恆定的是體內環境，不是活動量。','e:👣'],
 [10,'圖中皮膚的狀態，代表天氣是？','很熱，正在散熱',['很冷，正在保溫','和天氣無關','正在睡覺'],'血管變粗＋流汗 → 散熱。','sk:hot'],
 [10,'天氣熱時，皮膚的微血管會怎樣？','擴張（變粗）',['收縮（變細）','不會變','消失'],'熱 → 血管擴張，血多 → 散熱。','','sk:hot'],
 [10,'跑完步滿臉通紅，是因為？','流到皮膚的血液變多',['流到皮膚的血液變少','心臟停下來','體溫降太低'],'血管擴張 → 臉紅 → 散熱。','e:🥵🏃','sk:hot'],
-[10,'流汗為什麼會變涼？','汗水蒸發帶走熱',['汗水會產生冷氣','汗水讓血管消失','汗水擋住太陽'],'蒸發會帶走熱量。','e:💦','sk:hot'],
+[10,'流汗為什麼會變涼？','汗水蒸發帶走熱',['汗水讓血管收縮','汗水把熱留在皮膚','汗水讓肌肉停止產熱'],'蒸發會帶走熱量。','e:💦','sk:hot'],
 [10,'天氣很熱的時候，食慾通常會？','變小',['變大','不會變','完全消失'],'少吃 → 少產熱。','e:🥵🍽️','sk:hot'],
 [10,'下面哪個「不能」幫助散熱？','肌肉發抖',['流汗','皮膚血管擴張','躲到陰涼處'],'發抖是在「產熱」。','','sk:hot'],
 [10,'沒有汗腺的人，最怕哪一種天氣？','大熱天',['下雨天','寒流來','颱風天'],'不能流汗 → 很難散熱。','e:🌞','sk:hot'],
 [11,'圖中皮膚的狀態，代表天氣是？','很冷，正在保溫',['很熱，正在散熱','和天氣無關','剛跑完步'],'血管變細、不流汗 → 減少散熱。','sk:cold'],
 [11,'天氣冷時，皮膚的微血管會怎樣？','收縮（變細）',['擴張（變粗）','不會變','破裂'],'冷 → 血管收縮，血少 → 少散熱。','','sk:cold'],
 [11,'冬天手腳冰冷、臉色發白，是因為？','流到皮膚的血液變少',['流到皮膚的血液變多','流太多汗','吃太飽'],'血管收縮 → 熱留在身體裡面。','e:🥶','sk:cold'],
-[11,'冷到發抖，對身體有什麼用？','肌肉收縮產生熱',['幫忙排汗','讓血管擴張','趕走蚊子'],'發抖 ＝ 肌肉在產熱。','e:🥶','sk:cold'],
+[11,'冷到發抖，對身體有什麼用？','肌肉收縮產生熱',['讓皮膚血管擴張','幫助汗水排出','減少代謝省能量'],'發抖 ＝ 肌肉在產熱。','e:🥶','sk:cold'],
 [11,'冬天特別想吃東西，主要是為了？','得到能量來產熱',['幫助散熱','減少喝水','讓體溫下降'],'多吃 → 多產熱。','e:🍲','sk:cold'],
 [11,'天氣冷時，哪個「不會」發生？','汗流滿面',['肌肉發抖','皮膚血管收縮','食慾變好'],'流汗是散熱用的，冷的時候不會。','e:❄️','sk:cold'],
-[11,'北極熊厚厚的脂肪，主要功能是？','減少熱量散失',['幫忙流汗','產生氧氣','排出廢物'],'脂肪和毛髮像棉被，幫忙保溫。','e:🐻‍❄️','sk:cold'],
+[11,'北極熊厚厚的脂肪，主要功能是？','減少熱量散失',['幫助身體散熱','讓皮膚血管擴張','增加流汗量'],'脂肪和毛髮像棉被，幫忙保溫。','e:🐻‍❄️','sk:cold'],
 ],
 /* ---------- 第5關 5-2 呼吸與氣體恆定 ---------- */
 [
@@ -283,14 +288,14 @@ const BANK=[
 [16,'上台前超緊張，哪種激素讓血糖上升？','腎上腺素',['胰島素','升糖素','生長激素'],'緊張、緊急 → 腎上腺素。','e:😱🎤','sw:'],
 [16,'百米賽跑時，哪種激素讓肌肉得到更多能量？','腎上腺素',['胰島素','副甲狀腺素','雄性激素'],'劇烈運動 → 腎上腺素升高血糖。','e:🏃⚡','sw:'],
 [16,'血糖太低時，最常有什麼感覺？','飢餓',['口渴','想睡午覺','很熱'],'血糖低 → 餓；水分少 → 渴。','e:🫃'],
-[16,'吃飯前先吃蛋糕，結果吃不下飯，因為？','血糖已經升高',['血糖變低','胃不見了','水分太少'],'血糖高 → 不覺得餓。','e:🍰🚫','su:x'],
-[16,'睡了一整晚沒吃東西，血糖靠什麼維持？','肝糖分解成葡萄糖',['尿液變成糖','空氣中的氧','骨頭裡的鈣'],'升糖素讓肝臟的肝糖變回葡萄糖。','e:😴','sw:'],
+[16,'吃飯前先吃蛋糕，結果吃不下飯，因為？','血糖已經升高',['血糖已經降低','升糖素分泌增加','胰島素分泌減少'],'血糖高 → 不覺得餓。','e:🍰🚫','su:x'],
+[16,'睡了一整晚沒吃東西，血糖靠什麼維持？','肝糖分解成葡萄糖',['葡萄糖合成肝糖','胰島素分泌增加','脂肪變成尿素'],'升糖素讓肝臟的肝糖變回葡萄糖。','e:😴','sw:'],
 [16,'吃飽後胰島素增加，接著血糖會？','慢慢回到正常',['一直升高','降到零','完全不變'],'這就是血糖的恆定。','su:x'],
 [17,'肝糖主要存在哪兩個地方？','肝臟和肌肉',['肝臟和腎臟','胃和小腸','心臟和肺'],'肝糖的倉庫：肝臟、肌肉。','e:💪'],
 [17,'血液裡的葡萄糖，大部分是吃什麼來的？','食物中的醣類',['食物中的鈣','喝下的水','吸進的氧氣'],'飯、麵、麵包 → 消化成葡萄糖。','e:🍞🍜'],
 [17,'糖尿病患者的尿裡，可能會出現？','葡萄糖',['澱粉','肝糖','胰島素結晶'],'血糖太高，腎臟來不及收回 → 尿裡有糖。','e:🧪'],
 [17,'要檢驗尿液有沒有葡萄糖，用什麼？','本氏液',['碘液','石灰水','氯化亞鈷試紙'],'本氏液加熱 → 橙、紅色就是有糖。','e:🧪🔥'],
-[17,'胰島素打太多，會發生什麼危險？','血糖太低，可能昏迷',['血糖太高','長得太高','骨頭變硬'],'胰島素會降血糖，太多就降過頭。','e:💉','sw:'],
+[17,'胰島素打太多，會發生什麼危險？','血糖太低，可能昏迷',['血糖太高，尿中有糖','血鈣太低，肌肉抽筋','長得太快，變巨人症'],'胰島素會降血糖，太多就降過頭。','e:💉','sw:'],
 [17,'為什麼糖尿病患者要注意胰島素？','胰島素不足，血糖降不下來',['胰島素會讓血糖上升','胰島素會讓人長高','胰島素會分解肝糖'],'缺胰島素 → 糖留在血液裡。','','sw:'],
 [17,'糖尿病和哪個腺體最有關？','胰島',['甲狀腺','腦垂腺','腎上腺'],'胰島素來自胰島。','','glx:4'],
 [17,'一罐含糖飲料下肚，1 小時內血糖會？','先上升再下降',['先下降再上升','一直不變','一路下降'],'吸收 → 上升；胰島素 → 下降。','e:🥤','su:x'],
@@ -315,19 +320,19 @@ const BANK=[
 [19,'健康的人，尿液裡「不應該」有什麼？','蛋白質',['水','尿素','鹽類'],'血球、蛋白質、葡萄糖都不該出現在尿裡。','e:🧪','ur:9'],
 [19,'二氧化碳主要從哪裡排出去？','肺',['腎臟','大腸','膀胱'],'肺排二氧化碳和水氣。','e:😮‍💨'],
 [19,'汗水裡除了水和鹽，還有一點點什麼廢物？','尿素',['澱粉','氧氣','肝糖'],'皮膚也是排泄器官。','e:💦'],
-[19,'「洗腎」的機器，是代替腎臟做什麼？','濾掉血液中的廢物',['製造血球','分泌胰島素','消化食物'],'腎臟壞了，尿素排不掉 → 要靠機器過濾。','e:🏥','ur:9'],
+[19,'「洗腎」的機器，是代替腎臟做什麼？','濾掉血液中的廢物',['把氨轉換成尿素','分泌胰島素降血糖','製造新的血球'],'腎臟壞了，尿素排不掉 → 要靠機器過濾。','e:🏥','ur:9'],
 [20,'流很多汗又沒喝水，尿液會怎樣？','變少、變濃',['變多、變淡','變多、變濃','不會改變'],'缺水 → 腎臟把水留下來。','e:🥵💧'],
 [20,'一口氣喝下一大瓶水，尿液會怎樣？','變多、變淡',['變少、變濃','變少、變淡','不會改變'],'水太多 → 腎臟把多的水排掉。','e:🚰'],
 [20,'「好渴！」的感覺是哪裡產生的？','腦',['舌頭','腎臟','膀胱'],'水分不足 → 腦產生口渴的感覺。','e:😵‍💫','cnsx:9'],
-[20,'冬天常常跑廁所，因為？','排汗變少，水從尿液排出',['膀胱變小','腎臟變多','喝水變甜'],'流汗少 → 尿就多。','e:❄️🚽'],
+[20,'冬天常常跑廁所，因為？','排汗變少，水從尿液排出',['排汗變多，水分不夠','喝水變少，尿液變濃','天氣冷，血糖升高'],'流汗少 → 尿就多。','e:❄️🚽'],
 [20,'下面哪個構造「不能」防止水分散失？','植物的根毛',['葉子的角質層','昆蟲的外骨骼','蛇的鱗片'],'根毛是用來「吸水」的。','e:🌵'],
 [20,'昆蟲身體靠什麼防止水分散失？','外骨骼',['鱗片','羽毛','角質層'],'昆蟲 → 外骨骼；爬蟲 → 鱗片；葉 → 角質層。','e:🐞'],
-[20,'清晨葉子邊緣冒出小水珠，代表？','根吸水多，蒸散作用少',['葉子在流汗降溫','葉子破掉了','氣孔開太多'],'夜裡溼度高，水從葉緣泌出來。','e:🍃💧'],
+[20,'清晨葉子邊緣冒出小水珠，代表？','根吸水多，蒸散作用少',['葉子在蒸散降溫','葉子細胞破裂流出','氣孔打開蒸散旺盛'],'夜裡溼度高，水從葉緣泌出來。','e:🍃💧'],
 [20,'天氣乾熱時，植物怎麼減少水分散失？','關閉氣孔',['打開所有氣孔','長出更多花','讓根停止吸水'],'水主要從氣孔蒸散出去，關起來就省水。','e:🌵☀️'],
 ]
 ];
 
-/* ===== 臟寶（21 隻原創角色，每個觀念一隻）＋忘光光橡皮怪 ===== */
+/* ===== 精靈（21 隻原創角色，每個觀念一隻）＋忘光光橡皮怪 ===== */
 const K='#1d1b3a',SK=' stroke="#1d1b3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" ';
 const FACES={
  idle:'<circle cx="-9" cy="0" r="3.6" fill="#1d1b3a"/><circle cx="9" cy="0" r="3.6" fill="#1d1b3a"/><path d="M-5 8 Q0 13 5 8"'+SK+'fill="none"/>',
@@ -445,9 +450,345 @@ const TYPES=[['腦和脊髓分工','大腦想、小腦平衡、腦幹保命'],['
 ['呼吸運動','吸氣：肋上、膈下、胸腔大'],['呼吸器官','昆蟲氣管、蚯蚓皮膚、蝌蚪鰓、鯨魚肺'],['呼吸作用和檢驗','氯化亞鈷測水變粉紅，石灰水測二氧化碳變濁'],
 ['血糖升降激素','胰島素降；升糖素、腎上腺素升'],['血糖生活題','吃飽胰島素、肚子餓升糖素、緊張腎上腺素'],['肝糖和糖尿病','肝糖住在肝臟和肌肉'],
 ['含氮廢物','氨 → 肝臟 → 尿素 → 腎臟 → 尿液'],['泌尿系統','腎臟→輸尿管→膀胱→尿道；排便不是排泄'],['水分的恆定','水少：尿少又濃；水多：尿多又淡']];
+/* ===== 觀念卡通圖：每個觀念一張，答完題才出現（不洩漏答案） ===== */
+const KK='#1d1b3a',OL=' stroke="'+KK+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const Ci=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"'+OL+'/>',El=(x,y,a,b,f)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+f+'"'+OL+'/>';
+const Rc=(x,y,w,h,r,f)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"'+OL+'/>',Pa=(d,f)=>'<path d="'+d+'" fill="'+f+'"'+OL+'/>';
+const Ln=(d,w,c,da)=>'<path d="'+d+'" fill="none" stroke="'+(c||KK)+'" stroke-width="'+(w||3)+'" stroke-linecap="round" stroke-linejoin="round"'+(da?' stroke-dasharray="'+da+'"':'')+'/>';
+const Tx=(x,y,t,s,c,a)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" font-size="'+(s||15)+'" font-weight="900" fill="'+(c||KK)+'">'+t+'</text>';
+const Em=(x,y,e,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(s||26)+'">'+e+'</text>';
+const Ar=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),h=10,p=t=>(x2-h*Math.cos(a+t)).toFixed(1)+' '+(y2-h*Math.sin(a+t)).toFixed(1);return Ln('M'+x1+' '+y1+' L'+x2+' '+y2+' M'+p(.5)+' L'+x2+' '+y2+' L'+p(-.5),w||3,c);};
+function Fz(x,y,k,m){k=k||1;const d=(cx,cy,r)=>'<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+KK+'"/>';let s=d(x-6*k,y,2.6*k)+d(x+6*k,y,2.6*k);
+  s+=m==='o'?'<ellipse cx="'+x+'" cy="'+(y+8*k)+'" rx="'+3*k+'" ry="'+4*k+'" fill="'+KK+'"/>':'<path d="M'+(x-5*k)+' '+(y+(m==='sad'?10:5)*k)+' Q'+x+' '+(y+(m==='sad'?4:11)*k)+' '+(x+5*k)+' '+(y+(m==='sad'?10:5)*k)+'" fill="none" stroke="'+KK+'" stroke-width="2.4" stroke-linecap="round"/>';
+  return s+'<ellipse cx="'+(x-11*k)+'" cy="'+(y+6*k)+'" rx="'+3*k+'" ry="'+2*k+'" fill="#ff8fa3" opacity=".75"/><ellipse cx="'+(x+11*k)+'" cy="'+(y+6*k)+'" rx="'+3*k+'" ry="'+2*k+'" fill="#ff8fa3" opacity=".75"/>';}
+const RED='#e8453a',BLU='#2a6fe0',GRN='#2a9d4f';
+const CC=[
+/*0 腦和脊髓分工*/()=>El(85,70,68,44,'#ffb9c6')+Ln('M40 55 q10 -12 22 0 q10 12 22 0 M60 90 q12 -10 24 0 q12 10 24 0 M110 48 q8 10 20 4',2.5,KK)+Fz(85,72,1.2)+Em(30,30,'💡',28)
+  +Ln('M150 86 H222',4,'#8a5a2b')+Ci(150,86,6,'#ffd33d')+Ci(222,86,6,'#ffd33d')+El(186,114,32,22,'#ffd0a8')+Fz(186,112,.9)
+  +Rc(254,48,36,92,16,'#c9f0b8')+Fz(272,78,.7)+Em(302,72,'❤️',22)+Em(302,112,'🫁',22)
+  +Tx(80,162,'大腦：想')+Tx(188,162,'小腦：平衡',14)+Tx(280,162,'腦幹：保命',14),
+/*1 反射路徑*/()=>Ci(80,46,28,'#ffe6d1')+Fz(80,46,1)+Rc(58,80,44,62,14,'#bfe9ff')+Ln('M58 96 L34 128 M102 96 L126 128',5,KK)+Ln('M10 76 H310',3,RED,'8 6')+Tx(14,70,'脖子',13,RED,'start')
+  +Tx(225,30,'脖子以上：腦幹管',15,RED)+Tx(225,54,'眨眼、打噴嚏、咳嗽',13)+Tx(225,108,'脖子以下：脊髓管',15,BLU)+Tx(225,132,'縮手、膝跳反射',13)+Em(160,48,'😉',24)+Em(150,128,'🦵',24),
+/*2 受器和感覺*/()=>Ci(38,70,28,'#ffe08a')+Fz(38,70,1)+Ar(70,70,128,70,BLU)+Tx(99,52,'感覺神經',12,BLU)+Tx(99,92,'進',15,BLU)
+  +El(160,70,30,26,'#ffb9c6')+Fz(160,70,1)+Ar(192,70,250,70,RED)+Tx(221,52,'運動神經',12,RED)+Tx(221,92,'出',15,RED)
+  +Ci(282,70,28,'#ffd0a8')+Fz(282,70,1)+Em(38,30,'👀',22)+Em(282,30,'💪',22)
+  +Tx(38,125,'受器：收',14)+Tx(160,125,'腦・脊髓',14)+Tx(282,125,'動器：做',14)+Tx(160,158,'訊息進去＝感覺，命令出來＝運動',13),
+/*3 腺體和激素*/()=>Pa('M42 34 L50 18 L60 30 L70 18 L78 34Z','#ffd33d')+Ci(60,62,28,'#e0ccff')+Fz(60,62,1)+Em(102,60,'📣',24)
+  +El(140,72,26,34,'#bfe9ff')+El(180,72,26,34,'#bfe9ff')+Fz(160,70,.9)+Em(160,28,'🔥',26)
+  +Ci(246,62,14,'#ffb9c6')+Ci(278,62,14,'#ffb9c6')+Fz(246,62,.55)+Fz(278,62,.55)+Em(262,102,'🦴',26)
+  +Tx(60,135,'腦垂腺',15)+Tx(60,157,'管大家',14,RED)+Tx(160,135,'甲狀腺',15)+Tx(160,157,'管代謝',14,RED)+Tx(262,135,'副甲狀腺',15)+Tx(262,157,'管血鈣',14,RED),
+/*4 激素失調*/()=>{const kid=(x,top,f,m)=>Rc(x-13,top+28,26,128-top,10,f)+Ci(x,top+14,15,'#ffe6d1')+Fz(x,top+14,.6,m);
+  return Ln('M8 142 H312',3)+kid(55,92,'#c9f0b8','sad')+kid(140,12,'#bfe9ff')+kid(245,58,'#ffd0a8','sad')+El(245,96,16,10,'#ffe6d1')+Em(285,80,'🧂',22)
+  +Tx(60,30,'生長激素',13)+Tx(55,162,'太少→侏儒',13,BLU)+Tx(140,162,'太多→巨人',13,RED)+Tx(245,162,'缺碘→大脖子',13,RED);},
+/*5 神經比內分泌*/()=>Ln('M14 48 H190',8,'#ffd33d')+Em(102,40,'⚡',30)+Em(30,40,'🐇',24)+Tx(255,42,'神經',18,RED)+Tx(255,66,'快・短・小範圍',13)
+  +Ln('M10 90 H310',2,undefined,'6 6')+Ln('M14 128 q22 -16 44 0 t44 0 t44 0 t44 0',10,'#ff9c8f')+Em(100,124,'🐢',30)+Tx(255,120,'內分泌',18,BLU)+Tx(255,144,'慢・久・範圍廣',13)+Tx(100,160,'激素坐血液慢慢送',12),
+/*6 植物的向性*/()=>Em(270,40,'☀️',38)+Ln('M100 92 Q100 50 160 32',6,GRN)+El(124,52,14,7,'#9be08a')+El(146,38,12,6,'#9be08a')+Ar(166,30,232,30,'#d98200')
+  +Pa('M60 92 H140 L130 160 H70Z','#e08a4a')+Ln('M100 96 V132 M100 112 L86 128 M100 120 L114 138',4,'#8a5a2b')+Ar(100,132,100,152,'#8a5a2b')
+  +Tx(230,96,'莖：向光、背地',15,GRN)+Tx(230,136,'根：向地',15,'#8a5a2b'),
+/*7 植物的快動作*/()=>Em(80,100,'🌿',64)+Em(34,48,'👆',30)+Ln('M54 50 l10 -8 M58 62 l14 0 M54 74 l10 8',3,RED)+Tx(80,40,'啪！',16,RED)
+  +Ln('M160 14 V150',2,undefined,'6 6')+Em(240,100,'🌿',64)+Em(286,40,'🌙',30)+Tx(205,44,'zzZ',16,BLU)
+  +Tx(80,160,'碰到就合＝觸發運動',13,RED)+Tx(240,160,'晚上合起＝睡眠運動',13,BLU),
+/*8 動物的行為*/()=>Em(50,46,'💡',36)+Ln('M70 60 q30 30 30 -10 q0 -30 -24 -4',2.5,undefined,'4 5')+Em(110,74,'🦋',28)+Tx(80,120,'趨',30,RED)+Tx(80,154,'動物：趨光性',14)
+  +Ln('M160 14 V150',2,undefined,'6 6')+Em(290,38,'☀️',32)+Pa('M210 86 H250 L245 110 H215Z','#e08a4a')+Ln('M230 86 Q230 62 262 50',5,GRN)+Tx(235,128,'向',30,GRN)+Tx(240,154,'植物：向光性',14),
+/*9 內溫和外溫*/()=>Tx(80,28,'內溫',20,RED)+Em(80,76,'🐦 🐶',30)+Ln('M30 98 H130',4,RED)+Tx(80,126,'鳥類・哺乳類',13)+Tx(80,150,'體溫固定不變',13)
+  +Ln('M160 14 V150',2,undefined,'6 6')+Tx(240,28,'外溫',20,BLU)+Em(240,76,'🐸 🐍 🐟',26)+Ln('M190 98 q12 -12 25 0 t25 0 t25 0 t25 0',4,BLU)+Tx(240,126,'其他動物',13)+Tx(240,150,'體溫跟著環境變',13),
+/*10 太熱要散熱*/()=>Em(28,32,'☀️',30)+Ci(78,90,42,'#ffd0a8')+Fz(78,88,1.2,'o')+Pa('M126 64 q-6 10 0 14 q6 -4 0 -14Z','#7fd6ff')+Pa('M36 56 q-6 10 0 14 q6 -4 0 -14Z','#7fd6ff')
+  +Tx(165,20,'太熱：把熱散掉',14,RED,'start')+Rc(165,36,40,18,9,RED)+Tx(215,51,'血管變粗',15,undefined,'start')+Em(185,98,'💦',26)+Tx(215,97,'流汗',15,undefined,'start')+Em(185,143,'🍚',24)+Tx(215,141,'吃得少',15,undefined,'start'),
+/*11 太冷要保溫*/()=>Em(28,32,'❄️',30)+Ci(78,90,42,'#bfe9ff')+Fz(78,88,1.2,'sad')+Ln('M24 78 l-8 6 l8 6 l-8 6 M132 78 l8 6 l-8 6 l8 6',3,BLU)
+  +Tx(165,20,'太冷：把熱留住',14,BLU,'start')+Rc(165,41,40,8,4,RED)+Tx(215,51,'血管變細',15,undefined,'start')+Ln('M168 92 l6 -8 l6 8 l6 -8 l6 8 l6 -8',3,BLU)+Tx(215,97,'發抖產熱',15,undefined,'start')+Em(185,143,'🍗',24)+Tx(215,141,'吃得多',15,undefined,'start'),
+/*12 呼吸運動*/()=>Pa('M30 20 Q30 10 50 10 H130 Q150 10 150 20 V150 H30Z','#ffe6d1')+El(66,72,24,40,'#ff9db5')+El(114,72,24,40,'#ff9db5')+Ln('M38 40 Q90 30 142 40 M38 62 Q90 52 142 62',3,'#8a5a2b')
+  +Ln('M34 130 Q90 112 146 130',5,RED)+Ar(90,118,90,146,RED)+Ar(16,70,16,36,BLU)+Ar(164,70,164,36,BLU)
+  +Tx(240,30,'吸氣',20,BLU)+Tx(240,66,'肋骨：上舉 ↑',15)+Tx(240,98,'橫膈：下降 ↓',15)+Tx(240,130,'胸腔：變大',15)+Tx(240,156,'空氣跑進肺',13),
+/*13 呼吸器官*/()=>Em(40,72,'🐞',38)+Ln('M100 80 q8 -16 16 0 t16 0 t16 0',12,'#ff9db5')+Fz(146,76,.5)+El(205,70,16,13,'#8aa36b')+Ln('M190 72 q-14 -10 -28 2',5,'#8aa36b')+Fz(207,68,.45)+Em(282,74,'🐋',40)
+  +Tx(40,110,'昆蟲',14)+Tx(125,110,'蚯蚓',14)+Tx(200,110,'蝌蚪',14)+Tx(282,110,'鯨魚',14)
+  +Tx(40,146,'氣管',18,RED)+Tx(125,146,'皮膚',18,RED)+Tx(200,146,'鰓',18,RED)+Tx(282,146,'肺',18,RED),
+/*14 呼吸作用和檢驗*/()=>Rc(20,24,26,70,5,'#6db6ff')+Ar(54,58,84,58)+Rc(92,24,26,70,5,'#ff9cc6')+Em(140,50,'💧',24)+Tx(80,124,'氯化亞鈷試紙',13)+Tx(80,148,'遇水：藍→粉紅',14,RED)
+  +Ln('M160 14 V150',2,undefined,'6 6')+Pa('M184 20 V84 Q184 98 196 98 Q208 98 208 84 V20','#eaf7ff')+Ar(216,58,242,58)+Pa('M252 20 V84 Q252 98 264 98 Q276 98 276 84 V20','#d9d9d9')
+  +Ci(264,60,3,'#fff')+Ci(260,72,3,'#fff')+Ci(268,80,3,'#fff')+Tx(296,40,'CO₂',12)+Tx(240,124,'石灰水',13)+Tx(240,148,'遇 CO₂：變混濁',14,RED),
+/*15 血糖升降激素*/()=>Rc(144,14,32,130,16,'#fff')+Rc(148,70,24,70,12,'#ffd33d')+Tx(160,162,'血糖',14)
+  +Ar(80,30,80,120,BLU,8)+Ci(44,60,18,'#bfe9ff')+Fz(44,60,.6)+Tx(70,148,'胰島素：降',15,BLU)
+  +Ar(240,120,240,30,RED,8)+Ci(276,62,16,'#ffb9c6')+Fz(276,62,.55)+Ci(276,100,16,'#ffd0a8')+Fz(276,100,.55)+Tx(244,150,'升糖素、腎上腺素：升',11.5,RED),
+/*16 血糖生活題*/()=>Ci(55,56,30,'#ffe6d1')+Fz(55,56,1)+Em(98,30,'🍱',22)+Ci(160,56,30,'#ffe6d1')+Fz(160,56,1,'sad')+Tx(204,34,'咕嚕',13)+Ci(265,56,30,'#ffe6d1')+Fz(265,56,1,'o')+Em(306,34,'😱',20)
+  +Tx(55,110,'吃飽',15)+Tx(160,110,'肚子餓',15)+Tx(265,110,'緊張',15)+Tx(55,148,'胰島素',16,BLU)+Tx(160,148,'升糖素',16,RED)+Tx(265,148,'腎上腺素',16,RED)+Ln('M55 118 V128 M160 118 V128 M265 118 V128',3),
+/*17 肝糖和糖尿病*/()=>Pa('M20 58 Q48 20 128 34 Q150 50 122 88 Q80 110 34 96 Q12 80 20 58Z','#c9736b')+Fz(76,60,1)+Rc(40,78,14,14,3,'#ffd33d')+Rc(58,82,14,14,3,'#ffd33d')+Rc(96,78,14,14,3,'#ffd33d')
+  +Em(225,80,'💪',60)+Rc(212,66,14,14,3,'#ffd33d')+Rc(230,70,14,14,3,'#ffd33d')+Tx(80,122,'肝臟',15)+Tx(225,122,'肌肉',15)
+  +Tx(160,22,'肝糖住這裡',14,'#d98200')+Tx(160,154,'糖尿病：胰島素不夠，尿裡有糖',12,RED),
+/*18 含氮廢物*/()=>{const xs=[30,95,160,225,290];let s='';for(let i=0;i<4;i++)s+=Ar(xs[i]+23,62,xs[i+1]-23,62);
+  return s+Ci(30,62,20,'#9be08a')+Fz(30,62,.65,'sad')+Pa('M75 52 Q95 36 116 50 Q118 72 96 78 Q74 76 75 52Z','#c9736b')+Fz(96,60,.55)+Ci(160,62,20,'#ffe08a')+Fz(160,62,.65)
+  +Pa('M218 44 Q236 38 240 56 Q234 64 240 72 Q236 88 218 82 Q206 64 218 44Z','#e8453a')+Fz(224,62,.5)+Pa('M290 40 Q306 64 300 74 Q290 86 280 74 Q274 64 290 40Z','#ffe766')
+  +Tx(30,104,'氨',15)+Tx(95,104,'肝臟',15)+Tx(160,104,'尿素',15)+Tx(225,104,'腎臟',15)+Tx(290,104,'尿液',15)+Tx(30,128,'最毒',12,RED)+Tx(95,128,'轉換',12)+Tx(225,128,'過濾',12)
+  +Tx(160,156,'蛋白質→氨→肝臟→尿素→腎臟→尿',12);},
+/*19 泌尿系統*/()=>Pa('M96 20 Q120 14 126 40 Q116 50 124 62 Q118 84 96 78 Q80 50 96 20Z','#e8453a')+Pa('M224 20 Q200 14 194 40 Q204 50 196 62 Q202 84 224 78 Q240 50 224 20Z','#e8453a')+Fz(105,48,.5)+Fz(215,48,.5)
+  +Ln('M118 70 Q130 100 148 108 M202 70 Q190 100 172 108',5,'#ff9c8f')+Ci(160,118,22,'#ffe766')+Fz(160,116,.6)+Ln('M160 140 V160',5,'#ff9c8f')
+  +Tx(58,52,'腎臟',14)+Tx(258,96,'輸尿管',13)+Tx(214,124,'膀胱',14)+Tx(198,162,'尿道',13)+Tx(66,134,'💩 排便＝排遺',12)+Tx(66,154,'不是排泄！',12,RED),
+/*20 水分的恆定*/()=>Em(30,32,'☀️',26)+Ci(70,70,30,'#ffd0a8')+Fz(70,68,1,'sad')+Pa('M140 70 Q150 86 146 94 Q140 102 134 94 Q130 86 140 70Z','#e0a800')+Tx(80,126,'水喝太少',14)+Tx(80,152,'尿少又濃',15,'#d98200')
+  +Ln('M160 14 V150',2,undefined,'6 6')+Ci(220,70,30,'#bfe9ff')+Fz(220,68,1)+Em(268,46,'🥤',26)+Pa('M290 54 Q310 84 304 98 Q290 116 276 98 Q270 84 290 54Z','#fff6b0')+Tx(240,126,'水喝很多',14)+Tx(240,152,'尿多又淡',15,BLU)
+];
+const ccFig=(t,c)=>'<svg class="fig cc'+(c?' '+c:'')+'" viewBox="0 0 320 170" role="img" aria-label="'+TYPES[t][0]+'：'+TYPES[t][1]+'">'+CC[t]()+'</svg>';
+
+/* ===== 寶寶養成日記：答題累積成長點數，每 20 分領一個人生獎品，每 4 個獎品長大一階 ===== */
+/* 遊戲名稱：改這兩個字串就好（頁首、標題都會跟著換） */
+const GNAME='阿米寶',GEN='Amy',GTITLE=GNAME+' '+GEN+' 養成日記';
+const PSTEP=20,PER=4,EXAM='第三次段考';/* 一次段考＝一整輪養成；下次段考換題庫時改 EXAM 和存檔名稱，寶寶重新從光溜溜開始 */
+const AGES=['光溜溜小寶寶','小嬰兒','學步兒','幼稚園小朋友','小學生','國中生','高中生','大學生','上班族','成家立業的大人','人生贏家老爺爺'];
+/* 獎品：[名稱, 圖示, 位置, 長到第幾階就收起來不穿] 依人生順序，每 4 個一組 */
+const PRIZES=[
+['奶嘴','👶','mouth',2],['尿布','🧷','waist',2],['奶瓶','🍼','handR',2],['小熊','🧸','handL',3],
+['毛線帽','🧶','head',3],['學步鞋','👟','feet',3],['小鴨','🦆','ground',3],['積木','🧱','ground',4],
+['蠟筆','🖍️','handR',4],['小黃帽','👒','head',4],['小狗','🐶','pet',99],['水壺','🥤','side',6],
+['書包','🎒','back',6],['腳踏車','🚲','car',99],['足球','⚽','ground',9],['圍巾','🧣','neck',9],
+['眼鏡','👓','face',99],['手錶','⌚','wrist',99],['籃球','🏀','handL',9],['滑板','🛹','ground',9],
+['耳機','🎧','ears',7],['獎牌','🏅','neck',7],['吉他','🎸','handL',9],['貓咪','🐱','pet2',99],
+['筆電','💻','handR',9],['學士帽','🎓','head',7],['畢業證書','📜','handL',9],['考到駕照・買機車','🛵','car',99],
+['公事包','💼','handR',99],['第一份薪水','💰','ground',99],['選一台汽車','🚗','car',99],['婚戒','💍','handL',99],
+['婚禮','💒','wed',99],['買房子','🏠','house',99],['工具箱','🧰','ground',99],['買一塊地','🏞️','land',99],
+['蓋好自己的大房子','🏡','house',99],['跑車','🏎️','car',99],['環遊世界','✈️','sky',99],['人生贏家皇冠','👑','head',99]];
+const NP=PRIZES.length;
+const myG=()=>((typeof REC!=='undefined'&&REC&&avOf(REC.av))||AV_DEF).g;
+const SHIRT=['#ffe6d1','#ffe6d1','#bfe9ff','#ffe08a','#c9f0b8','#ffffff','#ffb9c6','#a7d3a0','#5b6b9a','#3d4f7a','#c98a5a'];
+/* 舊進度第一次換成點數：照已經答對、隔天還記得、過關、魔王算回來 */
+function ptsInit(){if(REC.pts!=null)return;let p=0;Object.keys(REC.q).forEach(id=>{const v=+REC.q[id]||0;if(v>=1)p+=1+2*(v-1);});p+=5*(REC.lv.cleared||0)+((REC.boss||0)>=70?10:0);REC.pts=p;REC.qp=REC.qp||{};REC.bb=(REC.boss||0)>=70;REC.pg=babyAt(p).n;}
+function addPts(n){if(!REC)return;ptsInit();REC.pts+=n;}
+function babyAt(p){const n=Math.min(NP,Math.floor((+p||0)/PSTEP));return {pts:+p||0,n,stage:Math.min(AGES.length-1,Math.floor(n/PER)),extra:Math.max(0,Math.floor((+p||0)/PSTEP)-NP)};}
+function babyNow(){ptsInit();return babyAt(REC.pts);}
+/* ===== 寶寶外觀：開場選性別、膚色、出生地（自然、社會兩版共用） ===== */
+const AV_G=[['f','女生','👧'],['m','男生','👦']];
+const AV_SK=[['白皙','#ffe4d2','#efc3a8'],['淺膚','#f7cba8','#e2a682'],['小麥','#dca274','#c3855a'],['古銅','#ab7048','#8f5735'],['深膚','#704328','#55301b']];
+const AV_LOC=[['亞洲','🏯'],['歐洲','🏰'],['非洲','🦒'],['北美洲','🗽'],['南美洲','🦙'],['大洋洲','🦘']];
+const AV_DEF={g:'f',sk:1,loc:0};
+const avOf=a=>(a&&typeof a==='object'&&AV_SK[a.sk]&&AV_LOC[a.loc]&&(a.g==='m'||a.g==='f'))?a:null;
+const ageName=(s,g)=>s>=10?(g==='m'?'人生贏家老爺爺':'人生贏家老奶奶'):AGES[s];
+/* 畫人：依年紀改變頭身比例、五官、髮型和衣服 */
+function avPerson(s,av,W){
+  const g=av.g,F=g==='f',SK=AV_SK[av.sk],sk=SK[1],sh=SK[2],GY=206,cx=150,LN='#3a2620',lw=1.7;
+  const hairC=s>=10?'#d9d8de':av.sk>=3?'#1f1611':'#3b2a1e',hairS=s>=10?'#b9b8c2':av.sk>=3?'#0e0907':'#2a1d14';
+  const f1=v=>(+v).toFixed(1),st=' stroke="'+LN+'" stroke-width="'+lw+'" stroke-linejoin="round" stroke-linecap="round"';
+  const P=(d,c,x)=>'<path d="'+d+'" fill="'+c+'"'+st+(x||'')+'/>',PN=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>',
+    L=(d,c,w)=>'<path d="'+d+'" fill="none" stroke="'+(c||LN)+'" stroke-width="'+(w||lw)+'" stroke-linecap="round" stroke-linejoin="round"/>',
+    E=(x,y,a,b,c,n)=>'<ellipse cx="'+f1(x)+'" cy="'+f1(y)+'" rx="'+f1(a)+'" ry="'+f1(b)+'" fill="'+c+'"'+(n?'':st)+'/>',
+    C=(x,y,r,c,n)=>E(x,y,r,r,c,n);
+  const sit=s<2,H=[80,84,98,112,130,148,162,172,176,176,166][s],hh=[40,40,35,34,33,32,31,30,30,30,29][s],
+    hw=hh*[.98,.98,.94,.9,.88,.84,.82,.8,.8,.8,.8][s],ht=GY-H,hx=cx+(s>=10?3:0);
+  const X=f=>f1(hx+f*hw/2),Y=f=>f1(ht+f*hh);let back='',o='';
+  /* 衣服配色 */
+  const pal={
+    shirt:[sk,F?'#ffd4e3':'#cbe8ff',F?'#ff9fc0':'#7cc4ff','#ffd84a',F?'#c9b4ff':'#8fd67a','#ffffff','#ffffff',F?'#b9a6e8':'#5fae6e','#ffffff',F?'#d9574f':'#f0a04b',F?'#b79ad6':'#9b6a45'][s],
+    bottom:[null,null,F?'#ff9fc0':'#4f7fd0',F?'#ff8a7a':'#3f6fc0',F?'#e8576b':'#3a5fa8',F?'#24366e':'#24366e',F?'#2d3f78':'#c9b48a','#4a6fb0',F?'#26304f':'#4a4f5c',F?'#d9574f':'#c8b48c',F?'#8c8c96':'#6f6a64'][s],
+    shoe:['','',F?'#ff7aa8':'#4f7fd0','#ffffff','#ffffff','#2a2a2a','#2a2a2a','#ffffff','#2b1d16','#6b4a33','#5a4636'][s]};
+  if(W('feet'))pal.shoe='#ff5a4f';
+  const toddlerDiaper=s===2&&W('waist');
+  const skirt=F&&(s===4||s===5||s===6||s===8||s===9||s===10),dress=F&&s===9,longP=s>=5&&!skirt,shorts=(s>=2&&s<=4)&&!skirt;
+  /* ---- 背後的長頭髮 ---- */
+  const hairBack=()=>{if(!F)return '';
+    if(s===3||s===4)return P('M'+X(-1.12)+' '+Y(.32)+' C'+X(-1.2)+' '+Y(.9)+' '+X(-1.1)+' '+Y(1.02)+' '+X(-.7)+' '+Y(1.02)+' L'+X(.7)+' '+Y(1.02)+' C'+X(1.1)+' '+Y(1.02)+' '+X(1.2)+' '+Y(.9)+' '+X(1.12)+' '+Y(.32)+' Z',hairC);
+    if(s===6||s===7||s===8)return P('M'+X(-1.1)+' '+Y(.3)+' C'+X(-1.25)+' '+Y(1.1)+' '+X(-1.3)+' '+Y(1.6)+' '+X(-1.05)+' '+Y(s===8?1.35:1.75)+' L'+X(1.05)+' '+Y(s===8?1.35:1.75)+' C'+X(1.3)+' '+Y(1.6)+' '+X(1.25)+' '+Y(1.1)+' '+X(1.1)+' '+Y(.3)+' Z',hairC);
+    if(s===5)return P('M'+X(.75)+' '+Y(.25)+' C'+X(1.55)+' '+Y(.3)+' '+X(1.55)+' '+Y(1.1)+' '+X(1.15)+' '+Y(1.35)+' C'+X(1.3)+' '+Y(.95)+' '+X(1.1)+' '+Y(.6)+' '+X(.7)+' '+Y(.45)+' Z',hairC);
+    if(s===9||s===10)return C(hx,ht+hh*.02,hh*.2,hairC);
+    if(s===2)return P('M'+X(-.95)+' '+Y(.3)+' l'+f1(-hw*.28)+' '+f1(-hh*.12)+' l'+f1(hw*.04)+' '+f1(hh*.3)+' Z',hairC)+P('M'+X(.95)+' '+Y(.3)+' l'+f1(hw*.28)+' '+f1(-hh*.12)+' l'+f1(-hw*.04)+' '+f1(hh*.3)+' Z',hairC);
+    return '';};
+  /* ---- 頭和臉 ---- */
+  const head=()=>{let h='';const jaw=s<2?.42:s<5?.36:s<7?.3:.26;
+    h+=E(hx-hw*.5,ht+hh*.56,hw*.09,hh*.11,sk)+E(hx+hw*.5,ht+hh*.56,hw*.09,hh*.11,sk);
+    h+=P('M'+X(0)+' '+Y(0)+' C'+X(1.1)+' '+Y(0)+' '+X(1.02)+' '+Y(.32)+' '+X(1)+' '+Y(.52)+' C'+X(1)+' '+Y(.52+jaw)+' '+X(.45)+' '+Y(1)+' '+X(0)+' '+Y(1)+' C'+X(-.45)+' '+Y(1)+' '+X(-1)+' '+Y(.52+jaw)+' '+X(-1)+' '+Y(.52)+' C'+X(-1.02)+' '+Y(.32)+' '+X(-1.1)+' '+Y(0)+' '+X(0)+' '+Y(0)+' Z',sk);
+    const ey=ht+hh*(sit?.6:s<4?.58:s<6?.55:.52),ex=hw*(sit?.23:.2),er=hh*(sit?.085:s<5?.075:.062),eyeC='#3b2414';
+    [-1,1].forEach(d=>{const x=hx+d*ex;
+      if(s>=10){h+=L('M'+f1(x-er*1.1)+' '+f1(ey)+' Q'+f1(x)+' '+f1(ey-er*1.1)+' '+f1(x+er*1.1)+' '+f1(ey),'#3a2620',1.8);}
+      else{h+=E(x,ey,er*1.05,er*(s>=7?.95:1.12),'#ffffff',1)+C(x,ey+er*.08,er*.82,eyeC,1)+C(x,ey+er*.08,er*.38,'#120a06',1)+C(x+er*.3,ey-er*.28,er*.3,'#ffffff',1);
+        h+=L('M'+f1(x-er*1.15)+' '+f1(ey-er*.35)+' Q'+f1(x)+' '+f1(ey-er*1.35)+' '+f1(x+er*1.15)+' '+f1(ey-er*.35),'#2a1a12',1.9);
+        if(F&&!sit)h+=L('M'+f1(x+d*er*1.1)+' '+f1(ey-er*.45)+' l'+f1(d*er*.5)+' '+f1(-er*.35),'#2a1a12',1.5);}
+      const by=ey-hh*(s<5?.13:.12);if(!sit)h+=L('M'+f1(x-d*hw*.06)+' '+f1(by+1)+' Q'+f1(x+d*hw*.02)+' '+f1(by-2)+' '+f1(x+d*hw*.11)+' '+f1(by+.5),s>=10?'#bdbcc6':hairS,F?1.6:2.3);
+      h+=E(x+d*hw*.07,ey+hh*.13,hw*.07,hh*.035,'#ff7f7f',1).replace('/>',' opacity=".35"/>');});
+    const ny=ht+hh*(sit?.72:s<5?.7:.68);h+=L('M'+f1(hx+1)+' '+f1(ny-hh*.07)+' Q'+f1(hx+hw*.05)+' '+f1(ny)+' '+f1(hx-1)+' '+f1(ny+1),sh,1.6);
+    const my=ht+hh*(sit?.83:s<5?.83:.81),mw=hw*(s<5?.13:.12);
+    if(!W('mouth'))h+=sit?E(hx,my,mw*.5,hh*.035,'#c0504a'):P('M'+f1(hx-mw)+' '+f1(my-1)+' Q'+f1(hx)+' '+f1(my+hh*.085)+' '+f1(hx+mw)+' '+f1(my-1)+' Q'+f1(hx)+' '+f1(my+hh*.02)+' '+f1(hx-mw)+' '+f1(my-1)+' Z','#b8443f');
+    if(s>=10&&!F)h+=P('M'+f1(hx-mw*1.4)+' '+f1(my-hh*.02)+' Q'+f1(hx-mw*.6)+' '+f1(my-hh*.09)+' '+f1(hx)+' '+f1(my-hh*.05)+' Q'+f1(hx+mw*.6)+' '+f1(my-hh*.09)+' '+f1(hx+mw*1.4)+' '+f1(my-hh*.02)+' Q'+f1(hx)+' '+f1(my-hh*.0)+' '+f1(hx-mw*1.4)+' '+f1(my-hh*.02)+' Z',hairC);
+    if(s>=10)h+=L('M'+X(-.62)+' '+Y(.7)+' q'+f1(hw*.04)+' '+f1(hh*.05)+' '+f1(hw*.1)+' '+f1(hh*.06)+' M'+X(.62)+' '+Y(.7)+' q'+f1(-hw*.04)+' '+f1(hh*.05)+' '+f1(-hw*.1)+' '+f1(hh*.06),sh,1.3);
+    return {h,ey,ex,er,my};};
+  /* ---- 前面的頭髮 ---- */
+  const hairFront=()=>{const c=hairC;
+    if(s===0)return L('M'+X(-.1)+' '+Y(.02)+' q'+f1(-hw*.08)+' '+f1(-hh*.18)+' '+f1(hw*.1)+' '+f1(-hh*.2)+' q'+f1(hw*.12)+' '+f1(hh*.02)+' '+f1(hw*.04)+' '+f1(hh*.12),c,2.4)+(F?C(hx+hw*.34,ht+hh*.1,hh*.07,'#ff7aa8')+C(hx+hw*.5,ht+hh*.13,hh*.07,'#ff7aa8')+C(hx+hw*.42,ht+hh*.12,hh*.04,'#ffd1e0'):'');
+    if(s===1)return P('M'+X(-.9)+' '+Y(.32)+' C'+X(-.95)+' '+Y(-.06)+' '+X(.95)+' '+Y(-.06)+' '+X(.9)+' '+Y(.32)+' Q'+X(.45)+' '+Y(.16)+' '+X(.05)+' '+Y(.24)+' Q'+X(-.4)+' '+Y(.15)+' '+X(-.9)+' '+Y(.32)+' Z',c)+(F?P('M'+X(.05)+' '+Y(.02)+' q'+f1(hw*.02)+' '+f1(-hh*.2)+' '+f1(hw*.16)+' '+f1(-hh*.18)+' q'+f1(-hw*.04)+' '+f1(hh*.12)+' '+f1(-hw*.16)+' '+f1(hh*.18)+' Z',c)+C(hx+hw*.06,ht+hh*.0,hh*.06,'#ff7aa8'):'');
+    let cap='M'+X(-1.04)+' '+Y(.5)+' C'+X(-1.14)+' '+Y(-.2)+' '+X(1.14)+' '+Y(-.2)+' '+X(1.04)+' '+Y(.5)+' ';
+    if(s>=10&&!F)return P('M'+X(-1.03)+' '+Y(.52)+' C'+X(-1.08)+' '+Y(.25)+' '+X(-.95)+' '+Y(.18)+' '+X(-.82)+' '+Y(.2)+' Q'+X(-.9)+' '+Y(.35)+' '+X(-.92)+' '+Y(.52)+' Z',c)+P('M'+X(1.03)+' '+Y(.52)+' C'+X(1.08)+' '+Y(.25)+' '+X(.95)+' '+Y(.18)+' '+X(.82)+' '+Y(.2)+' Q'+X(.9)+' '+Y(.35)+' '+X(.92)+' '+Y(.52)+' Z',c)+L('M'+X(-.3)+' '+Y(.12)+' q'+f1(hw*.15)+' '+f1(-hh*.04)+' '+f1(hw*.3)+' 0','#ffffff',1.6);
+    if(F){
+      if(s===2)return P(cap+'Q'+X(.6)+' '+Y(.3)+' '+X(.15)+' '+Y(.34)+' Q'+X(-.4)+' '+Y(.28)+' '+X(-1.04)+' '+Y(.5)+' Z',c)+C(hx-hw*.62,ht+hh*.16,hh*.06,'#ff7aa8')+C(hx+hw*.62,ht+hh*.16,hh*.06,'#ff7aa8');
+      if(s===3||s===4)return P(cap+'L'+X(.92)+' '+Y(.36)+' L'+X(-.92)+' '+Y(.36)+' Z',c)+(s===4?E(hx+hw*.55,ht+hh*.2,hw*.14,hh*.045,'#ffd84a'):'');
+      if(s===5)return P(cap+'Q'+X(.75)+' '+Y(.24)+' '+X(.1)+' '+Y(.36)+' Q'+X(-.55)+' '+Y(.42)+' '+X(-1.04)+' '+Y(.5)+' Z',c)+C(hx+hw*.56,ht+hh*.3,hh*.065,'#e8453a');
+      if(s===9||s===10)return P(cap+'Q'+X(.6)+' '+Y(.12)+' '+X(0)+' '+Y(.16)+' Q'+X(-.6)+' '+Y(.12)+' '+X(-1.04)+' '+Y(.5)+' Z',c)+L('M'+X(0)+' '+Y(-.04)+' V'+Y(.16),hairS,1.2);
+      return P('M'+X(-1.06)+' '+Y(.7)+' C'+X(-1.18)+' '+Y(-.38)+' '+X(1.18)+' '+Y(-.38)+' '+X(1.06)+' '+Y(.7)+' Q'+X(.75)+' '+Y(.3)+' '+X(.05)+' '+Y(.12)+' Q'+X(-.65)+' '+Y(.3)+' '+X(-1.06)+' '+Y(.7)+' Z',c);}
+    if(s===2)return P(cap+'Q'+X(.7)+' '+Y(.28)+' '+X(.45)+' '+Y(.34)+' Q'+X(.2)+' '+Y(.22)+' '+X(-.05)+' '+Y(.33)+' Q'+X(-.35)+' '+Y(.22)+' '+X(-.6)+' '+Y(.33)+' Q'+X(-.85)+' '+Y(.28)+' '+X(-1.04)+' '+Y(.5)+' Z',c);
+    if(s===3)return P(cap+'L'+X(.98)+' '+Y(.4)+' Q'+X(0)+' '+Y(.32)+' '+X(-.98)+' '+Y(.4)+' Z',c);
+    if(s===6||s===7)return P(cap+'Q'+X(.85)+' '+Y(.3)+' '+X(.6)+' '+Y(.32)+' L'+X(.5)+' '+Y(.2)+' L'+X(.25)+' '+Y(.32)+' L'+X(.05)+' '+Y(.16)+' L'+X(-.2)+' '+Y(.3)+' L'+X(-.45)+' '+Y(.16)+' L'+X(-.7)+' '+Y(.32)+' Q'+X(-.95)+' '+Y(.32)+' '+X(-1.04)+' '+Y(.5)+' Z',c)+P('M'+X(-.3)+' '+Y(-.05)+' L'+X(-.15)+' '+Y(-.2)+' L'+X(.05)+' '+Y(-.06)+' L'+X(.3)+' '+Y(-.18)+' L'+X(.4)+' '+Y(-.02)+' Z',c);
+    return P(cap+'Q'+X(.9)+' '+Y(.24)+' '+X(.35)+' '+Y(.22)+' Q'+X(-.3)+' '+Y(.3)+' '+X(-1.04)+' '+Y(.5)+' Z',c)+L('M'+X(-.35)+' '+Y(.02)+' Q'+X(-.3)+' '+Y(.15)+' '+X(-.25)+' '+Y(.27),hairS,1.2);};
+  const a={hx,ht,hh,hw};
+  if(sit){/* ===== 坐著的小嬰兒 ===== */
+    const shY=ht+hh-2,bot=GY-4,bw=hh*.95,ox=cx;a.shY=shY;a.bw=bw;
+    back+=hairBack();
+    const body=s===1?pal.shirt:sk;
+    [-1,1].forEach(d=>{o+=P('M'+f1(ox+d*bw*.18)+' '+f1(bot-12)+' C'+f1(ox+d*bw*.55)+' '+f1(bot-18)+' '+f1(ox+d*bw*.95)+' '+f1(bot-10)+' '+f1(ox+d*bw*.95)+' '+f1(bot-3)+' C'+f1(ox+d*bw*.9)+' '+f1(bot+3)+' '+f1(ox+d*bw*.3)+' '+f1(bot+2)+' '+f1(ox+d*bw*.12)+' '+f1(bot-2)+' Z',s===1?pal.shirt:sk);
+      o+=E(ox+d*bw*1.02,bot-3,bw*.16,bw*.12,sk);});
+    o+=P('M'+f1(ox-bw*.42)+' '+f1(shY+3)+' C'+f1(ox-bw*.62)+' '+f1(shY+18)+' '+f1(ox-bw*.62)+' '+f1(bot-4)+' '+f1(ox-bw*.3)+' '+f1(bot-2)+' L'+f1(ox+bw*.3)+' '+f1(bot-2)+' C'+f1(ox+bw*.62)+' '+f1(bot-4)+' '+f1(ox+bw*.62)+' '+f1(shY+18)+' '+f1(ox+bw*.42)+' '+f1(shY+3)+' Q'+f1(ox)+' '+f1(shY-3)+' '+f1(ox-bw*.42)+' '+f1(shY+3)+' Z',body);
+    if(s===0)o+=L('M'+f1(ox-1)+' '+f1(shY+18)+' q1 2 2 0',sh,1.4)+L('M'+f1(ox-bw*.2)+' '+f1(shY+8)+' q2 1.5 4 0 M'+f1(ox+bw*.12)+' '+f1(shY+8)+' q2 1.5 4 0',sh,1.2);
+    if(s===1)o+=[0,1,2].map(i=>C(ox,shY+8+i*6,1.4,'#ffffff')).join('')+L('M'+f1(ox-bw*.3)+' '+f1(shY+3)+' Q'+f1(ox)+' '+f1(shY+9)+' '+f1(ox+bw*.3)+' '+f1(shY+3),'#ffffff',2);
+    if(s===0&&W('waist'))o+=P('M'+f1(ox-bw*.58)+' '+f1(bot-15)+' Q'+f1(ox)+' '+f1(bot-11)+' '+f1(ox+bw*.58)+' '+f1(bot-15)+' Q'+f1(ox+bw*.55)+' '+f1(bot+1)+' '+f1(ox)+' '+f1(bot+3)+' Q'+f1(ox-bw*.55)+' '+f1(bot+1)+' '+f1(ox-bw*.58)+' '+f1(bot-15)+' Z','#ffffff')+L('M'+f1(ox-5)+' '+f1(bot-9)+' h10','#7fd6ff',2);
+    else if(s===0)o+=P('M'+f1(ox-bw*.7)+' '+f1(bot-12)+' Q'+f1(ox)+' '+f1(bot-17)+' '+f1(ox+bw*.7)+' '+f1(bot-12)+' L'+f1(ox+bw*.6)+' '+f1(bot+2)+' L'+f1(ox-bw*.6)+' '+f1(bot+2)+' Z','#bfe3ff')+L('M'+f1(ox-bw*.3)+' '+f1(bot-8)+' l3 6 M'+f1(ox+bw*.2)+' '+f1(bot-10)+' l3 6','#ffffff',1.4);
+    const hL=[ox-bw*.78,shY+20],hR=[ox+bw*.78,shY+20];a.hL=hL;a.hR=hR;
+    [[-1,hL],[1,hR]].forEach(([d,p])=>{o+=L('M'+f1(ox+d*bw*.4)+' '+f1(shY+6)+' Q'+f1(ox+d*bw*.7)+' '+f1(shY+8)+' '+f1(p[0])+' '+f1(p[1]-2),LN,9.5)+L('M'+f1(ox+d*bw*.4)+' '+f1(shY+6)+' Q'+f1(ox+d*bw*.7)+' '+f1(shY+8)+' '+f1(p[0])+' '+f1(p[1]-2),s===1?pal.shirt:sk,6.4)+C(p[0],p[1],4.6,sk);});
+    a.chestY=shY+10;a.waistY=bot-10;a.feet=[[ox-bw,bot],[ox+bw,bot]];a.groundL=ox-bw*1.25;a.groundR=ox+bw*1.25;
+  }else{/* ===== 站著的人 ===== */
+    const neck=[0,0,1,2,3,4,5,6,6,6,5][s],rem=H-hh-neck,ll=rem*[0,0,.38,.42,.46,.5,.52,.53,.53,.53,.5][s],tl=rem-ll,
+      sw=hh*[0,0,1.05,1.1,1.2,1.35,1.5,1.6,1.65,1.65,1.55][s]*(F?.9:1),hp=sw*(F?.92:.86),shY=ht+hh+neck,hipY=shY+tl,
+      ww=sw*(s<5?.92:F?.74:.84),wy=hipY-tl*.25,legW=hp*.42,shoeH=s<4?5:4.5,sx=s>=10?2:0;
+    Object.assign(a,{shY,hipY,sw,tl,ll});
+    back+=hairBack();
+    if(W('back'))back+=P('M'+f1(cx-sw*.62)+' '+f1(shY+4)+' Q'+f1(cx-sw*.7)+' '+f1(hipY-2)+' '+f1(cx-sw*.5)+' '+f1(hipY)+' L'+f1(cx+sw*.5)+' '+f1(hipY)+' Q'+f1(cx+sw*.7)+' '+f1(hipY-2)+' '+f1(cx+sw*.62)+' '+f1(shY+4)+' Z','#e8453a');
+    if(s===7)back+=P('M'+f1(cx-hh*.42)+' '+f1(shY+2)+' Q'+f1(cx)+' '+f1(shY-hh*.35)+' '+f1(cx+hh*.42)+' '+f1(shY+2)+' Z',pal.shirt);
+    /* 腿和鞋 */
+    const fy=GY-shoeH;
+    [-1,1].forEach(d=>{const lx=cx+d*hp*.24;
+      const leg=longP||(s===10&&!F)?pal.bottom:sk;
+      o+=P('M'+f1(lx-legW/2)+' '+f1(hipY-3)+' L'+f1(lx-legW/2+(longP?0:1))+' '+f1(fy)+' L'+f1(lx+legW/2-(longP?0:1))+' '+f1(fy)+' L'+f1(lx+legW/2)+' '+f1(hipY-3)+' Z',leg);
+      if(shorts||toddlerDiaper){}
+      if((s===4||s===3)&&!longP)o+=Rc(lx-legW/2+1,fy-ll*.18,legW-2,ll*.18,1.5,'#ffffff');
+      if(F&&(s===8))o+=PN('M'+f1(lx-legW/2+1)+' '+f1(hipY+ll*.3)+' L'+f1(lx-legW/2+1)+' '+f1(fy)+' L'+f1(lx+legW/2-1)+' '+f1(fy)+' L'+f1(lx+legW/2-1)+' '+f1(hipY+ll*.3)+' Z','#000000').replace('/>',' opacity=".08"/>');
+      o+=P('M'+f1(lx-legW*.55+d*1)+' '+f1(GY)+' C'+f1(lx-legW*.6+d*1)+' '+f1(fy-4)+' '+f1(lx+legW*.55+d*3)+' '+f1(fy-5)+' '+f1(lx+legW*.6+d*4)+' '+f1(GY-1)+' Z',pal.shoe);});
+    if(shorts)o+=P('M'+f1(cx-hp/2)+' '+f1(hipY-tl*.12)+' L'+f1(cx-hp/2-1)+' '+f1(hipY+ll*.36)+' L'+f1(cx-2)+' '+f1(hipY+ll*.36)+' L'+f1(cx)+' '+f1(hipY+ll*.1)+' L'+f1(cx+2)+' '+f1(hipY+ll*.36)+' L'+f1(cx+hp/2+1)+' '+f1(hipY+ll*.36)+' L'+f1(cx+hp/2)+' '+f1(hipY-tl*.12)+' Z',toddlerDiaper?'#ffffff':pal.bottom);
+    if(toddlerDiaper)o+=L('M'+f1(cx-5)+' '+f1(hipY+2)+' h10','#7fd6ff',2);
+    if(longP)o+=P('M'+f1(cx-hp/2)+' '+f1(hipY-tl*.1)+' L'+f1(cx-hp/2)+' '+f1(hipY+3)+' L'+f1(cx+hp/2)+' '+f1(hipY+3)+' L'+f1(cx+hp/2)+' '+f1(hipY-tl*.1)+' Z',pal.bottom)+L('M'+f1(cx)+' '+f1(hipY)+' V'+f1(hipY+ll*.25),'rgba(0,0,0,.2)',1.2);
+    /* 上衣 */
+    const torso='M'+f1(cx-sw/2+3)+' '+f1(shY)+' Q'+f1(cx-sw/2-1)+' '+f1(shY+1)+' '+f1(cx-sw/2)+' '+f1(shY+tl*.25)+' L'+f1(cx-ww/2)+' '+f1(wy)+' L'+f1(cx-hp/2-1)+' '+f1(hipY+2)+' L'+f1(cx+hp/2+1)+' '+f1(hipY+2)+' L'+f1(cx+ww/2)+' '+f1(wy)+' L'+f1(cx+sw/2)+' '+f1(shY+tl*.25)+' Q'+f1(cx+sw/2+1)+' '+f1(shY+1)+' '+f1(cx+sw/2-3)+' '+f1(shY)+' Z';
+    o+=P(torso,s===8&&!F?'#2c3a5e':s===8?'#26304f':s===6?'#ffffff':pal.shirt);
+    const tie=(c)=>P('M'+f1(cx-2.5)+' '+f1(shY+3)+' L'+f1(cx+2.5)+' '+f1(shY+3)+' L'+f1(cx+3)+' '+f1(shY+tl*.55)+' L'+f1(cx)+' '+f1(shY+tl*.62)+' L'+f1(cx-3)+' '+f1(shY+tl*.55)+' Z',c);
+    if(s===2)o+=PN('M'+f1(cx)+' '+f1(shY+tl*.35)+' l2 4.5 4.8 .4 -3.7 3.1 1.2 4.7 -4.3 -2.6 -4.3 2.6 1.2 -4.7 -3.7 -3.1 4.8 -.4 Z','#ffffff');
+    if(s===3)o+=P('M'+f1(cx-sw*.32)+' '+f1(shY+1)+' Q'+f1(cx-sw*.15)+' '+f1(shY+9)+' '+f1(cx)+' '+f1(shY+3)+' Q'+f1(cx+sw*.15)+' '+f1(shY+9)+' '+f1(cx+sw*.32)+' '+f1(shY+1)+' Z','#ffffff')+C(cx+sw*.22,shY+tl*.45,3.6,'#ff7f7f')+L('M'+f1(cx-sw*.38)+' '+f1(hipY-2)+' H'+f1(cx+sw*.38),'#e8b830',1.4);
+    if(s===4)o+=L('M'+f1(cx-sw*.25)+' '+f1(shY+1)+' Q'+f1(cx)+' '+f1(shY+7)+' '+f1(cx+sw*.25)+' '+f1(shY+1),LN,1.4);
+    if(s===5||s===6){o+=P('M'+f1(cx-sw*.28)+' '+f1(shY)+' L'+f1(cx)+' '+f1(shY+tl*.28)+' L'+f1(cx-sw*.06)+' '+f1(shY+tl*.34)+' L'+f1(cx-sw*.34)+' '+f1(shY+5)+' Z','#ffffff')+P('M'+f1(cx+sw*.28)+' '+f1(shY)+' L'+f1(cx)+' '+f1(shY+tl*.28)+' L'+f1(cx+sw*.06)+' '+f1(shY+tl*.34)+' L'+f1(cx+sw*.34)+' '+f1(shY+5)+' Z','#ffffff');
+      o+=Rc(cx-sw*.33,shY+tl*.36,sw*.16,tl*.2,1.5,s===5?'#cfe3ff':'#ffffff')+(s===5?C(cx-sw*.25,shY+tl*.46,2,'#2a6fe0',1):PN('M'+f1(cx-sw*.25)+' '+f1(shY+tl*.4)+' l2.4 1 0 3 -2.4 1.6 -2.4 -1.6 0 -3 Z','#2d3f78'));
+      if(s===6)o+=F?P('M'+f1(cx)+' '+f1(shY+tl*.3)+' l-6 -3 0 7 Z M'+f1(cx)+' '+f1(shY+tl*.3)+' l6 -3 0 7 Z','#d6303a'):tie('#2d3f78');
+      if(s===5)o+=F?P('M'+f1(cx)+' '+f1(shY+tl*.3)+' l-5 -2.5 0 6 Z M'+f1(cx)+' '+f1(shY+tl*.3)+' l5 -2.5 0 6 Z','#2a6fe0'):'';
+      o+=L('M'+f1(cx)+' '+f1(shY+tl*.34)+' V'+f1(hipY),'#c9ccd6',1);}
+    if(s===7){o+=P('M'+f1(cx-sw*.3)+' '+f1(hipY-tl*.36)+' L'+f1(cx+sw*.3)+' '+f1(hipY-tl*.36)+' L'+f1(cx+sw*.36)+' '+f1(hipY-2)+' L'+f1(cx-sw*.36)+' '+f1(hipY-2)+' Z','#000000').replace('/>',' fill-opacity=".1"/>')+L('M'+f1(cx-4)+' '+f1(shY+3)+' v'+f1(tl*.3)+' M'+f1(cx+4)+' '+f1(shY+3)+' v'+f1(tl*.26),'#ffffff',1.6);}
+    if(s===8){o+=P('M'+f1(cx-sw*.2)+' '+f1(shY)+' L'+f1(cx)+' '+f1(shY+tl*.58)+' L'+f1(cx+sw*.2)+' '+f1(shY)+' Z','#ffffff');
+      o+=F?C(cx,shY+5,1.8,'#ffd84a',1):tie('#d6303a');
+      o+=L('M'+f1(cx-sw*.2)+' '+f1(shY)+' L'+f1(cx)+' '+f1(shY+tl*.58)+' L'+f1(cx+sw*.2)+' '+f1(shY)+' M'+f1(cx-sw*.25)+' '+f1(shY+2)+' L'+f1(cx-sw*.14)+' '+f1(shY+tl*.3)+' M'+f1(cx+sw*.25)+' '+f1(shY+2)+' L'+f1(cx+sw*.14)+' '+f1(shY+tl*.3),'#1a2238',1.3)+C(cx,shY+tl*.75,1.5,'#d9dce6',1);}
+    if(s===9)o+=F?P('M'+f1(cx-sw*.2)+' '+f1(shY)+' Q'+f1(cx)+' '+f1(shY+9)+' '+f1(cx+sw*.2)+' '+f1(shY)+' Z',sk)+C(cx,shY+8,1.8,'#ffffff',1):P('M'+f1(cx-sw*.24)+' '+f1(shY)+' L'+f1(cx)+' '+f1(shY+tl*.3)+' L'+f1(cx+sw*.24)+' '+f1(shY)+' Z','#ffffff')+L('M'+f1(cx-sw*.38)+' '+f1(hipY-2)+' H'+f1(cx+sw*.38)+' M'+f1(cx-sw*.38)+' '+f1(hipY-5)+' H'+f1(cx+sw*.38),'#c47a30',1.2);
+    if(s===10)o+=L('M'+f1(cx)+' '+f1(shY+3)+' V'+f1(hipY),'#5b3b26',1.4)+[.3,.55,.8].map(f=>C(cx+2.5,shY+tl*f,1.6,'#f4e6c8',1)).join('')+P('M'+f1(cx-sw*.2)+' '+f1(shY)+' Q'+f1(cx)+' '+f1(shY+8)+' '+f1(cx+sw*.2)+' '+f1(shY)+' Z',F?'#f4e6f8':'#f2efe6');
+    /* 裙子 */
+    if(skirt){const sl=s===10?ll*.78:s===9?ll*.5:s===8?ll*.42:ll*.4,sc=s===6?'#2d3f78':pal.bottom,top_=s===9?wy:hipY-tl*.12;
+      o+=P('M'+f1(cx-hp/2-1)+' '+f1(top_)+' L'+f1(cx-hp/2-(s===8?1:hp*.22))+' '+f1(hipY+sl)+' L'+f1(cx+hp/2+(s===8?1:hp*.22))+' '+f1(hipY+sl)+' L'+f1(cx+hp/2+1)+' '+f1(top_)+' Z',sc);
+      if(s===5||s===6)o+=L([-.25,0,.25].map(f=>'M'+f1(cx+f*hp)+' '+f1(hipY)+' L'+f1(cx+f*hp*1.35)+' '+f1(hipY+sl-1)).join(' '),'rgba(0,0,0,.2)',1.2);
+      if(s===6)o+=L('M'+f1(cx-hp/2-hp*.1)+' '+f1(hipY+sl*.55)+' H'+f1(cx+hp/2+hp*.1),'rgba(255,255,255,.45)',1.4);}
+    /* 脖子 */
+    if(neck)o+=P('M'+f1(cx-hw*.14)+' '+f1(shY-neck-3)+' L'+f1(cx-hw*.14)+' '+f1(shY+2)+' Q'+f1(cx)+' '+f1(shY+5)+' '+f1(cx+hw*.14)+' '+f1(shY+2)+' L'+f1(cx+hw*.14)+' '+f1(shY-neck-3)+' Z',sk);
+    if(s===7)o+=L('M'+f1(cx-hh*.4)+' '+f1(shY+2)+' Q'+f1(cx)+' '+f1(shY+8)+' '+f1(cx+hh*.4)+' '+f1(shY+2),LN,lw);
+    /* 手臂 */
+    const short=s>=2&&s<=6&&s!==3||(s===9&&F),sleeve=s===8?(F?'#26304f':'#2c3a5e'):s===6?'#ffffff':pal.shirt,aw=hh*(s<4?.24:s<7?.22:.24)*(F?.9:1);
+    const hOff=[0,0,6,7,8,9,10,10,11,11,10][s],hYf=[0,0,-.05,0,.08,.16,.2,.24,.26,.26,.22][s];
+    const hL=[cx-sw/2-hOff+(s>=10?2:0),hipY+ll*hYf],hR=[cx+sw/2+hOff,hipY+ll*hYf];a.hL=hL;a.hR=hR;
+    [[-1,hL],[1,hR]].forEach(([d,p])=>{const sx0=cx+d*(sw/2-aw*.45),sy0=shY+aw*.5,ex=cx+d*(sw/2+hOff*.45),ey=shY+(p[1]-shY)*.48;
+      const path='M'+f1(sx0)+' '+f1(sy0)+' Q'+f1(ex+d*1.5)+' '+f1(ey)+' '+f1(p[0])+' '+f1(p[1]-aw*.55);
+      o+=L(path,LN,aw+lw*2)+L(path,short?sk:sleeve,aw);
+      if(short){const mx=(sx0+ex)/2+d*.5,my=(sy0+ey)/2+2;o+=L('M'+f1(sx0)+' '+f1(sy0)+' L'+f1(mx)+' '+f1(my),LN,aw+lw*2+1.5)+L('M'+f1(sx0)+' '+f1(sy0)+' L'+f1(mx)+' '+f1(my),sleeve,aw+1.5);}
+      else if(s===8)o+=L('M'+f1(p[0]-d*.3)+' '+f1(p[1]-aw*1.25)+' l0 .5','#ffffff',aw*.9);
+      o+=E(p[0],p[1],aw*.6,aw*.68,sk);});
+    a.chestY=shY+tl*.35;a.waistY=wy;a.feet=[[cx-hp*.24,GY],[cx+hp*.24,GY]];a.groundL=cx-sw/2-hOff-18;a.groundR=cx+sw/2+hOff+18;a.ww=ww;a.hp=hp;
+    if(s===10)o+=L('M'+f1(hL[0]-2)+' '+f1(hL[1])+' L'+f1(hL[0]-7)+' '+f1(GY)+' M'+f1(hL[0]-2)+' '+f1(hL[1])+' q-1 -5 -6 -4','#7a4a2a',3.2);}
+  const hd=head();a.ey=hd.ey;a.ex=hd.ex;a.er=hd.er;a.my=hd.my;
+  o+=hd.h+hairFront();
+  return {back,o,a};}
+
+function babySVG(stage,n,cls,av){const s=stage,GY=206,cx=150,K='#3a2620';av=avOf(av)||(typeof REC!=='undefined'&&REC&&avOf(REC.av))||AV_DEF;
+  const wear={};for(let i=0;i<n;i++){const it=PRIZES[i];if(s<=it[3])wear[it[2]]=i;}
+  const W=k=>wear[k]!=null?PRIZES[wear[k]][0]:'',I=k=>PRIZES[wear[k]][1],em=(x,y,e,zz)=>'<text x="'+(+x).toFixed(1)+'" y="'+(+y).toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="'+(+zz).toFixed(1)+'">'+e+'</text>';
+  const f1=v=>(+v).toFixed(1),st=' stroke="'+K+'" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"',P=(d,c)=>'<path d="'+d+'" fill="'+c+'"'+st+'/>',L=(d,c,w)=>'<path d="'+d+'" fill="none" stroke="'+(c||K)+'" stroke-width="'+(w||1.7)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  const R=avPerson(s,av,W),A=R.a,z=Math.min(s,7);let o='';
+  /* 背景：家鄉地標、天空的飛機、婚禮、房子、地、車 */
+  o+='<path d="M0 '+(GY-30)+' Q75 '+(GY-52)+' 150 '+(GY-36)+' T300 '+(GY-40)+' V'+(GY+8)+' H0Z" fill="#dff0cf"/>';
+  o+=em(274,86,AV_LOC[av.loc][1],30);
+  if(W('sky'))o+=em(246,30,'✈️',30);
+  if(W('wed'))o+=em(36,34,'💒',34);
+  if(W('land')&&W('house')!=='蓋好自己的大房子')o+=em(56,186,'🏞️',W('house')?40:58);
+  if(W('house'))o+=em(48,146,I('house'),W('house')==='蓋好自己的大房子'?92:78);
+  if(W('car'))o+=em(258,184,I('car'),W('car')==='腳踏車'?42:48);
+  o+=L('M0 '+(GY+6)+' H300','#cfe8b8',3);
+  o+='<ellipse cx="'+cx+'" cy="'+(GY+3)+'" rx="'+(s<2?40:22+s*1.6)+'" ry="6" fill="#000" opacity=".12"/>';
+  if(W('pet'))o+=em(A.groundL-8,GY-10,'🐶',26);
+  if(W('pet2'))o+=em(A.groundL-8-(W('pet')?30:0),GY-8,'🐱',24);
+  if(W('ground'))o+=em(A.groundR+6,GY-9,I('ground'),22+z);
+  o+=R.back+R.o;
+  const hx=A.hx,ht=A.ht,hh=A.hh,hw=A.hw,X=f=>f1(hx+f*hw/2),Y=f=>f1(ht+f*hh);
+  if(W('side')&&s>=2){o+=L('M'+f1(cx-A.sw*.42)+' '+f1(A.shY+2)+' L'+f1(cx+A.sw*.46)+' '+f1(A.hipY-3),'#8a5a2b',2.6)+em(cx+A.sw*.55,A.hipY,'🥤',14+z);}
+  if(W('back')&&s>=2)o+=L('M'+f1(cx-A.sw*.3)+' '+f1(A.shY+1)+' V'+f1(A.chestY+6)+' M'+f1(cx+A.sw*.3)+' '+f1(A.shY+1)+' V'+f1(A.chestY+6),'#c2342b',3);
+  const neck=W('neck');
+  if(neck==='圍巾')o+=P('M'+f1(cx-hw*.42)+' '+f1(A.shY-4)+' Q'+f1(cx)+' '+f1(A.shY+6)+' '+f1(cx+hw*.42)+' '+f1(A.shY-4)+' L'+f1(cx+hw*.46)+' '+f1(A.shY+2)+' Q'+f1(cx)+' '+f1(A.shY+12)+' '+f1(cx-hw*.46)+' '+f1(A.shY+2)+' Z','#e8453a')+P('M'+f1(cx+hw*.15)+' '+f1(A.shY+4)+' l7 0 l2 '+f1(14+z)+' l-8 0 Z','#e8453a');
+  if(neck==='獎牌')o+=L('M'+f1(cx-hw*.3)+' '+f1(A.shY)+' L'+f1(cx)+' '+f1(A.chestY)+' L'+f1(cx+hw*.3)+' '+f1(A.shY),'#2a6fe0',2.2)+em(cx,A.chestY+5,'🏅',15+z);
+  if(W('wrist')&&s>=2)o+='<rect x="'+f1(A.hL[0]-4)+'" y="'+f1(A.hL[1]-11)+'" width="8" height="5" rx="1.5" fill="#ffd33d"'+st+'/>';
+  if(W('ears'))o+=L('M'+X(-1.05)+' '+Y(.5)+' C'+X(-1.15)+' '+Y(-.32)+' '+X(1.15)+' '+Y(-.32)+' '+X(1.05)+' '+Y(.5),K,4)+L('M'+X(-1.05)+' '+Y(.5)+' C'+X(-1.15)+' '+Y(-.32)+' '+X(1.15)+' '+Y(-.32)+' '+X(1.05)+' '+Y(.5),'#2a6fe0',2)+'<rect x="'+X(-1.22)+'" y="'+Y(.42)+'" width="'+f1(hw*.2)+'" height="'+f1(hh*.32)+'" rx="3" fill="#2a6fe0"'+st+'/><rect x="'+f1(hx+hw*.51)+'" y="'+Y(.42)+'" width="'+f1(hw*.2)+'" height="'+f1(hh*.32)+'" rx="3" fill="#2a6fe0"'+st+'/>';
+  if(W('mouth'))o+='<ellipse cx="'+f1(hx)+'" cy="'+f1(A.my)+'" rx="'+f1(hw*.16)+'" ry="'+f1(hh*.07)+'" fill="#ff9db5"'+st+'/><circle cx="'+f1(hx)+'" cy="'+f1(A.my+hh*.1)+'" r="'+f1(hh*.06)+'" fill="none" stroke="#e05a8a" stroke-width="2"/>';
+  if(W('face'))o+='<g fill="rgba(255,255,255,.15)" stroke="#2a2a33" stroke-width="1.6"><circle cx="'+f1(hx-A.ex)+'" cy="'+f1(A.ey)+'" r="'+f1(A.er*1.9)+'"/><circle cx="'+f1(hx+A.ex)+'" cy="'+f1(A.ey)+'" r="'+f1(A.er*1.9)+'"/><path d="M'+f1(hx-A.ex+A.er*1.9)+' '+f1(A.ey)+' H'+f1(hx+A.ex-A.er*1.9)+'" fill="none"/></g>';
+  const hat=W('head');
+  if(hat==='毛線帽')o+=P('M'+X(-1.08)+' '+Y(.36)+' C'+X(-1.1)+' '+Y(-.3)+' '+X(1.1)+' '+Y(-.3)+' '+X(1.08)+' '+Y(.36)+' Z','#ff9c8f')+'<rect x="'+X(-1.12)+'" y="'+Y(.26)+'" width="'+f1(hw*1.12)+'" height="'+f1(hh*.16)+'" rx="3" fill="#ffd0a8"'+st+'/><circle cx="'+X(0)+'" cy="'+Y(-.16)+'" r="'+f1(hh*.11)+'" fill="#ffffff"'+st+'/>';
+  else if(hat==='小黃帽')o+=P('M'+X(-1.0)+' '+Y(.3)+' C'+X(-1.05)+' '+Y(-.22)+' '+X(1.05)+' '+Y(-.22)+' '+X(1.0)+' '+Y(.3)+' Z','#ffd33d')+P('M'+X(-1.35)+' '+Y(.32)+' Q'+X(0)+' '+Y(.18)+' '+X(1.35)+' '+Y(.32)+' Q'+X(0)+' '+Y(.42)+' '+X(-1.35)+' '+Y(.32)+' Z','#ffd33d')+L('M'+X(-1)+' '+Y(.27)+' Q'+X(0)+' '+Y(.2)+' '+X(1)+' '+Y(.27),'#e8453a',2.2);
+  else if(hat)o+=em(hx,ht-hh*(hat==='人生贏家皇冠'?.08:.02),I('head'),hh*(hat==='人生贏家皇冠'?.95:1.15));
+  const hs=s<2?20:20+z*1.1;
+  if(W('handL'))o+=em(A.hL[0]-3,A.hL[1]+hs*.18,I('handL'),hs);
+  if(W('handR'))o+=em(A.hR[0]+3,A.hR[1]+hs*.18,I('handR'),hs);
+  return '<svg class="baby'+(cls?' '+cls:'')+'" viewBox="0 0 300 214" role="img" aria-label="'+ageName(s,av.g)+'">'+o+'</svg>';}
+/* 下一個獎品先秀出來：圖、名稱、還差幾分 */
+function babyNext(b){if(b.n>=NP){const left=PSTEP-b.pts%PSTEP;return '<div class="bnext done"><div class="bnic">⭐</div><div><div class="bnl">寶寶走完精彩的一生了！</div><div class="bstat">再 '+left+' 分拿一顆人生勳章（已有 '+b.extra+' 顆）</div></div></div>';}
+  const p=PRIZES[b.n],need=(b.n+1)*PSTEP,left=need-b.pts,f=(b.pts-b.n*PSTEP)/PSTEP,nxtStage=Math.floor((b.n+1)/PER)>b.stage&&b.stage<AGES.length-1;
+  const later=PRIZES.slice(b.n+1,b.n+3).map(x=>'<span class="bsoon">'+x[1]+'</span>').join('');
+  return '<div class="bnext"><div class="bnic">'+p[1]+'</div><div style="flex:1;min-width:0"><div class="bnl">下一個獎品：<b>'+p[0]+'</b></div><div class="bpg"><i style="width:'+Math.round(f*100)+'%"></i></div><div class="bstat">再 <b>'+left+'</b> 分就能領！'+(nxtStage?'　領到後寶寶會長大成「'+ageName(b.stage+1,myG())+'」':'')+'</div>'+(later?'<div class="bstat">接下來：'+later+'</div>':'')+'</div></div>';}
+function babyShelf(b){let h='';for(let g=0;g*PER<NP;g++){h+='<div class="bsh"><span class="bsl">'+ageName(g,myG())+'</span>'+PRIZES.slice(g*PER,g*PER+PER).map((p,j)=>{const i=g*PER+j,on=i<b.n,nx=i===b.n;return '<span class="bit'+(on?' on':nx?' nx':'')+'">'+(on||nx||i<b.n+3?p[1]+' '+p[0]:'❔')+'</span>';}).join('')+'</div>';}return h;}
+const PTS_RULE='答對新的題目 +1 分　隔天還記得 +2 分　第一次過關 +5 分　打倒段考魔王 +10 分';
+function renderBaby(){const b=babyNow(),bx=$('babyBox');if(!bx)return;
+  bx.innerHTML='<div class="bhero">'+babySVG(b.stage,b.n)+'<div style="min-width:0"><div class="bt">我的寶寶：'+ageName(b.stage,myG())+'</div><div class="bstat">'+avTag(REC.av)+' <button class="linkbtn" id="avBtn">換外觀</button></div><div class="bstat">🌱 成長點數 <b>'+b.pts+'</b> 分　🎁 獎品 '+b.n+' / '+NP+'</div><div class="bexam">📅 '+EXAM+'養成中：段考前拿到 '+NP*PSTEP+' 分，寶寶就走完一生、變成人生贏家！</div><div class="bpg"><i style="width:'+Math.min(100,Math.round(b.pts/(NP*PSTEP)*100))+'%"></i></div></div></div>'+babyNext(b)+'<div class="small" style="margin-top:6px">'+PTS_RULE+'</div><button class="linkbtn" id="shelfBtn">看全部獎品 ▾</button><div class="bshelf" id="bshelf" hidden>'+babyShelf(b)+'<div class="small">每 '+PSTEP+' 分領一個獎品；每 '+PER+' 個獎品，寶寶長大一階。</div></div>';
+  $('avBtn').onclick=goChoose;$('shelfBtn').onclick=()=>{const s=$('bshelf');s.hidden=!s.hidden;$('shelfBtn').textContent=s.hidden?'看全部獎品 ▾':'收起 ▴';};}
+/* 這一輪領到什麼、有沒有長大（領過就記下來，不會重複恭喜） */
+function babyNews(gain){const b=babyNow();if(REC.pg==null)REC.pg=b.n;const from=babyAt(REC.pg*PSTEP).stage,nw=PRIZES.slice(REC.pg,b.n),grew=b.stage>from;
+  const ptsLine=gain?'<div class="bgain">🌱 這一輪成長點數 +'+gain+' 分</div>':'';
+  if(!nw.length&&!grew){REC.pg=b.n;return gain?{html:'<div class="bnews">'+ptsLine+babyNext(b)+'</div>'}:null;}
+  REC.pg=b.n;saveRec();
+  return {grew,from,stage:b.stage,items:nw,html:'<div class="bnews">'+ptsLine+(grew?babySVG(b.stage,b.n,'big')+'<div class="bt">🎉 寶寶長大了！</div><div class="bstat">'+ageName(from,myG())+' → <b>'+ageName(b.stage,myG())+'</b></div>':'')+(nw.length?'<div class="bgift">🎁 領到獎品：'+nw.map(p=>p[1]+p[0]).join('、')+'</div>':'')+babyNext(b)+'</div>'};}
+/* ===== 開場：選寶寶的性別、膚色、出生地 ===== */
+const avTag=a=>{a=avOf(a);return a?AV_G.find(x=>x[0]===a.g)[2]+' '+AV_G.find(x=>x[0]===a.g)[1]+'・'+AV_SK[a.sk][0]+'・出生在'+AV_LOC[a.loc][0]+' '+AV_LOC[a.loc][1]:'';};
+let AVT=null;
+function goChoose(){if(!REC)return goLogin();AVT=Object.assign({},avOf(REC.av)||{g:'',sk:-1,loc:-1});show('choose');renderChoose();}
+function renderChoose(){const a=AVT,ok=avOf(a);
+  $('chG').innerHTML=AV_G.map(x=>'<button class="'+(a.g===x[0]?'on':'')+'" data-k="'+x[0]+'">'+x[2]+' '+x[1]+'</button>').join('');
+  $('chS').innerHTML=AV_SK.map((c,i)=>'<button class="sw'+(a.sk===i?' on':'')+'" data-k="'+i+'"><i style="background:'+c[1]+'"></i>'+c[0]+'</button>').join('');
+  $('chL').innerHTML=AV_LOC.map((c,i)=>'<button class="'+(a.loc===i?'on':'')+'" data-k="'+i+'">'+c[1]+' '+c[0]+'</button>').join('');
+  const pv=Object.assign({},AV_DEF,a.g?{g:a.g}:{},a.sk>=0?{sk:a.sk}:{},a.loc>=0?{loc:a.loc}:{});
+  $('chPrev').innerHTML=[0,4,8].map(s=>'<div>'+babySVG(s,0,'cp',pv)+'<div class="small">'+ageName(s,pv.g)+'</div></div>').join('');
+  $('chSay').innerHTML=ok?'一個在<b>'+AV_LOC[a.loc][0]+'</b>出生的'+(a.g==='m'?'男':'女')+'寶寶，就要開始長大囉！':'還沒選完：'+[a.g?'':'性別',a.sk>=0?'':'膚色',a.loc>=0?'':'出生地'].filter(Boolean).join('、');
+  $('chOk').disabled=!ok;
+  $('chG').querySelectorAll('button').forEach(b=>b.onclick=()=>{AVT.g=b.dataset.k;renderChoose();});
+  $('chS').querySelectorAll('button').forEach(b=>b.onclick=()=>{AVT.sk=+b.dataset.k;renderChoose();});
+  $('chL').querySelectorAll('button').forEach(b=>b.onclick=()=>{AVT.loc=+b.dataset.k;renderChoose();});}
+/* ===== 寶寶看板：大家的寶寶長到哪、有什麼（公開，不用登入） ===== */
+let KIDS=null,kidCls='全部';
+function demoKids(){const nm=['王小明','林小美','陳大華','張家豪','李宜庭','黃子軒','吳欣妤','劉冠宇','蔡佩珊','鄭宇翔','許書瑜','楊承恩'],pp=[812,655,540,433,371,300,245,188,130,86,47,12];const gg=['m','f','m','m','f','m','f','m','f','m','f','m'];return nm.map((n,i)=>({name:n,cls:CLASSES[i%CLASSES.length],pts:pp[i],av:{g:gg[i],sk:(i*3)%5,loc:i%6}}));}
+async function goKids(){show('kids');const box=$('kidList');
+  if(!KIDS){box.innerHTML='<div class="small" style="text-align:center">讀取中…</div>';if(GAS){try{KIDS=await call('getBabies');}catch(e){box.innerHTML='<div class="small" style="text-align:center">讀取失敗，等一下再試</div>';return;}}else KIDS=demoKids();KIDS.demo=!GAS;}
+  renderKids();}
+function renderKids(){const rows=(KIDS||[]).slice();if(USER&&REC){const i=rows.findIndex(r=>r.name===USER.name&&r.cls===USER.cls);const me={name:USER.name,cls:USER.cls,pts:babyNow().pts,av:REC.av};if(i>=0)rows[i]=Object.assign({},rows[i],{pts:Math.max(+rows[i].pts||0,me.pts),av:me.av||rows[i].av});else rows.push(me);}
+  $('kidExam').textContent=EXAM;$('kidTag').innerHTML=KIDS&&KIDS.demo?'<span class="demo">範例</span>':'';
+  const cl=$('kidCls');cl.innerHTML=['全部'].concat(CLASSES).map(c=>'<button class="'+(c===kidCls?'on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('');cl.querySelectorAll('button').forEach(b=>b.onclick=()=>{kidCls=b.dataset.c;renderKids();});
+  const list=rows.filter(r=>kidCls==='全部'||r.cls===kidCls).map(r=>Object.assign({},r,babyAt(r.pts))).sort((a,b)=>b.pts-a.pts);
+  const isMe=r=>USER&&r.name===USER.name&&r.cls===USER.cls;
+  $('kidList').innerHTML=list.map((r,i)=>{const own=PRIZES.slice(0,r.n),bg={};own.forEach(p=>{if(['wed','house','car','pet','pet2','sky'].includes(p[2]))bg[p[2]]=p[1];});const big=['wed','house','car','pet','pet2','sky'].map(k=>bg[k]||'').join('');return '<button class="kid'+(isMe(r)?' me':'')+'" data-i="'+i+'">'+babySVG(r.stage,r.n,'kb',avOf(r.av)||AV_DEF)+'<div class="kn">'+(i<3?['🥇','🥈','🥉'][i]+' ':'')+esc(r.name)+(isMe(r)?'<span class="you">你</span>':'')+'</div><div class="kc">'+esc(r.cls)+'</div><div class="ka">'+ageName(r.stage,(avOf(r.av)||AV_DEF).g)+'</div><div class="kc">'+avTag(r.av)+'</div><div class="kc">🎁 '+r.n+' 個獎品'+(big?' '+big:'')+'</div><div class="kall" hidden>'+(own.length?own.map(p=>p[1]).join(' '):'還沒有獎品')+'</div></button>';}).join('')||'<div class="small" style="text-align:center">還沒有寶寶，快去領第一個獎品！</div>';
+  $('kidList').querySelectorAll('.kid').forEach(b=>b.onclick=()=>{const a=b.querySelector('.kall');a.hidden=!a.hidden;});}
+/* 進度存到後台（後台加好 loadProg／saveProg 才會作用；沒有就只存在這支手機） */
+function mergeRec(r){if(!r||typeof r!=='object'||!r.q)return false;Object.keys(r.q).forEach(id=>{const a=REC.q[id],b=r.q[id];if(a==null||(+b||0)>(+a||0)){REC.q[id]=b;if(r.qd&&r.qd[id]!=null)REC.qd[id]=r.qd[id];}});
+  if(r.lv){REC.lv.cleared=Math.max(REC.lv.cleared,+r.lv.cleared||0);for(let i=0;i<NL;i++){REC.lv.best[i]=Math.max(REC.lv.best[i],+(r.lv.best||[])[i]||0);REC.lv.hi[i]=Math.max(REC.lv.hi[i],+(r.lv.hi||[])[i]||0);}}
+  if(!avOf(REC.av)&&avOf(r.av))REC.av=r.av;ptsInit();['rounds','right','boss','pts','pg'].forEach(k=>{if(r[k]!=null)REC[k]=Math.max(+REC[k]||0,+r[k]||0);});if(r.bb)REC.bb=true;if(r.qp)Object.keys(r.qp).forEach(id=>{REC.qp[id]=Math.max(REC.qp[id]||0,+r.qp[id]||0);});
+  (r.badges||[]).forEach(x=>{if(!REC.badges.includes(x))REC.badges.push(x);});return true;}
+async function syncLoad(){if(!GAS||!USER)return;try{const d=await call('loadProg',{name:USER.name,cls:USER.cls});const r=typeof d==='string'?JSON.parse(d):d;if(mergeRec(r)){refreshSt();saveRec();if(!PLAYING&&$('map').classList.contains('on'))goMap();}}catch(e){}}
+function syncSave(){if(!GAS||!USER||!REC)return;KIDS=null;call('saveProg',{name:USER.name,cls:USER.cls,pts:babyNow().pts,av:JSON.stringify(REC.av||null),rec:JSON.stringify(REC)}).catch(()=>{});}
+
 const LVS=[['神經系統','4-1','#ffb9c6'],['內分泌系統','4-2','#bfe9ff'],['生物的感應','4-3','#c9f0b8'],['體溫的恆定','5-1','#ffd0a8'],['呼吸與氣體','5-2','#ffe08a'],['血糖的恆定','5-3','#e0ccff'],['排泄與水分','5-4','#a8f0e6']];
 const NL=7,N=21,LN=['一','二','三','四','五','六','七'],QN=10,SEC=20,RARE=['還沒抱到','普通','稀有','史詩','傳說','神級'];
-const BADGES=[{id:'first',ic:'🏠',n:'基地開張',d:'完成第一輪'},{id:'combo5',ic:'🔥',n:'五連抱',d:'一輪連對 5 題'},{id:'p3',ic:'🎯',n:'一隻不漏',d:'一輪 10 題全對'},{id:'flash',ic:'⚡',n:'閃電手',d:'一輪有 5 題在 6 秒內答對'},{id:'back',ic:'🦸',n:'搶回來了',d:'搶回被偷走的臟寶'},{id:'half',ic:'🧠',n:'協調高手',d:'通過第 1～3 關'},{id:'master',ic:'👑',n:'臟寶之王',d:'7 關全部通過'},{id:'star1',ic:'🌟',n:'神級臟寶',d:'任一隻練到神級'},{id:'r10',ic:'💪',n:'苦練十輪',d:'玩滿 10 輪'},{id:'allstar',ic:'🏆',n:'滿滿基地',d:'21 隻全部神級'}];
+const BADGES=[{id:'first',ic:'🏠',n:'基地開張',d:'完成第一輪'},{id:'combo5',ic:'🔥',n:'五連抱',d:'一輪連對 5 題'},{id:'p3',ic:'🎯',n:'一隻不漏',d:'一輪 10 題全對'},{id:'flash',ic:'⚡',n:'閃電手',d:'一輪有 5 題在 6 秒內答對'},{id:'back',ic:'🦸',n:'搶回來了',d:'搶回被偷走的精靈'},{id:'half',ic:'🧠',n:'協調高手',d:'通過第 1～3 關'},{id:'master',ic:'👑',n:'精靈之王',d:'7 關全部通過'},{id:'star1',ic:'🌟',n:'神級精靈',d:'任一隻練到神級'},{id:'r10',ic:'💪',n:'苦練十輪',d:'玩滿 10 輪'},{id:'allstar',ic:'🏆',n:'滿滿基地',d:'21 隻全部神級'}];
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -459,6 +800,29 @@ async function call(fn,arg){if(!GAS)throw new Error('preview');const c=new Abort
 /* 每題一個固定編號，記錄這題練到哪裡 */
 const qid=q=>{let h=5381;const s=q[1]+q[2]+q[5];for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36);};
 const ALL=BANK.map((b,L)=>b.map(q=>({id:qid(q),L,t:q[0],q:q[1],a:q[2],w:q[3],why:q[4],f:q[5],x:q[6]||(q[5][0]==='e'?'':q[5])})));
+
+/* ===== 段考魔王：綜合題（每單元 2 題，段考常見「下列何者正確」） ===== */
+const BOSSB=[
+[[0,'關於人體神經系統，下列何者正確？','腦幹能控制呼吸和心跳',['小腦負責思考和記憶','脊髓只能傳導，不能控制反射','周圍神經只有腦神經'],'大腦想、小腦平衡、腦幹保命；脊髓能傳導也能控制反射。'],
+ [1,'手碰到燙鍋子立刻縮回，下列敘述何者正確？','這是由脊髓控制的反射',['縮手是大腦先下的命令','先感覺到燙才縮手','這個反應不需要動器'],'縮手反射由脊髓控制：先縮手，訊息之後才傳到大腦產生感覺。']],
+[[3,'關於內分泌系統，下列何者正確？','激素經由血液運送到全身',['激素經由導管送到目標器官','胰臟只會分泌激素','甲狀腺素主要調節血糖'],'內分泌腺沒有導管，激素靠血液運送；胰臟也會分泌消化液。'],
+ [5,'比較神經系統和內分泌系統，下列何者正確？','神經反應快，內分泌作用持久',['內分泌反應比神經快','神經的作用範圍比較廣','兩者都靠血液傳遞訊息'],'神經：快、短、範圍小；內分泌：慢、久、範圍廣。']],
+[[6,'關於植物的向性，下列何者正確？','向性是生長造成的，比較緩慢',['莖具有正向地性','根具有正向光性','向性和刺激方向無關'],'莖向光、背地；根向地。向性靠生長，和刺激方向有關。'],
+ [7,'關於含羞草的觸發運動，下列何者正確？','反應快速，和刺激方向無關',['是靠生長造成的','反應需要好幾天','和向觸性是同一種運動'],'觸發運動靠細胞內水分改變，很快，和方向無關。']],
+[[9,'關於體溫恆定，下列何者正確？','鳥類和哺乳類屬於內溫動物',['青蛙的體溫不隨環境改變','蛇屬於內溫動物','內溫動物體溫跟著氣溫變'],'鳥類、哺乳類體溫恆定；魚、兩生、爬蟲都是外溫動物。'],
+ [11,'寒冷的冬天，人體會出現哪一種反應？','皮膚血管收縮，減少散熱',['皮膚血管擴張，增加散熱','大量流汗，帶走熱量','代謝變慢，減少產熱'],'冷：血管收縮、發抖、代謝變快來產熱。']],
+[[12,'吸氣時，人體會發生什麼變化？','肋骨上舉，橫膈下降',['肋骨下降，橫膈上升','胸腔變小，空氣進入肺','肋骨上舉，橫膈上升'],'吸氣：肋骨上舉、橫膈下降，胸腔變大，空氣進入肺。'],
+ [14,'關於呼吸作用，下列何者正確？','活細胞日夜都在進行',['只有動物會進行','只在白天進行','吸收二氧化碳放出氧氣'],'呼吸作用消耗養分和氧，放出能量、二氧化碳和水，動植物日夜都在做。']],
+[[15,'關於血糖的調節，下列何者正確？','胰島素能使血糖降低',['升糖素能使血糖降低','腎上腺素能使血糖降低','胰島素由腎上腺分泌'],'胰島素降血糖；升糖素、腎上腺素升血糖。胰島素由胰臟分泌。'],
+ [17,'關於肝糖，下列何者正確？','肝糖儲存在肝臟和肌肉中',['肝糖由胰臟製造和儲存','肝糖會直接從尿液排出','肝糖分解會使血糖降低'],'葡萄糖多時變成肝糖存在肝臟和肌肉；需要時分解成葡萄糖，血糖升高。']],
+[[18,'關於人體的含氮廢物，下列何者正確？','肝臟把氨轉換成尿素',['腎臟把氨轉換成尿素','尿素的毒性比氨強','醣類代謝會產生氨'],'蛋白質代謝產生氨，肝臟把氨轉成尿素，再由腎臟排出。'],
+ [20,'流汗很多又沒喝水時，下列何者正確？','腎臟減少尿量，尿變濃',['腎臟增加尿量，尿變淡','尿量和流汗多寡無關','膀胱把水分吸收回血液'],'缺水時腎臟把水留在身體裡，尿少而濃。']]
+];
+const BOSSQ=BOSSB.flatMap((b,L)=>b.map(q=>({id:'b'+qid([0,q[1],q[2],'']),L,t:q[0],q:q[1],a:q[2],w:q[3],why:q[4],f:'',x:'',boss:true})));
+const BYT=Array.from({length:N},(_,t)=>ALL.flat().filter(q=>q.t===t));
+/* ===== 隔天複習：答對先「抓到」，隔天再答對才「抱回家」 ===== */
+const DAY0=()=>Math.floor((Date.now()+8*3600e3)/864e5);let DAYOFF=GAS?0:lsGet('zbDayOff',0);const today=()=>DAY0()+DAYOFF;
+const GAP=[0,1,2,4,7];   // 練到第 s 級後，要隔幾天再答對才升級
 /* 音效 */
 let AC=null,SOUND=lsGet('zbSound',true);
 function tone(f,d,ty,v,when){if(!SOUND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v||.1,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);}catch(e){}}
@@ -473,11 +837,20 @@ const say=t=>{$('say').textContent=t;};
 /* 進度 */
 let USER=lsGet('zbUser',null),REC=null,ADMIN=ssGet('zbPw');
 const recKey=()=>'zb73|'+USER.cls+'|'+USER.name;
-function loadRec(){const r=lsGet(recKey(),null)||{};REC={lv:{cleared:0,best:Array(NL).fill(0),hi:Array(NL).fill(0)},st:Array(N).fill(0),q:{},badges:[],rounds:0,right:0};if(r.lv&&Array.isArray(r.st)&&r.st.length===N)Object.assign(REC,r);}
+function loadRec(){const r=lsGet(recKey(),null)||{};REC={lv:{cleared:0,best:Array(NL).fill(0),hi:Array(NL).fill(0)},st:Array(N).fill(0),q:{},qd:{},badges:[],rounds:0,right:0};if(r.lv&&Array.isArray(r.st)&&r.st.length===N)Object.assign(REC,r);if(!REC.qd)REC.qd={};refreshSt();ptsInit();}
 function saveRec(){if(USER&&REC)lsSet(recKey(),REC);}
 const starSum=()=>REC.st.reduce((a,b)=>a+b,0),streak=id=>REC.q[id]===undefined?-1:REC.q[id];
 const stolen=()=>ALL.flat().filter(q=>streak(q.id)===0);
 const memo=L=>ALL[L].filter(q=>streak(q.id)>=2).length;
+/* 精靈稀有度＝這個觀念有多少題「抱回家」（隔天還記得） */
+function refreshSt(){for(let t=0;t<N;t++){const qs=BYT[t],c=qs.filter(q=>streak(q.id)>=1).length,h=qs.filter(q=>streak(q.id)>=2).length,f=h/qs.length;REC.st[t]=!h?(c?1:0):f>=.9?5:f>=.67?4:f>=.34?3:2;}}
+/* 想逃跑的精靈：被偷走的，或隔了該複習的天數 */
+const due=()=>{const d=today();return ALL.flat().filter(q=>{const s=streak(q.id);return s===0||(s>=1&&d-(REC.qd[q.id]||0)>=GAP[s]);});};
+function mark(q,ok,soft){const s=streak(q.id),d=today(),ld=REC.qd[q.id]||0;let m='';
+  if(!ok){REC.q[q.id]=0;REC.qd[q.id]=d;}
+  else if(s<=0){REC.q[q.id]=1;REC.qd[q.id]=d;if(REC.qp[q.id]!==d){REC.qp[q.id]=d;addPts(1);}m=q.boss?'':'抓到了！明天再答對，就能抱回家 🏠';}
+  else if(!soft&&d-ld>=GAP[s]){REC.q[q.id]=Math.min(4,s+1);REC.qd[q.id]=d;addPts(2);if(s===1)m='🏠 隔天還記得，抱回家了！';}
+  return m;}
 let PLAYING=false;const BQ=[];
 
 function award(id){if(!REC||REC.badges.includes(id))return;REC.badges.push(id);saveRec();BQ.push(id);if(!PLAYING)flushBadges();}
@@ -493,83 +866,105 @@ function cfLoop(){cx.clearRect(0,0,CF.width,CF.height);parts=parts.filter(p=>p.l
 /* ===== 畫面切換 ===== */
 let TIMERS=[];
 function clearTimers(){TIMERS.forEach(t=>{clearInterval(t);clearTimeout(t);});TIMERS=[];document.body.classList.remove('danger','feveron');}
-function show(id){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id||(id!=='board'&&id!=='admin'&&b.dataset.tab==='map'&&USER)));window.scrollTo(0,0);}
+function show(id){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id||(id!=='board'&&id!=='admin'&&id!=='kids'&&b.dataset.tab==='map'&&USER)));window.scrollTo(0,0);}
 function abortPlay(){if(PLAYING){clearTimers();PLAYING=false;toast('這一輪沒有完成，不算成績喔');flushBadges();}}
 function renderWho(){const w=$('who');let h='';if(USER)h+='<div><span class="nm">'+esc(USER.name)+'</span> · '+esc(USER.cls)+' <button class="linkbtn" id="swapBtn">換人</button></div>';if(ADMIN)h+='<div><span class="tag">管理員</span> <button class="linkbtn" id="admOut">登出管理員</button></div>';w.innerHTML=h;
   const sb=$('swapBtn');if(sb)sb.onclick=()=>{abortPlay();USER=null;lsSet('zbUser',null);REC=null;renderWho();goLogin();};
   const ao=$('admOut');if(ao)ao.onclick=()=>{ADMIN=null;ssSet('zbPw',null);renderWho();if(USER)goMap();else goLogin();};
   $('nav').hidden=!(USER||ADMIN);$('navAdmin').hidden=!ADMIN;}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{abortPlay();clearTimers();const t=b.dataset.tab;if(t==='map'){USER?goMap():goLogin();}else if(t==='board')goBoard();else if(t==='admin')goAdmin();});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{abortPlay();clearTimers();const t=b.dataset.tab;if(t==='map'){USER?goMap():goLogin();}else if(t==='board')goBoard();else if(t==='kids')goKids();else if(t==='admin')goAdmin();});
 
 /* ===== 登入 ===== */
 let selCls=null;
 function goLogin(){show('login');$('parade').innerHTML=[0,4,13,18,16].map(i=>petSVG(i,null,'happy')).join('');const g=$('clsg');g.innerHTML='';CLASSES.forEach(c=>{const b=document.createElement('button');b.textContent=c;if(c===selCls)b.className='sel';b.onclick=()=>{selCls=c;[...g.children].forEach(x=>x.classList.toggle('sel',x===b));};g.appendChild(b);});}
-$('goBtn').onclick=()=>{const nm=$('nm').value.trim().slice(0,12);if(!nm){$('loginErr').textContent='請先輸入你的名字';return;}if(!selCls){$('loginErr').textContent='請選你的班級';return;}$('loginErr').textContent='';USER={name:nm,cls:selCls};lsSet('zbUser',USER);loadRec();renderWho();goMap();tone(1,.01);};
+$('goBtn').onclick=()=>{const nm=$('nm').value.trim().slice(0,12);if(!nm){$('loginErr').textContent='請先輸入你的名字';return;}if(!selCls){$('loginErr').textContent='請選你的班級';return;}$('loginErr').textContent='';USER={name:nm,cls:selCls};lsSet('zbUser',USER);loadRec();renderWho();goMap();syncLoad();tone(1,.01);};
+$('chOk').onclick=()=>{if(!avOf(AVT))return;REC.av={g:AVT.g,sk:AVT.sk,loc:AVT.loc};saveRec();syncSave();KIDS=null;goMap();toast('👶 你的寶寶出生了！在'+AV_LOC[REC.av.loc][0]+'出生',2600);};$('kidsOpen').onclick=goKids;$('kidBack').onclick=()=>{USER?goMap():goLogin();};document.title=GTITLE;$('gTitle').textContent=GTITLE;
 $('admOpen').onclick=()=>{$('admBox').hidden=!$('admBox').hidden;};
 $('pwGo').onclick=async()=>{const pw=$('pw').value;$('pwErr').textContent='驗證中…';try{await fetchAdmin(pw);ADMIN=pw;ssSet('zbPw',pw);$('pw').value='';$('pwErr').textContent='';$('admBox').hidden=true;renderWho();goAdmin();}catch(e){$('pwErr').textContent='密碼錯誤';}};
 
 
 /* ===== 地圖 ===== */
-function goMap(){if(!USER)return goLogin();if(!REC)loadRec();show('map');const c=REC.lv.cleared,st=stolen();$('mapBud').innerHTML=petSVG(13,'mb','happy');
-  $('mapSay').textContent=c>=NL?'七關全破！把臟寶都練到神級吧！':c===0&&!REC.rounds?'先從第 1 關開始，把臟寶抱回家！':'下一關：第 '+(c+1)+' 關「'+LVS[c][0]+'」，衝！';
-  $('levels').innerHTML=(GAS?'':'<div class="small" style="text-align:center">測試版：七關都可以直接玩（正式版要一關一關過）</div>')+LVS.map((l,i)=>{const lock=GAS&&i>c,b=REC.lv.best[i],m=memo(i),n=ALL[i].length;return '<button class="lv" data-i="'+i+'"'+(lock?' disabled':'')+'><div class="no" style="background:'+l[2]+'">'+petSVG(i*3+(i%3))+'</div><div><div class="t">第 '+(i+1)+' 關 '+l[0]+'</div><div class="d">課本 '+l[1]+'・記住 '+m+' / '+n+' 題</div><div class="mem"><i style="width:'+m/n*100+'%"></i></div></div><div class="st">'+(lock?'🔒':'★'.repeat(b)+'☆'.repeat(3-b))+'</div></button>';}).join('');
-  $('levels').querySelectorAll('.lv').forEach(b=>b.onclick=()=>setMode(+b.dataset.i));
-  const rb=$('revBtn');rb.hidden=!st.length;rb.style.display=st.length?'':'none';rb.textContent='搶回被偷走的 '+st.length+' 題';rb.onclick=()=>startFill(-1);
+function goMap(){if(!USER)return goLogin();if(!REC)loadRec();if(!avOf(REC.av))return goChoose();refreshSt();show('map');const bn=babyNews();renderBaby();if(bn&&bn.items)toast(bn.grew?'🎉 寶寶長大了！變成'+ageName(bn.stage,myG())+'！':'🎁 領到獎品：'+bn.items.map(p=>p[1]+p[0]).join('、'),3200);const c=REC.lv.cleared,st=due();$('mapBud').innerHTML=petSVG(13,'mb','happy');
+  $('mapSay').textContent=st.length?'有 '+st.length+' 題快忘了，先搶救精靈，再闖關！':c>=NL?'七關全破！把精靈都練到神級吧！':c===0&&!REC.rounds?'先從第 1 關開始，把精靈抱回家！':'下一關：第 '+(c+1)+' 關「'+LVS[c][0]+'」，衝！';
+  $('levels').innerHTML=(GAS?'':'<div class="small" style="text-align:center">測試版：七關都可以直接玩（正式版要拿到 2 顆星以上才開下一關）</div>')+LVS.map((l,i)=>{const lock=GAS&&i>c,b=REC.lv.best[i],m=memo(i),n=ALL[i].length;return '<button class="lv" data-i="'+i+'"'+(lock?' disabled':'')+'><div class="no" style="background:'+l[2]+'">'+petSVG(i*3+(i%3))+'</div><div><div class="t">第 '+(i+1)+' 關 '+l[0]+'</div><div class="d">課本 '+l[1]+'・抱回家 '+m+' / '+n+' 題</div><div class="mem"><i style="width:'+m/n*100+'%"></i></div></div><div class="st">'+(lock?'🔒':'★'.repeat(b)+'☆'.repeat(3-b))+'</div></button>';}).join('');
+  const bl=!GAS||c>=2;$('levels').insertAdjacentHTML('beforeend','<button class="lv boss" id="bossBtn"'+(bl?'':' disabled')+'><div class="no" style="background:#ff9c8f;display:grid;place-items:center;font-size:36px">👹</div><div><div class="t">段考魔王</div><div class="d">'+(bl?'20 題混合模擬考，算出你的預估段考分數':'通過 2 關後解鎖')+'</div></div><div class="st">'+(bl?(REC.boss?REC.boss+'分':'挑戰'):'🔒')+'</div></button>');
+  $('levels').querySelectorAll('.lv').forEach(b=>b.onclick=()=>b.id==='bossBtn'?startBoss():setMode(+b.dataset.i));
+  const rb=$('revBtn');rb.hidden=!st.length;rb.style.display=st.length?'':'none';rb.textContent='🚨 有 '+st.length+' 題快忘了！快搶救精靈（'+Math.min(5,st.length)+' 題）';rb.onclick=()=>startFill(-1);
+  const db=$('dayBtn');db.style.display=GAS?'none':'';db.onclick=()=>{DAYOFF++;lsSet('zbDayOff',DAYOFF);goMap();toast('已經是「隔天」了，看看哪些題目要搶救');};
   $('dexN').textContent=REC.st.filter(x=>x).length+' / '+N+' 隻';
   $('dex').innerHTML=TYPES.map((t,i)=>{const s=REC.st[i];return '<div class="slot r'+s+'">'+petSVG(i,null,s>3?'happy':'idle')+(s?PETS[i][0]:'？？？')+'<div style="font-weight:700">'+t[0]+'</div><span class="r">'+RARE[s]+'</span></div>';}).join('');
   $('bcount').textContent=REC.badges.length+' / '+BADGES.length;$('bwall').innerHTML=BADGES.map(b=>'<div class="bdg '+(REC.badges.includes(b.id)?'':'off')+'" title="'+b.d+'"><span class="ic">'+b.ic+'</span>'+b.n+'</div>').join('');flushBadges();}
 /* 進關前：先看 3 句必背口訣 */
 function setMode(i){if(!USER)return goLogin();if(GAS&&i>REC.lv.cleared){goMap();toast('先通過第 '+(REC.lv.cleared+1)+' 關，才能玩這一關喔！');return;}
-  clearTimers();show('prep');const t=[0,1,2].map(k=>i*3+k);
-  $('prepBox').innerHTML='<div class="trio">'+t.map(k=>petSVG(k)).join('')+'</div><h2>第 '+(i+1)+' 關 '+LVS[i][0]+'</h2><div class="small">先把這 3 句唸一遍，再出發！</div><div class="kj">'+t.map(k=>'<div>'+TYPES[k][1]+'</div>').join('')+'</div><button class="btn big red" id="pGo">記住了，出發！</button>';$('pGo').onclick=()=>startFill(i);}
+  clearTimers();show('prep');const t=[0,1,2].map(k=>i*3+k),seen=REC.lv.best[i]>0||ALL[i].some(q=>streak(q.id)>=0);
+  $('prepBox').innerHTML='<div class="trio">'+t.map(k=>petSVG(k)).join('')+'</div><h2>第 '+(i+1)+' 關 '+LVS[i][0]+'</h2>'+(seen?'<div class="small">先在心裡唸出口訣，再點開對對看！</div><div class="kj">'+t.map(k=>'<button class="kjb" data-k="'+k+'"><b>'+TYPES[k][0]+'</b><span>想好了？點我對答案</span></button>').join(''):'<div class="small">先把這 3 句唸一遍，再出發！</div><div class="kj">'+t.map(k=>'<div class="kjr">'+TYPES[k][1]+ccFig(k)+'</div>').join(''))+'</div><button class="btn big red" id="pGo">記住了，出發！</button>';
+  document.querySelectorAll('.kjb').forEach(b=>b.onclick=()=>{b.classList.add('open');if(b.classList.contains('shown'))return;b.classList.add('shown');b.querySelector('span').textContent=TYPES[+b.dataset.k][1];b.insertAdjacentHTML('beforeend',ccFig(+b.dataset.k));});$('pGo').onclick=()=>startFill(i);}
 /* 出題：答錯過的最常出現，記熟的少出現；三個觀念都要出到 */
-function draw(L){const W=s=>s===-1?5:s===0?9:s===1?4:s===2?2:1;let pool=ALL[L].slice(),out=[];
-  const take=f=>{const c=pool.filter(f);if(!c.length)return;let r=Math.random()*c.reduce((a,q)=>a+W(streak(q.id)),0),k=0;while(k<c.length-1&&(r-=W(streak(c[k].id)))>0)k++;out.push(c[k]);pool=pool.filter(q=>q!==c[k]);};
-  [0,1,2].forEach(k=>{take(q=>q.t===L*3+k);take(q=>q.t===L*3+k);});while(out.length<QN&&pool.length)take(()=>true);return shuf(out);}
+function drawer(src){const W=s=>s===-1?5:s===0?9:s===1?4:s===2?2:1;let pool=src.slice();const out=[];
+  const take=f=>{const c=pool.filter(f);if(!c.length)return;let r=Math.random()*c.reduce((a,q)=>a+W(streak(q.id)),0),k=0;while(k<c.length-1&&(r-=W(streak(c[k].id)))>0)k++;out.push(c[k]);pool=pool.filter(q=>q!==c[k]);};return {out,take,left:()=>pool.length};}
+function draw(L){const d=drawer(ALL[L]);[0,1,2].forEach(k=>{d.take(q=>q.t===L*3+k);d.take(q=>q.t===L*3+k);});while(d.out.length<QN&&d.left())d.take(()=>true);return shuf(d.out);}
+/* 答錯時，換同一個觀念的另一題再問一次（真的懂，不是背位置） */
+function alt(q){const c=BYT[q.t].filter(x=>x.id!==q.id&&!G.used.has(x.id)).sort((a,b)=>streak(a.id)-streak(b.id));return c.length?pick(c.slice(0,3)):q;}
+/* 段考魔王：已過關的單元混在一起，20 題，每題 30 秒 */
+function startBoss(){if(!USER)return goLogin();const lv=GAS?Math.min(REC.lv.cleared,NL):NL;if(lv<2){toast('通過 2 關後，段考魔王才會出現！');return;}
+  const Ls=[...Array(lv).keys()],bq=shuf(BOSSQ.filter(q=>Ls.includes(q.L))).slice(0,8),d=drawer(Ls.flatMap(L=>ALL[L]));while(d.out.length<20-bq.length&&d.left())d.take(()=>true);
+  begin(shuf(bq.concat(d.out)),{L:-2,boss:true,sec:30});}
 let G=null;
-function startFill(L){const rev=L<0,list=rev?shuf(stolen()).slice(0,QN):draw(L);if(!list.length)return goMap();PLAYING=true;show('play');
-  G={L,rev,queue:list.map(q=>({q})),total:list.length,qi:0,done:0,hearts:3,score:0,combo:0,r:0,w:0,back:0,fast:0,tri:Array.from({length:N},()=>[0,0]),list:[]};nextFill();}
-const bonusQ=()=>!G.cur.re&&!G.rev&&(G.done===5||G.done===10);
-function nextFill(){clearTimers();if(!G.queue.length||(!G.rev&&G.hearts<=0))return endFill();
-  const it=G.queue.shift(),q=it.q;G.cur=it;G.locked=false;if(!it.re)G.done++;const gold=bonusQ();
+function startFill(L){const rev=L<0;let list;if(rev){const d=due();list=shuf(d.filter(q=>streak(q.id)===0)).concat(shuf(d.filter(q=>streak(q.id)>0))).slice(0,5);}else list=draw(L);begin(list,{L,rev});}
+function begin(list,o){if(!list.length)return goMap();PLAYING=true;show('play');
+  G=Object.assign({queue:list.map(q=>({q})),total:list.length,qi:0,done:0,hearts:3,score:0,combo:0,r:0,w:0,back:0,fast:0,tri:Array.from({length:N},()=>[0,0]),p0:REC.pts||0,list:[],used:new Set(list.map(q=>q.id)),sec:SEC},o);nextFill();}
+const bonusQ=()=>!G.cur.re&&!G.cur.rescue&&!G.rev&&!G.boss&&(G.done===5||G.done===10);
+function nextFill(){clearTimers();if(!G.queue.length||(!G.rev&&!G.boss&&G.hearts<=0))return endFill();
+  const it=G.queue.shift(),q=it.q,SEC=G.sec;G.cur=it;G.locked=false;G.used.add(q.id);if(!it.re&&!it.rescue)G.done++;const gold=bonusQ(),alt2=it.re&&it.from!==q.id;
   $('stage').classList.toggle('gold',gold);$('runner').className='';$('runner').style.transform='';$('runner').innerHTML=petSVG(q.t,'pb');face('pb','idle');$('thief').innerHTML=THIEF;
-  say(it.re?PETS[q.t][0]+'：快把我搶回來！':gold?'黃金'+PETS[q.t][0]+'！分數兩倍':PETS[q.t][0]+'來了！');
+  say(it.rescue?'最後 1 隻！答對就開門！':G.boss&&G.done===1?'段考魔王出招！':it.re?PETS[q.t][0]+'：快把我搶回來！':gold?'黃金'+PETS[q.t][0]+'！分數兩倍':PETS[q.t][0]+'來了！');
   G.opts=shuf([q.a].concat(q.w));const one=G.opts.some(o=>o.length>8);
-  $('playArea').innerHTML='<div class="hud"><span class="hearts">'+hearts()+'</span><span>'+(it.re?'搶回來！':'第 '+G.done+' / '+G.total+' 隻')+'</span><span class="score" id="sc">'+G.score+'</span></div><div class="tbar" id="tb"><i id="ti"></i></div><div class="card playbox"><div class="qhead"><span>'+TYPES[q.t][0]+'</span><span class="qtag '+(it.re?'re':'')+'">'+(it.re?'剛剛被偷走的':gold?'黃金臟寶 ×2':'抱走牠！')+'</span></div>'+FIG(q.f)+'<div class="q">'+q.q+'</div><div class="opts'+(one?' one':'')+'" id="opts">'+G.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o+'</button>').join('')+'</div><div id="fb"></div></div>';fitFig();
+  $('playArea').innerHTML='<div class="hud"><span class="hearts">'+hearts()+'</span><span>'+(it.rescue?'補救題':it.re?'搶回來！':(G.boss?'第 '+G.done+' / '+G.total+' 題':'第 '+G.done+' / '+G.total+' 隻'))+'</span><span class="score" id="sc">'+G.score+'</span></div><div class="tbar" id="tb"><i id="ti"></i></div><div class="card playbox"><div class="qhead"><span>'+TYPES[q.t][0]+'</span><span class="qtag '+(it.re||it.rescue?'re':'')+'">'+(it.rescue?'補救題：答對就過關':alt2?'同一個觀念，換個問法':it.re?'剛剛被偷走的':gold?'黃金精靈 ×2':G.boss?'段考題':'抱走牠！')+'</span></div>'+FIG(q.f)+'<div class="q">'+q.q+'</div><div class="opts'+(one?' one':'')+'" id="opts">'+G.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o+'</button>').join('')+'</div><div id="fb"></div></div>';fitFig();
   document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>answerFill(+b.dataset.i));
   const t0=Date.now(),run=$('runner'),dist=$('stage').clientWidth-66-66-70;let last=SEC;
   TIMERS.push(setInterval(()=>{const left=Math.max(0,SEC-(Date.now()-t0)/1000),f=left/SEC;G.left=left;$('ti').style.width=f*100+'%';run.style.transform='translateX('+(1-f)*dist+'px)';
     if(left<=4){$('tb').classList.add('hurry');document.body.classList.add('danger');const s=Math.ceil(left);if(s<last){last=s;SFX.heart();face('pb','panic','shake');say(pick(['救命，快抱我！','橡皮怪要抓到我了！','快快快！']));}}
     if(left<=0)answerFill(-1);},50));}
-const hearts=()=>G.rev?'特訓中':'❤️'.repeat(G.hearts)+'🤍'.repeat(3-G.hearts);
+const hearts=()=>G.boss?'👹 <span class="hp"><i style="width:'+Math.round((G.total-G.r)/G.total*100)+'%"></i></span>':G.rev?'搶救中':'❤️'.repeat(G.hearts)+'🤍'.repeat(3-G.hearts);
 function fitFig(){document.querySelectorAll('.fig').forEach(s=>{const b=s.viewBox.baseVal;if(b.width/b.height>3)s.classList.add('low');});}
-function answerFill(i){if(G.locked)return;G.locked=true;clearTimers();const it=G.cur,q=it.q,ok=i>=0&&G.opts[i]===q.a,run=$('runner'),gold=bonusQ();
+function answerFill(i){if(G.locked)return;G.locked=true;clearTimers();const it=G.cur,q=it.q,ok=i>=0&&G.opts[i]===q.a,run=$('runner'),gold=bonusQ(),SEC=G.sec;
   document.querySelectorAll('#opts .opt').forEach((b,j)=>{b.disabled=true;if(G.opts[j]===q.a)b.classList.add('right');else if(j===i)b.classList.add('wrong');});
-  const s=streak(q.id);if(ok)REC.q[q.id]=it.re?1:Math.min(4,Math.max(0,s)+(s===-1?2:1));else REC.q[q.id]=0;
-  if(!it.re){G.tri[q.t][ok?0:1]++;G.list.push({ok,q});ok?(G.r++,REC.right++):G.w++;REC.st[q.t]=Math.max(0,Math.min(5,REC.st[q.t]+(ok?1:-1)));}
-  if(ok){let p=G.rev?0:it.re?50:100+Math.round(300*(G.left||0)/SEC);if(gold)p*=2;G.score+=p;if(it.re){G.back++;award('back');}else{G.combo++;if(G.left>=SEC-6)G.fast++;}
-    $('sc').textContent=G.score;face('pb','happy');run.classList.add('home1');say(pick(['抱走！','回家囉！','好耶，到家了！']));SFX.ok();pop(G.rev?'搶回來了！':'+'+p);
+  const mm=mark(q,ok,!!it.re);refreshSt();
+  if(!it.re&&!it.rescue){G.tri[q.t][ok?0:1]++;G.list.push({ok,q});ok?(G.r++,REC.right++):G.w++;}
+  if(ok){let p=G.rev||it.rescue||G.boss?0:it.re?50:200+Math.round(100*(G.left||0)/SEC);if(gold)p*=2;G.score+=p;let heal=false;if(it.rescue)G.rescueOk=true;else if(it.re){G.back++;award('back');if(!G.rev&&G.hearts<3){G.hearts++;heal=true;}}else{G.combo++;if(G.left>=SEC-6)G.fast++;}
+    $('sc').textContent=G.score;document.querySelector('.hearts').innerHTML=hearts();face('pb','happy');run.classList.add('home1');say(pick(['抱走！','回家囉！','好耶，到家了！']));SFX.ok();pop(it.rescue?'過關！':G.boss?'命中魔王！':G.rev?'搶回來了！':'+'+p+(heal?' ❤️+1':''));
     if(!it.re&&G.combo>=3){setTimeout(()=>{pop(G.combo+' 連抱！','combo');SFX.combo();},260);if(G.combo%5===0)confetti(50);}if(G.combo>=5)award('combo5');
-    $('fb').innerHTML='<div class="quick">'+q.why+'</div>';TIMERS.push(setTimeout(nextFill,1700));}
-  else{G.combo=0;if(!it.re&&!G.rev)G.hearts--;if(!it.re||G.rev)G.queue.splice(Math.min(2,G.queue.length),0,{q,re:true});
-    $('monster').classList.add('grab');face('pb','sad');run.classList.add('gone');run.style.transform='translateX('+($('stage').clientWidth-150)+'px) scale(.4)';document.body.classList.add('quake');setTimeout(()=>document.body.classList.remove('quake'),400);SFX.bad();say(i<0?'時間到，被偷走了！':'啊！被橡皮怪偷走了！');pop(i<0?'時間到！':'被偷走了！','bad');document.querySelector('.hearts').textContent=hearts();
-    const end=!G.rev&&G.hearts<=0;$('fb').innerHTML='<div class="explain"><div class="ans">答案：'+q.a+'</div><div class="why">'+q.why+'</div>'+(q.x===q.f?'':FIG(q.x))+'</div><button class="btn big" id="nx" style="margin-top:14px">'+(end?'看結果':'記住了，繼續！')+'</button>';fitFig();$('nx').onclick=nextFill;$('fb').scrollIntoView({block:'nearest',behavior:'smooth'});}
+    $('fb').innerHTML='<div class="quick">'+q.why+ccFig(q.t,'sm')+(mm?'<div style="margin-top:4px;color:var(--ok)">'+mm+'</div>':'')+(heal?'<div style="margin-top:4px">換個問法也答對，愛心回來 1 顆！</div>':'')+'</div>';TIMERS.push(setTimeout(nextFill,2600));}
+  else{G.combo=0;if(!it.re&&!it.rescue&&!G.rev&&!G.boss)G.hearts--;if(!it.rescue&&!G.boss&&(!it.re||G.rev))G.queue.splice(Math.min(2,G.queue.length),0,{q:alt(q),re:true,from:q.id});
+    $('monster').classList.add('grab');face('pb','sad');run.classList.add('gone');run.style.transform='translateX('+($('stage').clientWidth-150)+'px) scale(.4)';document.body.classList.add('quake');setTimeout(()=>document.body.classList.remove('quake'),400);SFX.bad();say(i<0?'時間到，被偷走了！':'啊！被橡皮怪偷走了！');pop(i<0?'時間到！':'被偷走了！','bad');document.querySelector('.hearts').innerHTML=hearts();
+    const end=it.rescue||(G.boss?!G.queue.length:!G.rev&&G.hearts<=0);$('fb').innerHTML='<div class="explain"><div class="ans">答案：'+q.a+'</div><div class="why">'+q.why+'</div>'+ccFig(q.t)+(q.x&&q.x!==q.f?FIG(q.x):'')+'</div><button class="btn big" id="nx" style="margin-top:14px">'+(end?'看結果':'記住了，繼續！')+'</button>';fitFig();$('nx').onclick=nextFill;$('fb').scrollIntoView({block:'nearest',behavior:'smooth'});}
   saveRec();}
-function endFill(){clearTimers();const g=G.rev?'R':G.hearts<=0?'C':G.w===0?'S':G.w===1?'A':'B';if(!G.rev){if(g==='S')award('p3');if(G.fast>=5)award('flash');}finish(g);}
-function finish(g){PLAYING=false;const i=G.L,rev=G.rev,stars={S:3,A:2,B:1}[g]||0,pass=stars>0,next=pass&&i+1<NL;
-  if(!rev){if(pass&&i===REC.lv.cleared)REC.lv.cleared++;REC.lv.best[i]=Math.max(REC.lv.best[i],stars);REC.lv.hi[i]=Math.max(REC.lv.hi[i],G.score);REC.rounds++;award('first');if(REC.rounds>=10)award('r10');if(REC.lv.cleared>=3)award('half');if(REC.lv.cleared>=NL)award('master');}
-  checkStarBadges();saveRec();show('result');const bad=G.list.filter(x=>!x.ok),st=stolen().length;
-  $('resBox').innerHTML=(rev?'<div class="trio">'+petSVG(0,'rb')+'</div><div class="rmsg">'+(st?'搶回來了！還有 '+st+' 題等你救。':'全部搶回來了！')+'</div>':'<div class="trio">'+petSVG(i*3+(i%3),'rb')+'</div><div class="small">第 '+(i+1)+' 關 '+LVS[i][0]+'</div><div class="stamp '+g+'">'+g+'</div><div class="rstars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div><div class="rscore">'+G.score+' 分</div><div class="rmsg">'+(pass?'抱回 '+G.r+' 隻臟寶，過關！':'愛心用完了！最多只能錯 2 題，再來一次！')+'</div>')+
+function endFill(){clearTimers();if(G.boss)return finishBoss();const g=G.rev?'R':G.hearts<=0?'C':G.w===0?'S':G.w===1?'A':G.w===2?'B':'C';
+  if(g==='B'&&!G.rescue){const miss=G.list.filter(x=>!x.ok).map(x=>x.q.t),t=pick(miss),c=BYT[t].filter(x=>!G.used.has(x.id)),q=c.length?pick(c):pick(BYT[t]);G.rescue=true;G.queue=[{q,rescue:true}];
+    $('playArea').innerHTML='<div class="card playbox" style="text-align:center"><div class="q">差一點！再抱 1 隻就開門</div><div class="small">錯 1 題以內才能開下一關。現在給你 1 題補救題，<br>是你剛剛錯的觀念「'+TYPES[t][0]+'」，答對就過關！</div><button class="btn big red" id="rsGo" style="margin-top:12px">挑戰補救題</button></div>';$('rsGo').onclick=nextFill;return;}
+  if(!G.rev){if(g==='S')award('p3');if(G.fast>=5)award('flash');}finish(g);}
+function finishBoss(){PLAYING=false;const est=Math.round(G.r/G.total*100);REC.boss=Math.max(REC.boss||0,est);if(est>=70&&!REC.bb){REC.bb=true;addPts(10);}checkStarBadges();saveRec();const bn=babyNews(REC.pts-G.p0);syncSave();show('result');
+  const weak=G.tri.map((x,t)=>({t,w:x[1],n:x[0]+x[1]})).filter(o=>o.w).sort((a,b)=>b.w-a.w||b.w/b.n-a.w/a.n).slice(0,3),bad=G.list.filter(x=>!x.ok);
+  $('resBox').innerHTML='<div class="trio"><div style="font-size:64px">👹</div></div><div class="small">段考魔王・'+G.total+' 題</div><div class="small" style="margin-top:6px">預估段考分數</div><div class="rscore" style="font-size:44px">'+est+' 分</div><div class="rmsg">答對 '+G.r+' / '+G.total+' 題'+(est>=90?'，魔王被你打倒了！':est>=70?'，再補強一下就能打倒魔王！':'，先回去把弱點觀念練熟！')+'</div>'+(bn?bn.html:'')+
+   (weak.length?'<div class="rlist"><b>最該補強的觀念：</b>'+weak.map(o=>'<div><span>🎯</span><span><b>'+TYPES[o.t][0]+'</b>（第 '+(Math.floor(o.t/3)+1)+' 關，錯 '+o.w+' 題）<br>'+TYPES[o.t][1]+'</span></div>').join('')+'</div>':'')+
+   (bad.length?'<div class="rlist"><b>錯的題目再看一眼：</b>'+bad.map(x=>'<div><span>❌</span><span>'+x.q.why+'</span></div>').join('')+'</div>':'')+
+   '<div class="up">段考魔王是自我檢測，不會上傳成績</div><div class="rbtns">'+(weak.length?'<button class="btn big red" id="rWeak">去練第 '+(Math.floor(weak[0].t/3)+1)+' 關</button>':'')+'<button class="btn big '+(weak.length?'ghost':'red')+'" id="rAgain">再挑戰魔王（題目會換）</button><button class="btn ghost" id="rMap">回我的寶寶</button></div>';
+  const on=(id,f)=>{const b=$(id);if(b)b.onclick=f;};on('rWeak',()=>setMode(Math.floor(weak[0].t/3)));on('rAgain',startBoss);on('rMap',goMap);
+  if(est>=70){SFX.win();confetti(est>=90?140:60);}setTimeout(flushBadges,900);}
+function finish(g){PLAYING=false;const i=G.L,rev=G.rev,stars={S:3,A:2,B:1}[g]||0,pass=stars>=2||!!G.rescueOk,next=pass&&i+1<NL;
+  if(!rev){if(pass&&i===REC.lv.cleared){REC.lv.cleared++;addPts(5);}REC.lv.best[i]=Math.max(REC.lv.best[i],stars);REC.lv.hi[i]=Math.max(REC.lv.hi[i],G.score);REC.rounds++;award('first');if(REC.rounds>=10)award('r10');if(REC.lv.cleared>=3)award('half');if(REC.lv.cleared>=NL)award('master');}
+  checkStarBadges();saveRec();refreshSt();const bn=babyNews(REC.pts-G.p0);syncSave();show('result');const bad=G.list.filter(x=>!x.ok),st=due().length;
+  $('resBox').innerHTML=(rev?'<div class="trio">'+petSVG(0,'rb')+'</div><div class="rmsg">'+(st?'搶救成功！還有 '+st+' 題等你救！':'全部救回來了！明天再來看看誰想逃跑。')+'</div>':'<div class="trio">'+petSVG(i*3+(i%3),'rb')+'</div><div class="small">第 '+(i+1)+' 關 '+LVS[i][0]+'</div><div class="stamp '+g+'">'+g+'</div><div class="rstars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div><div class="rscore">'+G.score+' 分</div><div class="rmsg">'+(pass?(G.rescueOk?'補救題答對，過關！':'答對 '+G.r+' 題，過關！'):g==='B'?'還差一點！錯 1 題以內才能開下一關，再來一次！':G.hearts<=0?'愛心用完了！再來一次！':'錯了 '+G.w+' 題，再練一次就會更熟！')+'</div>')+(bn?bn.html:'')+
    (bad.length?'<div class="rlist"><b>再看一眼，下次就會了：</b>'+bad.map(x=>'<div><span>❌</span><span>'+x.q.why+'</span></div>').join('')+'</div>':'')+(rev?'':'<div class="up" id="upst">成績上傳中…</div>')+
-   '<div class="rbtns">'+(next?'<button class="btn big red" id="rNext">前往第 '+(i+2)+' 關</button>':'')+(rev?(st?'<button class="btn big red" id="rAgain">繼續搶</button>':''):'<button class="btn big '+(next?'ghost':'red')+'" id="rAgain">再玩一次（題目會換）</button>')+'<button class="btn ghost" id="rMap">回臟寶基地</button>'+(rev?'':'<button class="btn ghost" id="rBoard">看排行榜</button>')+'</div>';
+   '<div class="rbtns">'+(next?'<button class="btn big red" id="rNext">前往第 '+(i+2)+' 關</button>':'')+(rev?(st?'<button class="btn big red" id="rAgain">繼續搶</button>':''):'<button class="btn big '+(next?'ghost':'red')+'" id="rAgain">再玩一次（題目會換）</button>')+'<button class="btn ghost" id="rMap">回我的寶寶</button>'+(rev?'':'<button class="btn ghost" id="rBoard">看排行榜</button>')+'</div>';
   face('rb',pass||rev?'happy':'sad',pass||rev?'jump':'droop');const on=(id,f)=>{const b=$(id);if(b)b.onclick=f;};on('rNext',()=>setMode(i+1));on('rAgain',()=>startFill(rev?-1:i));on('rMap',goMap);on('rBoard',goBoard);
-  if(pass||rev){SFX.win();confetti(g==='S'?140:70);}else SFX.bad();
+  if(pass||rev){SFX.win();confetti(g==='S'||(bn&&bn.grew)?140:70);}else SFX.bad();
   if(!rev)upload({name:USER.name,cls:USER.cls,mode:'s'+(i+1),r:G.r,w:G.w,score:G.score,tri:G.tri,stars:starSum(),badges:REC.badges.length});setTimeout(flushBadges,900);}
 function upload(p){const st=()=>$('upst');if(!GAS){st().textContent='（測試版不會上傳成績）';return;}let n=0;const go=()=>call('saveRound',p).then(()=>{if(st()){st().className='up ok';st().textContent='成績已上傳給老師 ✓';}LB=null;}).catch(()=>{if(++n<=2)setTimeout(go,1500*n);else if(st()){st().className='up bad';st().textContent='上傳失敗！請截圖這個畫面給老師';}});go();}
 
 /* ===== 排行榜 ===== */
 let LB=null,lbCls=null,lbMet='stars';
-const METS=[['stars','臟寶星星','顆星'],['wr','本週答對','題'],['r','總答對','題']].concat(LVS.map((l,i)=>['s'+(i+1),'第'+(i+1)+'關','分']));
+const METS=[['stars','記憶星星','顆星'],['wr','本週答對','題']].concat(LVS.map((l,i)=>['s'+(i+1),'第'+(i+1)+'關','分']));
 function demoLB(){const nm=['王小明','林小美','陳大華','張家豪','李宜庭','黃子軒','吳欣妤','劉冠宇','蔡佩珊','鄭宇翔','許書瑜','楊承恩'];return {rows:nm.map((n,i)=>(Object.assign({name:n,cls:CLASSES[i%CLASSES.length],r:120-i*8,wr:60-i*4,stars:98-i*7,badges:10-(i%8)},Object.fromEntries(LVS.map((l,j)=>['s'+(j+1),Math.max(0,3600-i*170-j*60)]))))),demo:true};}
 async function goBoard(){show('board');$('lbBud').innerHTML=petSVG(13,'lbb');if(!lbCls)lbCls=USER?USER.cls:'全部';
   if(!LB){$('lbSay').textContent='讀取中…';if(GAS){try{LB=await call('getLeaderboard');}catch(e){$('lbSay').textContent='讀取失敗，等一下再試';return;}}else LB=demoLB();}
@@ -580,13 +975,15 @@ function renderBoard(){const cl=$('lbCls');const opts=(USER?[USER.cls]:[]).conca
   cl.querySelectorAll('button').forEach(b=>b.onclick=()=>{lbCls=b.dataset.c;renderBoard();});
   $('lbMet').innerHTML=METS.map(m=>'<button class="'+(m[0]===lbMet?'on':'')+'" data-m="'+m[0]+'">'+m[1]+'</button>').join('');
   $('lbMet').querySelectorAll('button').forEach(b=>b.onclick=()=>{lbMet=b.dataset.m;renderBoard();});
-  const met=METS.find(m=>m[0]===lbMet);const rows=LB.rows.filter(r=>lbCls==='全部'||r.cls===lbCls).map(r=>Object.assign({},r,{v:Number(r[lbMet])||0})).sort((a,b)=>b.v-a.v||b.r-a.r);
+  const avg=c=>{const a=LB.rows.filter(r=>r.cls===c);return a.length?a.reduce((x,r)=>x+(+r.stars||0),0)/a.length:null;},av=CLASSES.map(avg),vs=$('lbVs');
+  if(av.every(x=>x!=null)){const lead=av[0]===av[1]?-1:av[0]>av[1]?0:1;vs.style.display='';vs.innerHTML='班級對抗・平均記憶星星<br>'+CLASSES.map((c,i)=>(i===lead?'👑 ':'')+esc(c.slice(0,2))+' ⭐'+av[i].toFixed(1)).join('　vs　');}else vs.style.display='none';
+  const met=METS.find(m=>m[0]===lbMet)||METS[0];const rows=LB.rows.filter(r=>lbCls==='全部'||r.cls===lbCls).map(r=>Object.assign({},r,{v:Number(r[lbMet])||0})).sort((a,b)=>b.v-a.v||b.r-a.r);
   const isMe=r=>USER&&r.name===USER.name&&r.cls===USER.cls;
   const top=rows.slice(0,3);const order=[1,0,2];
   $('podium').innerHTML=order.map(i=>{const r=top[i];if(!r)return '<div></div>';return '<div class="pd p'+(i+1)+'">'+(i===0?'<span class="crown">👑</span>':'')+'<div class="nm">'+esc(r.name)+(isMe(r)?'<span class="you">你</span>':'')+'</div><div class="cl">'+esc(r.cls)+'</div><div class="v">'+r.v+' '+met[2]+'</div><div class="bar">'+(i+1)+'</div></div>';}).join('');
   $('lbList').innerHTML=rows.slice(3).map((r,i)=>'<div class="lbr'+(isMe(r)?' me':'')+'"><span class="rk">'+(i+4)+'</span><span><b>'+esc(r.name)+'</b>'+(isMe(r)?'<span class="you">你</span>':'')+' <span class="sm">'+esc(r.cls)+'・⭐'+(r.stars||0)+'・🏅'+(r.badges||0)+'</span></span><span class="v">'+r.v+'</span></div>').join('')||(rows.length?'':'<div class="small" style="text-align:center">還沒有人上榜，快去搶第一！</div>');
   const mi=rows.findIndex(isMe);let t;
-  if(!USER)t='登入後就能看到自己的名次！';else if(mi<0)t='你還沒上榜，玩完一輪就會出現！';else if(mi===0){t='你是第 1 名！臟寶之王！';confetti(60);}else{const up=rows[mi-1],gap=up.v-rows[mi].v+1;t='你是第 '+(mi+1)+' 名！再 '+gap+' '+met[2]+'就能超過 '+up.name+'！';if(mi<3)confetti(40);}
+  if(!USER)t='登入後就能看到自己的名次！';else if(mi<0)t='你還沒上榜，玩完一輪就會出現！';else if(mi===0){t='你是第 1 名！太強了！';confetti(60);}else{const up=rows[mi-1],gap=up.v-rows[mi].v+1;t='你是第 '+(mi+1)+' 名！再 '+gap+' '+met[2]+'就能超過 '+up.name+'！';if(mi<3)confetti(40);}
   $('lbSay').textContent=t;face('lbb',mi>=0&&mi<3?'happy':'idle',mi>=0&&mi<3?'jump':null);}
 
 /* ===== 老師後台 ===== */
@@ -618,5 +1015,5 @@ function renderAdmin(){const cls=['全部'].concat(CLASSES);$('adCls').innerHTML
 
 const sndT=()=>{$('sndBtn').textContent='音樂和音效：'+(SOUND?'開':'關');};sndT();$('sndBtn').onclick=()=>{SOUND=!SOUND;lsSet('zbSound',SOUND);sndT();SOUND?bgmPlay():bgmStop();};
 window.addEventListener('pagehide',saveRec);
-if(USER&&CLASSES.includes(USER.cls)){loadRec();renderWho();goMap();}else{USER=null;renderWho();goLogin();}
+if(USER&&CLASSES.includes(USER.cls)){loadRec();renderWho();goMap();syncLoad();}else{USER=null;renderWho();goLogin();}
 </script></body></html>
