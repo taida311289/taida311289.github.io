@@ -7,7 +7,9 @@
     + '.accw .accp button{flex:1;padding:10px 4px;border-radius:12px;border:2px solid #eadccf;background:#fff;color:#2b2522;font:inherit;font-weight:700;font-size:16px;cursor:pointer}'
     + '.accw .accp button.on{background:#ff7a45;border-color:#ff7a45;color:#fff}'
     + '.accw select,.accw input{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:2px solid #eadccf;background:#fff;color:#2b2522;font:inherit;font-size:18px}'
-    + '.accw input{letter-spacing:.4em;font-weight:700;text-align:center}.accw .hint{font-size:13px;color:#8a7d73;margin-top:6px;text-align:left}';
+    + '.accw input{letter-spacing:.4em;font-weight:700;text-align:center}.accw .hint{font-size:13px;color:#8a7d73;margin-top:6px;text-align:left}'
+    + '.accw .accfg{text-align:right;margin-top:4px}.accw .accfgb{background:none;border:0;padding:2px 0;font-size:13px;color:#8a7d73;text-decoration:underline;cursor:pointer}'
+    + '.accw .accfgm{margin-top:4px;padding:8px 10px;border-radius:10px;background:#fff3c4;color:#7a5a00;font-size:14px;font-weight:700;text-align:center}';
   const rosters = {};
   const load = () => { try { return JSON.parse(localStorage.getItem('accUser') || 'null'); } catch (e) { return null; } };
   const G = window.accGame = {
@@ -23,8 +25,10 @@
         + '<label>你的年級</label><div class="accp" data-k="grade">' + GRADES.map(g => '<button type="button" data-v="' + g + '">' + g + ' 年級</button>').join('') + '</div>'
         + '<label for="accName">你的名字</label><select id="accName"><option value="">先選校區和年級</option></select>'
         + '<label for="accPwIn">你的密碼（4 位數字）</label><input type="tel" id="accPwIn" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">'
+        + '<div class="accfg"><button type="button" class="accfgb">忘記密碼？</button><div class="accfgm" hidden>🙋 請找班導或老師查詢</div></div>'
         + '<div class="hint">名單裡沒有你？要先<a href="' + (opt.join || '../join/') + '" style="color:inherit;font-weight:700">報名拿密碼</a></div></div>';
       const sel = el.querySelector('#accName'), pwI = el.querySelector('#accPwIn');
+      el.querySelector('.accfgb').onclick = () => { const m = el.querySelector('.accfgm'); m.hidden = !m.hidden; };
       const paint = () => el.querySelectorAll('.accp').forEach(p => p.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === pick[p.dataset.k])));
       const fill = async keep => {
         paint();

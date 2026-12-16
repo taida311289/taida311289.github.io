@@ -38,6 +38,7 @@ button.go:disabled{opacity:.6}
 .glist a i{font-style:normal;font-size:28px}.glist a em{font-style:normal;margin-left:auto;color:var(--mute);font-size:14px;font-weight:700}
 .glist a.off{opacity:.45;pointer-events:none}
 .foot{text-align:center;color:var(--mute);font-size:14px;margin-top:10px}
+.fg{text-align:center;margin-top:8px}.fg button{background:none;border:0;font-size:14px;color:var(--mute);text-decoration:underline;cursor:pointer}.fgm{margin-top:6px;padding:8px 10px;border-radius:10px;background:#fff3c4;color:#7a5a00;font-size:15px;font-weight:700}
 .demo{background:#fff3c4;color:#7a5a00;text-align:center;font-weight:800;padding:6px;font-size:14px}
 </style></head><body>
 <div class="demo" id="demo" hidden>預覽模式：資料不會存進任何地方</div>
@@ -60,6 +61,7 @@ button.go:disabled{opacity:.6}
   <label><input type="checkbox" value="自然"><span>🔬 自然</span></label></div></div>
  <button class="go" id="go" type="submit">送出，拿我的密碼 ➜</button>
  <p class="err" id="err" role="alert"></p>
+ <div class="fg"><button type="button" id="fgb">已經報名過、忘記密碼？</button><div class="fgm" id="fgm" hidden>🙋 請找班導或老師查詢</div></div>
 </form>
 <div class="card" id="done">
  <div style="font-size:54px">🎉</div><h2>報名成功！</h2>
@@ -68,12 +70,13 @@ button.go:disabled{opacity:.6}
  <div class="shot">📸 現在就截圖存起來！<br>玩遊戲時先選校區、年級和你的名字，再打這組密碼，三款遊戲都一樣</div>
  <div class="glist" id="glist"></div>
 </div>
-<p class="foot">台金大門文理補習班・密碼忘記了請問刀哥或班導</p>
+<p class="foot">台金大門文理補習班</p>
 </main>
 <script src="api.js"></script>
 <script>
 const $=id=>document.getElementById(id),f=$('f');
 if(window.ACC_DEMO)$('demo').hidden=false;
+$('fgb').onclick=()=>{$('fgm').hidden=!$('fgm').hidden};
 const GAMES=[['國文','📜','蘇軾圈','../guowen/',['7','8','9'],true],['社會','🧭','史帝寶 Steve 養成日記','../steve/',['7','8','9'],true],['自然','🔬','阿米寶 Amy 養成日記','../bio/',['7','金城8','金城9'],true]];
 const isOpen=(x,c,g)=>x[4].includes(g)||x[4].includes(c+g);   /* '7' = 兩校區都開，'金城8' = 只有金城 */
 const val=n=>(f.querySelector('#'+n+' input:checked')||{}).value||'';
