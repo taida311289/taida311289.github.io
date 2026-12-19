@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>金湖・國中自然（7年級）｜台金大門文理補習班</title>
-<meta name="description" content="台金大門文理補習班金湖國中自然：7年級。上課地點金湖・市港路 138 號 2 樓。">
+<title>金門國中自然補習｜金湖 7年級｜台金大門文理補習班</title>
+<meta name="description" content="金門台金大門文理補習班金湖國中自然：7年級。上課地點金湖・市港路 138 號 2 樓。">
 <link rel="canonical" href="https://taida311289.com/jh-science/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
@@ -153,7 +153,8 @@ footer{padding:18px 0 30px;text-align:center;color:var(--mute);font-size:14px}
 .svr.a{grid-template-columns:minmax(0,290px) minmax(0,290px) minmax(0,340px)}.svr.a .pg{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);margin-bottom:30px}
 .svr.b{grid-template-columns:minmax(0,300px) minmax(0,175px)}.svr.b .pg{grid-template-rows:repeat(3,1fr);margin-bottom:30px}
 @media(max-width:700px){.svr.a{grid-template-columns:1fr 1fr}.svr.a .pg{grid-column:1/-1;grid-template-columns:repeat(3,1fr);grid-template-rows:none;margin:0}.svr.a .pg a{aspect-ratio:1}.svr.b{grid-template-columns:1.6fr 1fr}}
-</style></head>
+</style><script type="application/ld+json" id="seo-ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"台金大門文理補習班","item":"https://taida311289.com/"},{"@type":"ListItem","position":2,"name":"金門國中自然補習","item":"https://taida311289.com/jh-science/"}]},{"@type":"Course","name":"金門國中自然（金湖・7年級）","url":"https://taida311289.com/jh-science/","inLanguage":"zh-Hant","provider":{"@type":"EducationalOrganization","@id":"https://taida311289.com/#org","name":"台金大門文理補習班","url":"https://taida311289.com/","telephone":"+886-82-311289","address":{"@type":"PostalAddress","streetAddress":"市港路 138 號 2 樓","addressLocality":"金湖鎮","addressRegion":"金門縣","addressCountry":"TW"}},"description":"金門台金大門文理補習班金湖國中自然：7年級。上課地點金湖・市港路 138 號 2 樓。"}]}</script>
+</head>
 <body>
 <div class="wrap crumb"><a href="https://taida311289.com/">← 台金大門首頁</a>　/　國中部　/　金湖・國中自然</div>
 
@@ -223,7 +224,7 @@ footer{padding:18px 0 30px;text-align:center;color:var(--mute);font-size:14px}
 {
 const G={'7':[{name:'7年級・生物',t:'小豪老師',ph:'/xh_a.jpg',cred:'中正大學 碩士・7年級 生物',q:'分析小朋友的學習盲點，針對狀況做加強',fb:'https://www.facebook.com/zhuanshun',img:'/xiaohao.jpg',m:'康軒版《百試達》',time:'即將開班（Coming soon）',n:'一學期 34 堂・每堂 90 分鐘'}]};
 const todo='<span class="todo">待填</span>';
-const card=c=>`<div class="cls"><h3>${c.name}</h3><b class="tlh">授課老師</b><div class="tli">${c.img?`<img src="${c.img}" alt="${c.t}">`:''}<span class="tln">${c.t||todo}${c.fb?`<a class="tlm2" href="${c.fb}" target="_blank" rel="noopener">💬 臉書私訊</a>`:''}<small>${c.cred||''}</small>${c.q?`<em class="tlq">✨ ${c.q}</em>`:''}</span>${c.ph?`<img class="tlp" src="${c.ph}" alt="${c.t}上課實況">`:''}</div><dl class="rows"><div><dt>上課時間</dt><dd>${c.time||todo}</dd></div><div><dt>上課地點</dt><dd>金湖・市港路 138 號 2 樓</dd></div><div><dt>堂數</dt><dd>${c.n||todo}</dd></div><div><dt>教材</dt><dd>${c.m||todo}</dd></div></dl></div>`;
+const card=c=>`<div class="cls"><h3>${c.name}</h3><b class="tlh">授課老師</b><div class="tli">${c.img?`<img src="${c.img}" alt="${c.t}">`:''}<span class="tln">${c.t||todo}${c.fb?`<a class="tlm2" href="${c.fb}" target="_blank" rel="noopener">💬 臉書私訊</a>`:''}<small>${c.cred||''}</small>${c.q?`<em class="tlq">✨ ${c.q}</em>`:''}</span>${c.ph?`<img loading="lazy" decoding="async" class="tlp" src="${c.ph}" alt="${c.t}上課實況">`:''}</div><dl class="rows"><div><dt>上課時間</dt><dd>${c.time||todo}</dd></div><div><dt>上課地點</dt><dd>金湖・市港路 138 號 2 樓</dd></div><div><dt>堂數</dt><dd>${c.n||todo}</dd></div><div><dt>教材</dt><dd>${c.m||todo}</dd></div></dl></div>`;
 const panel=document.getElementById('panel'),tabs=[...document.querySelectorAll('.tabs button')];
 const show=g=>{tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.g===g));panel.innerHTML=`<div class="classes one">${G[g].map(card).join('')}</div>`};
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.g)));
