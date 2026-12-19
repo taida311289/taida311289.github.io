@@ -19,7 +19,12 @@ window.accCall = async function (fn, arg) {
     ['黃于恩', '金城', '8', '國文、社會', '2084', '啟用', now - D],
     ['張家豪', '金湖', '8', '社會', '9341', '停用', now - 3 * D],
     ['李欣妤', '金城', '9', '國文、社會、自然', '5719', '啟用', now - 30 * 60e3]
-  ].map(function (r, i) { return { t: now - (10 - i) * D, name: r[0], campus: r[1], grade: r[2], subs: r[3], pw: r[4], st: r[5], last: r[6] }; });
+  ].map(function (r, i) { return { t: now - (10 - i) * D, name: r[0], campus: r[1], grade: r[2], subs: r[3], pw: r[4], st: r[5], last: r[6], rv: (r[0] === '林語晴' || r[0] === '黃于恩') ? 10 : 0 }; });
+  const revs = [
+    { t: now - 3 * H, name: '林語晴', campus: '金城', grade: '7', subj: '自然', text: '阿米寶很可愛，一邊養寵物一邊答題，不知不覺就把神經系統背起來了。最難的是內分泌那關，錯了好幾次，不過錯題本會一直讓我再練，段考前很有用。希望可以加更多關卡！', n: 0 },
+    { t: now - D, name: '黃于恩', campus: '金城', grade: '8', subj: '社會', text: '歷史的題目有時候太長，看到後面忘記前面。可是打完一關可以看到排名，會想要再玩一次。建議地理可以多一點地圖題，比較好記。', n: 0 }
+  ];
+  revs.forEach(function (v) { v.n = v.text.replace(/\s/g, '').length; });
   const g = function (n, r, w, lv, top, ago) { return { n: n, r: r, w: w, lv: lv, top: top, last: now - ago }; };
   const data = {
     acc: acc,
@@ -67,20 +72,28 @@ window.accCall = async function (fn, arg) {
     if (fn === 'login') {
       const x = me();
       if (data.open[a.subj].indexOf(x.grade) < 0 && data.open[a.subj].indexOf(x.campus + x.grade) < 0) throw new Error(x.campus + x.grade + ' 年級的' + a.subj + '闖關還沒開放，先玩別科吧！');
-      return { name: x.name, campus: x.campus, grade: x.grade, cls: x.campus + x.grade + '年級' + a.subj };
+      return { name: x.name, campus: x.campus, grade: x.grade, cls: x.campus + x.grade + '年級' + a.subj, rv: x.rv, ask: !x.rv };   /* 預覽：還沒寫心得就當作以前玩過，直接邀請 */
     }
     if (fn === 'wrongList' || fn === 'record') {
       const u = me();
       const mine = function (w) { return w.name === u.name && w.campus === u.campus && w.grade === u.grade; };
-      if (fn === 'wrongList') return { name: u.name, campus: u.campus, grade: u.grade, open: data.open, list: wr.filter(function (w) { return mine(w) && (!a.subj || w.subj === a.subj); }).map(function (w) { return Object.assign({}, w); }) };
+      if (fn === 'wrongList') return { name: u.name, campus: u.campus, grade: u.grade, open: data.open, rv: u.rv, list: wr.filter(function (w) { return mine(w) && (!a.subj || w.subj === a.subj); }).map(function (w) { return Object.assign({}, w); }) };
       const w = wr.find(function (x) { return mine(x) && x.subj === a.subj && x.qid === a.qid; });
       if (!a.ok) { if (w) { w.n++; w.st = '待練'; w.last = Date.now(); } else wr.push(W(a.subj, u.name, u.campus, u.grade, a.lesson || '', a.qid, a.q || '', a.a || '', 1, 0, '待練')); return { st: '待練' }; }
       if (w && w.st === '待練' && new Date(w.last).toDateString() !== new Date().toDateString()) { w.st = '記牢'; return { st: '記牢' }; }
       return { st: w ? w.st : '', same: !!w && w.st === '待練' };
     }
+    if (fn === 'review') {
+      const text = String(a.text || '').replace(/\s+/g, ' ').trim(), n = text.replace(/\s/g, '').length;
+      if (n < 50) throw new Error('還差 ' + (50 - n) + ' 個字才滿 50 字喔');
+      if (new Set(text.replace(/\s/g, '').split('')).size < 10) throw new Error('請寫真的心得，不要重複同樣的字喔');
+      const u = me(); if (u.rv) throw new Error('你已經寫過心得了，10 天免費已經記在你的帳號囉！');
+      u.rv = 10; revs.unshift({ t: Date.now(), name: u.name, campus: u.campus, grade: u.grade, subj: a.subj || '', text: text, n: n });
+      return { days: 10 };
+    }
     if (String(a.pw) !== '1234') throw new Error('密碼錯誤');
     if (fn === 'adminData') {
-      const o = JSON.parse(JSON.stringify(data)), top = {}; o.wr = {};
+      const o = JSON.parse(JSON.stringify(data)), top = {}; o.wr = {}; o.revs = JSON.parse(JSON.stringify(revs)); o.revDays = 10;
       wr.forEach(function (r) {
         const k = r.name + '|' + r.campus + '|' + r.grade, todo = r.st === '待練', p = ((o.wr[k] = o.wr[k] || {})[r.subj] = o.wr[k][r.subj] || { todo: 0, done: 0, les: {} });
         todo ? p.todo++ : p.done++; p.les[r.lesson] = (p.les[r.lesson] || 0) + r.n;
@@ -93,7 +106,7 @@ window.accCall = async function (fn, arg) {
     if (fn === 'adminSet') {
       const x = data.acc.find(function (u) { return u.pw === a.key; });
       if (a.act === 'toggle') { x.st = x.st === '啟用' ? '停用' : '啟用'; return { st: x.st }; }
-      x.pw = String(100000 + Math.floor(Math.random() * 900000)); return { pw: x.pw };
+      x.pw = String(1000 + Math.floor(Math.random() * 9000)); return { pw: x.pw };
     }
   };
 })();

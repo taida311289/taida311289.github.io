@@ -38,6 +38,10 @@ main{max-width:640px;margin:-50px auto 40px;padding:0 14px;position:relative;z-i
 .empty{text-align:center;color:var(--mute);font-weight:800;padding:18px 0}
 .seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;margin-top:10px}
 .seg button{border:0;background:#fff;padding:6px 12px;font:800 14px inherit;cursor:pointer}.seg button.on{background:var(--ink);color:#fff}
+.rvc{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#fff3e2,#ffe7dc);border:2px dashed #f3b48a}
+.rvc i{font-style:normal;font-size:34px}.rvc div{flex:1;font-weight:800;line-height:1.45}.rvc small{display:block;color:var(--mute);font-weight:700}
+.rvc button{border:0;border-radius:999px;background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;font:900 15px inherit;padding:9px 14px;cursor:pointer;white-space:nowrap}
+.rvc.ok{background:#e9f7ef;border-color:#9fd8b6}
 .demo{background:#fff3c4;color:#7a5a00;text-align:center;font-weight:800;padding:6px;font-size:14px}
 </style></head><body>
 <div class="demo" id="demo" hidden>預覽模式：資料都是假的。試試 金城 7 年級 王小明，密碼 4829</div>
@@ -48,6 +52,7 @@ main{max-width:640px;margin:-50px auto 40px;padding:0 14px;position:relative;z-i
  <button class="go" id="go">打開錯題本</button><p class="err" id="err"></p>
  <p class="rule">還沒有密碼？<a href="./">先去報名</a></p></div>
 <div id="app" hidden>
+ <div class="card rvc" id="rvc"></div>
  <div class="card"><div class="who"><span id="who"></span><button id="out">換人</button></div>
   <div class="tabs" id="tabs"></div>
   <div id="body"></div></div>
@@ -61,13 +66,14 @@ if(window.ACC_DEMO)$('demo').hidden=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let D=null,CUR=null,SHOW='待練';
 async function open_(c){$('err').textContent='';$('go').disabled=true;
- try{D=await accCall('wrongList',c);localStorage.setItem('accUser',JSON.stringify(c));$('gate').hidden=true;$('app').hidden=false;render();}
+ try{D=await accCall('wrongList',c);localStorage.setItem('accUser',JSON.stringify(c));accGame.cred=c;accGame.subj='';$('gate').hidden=true;$('app').hidden=false;render();}
  catch(e){$('err').textContent=e.message;}finally{$('go').disabled=false;}}
 $('go').onclick=()=>{let c;try{c=accGame.readLogin()}catch(e){$('err').textContent=e.message;return}open_(c)};
 accGame.mountLogin($('accBox'),{join:'./',onEnter:()=>$('go').click()});
 $('out').onclick=()=>{localStorage.removeItem('accUser');location.reload()};
 function render(){
  $('who').textContent=D.name+'｜'+D.campus+' '+D.grade+' 年級';
+ rv();
  const subs=S.filter(s=>(D.open[s]||[]).includes(D.grade)||(D.open[s]||[]).includes(D.campus+D.grade));
  if(!CUR||!subs.includes(CUR))CUR=subs.slice().sort((a,b)=>todo(b)-todo(a))[0];
  $('tabs').innerHTML=subs.map(s=>'<button data-s="'+s+'" class="'+(s===CUR?'on':'')+'" style="'+(s===CUR?'background:var(--'+s+')':'color:var(--'+s+')')+'"><b>'+todo(s)+'</b>'+IC[s]+' '+s+'</button>').join('');
@@ -86,6 +92,9 @@ function render(){
  $('body').querySelectorAll('.q button').forEach(b=>b.onclick=()=>{const q=b.closest('.q');q.classList.toggle('show');b.textContent=q.classList.contains('show')?'藏答案':'看答案';});
  $('seg').querySelectorAll('button').forEach(b=>b.onclick=()=>{SHOW=b.dataset.v;render()});
 }
+function rv(){const b=$('rvc');if(D.rv==null){b.hidden=true;return}b.hidden=false;b.classList.toggle('ok',!!D.rv);
+ b.innerHTML=D.rv?'<i>✅</i><div>你寫過心得了<small>'+D.rv+' 天免費已經記在你的帳號，開始收費以後就能用</small></div>':'<i>✍️</i><div>寫 50 字心得，送你 10 天免費<small>國文・社會・自然闖關之後會開始收費</small></div><button type="button">去寫心得</button>';
+ if(!D.rv)b.querySelector('button').onclick=()=>accGame.reviewForm(n=>{D.rv=n;rv()});}
 function todo(s){return D.list.filter(x=>x.subj===s&&x.st==='待練').length}
 const saved=accGame.saved();if(saved&&saved.pw&&saved.name)open_(saved);
 </script></body></html>

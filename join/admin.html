@@ -38,6 +38,10 @@ td.n{cursor:pointer}td.n u{text-decoration:none;border-bottom:1px dashed #bbb}
 .det td{background:#fffaf4;font-size:14px}.det b{margin-right:4px}
 h2.sec{font-size:20px;margin:22px 2px 8px}
 .tops td.q{min-width:260px}.tops td.k{font-weight:900;white-space:nowrap}
+.rvb{display:inline-block;margin-top:3px;border-radius:999px;padding:1px 8px;font-size:12.5px;font-weight:900;background:#fff1e0;color:#c0661a}
+.revs{display:grid;gap:10px}.rv{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 24px -20px rgba(120,60,20,.6)}
+.rv .hd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mute);font-weight:700;margin-bottom:6px}.rv .hd b{color:var(--ink);font-size:16px}
+.rv p{margin:0;font-size:16px;line-height:1.6;white-space:pre-wrap}.rv .mini{margin-left:auto}
 .demo{background:#fff3c4;color:#7a5a00;text-align:center;font-weight:800;padding:6px;font-size:14px}
 </style></head><body>
 <div class="demo" id="demo" hidden>預覽模式：後台密碼 1234，資料都是假的</div>
@@ -58,13 +62,16 @@ h2.sec{font-size:20px;margin:22px 2px 8px}
  <h2 class="sec">📕 全班最常錯的題目 <small id="topsub" style="font-size:14px;color:var(--mute)"></small></h2>
  <div class="tw"><table class="tops" style="min-width:640px"><thead><tr><th>科目・課</th><th>題目</th><th>答案</th><th>幾人錯</th><th>還沒記牢</th></tr></thead><tbody id="tops"></tbody></table></div>
  <p class="note">學生在遊戲裡答錯的題目會自動收進他自己的錯題本；隔天以後再答對才算「記牢」。這裡依上面選的年級、科目篩選，上課可以直接挑來講。點學生名字可以看他最常錯哪幾課。</p>
+ <h2 class="sec">✍️ 學生心得 <small id="revsub" style="font-size:14px;color:var(--mute)"></small></h2>
+ <div class="revs" id="revs"></div>
+ <p class="note">學生寫滿 50 字心得就送 10 天免費（每人一次，不管好評壞評都送），帳號總表「帳號」分頁 I 欄會記下送了幾天，之後收費時照這欄算。心得只給老師看，用來知道遊戲下一步怎麼改。這裡也依上面選的校區、年級、科目篩選。</p>
 </div>
 </main>
 <script src="api.js"></script>
 <script>
 const $=id=>document.getElementById(id),S=['國文','社會','自然'];
 if(window.ACC_DEMO)$('demo').hidden=false;
-let PW=sessionStorage.getItem('accPw'),D=null,F={c:'全部',g:'全部',s:'全部',p:'全部',q:''},SORT={k:'t',d:-1};
+let PW=sessionStorage.getItem('accPw'),D=null,F={c:'全部',g:'全部',s:'全部',p:'全部',q:'',r:'全部'},SORT={k:'t',d:-1};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ago=t=>{if(!t)return '';const m=(Date.now()-t)/60e3;return m<60?Math.max(1,Math.round(m))+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'};
 async function load(){$('tb').innerHTML='<tr><td colspan="9">讀取中…</td></tr>';D=await accCall('adminData',{pw:PW});build();render();}
@@ -77,7 +84,7 @@ let ROWS=[];
 function build(){
  ROWS=D.acc.map(a=>{const r={...a,s:{}};S.forEach(sub=>{const open=(D.open[sub]||[]).includes(a.grade)||(D.open[sub]||[]).includes(a.campus+a.grade),cls=a.campus+a.grade+'年級'+sub,g=(D.games[sub]||{rows:{}}).rows[cls+'|'+a.name]||null,enter=D.logs[a.name+'|'+a.campus+'|'+a.grade+'|'+sub]||0;const w=((D.wr||{})[a.name+'|'+a.campus+'|'+a.grade]||{})[sub]||null;r.s[sub]={open,want:a.subs.includes(sub),g,enter,w}});return r});
  const tot=ROWS.length,act=ROWS.filter(r=>r.st==='啟用');
- $('stats').innerHTML='<div class="stat"><b>'+tot+'</b><small>報名人數</small></div>'+S.map(sub=>{const w=act.filter(r=>r.s[sub].want).length,p=act.filter(r=>r.s[sub].g).length;return '<div class="stat"><b class="t-'+sub+'">'+p+'<span style="font-size:17px;color:var(--mute)"> / '+w+'</span></b><small>'+sub+'：有玩 / 想玩</small></div>'}).join('')+'<div class="stat"><b>'+ROWS.filter(r=>r.last&&Date.now()-r.last<864e5).length+'</b><small>今天有登入</small></div>';
+ $('stats').innerHTML='<div class="stat"><b>'+tot+'</b><small>報名人數</small></div>'+S.map(sub=>{const w=act.filter(r=>r.s[sub].want).length,p=act.filter(r=>r.s[sub].g).length;return '<div class="stat"><b class="t-'+sub+'">'+p+'<span style="font-size:17px;color:var(--mute)"> / '+w+'</span></b><small>'+sub+'：有玩 / 想玩</small></div>'}).join('')+'<div class="stat"><b>'+ROWS.filter(r=>r.last&&Date.now()-r.last<864e5).length+'</b><small>今天有登入</small></div><div class="stat"><b>'+ROWS.filter(r=>r.rv).length+'</b><small>✍️ 寫了心得（送 10 天）</small></div>';
  const seg=(id,key,opts)=>{$(id).innerHTML=opts.map(o=>'<button data-v="'+o+'" class="'+(F[key]===o?'on':'')+'">'+o+'</button>').join('');$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{F[key]=b.dataset.v;build();render();})};
  seg('fc','c',['全部','金城','金湖']);seg('fg','g',['全部','7','8','9']);seg('fs','s',['全部',...S]);seg('fp','p',['全部','還沒玩']);
  const errs=Object.keys(D.errs||{}).map(k=>k+'：'+D.errs[k]);$('errs').textContent=errs.length?'⚠️ '+errs.join('；'):'';
@@ -90,7 +97,7 @@ function render(){
  $('th').innerHTML='<tr>'+cols.map(c=>'<th data-k="'+c[0]+'" class="'+(S.includes(c[0])?'t-'+c[0]:'')+'">'+c[1]+(SORT.k===c[0]?(SORT.d>0?' ▲':' ▼'):'')+'</th>').join('')+'</tr>';
  $('th').querySelectorAll('th').forEach(h=>h.onclick=()=>{const k=h.dataset.k;if(k==='pw')return;SORT.d=SORT.k===k?-SORT.d:(k==='name'||k==='cg'?1:-1);SORT.k=k;render();});
  const L=list().sort((a,b)=>{const x=key(a,SORT.k),y=key(b,SORT.k);return (x>y?1:x<y?-1:0)*SORT.d});
- $('tb').innerHTML=L.length?L.map(r=>'<tr class="'+(r.st==='啟用'?'':'off')+'"><td class="n" data-k="'+esc(r.pw)+'"><u>'+esc(r.name)+'</u>'+(r.st==='啟用'?'':' <small>(停用)</small>')+'</td><td class="m">'+esc(r.campus)+' '+esc(r.grade)+' 年級</td>'+
+ $('tb').innerHTML=L.length?L.map(r=>'<tr class="'+(r.st==='啟用'?'':'off')+'"><td class="n" data-k="'+esc(r.pw)+'"><u>'+esc(r.name)+'</u>'+(r.st==='啟用'?'':' <small>(停用)</small>')+(r.rv?'<br><span class="rvb">✍️ 心得 送 '+r.rv+' 天</span>':'')+'</td><td class="m">'+esc(r.campus)+' '+esc(r.grade)+' 年級</td>'+
   S.filter(s=>F.s==='全部'||F.s===s).map(s=>{const x=r.s[s];if(!x.open)return '<td class="sc na">未開放</td>';
    const wl=x.w?'<br><span class="wr'+(x.w.todo?'':' z')+'">錯題 待練 '+x.w.todo+'・記牢 '+x.w.done+'</span>':'';
    if(!x.g)return '<td class="sc">'+(x.want||x.enter?'<span class="no">還沒玩</span>':'<span class="na">沒報這科</span>')+(x.enter?'<small>進入 '+x.enter+' 次</small>':'')+wl+'</td>';
@@ -100,7 +107,7 @@ function render(){
  $('tb').querySelectorAll('td.n').forEach(td=>td.onclick=()=>{const tr=td.parentNode,nx=tr.nextSibling;if(nx&&nx.classList&&nx.classList.contains('det')){nx.remove();return;}
   const r=ROWS.find(x=>x.pw===td.dataset.k),parts=S.filter(s=>r.s[s].w).map(s=>{const l=r.s[s].w.les,ks=Object.keys(l).sort((a,b)=>l[b]-l[a]).slice(0,3);return '<b class="t-'+s+'">'+s+'</b>最常錯：'+ks.map(k=>esc(k)+'（'+l[k]+' 次）').join('、')});
   const d=document.createElement('tr');d.className='det';d.innerHTML='<td colspan="9">'+(parts.length?parts.join('<br>'):'這位學生還沒有錯題紀錄')+'</td>';tr.after(d);});
- renderTops();
+ renderTops();renderRevs();
  $('tb').querySelectorAll('button.mini').forEach(b=>b.onclick=async()=>{const r=ROWS.find(x=>x.pw===b.dataset.k);
   if(b.dataset.a==='newpw'&&!b.dataset.sure){b.dataset.sure=1;b.textContent='再按一次確定換';return;}
   try{const o=await accCall('adminSet',{pw:PW,act:b.dataset.a,key:b.dataset.k});if(o.st)r.st=o.st;if(o.pw){msg(r.name+' 的新密碼：'+o.pw+'（舊密碼已失效）');D.acc.find(a=>a.pw===b.dataset.k).pw=o.pw;}
@@ -109,9 +116,13 @@ function render(){
 function renderTops(){const T=(D.tops||[]).filter(t=>(F.s==='全部'||t.subj===F.s)&&(F.g==='全部'||t.grades.split('、').includes(F.g))).slice(0,20);
  $('topsub').textContent=(F.g==='全部'?'':F.g+' 年級・')+(F.s==='全部'?'三科':F.s)+'，前 '+T.length+' 題';
  $('tops').innerHTML=T.length?T.map(t=>'<tr><td class="k"><span class="t-'+t.subj+'">'+t.subj+'</span><br><small style="color:var(--mute)">'+esc(t.lesson)+'</small></td><td class="q">'+esc(t.q)+'</td><td>'+esc(t.a)+'</td><td><b>'+t.who+'</b> 人<small style="display:block;color:var(--mute)">共錯 '+t.n+' 次</small></td><td>'+t.todo+' 人</td></tr>').join(''):'<tr><td colspan="5" class="m">還沒有錯題紀錄</td></tr>';}
+function renderRevs(){const R=(D.revs||[]).filter(v=>(F.c==='全部'||v.campus===F.c)&&(F.g==='全部'||v.grade===F.g)&&(F.s==='全部'||!v.subj||v.subj===F.s)&&(!F.q||v.name.includes(F.q)));
+ const all=D.revs||[];$('revsub').textContent='共 '+all.length+' 篇';
+ $('revs').innerHTML=R.length?R.map((v,i)=>'<div class="rv"><div class="hd"><b>'+esc(v.name)+'</b>'+esc(v.campus)+' '+esc(v.grade)+' 年級'+(v.subj?'・<span class="t-'+v.subj+'">'+v.subj+'</span>':'')+'・'+ago(v.t)+'・'+v.n+' 字</div><p>'+esc(v.text)+'</p></div>').join(''):'<div class="rv"><p style="color:var(--mute)">'+(all.length?'沒有符合的心得':'還沒有學生寫心得')+'</p></div>';
+}
 function msg(t){const m=$('msg');m.textContent=t;m.hidden=false;clearTimeout(msg.t);msg.t=setTimeout(()=>m.hidden=true,9000);}
-$('csv').onclick=()=>{const head=['姓名','校區','年級','想玩科目','密碼','狀態',...S.flatMap(s=>[s+'最高分合計',s+'玩幾次',s+'進入次數',s+'錯題待練'])];
- const rows=list().map(r=>[r.name,r.campus,r.grade,r.subs,"'"+r.pw,r.st,...S.flatMap(s=>{const x=r.s[s];return x.open?[x.g?x.g.top:0,x.g?x.g.n:0,x.enter,x.w?x.w.todo:0]:['未開放','','','']})]);
+$('csv').onclick=()=>{const head=['姓名','校區','年級','想玩科目','密碼','狀態',...S.flatMap(s=>[s+'最高分合計',s+'玩幾次',s+'進入次數',s+'錯題待練']),'心得送免費天數'];
+ const rows=list().map(r=>[r.name,r.campus,r.grade,r.subs,"'"+r.pw,r.st,...S.flatMap(s=>{const x=r.s[s];return x.open?[x.g?x.g.top:0,x.g?x.g.n:0,x.enter,x.w?x.w.todo:0]:['未開放','','','']}),r.rv||0]);
  const csv='﻿'+[head,...rows].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='闖關成績_'+new Date().toISOString().slice(0,10)+'.csv';a.click();};
 if(PW)load().then(show).catch(()=>{sessionStorage.removeItem('accPw');PW=null});
