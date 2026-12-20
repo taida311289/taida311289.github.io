@@ -225,7 +225,7 @@ footer{padding:18px 0 30px;text-align:center;color:var(--mute);font-size:14px}
 
 <script>
 {
-const G={'5':[{name:'5年級',t:'小豪老師',time:'週六 09:00–10:30<br>週日 10:30–12:00'}],'6':[{name:'6年級',t:'小豪老師',time:'週三 16:00–17:30'}]};
+const G={'5':[{name:'5年級',t:'小豪老師',time:'週六 09:00–10:30<br>週日 10:30–12:00'}],'6':[{name:'6年級',t:'小豪老師',time:'週三 16:00–17:30<br>週日 09:00–10:30'}]};
 const todo='<span class="todo">待填</span>';
 const card=c=>`<div class="cls"><h3>${c.name}</h3><dl class="rows"><div><dt>上課時間</dt><dd>${c.time||todo}</dd></div><div><dt>上課地點</dt><dd>金湖・市港路 138 號 2 樓</dd></div><div><dt>堂數</dt><dd>一學期 32 堂・每堂 90 分鐘</dd></div><div><dt>教材</dt><dd>台金大門國小數學 自編作業練習本</dd></div></dl></div>`;
 const panel=document.getElementById('panel'),tabs=[...document.querySelectorAll('.tabs button')];
