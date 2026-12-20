@@ -9,6 +9,46 @@ window.accCall = async function (fn, arg) {
   const r = await fetch(window.ACC_API, { method: 'POST', body: JSON.stringify({ fn: fn, arg: arg }) });
   const j = await r.json(); if (!j.ok) throw new Error(j.error || '連線失敗'); return j.data;
 };
+/* ===== 打一個姓就跳出同姓同學，點一下就選好（報名頁、登入畫面共用） =====
+ * accPick(輸入框, 名單容器, 取得 {campus, grade}, { onpick(item), login }) → { item(), set(name), refresh(), clear() }
+ * item＝{ n 帳號用的名字, t 顯示的名字, r 是否已報名 } */
+window.accPick = function (inp, box, where, opt) {
+  opt = opt || {};
+  if (!document.getElementById('accpkCss')) {
+    const st = document.createElement('style'); st.id = 'accpkCss';
+    st.textContent = '.accpk{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;text-align:left}.accpk:empty{display:none}.accpk p{flex:1 0 100%;margin:0;font-size:15px;font-weight:700;color:#7a6e66;line-height:1.5}'
+      + '.accpk button{border:2px solid #f39a3d;background:#fff;color:#2b2522;border-radius:12px;min-height:46px;padding:4px 14px;font:inherit;font-size:18px;font-weight:800;cursor:pointer}.accpk button.no{border-color:#e3d8ce;color:#7a6e66}.accpk button small{font-size:13px;font-weight:700;margin-left:5px;color:#1f9d55}.accpk button.no small{color:#a0703a}';
+    document.head.appendChild(st);
+  }
+  const cache = {}; let cur = null, seq = 0;
+  const val = function () { return inp.value.replace(/\s/g, '').replace(/\(/g, '（').replace(/\)/g, '）'); };
+  const list = function (w, c) { const k = w.campus + w.grade + c; return cache[k] || (cache[k] = window.accCall('find', { campus: w.campus, grade: w.grade, q: c }).then(function (r) { return r.list; }).catch(function (e) { delete cache[k]; throw e; })); };
+  const say = function (t) { box.innerHTML = ''; if (t) { const p = document.createElement('p'); p.textContent = t; box.appendChild(p); } };
+  const choose = function (x, quiet) { cur = x; inp.value = x.t; say(''); if (opt.onpick && !quiet) opt.onpick(x); };
+  const refresh = async function (saved) {
+    const n = val(), w = where(), my = ++seq; cur = null; if (opt.onpick) opt.onpick(null);
+    if (!n) return say('');
+    if (!/[\u3400-\u9fff]/.test(n[0])) return say('');
+    if (!w.campus || !w.grade) return say('先選校區和年級，就會跳出你的名字');
+    if (!box.children.length) say('找名字中…');
+    let L; try { L = await list(w, n[0]); } catch (e) { if (my === seq) say(''); return; }
+    if (my !== seq) return;
+    const me = typeof saved === 'string' && L.find(function (x) { return x.n === saved; }); if (me) return choose(me);
+    const m = L.filter(function (x) { return x.t.indexOf(n) === 0 || x.n.indexOf(n) === 0; });
+    if (m.length === 1 && (m[0].t === n || m[0].n === n)) return choose(m[0]);
+    if (!m.length) return say(opt.login ? '這裡沒有這個名字。校區和年級選對了嗎？還沒報名要先報名' : '名單裡沒有你？沒關係，直接打全名就可以');
+    say(opt.login ? '點你的名字' : '點你的名字（沒看到你，就打全名）');
+    m.forEach(function (x) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = x.t;
+      const tag = opt.login ? (x.r ? '' : '還沒報名') : (x.r ? '已報名' : '');
+      if (tag) { const s = document.createElement('small'); s.textContent = tag; b.appendChild(s); }
+      if (opt.login ? !x.r : x.r) b.className = 'no';
+      b.onclick = function () { choose(x); }; box.appendChild(b);
+    });
+  };
+  inp.addEventListener('input', refresh);
+  return { item: function () { return cur; }, refresh: refresh, val: val, many: function () { return box.querySelectorAll('button').length; }, forget: function () { for (const k in cache) delete cache[k]; } };
+};
 /* ===== 預覽用假資料（不會寫進任何試算表） ===== */
 (function () {
   const now = Date.now(), H = 3600e3, D = 24 * H;
@@ -68,6 +108,11 @@ window.accCall = async function (fn, arg) {
       if (x.st !== '啟用') throw new Error('這組密碼已停用，請問刀哥或班導');
       return x;
     };
+    if (fn === 'find') {
+      const more = { '金城7': ['王大同', '林小美'], '金城9': ['林品均（沙）', '林品均（烈）', '李大華'] }[a.campus + a.grade] || [];
+      const reg = data.acc.filter(function (u) { return u.campus === a.campus && u.grade === a.grade; }).map(function (u) { return u.name; });
+      return { list: reg.concat(more.filter(function (x) { return reg.indexOf(x) < 0; })).filter(function (x) { return x[0] === a.q[0]; }).map(function (x) { return { n: x, t: x, r: reg.indexOf(x) >= 0 }; }) };
+    }
     if (fn === 'roster') return { names: data.acc.filter(function (u) { return u.campus === a.campus && u.grade === a.grade && u.st === '啟用'; }).map(function (u) { return u.name; }).sort(function (x, y) { return x.localeCompare(y, 'zh-Hant'); }) };
     if (fn === 'login') {
       const x = me();

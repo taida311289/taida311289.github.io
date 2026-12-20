@@ -7,7 +7,7 @@
     + '.accw .accp button{flex:1;padding:10px 4px;border-radius:12px;border:2px solid #eadccf;background:#fff;color:#2b2522;font:inherit;font-weight:700;font-size:16px;cursor:pointer}'
     + '.accw .accp button.on{background:#ff7a45;border-color:#ff7a45;color:#fff}'
     + '.accw select,.accw input{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:2px solid #eadccf;background:#fff;color:#2b2522;font:inherit;font-size:18px}'
-    + '.accw input{letter-spacing:.4em;font-weight:700;text-align:center}.accw .hint{font-size:13px;color:#8a7d73;margin-top:6px;text-align:left}'
+    + '.accw input{letter-spacing:.4em;font-weight:700;text-align:center}.accw input.nm{letter-spacing:0;text-align:left}.accw .accun{margin-top:8px;padding:10px 12px;border-radius:12px;background:#fff3c4;color:#7a5a00;font-weight:800;font-size:16px;text-align:left}.accw .accun[hidden]{display:none}.accw .accun a{color:#c0392b}.accw .hint{font-size:13px;color:#8a7d73;margin-top:6px;text-align:left}'
     + '.accw .accfg{text-align:right;margin-top:4px}.accw .accfgb{background:none;border:0;padding:2px 0;font-size:13px;color:#8a7d73;text-decoration:underline;cursor:pointer}'
     + '.accw .accfgm{margin-top:4px;padding:8px 10px;border-radius:10px;background:#fff3c4;color:#7a5a00;font-size:14px;font-weight:700;text-align:center}';
   const rcss = '.accrv-bg{position:fixed;inset:0;z-index:99999;background:rgba(30,20,15,.55);display:flex;align-items:center;justify-content:center;padding:14px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}'
@@ -26,7 +26,6 @@
   const REV_MIN = 50, today = () => new Date().toDateString();
   const later = () => { const c = G.cred || {}; try { return localStorage.getItem('accRvLater') === today() + '|' + c.campus + c.grade + c.name; } catch (e) { return false; } };
   const setLater = () => { const c = G.cred || {}; try { localStorage.setItem('accRvLater', today() + '|' + c.campus + c.grade + c.name); } catch (e) {} };
-  const rosters = {};
   const load = () => { try { return JSON.parse(localStorage.getItem('accUser') || 'null'); } catch (e) { return null; } };
   const G = window.accGame = {
     subj: '', cred: null, wset: new Set(), ready: false, onchange: null,
@@ -39,37 +38,30 @@
       const sv = load() || {}, pick = { campus: sv.campus || '', grade: sv.grade || opt.grade || '' };
       el.innerHTML = '<div class="accw"><label>你的校區</label><div class="accp" data-k="campus">' + CAMPUS.map(c => '<button type="button" data-v="' + c + '">' + c + '</button>').join('') + '</div>'
         + '<label>你的年級</label><div class="accp" data-k="grade">' + GRADES.map(g => '<button type="button" data-v="' + g + '">' + g + ' 年級</button>').join('') + '</div>'
-        + '<label for="accName">你的名字</label><select id="accName"><option value="">先選校區和年級</option></select>'
+        + '<label for="accName">你的名字</label><input type="text" id="accName" class="nm" maxlength="12" autocomplete="off" placeholder="打你的姓，再點名字"><div class="accpk" id="accPk" aria-live="polite"></div>'
         + '<label for="accPwIn">你的密碼（4 位數字）</label><input type="tel" id="accPwIn" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">'
-        + '<div class="accfg"><button type="button" class="accfgb">忘記密碼？</button><div class="accfgm" hidden>🙋 請找班導或老師查詢</div></div>'
+        + '<div class="accun" hidden>你還沒報名喔！先<a href="' + (opt.join || '../join/') + '">報名拿密碼 ➜</a></div><div class="accfg"><button type="button" class="accfgb">忘記密碼？</button><div class="accfgm" hidden>🙋 請找班導或老師查詢</div></div>'
         + '<div class="hint">名單裡沒有你？要先<a href="' + (opt.join || '../join/') + '" style="color:inherit;font-weight:700">報名拿密碼</a></div></div>';
-      const sel = el.querySelector('#accName'), pwI = el.querySelector('#accPwIn');
+      const nmI = el.querySelector('#accName'), pwI = el.querySelector('#accPwIn');
+      const pk = window.accPick(nmI, el.querySelector('#accPk'), () => pick, { login: true, onpick: x => { const m = el.querySelector('.accun'); m.hidden = !x || x.r; if (x && x.r && !quiet) pwI.focus(); } });
+      let quiet = false;
       el.querySelector('.accfgb').onclick = () => { const m = el.querySelector('.accfgm'); m.hidden = !m.hidden; };
       const paint = () => el.querySelectorAll('.accp').forEach(p => p.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === pick[p.dataset.k])));
-      const fill = async keep => {
-        paint();
-        if (!pick.campus || !pick.grade) { sel.innerHTML = '<option value="">先選校區和年級</option>'; return; }
-        const k = pick.campus + pick.grade; sel.innerHTML = '<option value="">名單載入中…</option>';
-        try {
-          if (!rosters[k]) rosters[k] = (await window.accCall('roster', { campus: pick.campus, grade: pick.grade })).names;
-          if (pick.campus + pick.grade !== k) return;   // 中途又換了校區或年級，用比較新的那次
-          const ns = rosters[k];
-          sel.innerHTML = ns.length ? '<option value="">選你的名字</option>' + ns.map(n => '<option>' + esc(n) + '</option>').join('') : '<option value="">這個年級還沒有人報名</option>';
-          if (keep && ns.indexOf(keep) >= 0) sel.value = keep;
-        } catch (e) { if (pick.campus + pick.grade === k) sel.innerHTML = '<option value="">名單載入失敗，請再點一次年級</option>'; }
-      };
-      el.querySelectorAll('.accp').forEach(p => p.onclick = e => { const b = e.target.closest('button'); if (!b) return; pick[p.dataset.k] = b.dataset.v; fill(''); });
+      el.querySelectorAll('.accp').forEach(p => p.onclick = e => { const b = e.target.closest('button'); if (!b) return; pick[p.dataset.k] = b.dataset.v; paint(); pk.refresh(); });
       pwI.oninput = () => { pwI.value = pwI.value.replace(/\D/g, '').slice(0, 4); };
       if (opt.onEnter) pwI.onkeydown = e => { if (e.key === 'Enter') opt.onEnter(); };
       G.readLogin = () => {
         if (!pick.campus || !pick.grade) throw new Error('請先選校區和年級');
-        if (!sel.value) throw new Error('請選你的名字');
+        const it = pk.item(), nm = it ? it.n : pk.val();
+        if (!nm) throw new Error('請先打你的姓，再點你的名字');
+        if (it && !it.r) throw new Error('「' + it.t + '」還沒報名，請先報名拿密碼');
+        if (!it && (nm.length < 2 || pk.many() > 0)) throw new Error('請點選你的名字');
         const pw = pwI.value.replace(/\D/g, '');
         if (pw.length !== 4) throw new Error('密碼是 4 位數字喔');
-        return { campus: pick.campus, grade: pick.grade, name: sel.value, pw: pw };
+        return { campus: pick.campus, grade: pick.grade, name: nm, pw: pw };
       };
-      if (sv.name && sv.campus === pick.campus && sv.grade === pick.grade) pwI.value = sv.pw || '';
-      return fill(sv.name || '');
+      paint();
+      if (sv.name) { quiet = true; nmI.value = sv.name; if (sv.campus === pick.campus && sv.grade === pick.grade) pwI.value = sv.pw || ''; return pk.refresh(sv.name).then(() => { quiet = false; }, () => { quiet = false; }); }
     },
     readLogin() { throw new Error('請先選校區和年級'); },
     async login(subj, cred) {
