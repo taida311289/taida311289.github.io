@@ -36,8 +36,8 @@ window.accPick = function (inp, box, where, opt) {
     const me = typeof saved === 'string' && L.find(function (x) { return x.n === saved; }); if (me) return choose(me);
     const m = L.filter(function (x) { return x.t.indexOf(n) === 0 || x.n.indexOf(n) === 0; });
     if (m.length === 1 && (m[0].t === n || m[0].n === n)) return choose(m[0]);
-    if (!m.length) return say(opt.login ? '這裡沒有這個名字。校區和年級選對了嗎？還沒報名要先報名' : '名單裡沒有你？沒關係，直接打全名就可以');
-    say(opt.login ? '點你的名字' : '點你的名字（沒看到你，就打全名）');
+    if (!m.length) return say(opt.login ? '這裡沒有這個名字。校區和年級選對了嗎？還沒報名要先報名' : '名單裡沒有這個名字。校區、年級選對了嗎？還是找不到，請問班導');
+    say(opt.login ? '點你的名字' : '點你的名字');
     m.forEach(function (x) {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = x.t;
       const tag = opt.login ? (x.r ? '' : '還沒報名') : (x.r ? '已報名' : '');
@@ -95,6 +95,8 @@ window.accPick = function (inp, box, where, opt) {
     if (fn === 'register') {
       const name = String(a.name || '').trim();
       if (name.length < 2) throw new Error('請填你的真實姓名');
+      const ok = (await window.accDemo('find', { campus: a.campus, grade: a.grade, q: name })).list.some(function (x) { return x.n === name; });
+      if (!ok) throw new Error('補習班名單裡找不到「' + name + '」（' + a.campus + ' ' + a.grade + ' 年級）。請確認名字、校區、年級有沒有選對；還是找不到，請問班導。');
       if (data.acc.some(function (x) { return x.name === name && x.campus === a.campus && x.grade === a.grade; })) throw new Error('「' + name + '」已經報名過了。忘記密碼請問刀哥或班導；如果是同名的不同人，請在名字後面加上座號（例如 ' + name + '2）');
       let pw; do { pw = String(1000 + Math.floor(Math.random() * 9000)); } while (data.acc.some(function (u) { return u.pw === pw; }));
       data.acc.push({ t: Date.now(), name: name, campus: a.campus, grade: a.grade, subs: a.subjects.join('、'), pw: pw, st: '啟用', last: 0 });

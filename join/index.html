@@ -72,7 +72,7 @@ button.go:disabled{opacity:.6}
 </div>
 <p class="foot">台金大門文理補習班</p>
 </main>
-<script src="api.js?v=3"></script>
+<script src="api.js?v=4"></script>
 <script>
 const $=id=>document.getElementById(id),f=$('f');
 if(window.ACC_DEMO)$('demo').hidden=false;
@@ -87,7 +87,8 @@ f.addEventListener('submit',async e=>{e.preventDefault();const err=$('err');err.
  const it=pk.item(),name=it?it.n:pk.val(),campus=val('campus'),grade=val('grade'),subjects=[...f.querySelectorAll('#subj input:checked')].map(b=>b.value);
  if(!campus){err.textContent='請選校區';return} if(!grade){err.textContent='請選年級';return}
  if(it&&it.r){err.textContent='「'+it.t+'」已經報名過了，用原本那組密碼登入就可以玩；忘記密碼請問班導';return}
- if(name.length<2){err.textContent=name&&pk.many()?'請點選你的名字；名單裡沒有你，就打全名':'請填你的真實姓名';$('nm').focus();return}
+ if(name.length<2){err.textContent=name&&pk.many()?'請點選你的名字':'請填你的真實姓名';$('nm').focus();return}
+ if(!it){err.textContent='補習班名單裡找不到「'+name+'」。請確認名字、校區、年級有沒有選對；還是找不到，請問班導';$('nm').focus();return}
  if(!subjects.length){err.textContent='請至少選一科';return}
  const go=$('go');go.disabled=true;go.textContent='送出中…';
  try{const r=await accCall('register',{name,campus,grade,subjects});
