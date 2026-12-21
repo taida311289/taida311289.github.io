@@ -54,6 +54,7 @@ header{padding:26px 0 10px}
 @media(prefers-reduced-motion:reduce){.signup,.signup::before{animation:none}}
 @media(max-width:520px){.signup{font-size:16px;padding:8px 16px;min-height:42px}}
 .group h2 span{width:14px;height:28px;border-radius:4px;background:var(--c)}
+.tile.phx{box-shadow:0 0 0 3px #ffd34d,0 12px 26px -16px rgba(200,90,20,.7)}.tile.phx{overflow:visible}.tile.phx .tbg{border-radius:0 18px 18px 0}.tile.phx b{font-size:clamp(20px,2.2vw,25px);white-space:nowrap}.tile.phx .subs{grid-template-columns:1fr!important}.tile.phx .phtag{position:absolute;top:-13px;right:14px;z-index:2;background:linear-gradient(135deg,#ffe27a,#ffb01f);color:#5a2a00;font-weight:900;font-size:14px;border-radius:999px;padding:3px 12px;box-shadow:0 2px 6px rgba(0,0,0,.2)}.tile.phx .subs a{text-align:center}.tile.phx .subs .st.ok{background:linear-gradient(90deg,#ff7a45,#e2554a)}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tiles.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:820px){.tiles,.tiles.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.c3>:last-child,.tiles .m-full,.tiles .split{grid-column:1/-1}}
 .tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:150px;padding:18px 18px 16px;border-radius:18px;background:var(--c);color:#fff;text-decoration:none;box-shadow:0 12px 26px -18px rgba(60,45,35,.55);transition:transform .15s}
@@ -246,9 +247,10 @@ a.tel{font-weight:900;color:#e9573f;text-decoration:none;white-space:nowrap;bord
 
 <main class="wrap">
  <section class="group" style="--c:#6b8a73"><h2><span></span>國小部<a class="signup" id="signup-el" href="/signup/" target="_blank" rel="noopener">👉 點我報名</a></h2>
-  <div class="tiles c2">
+  <div class="tiles c3">
    <div class="tile el split"><img loading="lazy" decoding="async" class="tbg" src="/img/f563b44eedf8.jpg" alt=""><b>國小數學</b><div class="subs"><a href="/jc-elmath/"><strong>金城</strong><small>5・6年級</small><em class="st ok">點我看介紹 ➜</em></a><a href="/jh-elmath/"><strong>金湖</strong><small>5・6年級</small><em class="st ok">點我看介紹 ➜</em></a></div></div>
    <div class="tile el2 split"><img loading="lazy" decoding="async" class="tbg" src="/img/0a172dc8c4d6.jpg" alt=""><b>國小英文</b><div class="subs"><a href="/jc-eleng/"><strong>金城</strong><small>2～6年級</small><em class="st ok">點我看介紹 ➜</em></a><a href="/jh-eleng/"><strong>金湖</strong><small>3～6年級</small><em class="st ok">點我看介紹 ➜</em></a></div></div>
+   <div class="tile el3 split phx"><img loading="lazy" decoding="async" class="tbg" src="/phonics/letters/AZ.jpg" alt=""><span class="phtag">⭐ 國小主打</span><b>60 分鐘學會自然發音</b><div class="subs s1"><a href="/phonics/"><strong>A～Z 字母故事</strong><small>薛寶老師・免費線上看</small><em class="st ok">▶ 馬上看</em></a></div></div>
   </div>
  </section>
 
