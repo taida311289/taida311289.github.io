@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#102621">
+<meta name="description" content="從四樓電梯廳出發，漫遊台金大門文理補習班金門本部的教室、書牆與小綠燈自習區。">
+<title>台金大門・金門本部｜四樓 3D 漫遊</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23182f29'/%3E%3Cpath d='M3 5L12 8L21 5V17L12 20L3 17ZM12 8V20' stroke='%23efd2a3' stroke-width='1.3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="tour.css">
+<script src="guide.js?v=10" defer></script><script src="world.js?v=10" defer></script><script src="tour.js?v=10" defer></script>
+</head>
+<body>
+<main id="viewport" aria-label="四樓互動空間">
+<canvas id="scene" aria-label="用滑鼠或手指拖曳環顧，點地面移動">請使用支援 Canvas 的瀏覽器。</canvas>
+<div id="shade"></div><div id="jump"></div>
+<div id="pins"></div>
+<header>
+<button id="brand" title="回到電梯廳" aria-label="台金大門文理補習班，回到電梯廳">
+<svg class="emblem" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><path d="M25 43C21 37 13 36 3 35V12Q15 12 25 21Q35 12 47 12V35Q30 36 25 43ZM9 12V6Q17 7 25 15Q33 7 41 6V12M25 21V43M9 19Q15 19 20 24M9 25Q15 25 20 30M41 19Q35 19 30 24M41 25Q35 25 30 30"/></svg>
+<span>台金大門<small>金 門 本 部</small></span><i></i><b>4F<span>3D 漫遊</span></b>
+</button>
+<div class="toptools">
+<button class="round" data-open="help" title="操作說明" aria-label="操作說明"><i data-icon="help"></i></button>
+<button class="round" id="expand" title="全螢幕" aria-label="全螢幕"><i data-icon="expand"></i></button>
+<button class="round" id="clean" aria-pressed="false" title="隱藏介面" aria-label="隱藏介面"><i data-icon="hide"></i></button>
+</div>
+</header>
+<div id="track" hidden><button id="pause" aria-label="暫停"></button><div><small id="going"></small><b id="step"></b><div id="bar"><i></i></div></div><button id="end" aria-label="停止導覽" title="停止導覽"><i data-icon="close"></i></button></div>
+<div id="tools">
+<div id="zoom">
+<button id="plus" title="放大" aria-label="放大"><i data-icon="plus"></i></button>
+<button id="minus" title="縮小" aria-label="縮小"><i data-icon="minus"></i></button>
+</div>
+<button class="round" id="home" title="回到電梯廳" aria-label="回到電梯廳"><i data-icon="home"></i></button>
+</div>
+<div id="stick" role="group" aria-label="拖動圓鈕行走"><svg viewBox="0 0 84 84"><path d="M38 12l4-4 4 4m-8 60 4 4 4-4M12 38l-4 4 4 4m60-8 4 4-4 4" fill="none" stroke="white" stroke-width="1.6"/></svg><i></i></div>
+<footer>
+<section id="place"><div class="minor"><i data-icon="pin"></i><span id="region"></span></div>
+<div class="heading"><h1 id="title"></h1><button id="loopGo" hidden><i data-icon="play"></i>自動走一圈</button><button id="switch"><i data-icon="look"></i><span>換視角</span></button><button id="desk" hidden><i data-icon="desk"></i><span>俯看長桌</span></button></div>
+<p id="story"></p></section>
+<nav>
+<button data-open="routes" id="start"><i data-icon="route"></i>路線導覽</button>
+<button data-open="directory"><i data-icon="grid"></i>空間一覽</button>
+<button data-open="map"><i data-icon="map"></i>樓層圖</button>
+</nav>
+</footer>
+<div id="tip" hidden role="status"></div>
+</main>
+<dialog id="panel" aria-labelledby="label"><div class="paneltop"><div><div class="minor">台金大門　/　4F</div><h2 id="label"></h2></div><button class="round" id="close" aria-label="關閉"><i data-icon="close"></i></button></div><div id="content"></div></dialog>
+<div id="loading"><div class="loader"></div><strong>台金大門文理補習班</strong><span id="note">正在準備四樓 3D 空間</span><button hidden id="retry">重新載入</button></div>
+</body></html>
