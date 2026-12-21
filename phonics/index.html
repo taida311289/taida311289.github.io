@@ -42,12 +42,31 @@ h1{font-size:clamp(28px,6vw,44px);line-height:1.2;margin:10px 0 6px;font-weight:
 .nav{display:flex;gap:6px}
 footer{text-align:center;color:var(--mute);font-size:13px;margin-top:36px}
 .az{max-width:760px;margin-left:auto!important;margin-right:auto!important;margin-top:28px!important;background:linear-gradient(135deg,#ff6a3d,#ffb02e);border-radius:20px;padding:14px;margin:0 0 22px;box-shadow:0 10px 24px -14px rgba(200,70,20,.7)}.azh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;color:#fff;margin:0 4px 10px}.azt{font-size:24px;font-weight:900}.azs{font-size:15px;font-weight:700;opacity:.95}.az video{display:block;width:100%;border-radius:12px;background:#000;aspect-ratio:16/9}.gh{font-size:20px;font-weight:900;margin:0 0 12px;text-align:center}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.top .back{margin:0}
+.hb{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:999px;background:linear-gradient(135deg,#ff7a45,#f2793a 50%,#e2554a);color:#fff;text-decoration:none;font-weight:900;font-size:15px;box-shadow:0 0 0 3px #ffd34d,0 8px 18px -8px rgba(200,70,20,.8);animation:hbp 2s ease-out infinite}
+.hb img{width:32px;height:32px;border-radius:50%;background:#fff}
+.hb small{display:block;font-size:11px;font-weight:700;opacity:.92;line-height:1.1}
+.hb span{line-height:1.15}
+@keyframes hbp{0%{box-shadow:0 0 0 3px #ffd34d,0 0 0 3px rgba(255,211,77,.7)}100%{box-shadow:0 0 0 3px #ffd34d,0 0 0 14px rgba(255,211,77,0)}}
+.lt.home{text-decoration:none;background:linear-gradient(135deg,#ff7a45,#e2554a);box-shadow:0 4px 0 rgba(0,0,0,.14),0 0 0 3px #ffd34d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.lt.home img{width:34px;height:34px;border-radius:50%;background:#fff;display:block}
+.lt.home .play{background:rgba(255,255,255,.3);padding:1px 6px}
+.fhb{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:8;opacity:0;transform:translateY(20px);pointer-events:none;transition:.25s}
+.fhb.on{opacity:1;transform:none;pointer-events:auto}
+.know{display:flex;align-items:center;gap:14px;max-width:760px;margin:28px auto 0;padding:16px 18px;border-radius:18px;text-decoration:none;color:var(--ink);background:var(--card);border:3px solid #ffd34d;box-shadow:0 10px 22px -14px rgba(200,70,20,.6)}
+.know img{width:56px;height:56px;border-radius:50%;flex:none}
+.know b{display:block;font-size:19px;font-weight:900}
+.know small{display:block;color:var(--mute);font-size:14px}
+.know em{margin-left:auto;flex:none;font-style:normal;background:var(--brand);color:#fff;font-weight:900;border-radius:999px;padding:8px 16px;font-size:15px}
+@media(max-width:560px){.know{flex-wrap:wrap}.know em{margin-left:0;width:100%;text-align:center}}
+.bar a.hm{border-radius:10px;padding:8px 12px;font-weight:700;background:#ffd34d;color:#3a2a00;text-decoration:none;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.hb{animation:none}}
 </style>
 <script type="application/ld+json" id="seo-ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"台金大門文理補習班","item":"https://taida311289.com/"},{"@type":"ListItem","position":2,"name":"60 分鐘學會自然發音","item":"https://taida311289.com/phonics/"}]}]}</script>
 </head>
 <body>
 <div class="wrap">
-<a class="back" id="bk" href="/">← 回上一頁</a>
+<div class="top"><a class="back" id="bk" href="/">← 回上一頁</a><a class="hb" href="/" aria-label="回台金大門首頁"><img src="/logo.png" alt=""><span>台金大門首頁<small>看更多課程 ➜</small></span></a></div>
 <header>
 <span class="tag">拼音基礎班・薛寶老師</span>
 <h1>60 分鐘學會自然發音</h1>
@@ -55,16 +74,18 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:36px}
 </header>
 <h2 class="gh">👇 點字母，聽每個字母的故事</h2><div class="grid" id="g"></div>
 <p class="note">A～Z 26 個字母故事全部上線，按「下一個」可以一路聽完</p><section class="az"><div class="azh"><span class="azt">🎵 總複習｜A → Z 口訣快板</span><span class="azs">26 個字母故事都聽完了嗎？最後用快板一口氣複習！</span></div><video src="letters/AZ.mp4" poster="letters/AZ.jpg" controls playsinline preload="metadata"></video></section>
+<a class="know" href="/"><img src="/logo.png" alt=""><span><b>認識台金大門文理補習班</b><small>國小・國中・高中 英文、數學、自然｜金城・金湖都有上課</small></span><em>🏠 回首頁看看</em></a>
 <section id="gmap" style="max-width:1080px;margin:28px auto 10px;padding:0 max(4vw,16px)"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%87%91%E9%96%80%E7%B8%A3%E9%87%91%E5%9F%8E%E9%8E%AE%E6%B0%91%E6%97%8F%E8%B7%AF93%E5%B7%B75%E5%BC%8417%E8%99%9F" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;padding:14px 18px;border:2px solid rgba(128,128,128,.35);border-radius:14px;text-decoration:none;color:inherit"><span style="font-size:26px;line-height:1">📍</span><span><b style="display:block;font-size:17px">上課地點：台金大門 金城・大布朗尼（國小部）</b><small style="display:block;font-size:14px;opacity:.8">金門縣金城鎮民族路 93 巷 5 弄 17 號・在 Google 地圖開啟 ➜</small></span></a></section>
-<footer>台金大門文理補習班・國小英文</footer>
+<footer><a href="/" style="color:inherit">台金大門文理補習班</a>・國小英文</footer>
 </div>
 
+<a class="hb fhb" id="fhb" href="/" aria-label="回台金大門首頁"><img src="/logo.png" alt=""><span>台金大門首頁<small>看更多課程 ➜</small></span></a>
 <div class="dlg" id="d" role="dialog" aria-modal="true" aria-label="字母發音影片">
 <div class="box">
 <video id="v" controls playsinline preload="metadata"></video>
 <div class="bar">
 <b id="t"></b>
-<div class="nav"><button id="pv">◀ 上一個</button><button id="nx">下一個 ▶</button><button class="x" id="cl">關閉</button></div>
+<div class="nav"><button id="pv">◀ 上一個</button><button id="nx">下一個 ▶</button><a class="hm" href="/">🏠 首頁</a><button class="x" id="cl">關閉</button></div>
 </div>
 </div>
 </div>
@@ -87,6 +108,8 @@ L.forEach((ch,i)=>{
   if(ok) b.onclick=()=>{b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');setTimeout(()=>{openL(ch);b.classList.remove('pop')},480)}; else b.disabled=true;
   g.appendChild(b);
 });
+{const h=document.createElement('a');h.className='lt home';h.href='/';h.setAttribute('aria-label','回台金大門首頁');h.innerHTML='<img src="/logo.png" alt=""><span class="play">🏠 回首頁</span>';g.appendChild(h);}
+{const f=document.getElementById('fhb'),tp=document.querySelector('.top .hb');const u=()=>f.classList.toggle('on',tp.getBoundingClientRect().bottom<0&&!d.classList.contains('on'));addEventListener('scroll',u,{passive:true});u();}
 function openL(ch){
   cur=READY.indexOf(ch);
   t.textContent=`${ch} ${ch.toLowerCase()} 的故事`;
