@@ -136,6 +136,7 @@ input.nm{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line)
 .clsg button.on{background:var(--pri);border-color:var(--pri);color:#fff}
 foot,.ft{display:block;text-align:center;font-size:12px;color:var(--mute);margin-top:18px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#lgPk p{margin:10px 0 6px;font-size:14px;color:#475569}#lgPk button{font:inherit;font-size:17px;font-weight:700;padding:9px 16px;margin:0 8px 8px 0;border:2px solid #93c5fd;border-radius:12px;background:#eff6ff;color:#1e3a8a;cursor:pointer;touch-action:manipulation}#lgPk button.on,#lgPk button[aria-pressed=true]{background:#2563eb;color:#fff;border-color:#2563eb}
 </style>
 </head>
 <body>
@@ -152,7 +153,13 @@ foot,.ft{display:block;text-align:center;font-size:12px;color:var(--mute);margin
  <div class="book"><img src="cover.jpg" alt="OPA-ABC 單字闖關秘笈 封面"><div class="bk"><div class="bk-t">《OPA-ABC 單字闖關秘笈》</div><div class="bk-h">國中會考必備</div><div class="bk-n"><b>2800</b>英單字</div><div class="bk-f">班內學生・櫃台 <b>免費</b> 領取</div></div></div>
  <div class="bud"><span id="loginBud"></span><div class="say">嗨！我是<b>小雪寶</b> ☃️<br>每天背一點，一個字換 4 種方式考你，越熟越難喔！</div></div>
  <div class="card">
-  <div id="accBox"></div>
+  <div id="accBox" hidden>
+   <div class="small" style="margin-bottom:6px">台金大門學生專用：選校區、年級，打你的姓，點自己的名字</div>
+   <div class="clsg" id="lgCampus"><button data-v="金城">金城</button><button data-v="金湖">金湖</button></div>
+   <div class="clsg" id="lgGrade" style="margin-top:8px"><button data-v="7">7 年級</button><button data-v="8">8 年級</button><button data-v="9">9 年級</button></div>
+   <input class="nm" id="lgName" maxlength="12" placeholder="打你的姓，例如：陳" style="margin-top:10px" autocomplete="off">
+   <div id="lgPk"></div>
+  </div>
   <div id="pvBox" hidden>
    <div class="small" style="margin-bottom:6px">（測試版：打名字、選班級就能玩，不會上傳成績）</div>
    <input class="nm" id="pvName" maxlength="12" placeholder="你的名字">
@@ -222,17 +229,17 @@ foot,.ft{display:block;text-align:center;font-size:12px;color:var(--mute);margin
  <div id="lbList"></div>
 </section>
 
-<span class="ft">台金大門文理補習班・英文小雪寶｜題目依《OPA-ABC 單字闖關秘笈》單字自編｜發音：美式真人錄音（字典）　<button class="linkbtn" id="sndBtn">音效：開</button></span>
+<span class="ft">台金大門文理補習班・英文小雪寶｜題目依《OPA-ABC 單字闖關秘笈》單字自編｜發音：美式真人錄音（字典）　<button class="linkbtn" id="sndBtn">音效：開</button>　<a class="linkbtn" href="admin.html" style="color:#94a3b8">老師後台</a></span>
 </div>
 <nav id="nav" hidden><button data-t="levels" class="on">① 闖關</button><button data-t="wrong">📕 錯字本</button><button data-t="board">② 排行榜</button></nav>
 
-<script src="../join/api.js?v=3"></script><script src="../join/acc-game.js?v=3"></script>
+<script src="../join/api.js?v=3"></script>
 <script src="words.js?v=3"></script><script src="audio.js?v=2"></script><script src="sents.js?v=1"></script>
 <script>
 'use strict';
 /* ===== 英文小雪寶：搭配《OPA-ABC 單字闖關秘笈》，同一個字換 4 種方式考（看英選中→看中選英→聽音選字→拼字） ===== */
-const API='';   // ★ 成績後台（Google Apps Script）網址，正式上線前填入
-const GAS=!!API&&/(^|\.)taida311289\.com$/.test(location.hostname);
+const API='https://script.google.com/macros/s/AKfycbyqsXe_iPDgQCrjss9D0-Oa2Qxp8MiadRelaAaLCghy6ZoUcRRsTm8nQZ559bm8hrBs/exec';   // ★ 成績後台（Google Apps Script）網址，正式上線前填入
+const GAS=!!API&&(/(^|\.)taida311289\.com$/.test(location.hostname)||!/^(localhost|127\.0\.0\.1)$/.test(location.hostname));
 const SUBJ='英文',ROUND='OPA',UNIT=20,QN=12;
 const CLASSES=['金城7年級英文','金城8年級英文','金城9年級英文','金湖7年級英文','金湖8年級英文','金湖9年級英文'];
 const LVCOL=['#c0392b','#16a34a','#a855f7','#6366f1','#f97316','#64748b','#eab308','#14b8a6','#ec4899','#8b5cf6','#d97706','#7c3aed'];
@@ -248,7 +255,7 @@ const PZH={n:'名詞',v:'動詞',adj:'形容詞',adv:'副詞',prep:'介系詞',c
 const POS=p=>p.replace(/number/g,'num.').replace(/\s+$/,'');
 const posTxt=p=>(p.match(/[a-z]+(?=\.)/g)||[]).map(t=>t+'.<small>'+(PZH[t]||'')+'</small>').join(' ');
 const LV=[];   // LV[i] = {n, words:[{id,en,ps,zh,lv,u}], units:[[word…]]}
-for(let i=1;i<=12;i++){const raw=(window.WORDS||{})['L'+i]||[];const words=raw.map((r,k)=>({id:'L'+i+'-'+(k+1),en:r[0],ps:POS(r[1]),zh:r[2],lv:i,k}));const units=[];for(let s=0;s<words.length;s+=UNIT)units.push(words.slice(s,s+UNIT));if(units.length>1&&units[units.length-1].length<8){const t=units.pop();units[units.length-1]=units[units.length-1].concat(t);}units.forEach((u,ui)=>u.forEach(w=>w.u=ui));LV.push({n:i,words,units});}
+for(let i=1;i<=12;i++){const raw=(window.WORDS||{})['L'+i]||[];const seen={};const words=raw.map((r,k)=>{const b=r[0].toLowerCase();seen[b]=(seen[b]||0)+1;return {id:'L'+i+'-'+b+(seen[b]>1?'~'+seen[b]:''),old:'L'+i+'-'+(k+1),en:r[0],ps:POS(r[1]),zh:r[2],lv:i,k};});const units=[];for(let s=0;s<words.length;s+=UNIT)units.push(words.slice(s,s+UNIT));if(units.length>1&&units[units.length-1].length<8){const t=units.pop();units[units.length-1]=units[units.length-1].concat(t);}units.forEach((u,ui)=>u.forEach(w=>w.u=ui));LV.push({n:i,words,units});}
 const ALLW=LV.flatMap(l=>l.words);
 const toks=z=>z.replace(/[（(][^)）]*[)）]/g,'').split(/[；、，,;]/).map(s=>s.replace(/^[^\u4e00-\u9fff]+/,'').trim()).filter(Boolean);
 const SAME=[['TV','television'],['everybody','everyone'],['plane','airplane'],['autumn','fall'],['Miss','Ms.'],['hi','hello'],['dad','father'],['telephone','call'],['shop','store'],['watch','look','see']];
@@ -281,7 +288,8 @@ const budAt=(id,f,s)=>{const e=$(id);if(e)e.innerHTML=bud(f,s);};
 /* ---------- 使用者與紀錄 ---------- */
 let USER=lsGet('xbUser',null),REC=null,PLAYING=false;
 const recKey=()=>'xb|'+USER.cls+'|'+USER.name;
-function loadRec(){REC=Object.assign({m:{},w:{},sr:{},ft:{n:0,r:0},best:{},hi:{},rounds:0,right:0,days:[],badges:[]},lsGet(recKey(),{}));}
+function migRec(R){if(R.idv===2)return R;const map={};ALLW.forEach(w=>map[w.old]=w.id);['m','w','sr'].forEach(f=>{const o=R[f]||{},n={};Object.keys(o).forEach(k=>{n[/^L\d+-\d+$/.test(k)?(map[k]||k):k]=o[k];});R[f]=n;});R.idv=2;return R;}
+function loadRec(){REC=migRec(Object.assign({m:{},w:{},sr:{},ft:{n:0,r:0},best:{},hi:{},rounds:0,right:0,days:[],badges:[]},lsGet(recKey(),{})));}
 function saveRec(){if(USER&&REC)lsSet(recKey(),REC);}
 const M=id=>REC.m[id]|0;   // 熟悉度 0～4（4＝記牢）
 const MODES=['en2zh','zh2en','ear','spell'];
@@ -304,14 +312,23 @@ function toast(t,ms){const d=document.createElement('div');d.className='toast';d
 function pop(t,c){const d=document.createElement('div');d.className='pop '+(c||'');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),900);}
 
 function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id||(id==='units'&&b.dataset.t==='levels')));$('nav').hidden=!USER||id==='play'||id==='learn';window.scrollTo(0,0);}
-function renderWho(){$('who').innerHTML=USER?'<b>'+esc(USER.name)+'</b><br>'+esc(USER.cls.replace('英文',''))+' <button class="linkbtn" id="swap">換人</button>':'';const s=$('swap');if(s)s.onclick=()=>{if(window.accGame)accGame.logout();USER=null;lsSet('xbUser',null);renderWho();goLogin();};}
+function renderWho(){$('who').innerHTML=USER?'<b>'+esc(USER.name)+'</b><br>'+esc(USER.cls.replace('英文',''))+' <button class="linkbtn" id="swap">換人</button>':'';const s=$('swap');if(s)s.onclick=()=>{USER=null;lsSet('xbUser',null);renderWho();goLogin();};}
 
 /* ---------- 登入 ---------- */
+let LG={campus:'',grade:''},LGPK=null;
 function goLogin(msg){show('login');budAt('loginBud','happy');$('loginErr').textContent=msg||'';
- if(GAS){$('pvBox').hidden=true;accGame.mountLogin($('accBox'),{onEnter:()=>$('goBtn').click()});}
+ if(GAS){$('pvBox').hidden=true;$('accBox').hidden=false;
+  const tg=(id,k)=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{LG[k]=b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(LGPK)LGPK.refresh();});
+  tg('lgCampus','campus');tg('lgGrade','grade');
+  if(!LGPK&&window.accPick)LGPK=accPick($('lgName'),$('lgPk'),()=>LG,{onpick:x=>{if(x)$('loginErr').textContent='';}});}
  else{$('accBox').innerHTML='';$('pvBox').hidden=false;let sel=null;$('pvCls').innerHTML=CLASSES.map(c=>'<button data-c="'+c+'">'+c.replace('英文','')+'</button>').join('');$('pvCls').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=b.dataset.c;$('pvCls').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));});$('pvCls').dataset.sel='';$('pvCls').onclick=()=>$('pvCls').dataset.sel=sel||'';}}
 $('goBtn').onclick=async()=>{const er=$('loginErr');
- if(GAS){let c;try{c=accGame.readLogin();}catch(e){er.textContent=e.message;return;}er.textContent='登入中…';$('goBtn').disabled=true;try{const d=await accGame.login(SUBJ,c);const cls=d.campus+d.grade+'年級英文';USER={name:d.name,cls,acc:c};}catch(e){er.textContent=e.message||'登入失敗，請再試一次';return;}finally{$('goBtn').disabled=false;}}
+ if(GAS){if(!LG.campus){er.textContent='請選校區';return;}if(!LG.grade){er.textContent='請選年級';return;}const it=LGPK&&LGPK.item();if(!it){er.textContent='打你的姓，再點下面跳出來的名字';return;}
+  er.textContent='登入中…';$('goBtn').disabled=true;
+  try{const d=await call('check',{campus:LG.campus,grade:LG.grade,name:it.n});USER={name:d.name,cls:d.campus+d.grade+'年級英文',campus:d.campus,grade:d.grade};}
+  catch(e){er.textContent=e.message||'登入失敗，請再試一次';return;}finally{$('goBtn').disabled=false;}
+  lsSet('xbUser',USER);loadRec();try{const p=await call('loadProg',{campus:USER.campus,grade:USER.grade,name:USER.name});if(p&&(p.rounds|0)>(REC.rounds|0)){Object.assign(REC,migRec(p));saveRec();}}catch(e){}
+  er.textContent='';renderWho();goLevels();return;}
  else{const nm=$('pvName').value.trim().slice(0,12),cls=$('pvCls').dataset.sel;if(!nm){er.textContent='請打你的名字';return;}if(!cls){er.textContent='請選你的班級';return;}USER={name:nm,cls};}
  er.textContent='';lsSet('xbUser',USER);loadRec();renderWho();goLevels();};
 
@@ -401,7 +418,6 @@ function answer(ok,picked,timeout,typedStr){if(G.cur.locked)return;G.cur.locked=
  else{REC.m[w.id]=Math.max(0,m0-1);REC.w[w.id]=(REC.w[w.id]|0)+1;G.combo=0;SFX.bad();budAt('plBud','sad');$('qBox').classList.remove('shake');void $('qBox').offsetWidth;$('qBox').classList.add('shake');$('plSay').textContent=timeout?'時間到了！沒關係，記下來～':'差一點！看一下正確答案';
   if(!it.re&&!G.opt.wb)G.list.push({w,re:true});}
  if(!it.re){G.res.push({w,ok,mode});REC.ft.n++;if(ok&&!G.cur.hint)REC.ft.r++;srUpdate(w,ok&&!G.cur.hint);}
- if(window.accGame&&GAS)try{accGame.record('L'+w.lv,{id:w.id,q:w.en+'（'+w.ps+'）',a:w.zh},ok);}catch(e){}
  const fb=$('fb');fb.innerHTML='<div class="fb '+(ok?'ok':'bad')+'">'+(ok?'✅ 答對了！':'❌ '+(timeout?'時間到！':'答錯了！')+(typedStr?'你拼的是 '+esc(typedStr)+'<br>':''))+'<div class="w">'+esc(w.en)+'<button class="sp" id="fbSp" aria-label="念">🔊</button>　<span style="font-size:16px">'+posTxt(w.ps)+' '+esc(w.zh)+'</span></div>'+(mode==='ctx'?'<div style="font-size:15px;margin-top:4px">'+esc(SENT(w)[0]).replace('___','<b>'+esc(G.cur.fx(w.en))+'</b>')+'</div>':'')+'</div><button class="btn" id="nxt" style="margin-top:10px">'+(G.i+1>=G.list.length?'看結果 ➜':'下一題 ➜')+'</button>';
  $('fbSp').onclick=()=>say(w.en);addOptSpk();say(w.en);$('nxt').onclick=()=>{G.i++;nextQ();};saveRec();
  if(ok){const g=G,gi=G.i;setTimeout(()=>{if(G===g&&G.i===gi&&G.cur.locked&&$('nxt'))$('nxt').click();},1100);}}
@@ -424,7 +440,9 @@ function finish(){PLAYING=false;clearInterval(TM);const n=G.res.length,r=G.res.f
  if(!G.opt.wb)btns.push(['btn ghost','📖 再看一次這關的單字卡',()=>{LN={u:G.opt.u,list:L.units[G.opt.u],i:0};forceLearn();}]);btns.push(['btn ghost','回關卡地圖',goUnits]);
  $('rBtns').innerHTML='';btns.forEach(b=>{const e=document.createElement('button');e.className=b[0];e.textContent=b[1];e.onclick=b[2];$('rBtns').appendChild(e);});
  show('result');if(stars>=2){SFX.win();confetti();}
- upload({name:USER.name,cls:USER.cls,round:ROUND,lv:CUR_LV,u:G.opt.u,r,w:n-r,score:G.score,stars,mem:memo(ALLW),ftn:REC.ft.n,ftr:REC.ft.r});}
+ upload({campus:USER.campus,grade:USER.grade,name:USER.name,lv:CUR_LV,u:G.opt.u,rv:!!G.opt.rv,wb:!!G.opt.wb,r,w:n-r,score:G.score,stars,mem:memo(ALLW),ftn:REC.ft.n,ftr:REC.ft.r,
+  wrong:G.res.filter(x=>!x.ok).map(x=>({id:x.w.id,en:x.w.en,ps:x.w.ps,zh:x.w.zh,lv:x.w.lv})),mastered:G.res.filter(x=>x.ok&&ST(x.w.id)>=4).map(x=>x.w.id),
+  prog:{idv:2,sr:REC.sr,w:REC.w,m:REC.m,ft:REC.ft,best:REC.best,hi:REC.hi,rounds:REC.rounds,right:REC.right,days:(REC.days||[]).slice(-60)}});}
 function upload(p){const st=$('upst');if(!GAS){st.className='up';st.textContent='（測試版不會上傳成績）';return;}let n=0;const go=()=>call('saveRound',p).then(()=>{st.className='up ok';st.textContent='成績已上傳給老師 ✓';LB=null;}).catch(()=>{if(++n<=2)setTimeout(go,1500*n);else{st.className='up bad';st.textContent='上傳失敗！請截圖這個畫面給老師';}});go();}
 async function call(fn,arg){if(!GAS)throw new Error('preview');const o=await fetch(API,{method:'POST',body:JSON.stringify({fn,arg})}).then(r=>r.json());if(!o.ok)throw new Error(o.error);return o.data;}
 
@@ -453,7 +471,8 @@ function confetti(){const c=$('fx'),x=c.getContext('2d');c.width=innerWidth;c.he
 /* ---------- 導覽 ---------- */
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(PLAYING)return;const t=b.dataset.t;t==='levels'?goLevels():t==='wrong'?goWrong():goBoard();});
 window.addEventListener('pagehide',saveRec);
-if(USER){if(GAS&&USER.acc)accGame.resume(SUBJ,USER.acc,m=>{USER=null;lsSet('xbUser',null);renderWho();goLogin(m);});loadRec();renderWho();goLevels();}else{renderWho();goLogin();}
+if(USER&&GAS&&!USER.campus){USER=null;lsSet('xbUser',null);}
+if(USER){loadRec();renderWho();goLevels();}else{renderWho();goLogin();}
 </script>
 </body>
 </html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>英文小雪寶｜老師後台</title>
+<style>
+:root{--bg:#f5f3ff;--ink:#1e293b;--mute:#64748b;--ac:#4f46e5;--card:#fff;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 12px}h1 small{font-size:13px;color:var(--mute);font-weight:600}
+.card{background:var(--card);border-radius:16px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.05);margin-bottom:14px}
+input,select,button{font:inherit;font-size:16px}input,select{border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+button{border:0;background:var(--ac);color:#fff;border-radius:10px;padding:9px 16px;font-weight:800;cursor:pointer}
+button.g{background:#e0e7ff;color:#3730a3}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chips button{background:#eef2ff;color:#3730a3;padding:6px 12px;font-size:14px}.chips button.on{background:var(--ac);color:#fff}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.kpi div{background:#eef2ff;border-radius:12px;padding:10px;text-align:center}.kpi b{display:block;font-size:26px;color:var(--ac)}.kpi span{font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:var(--mute);font-weight:700;cursor:pointer;position:sticky;top:0;background:#fff}
+tr.sel td{background:#fef9c3}tbody tr{cursor:pointer}tbody tr:hover td{background:#f8fafc}
+.tw{overflow:auto;max-height:520px}.g1{color:#16a34a;font-weight:800}.g2{color:#ca8a04;font-weight:800}.g3{color:#dc2626;font-weight:800}
+.err{color:#dc2626;font-weight:700;margin-top:8px}.mute{color:var(--mute);font-size:13px}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0}.bar i{display:block;height:12px;background:#a5b4fc;border-radius:6px}.bar span{min-width:120px}
+@media(max-width:640px){.kpi{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>⛄ 英文小雪寶｜老師後台 <small>成績・錯字本・最常錯的字</small></h1>
+<div class="card" id="loginCard">
+ <div>後台密碼：<input id="pw" type="password" inputmode="numeric" style="width:140px"> <button id="go">進入</button></div>
+ <div class="err" id="err"></div>
+</div>
+<div id="main" hidden>
+ <div class="card">
+  <div class="chips" id="fC"></div><div class="chips" id="fG"></div>
+  <div class="kpi" id="kpi"></div>
+  <div class="mute" style="margin-top:8px">「記牢」＝隔天、第3天、第7天都答對的字　「第一次答對率」＝每個字第一次作答就答對的比例　每分鐘自動更新　<a id="sheetLink" target="_blank" rel="noopener">開啟成績試算表</a></div>
+ </div>
+ <div class="card"><b>學生成績</b> <span class="mute">（點一個學生，下面就會顯示他的錯字本）</span>
+  <div class="tw"><table><thead><tr><th data-k="name">姓名</th><th data-k="cls">班級</th><th data-k="mem">記牢字數</th><th data-k="acc">第一次答對率</th><th data-k="rounds">練習輪數</th><th data-k="days">練習天數</th><th data-k="wrongN">錯字（還沒記牢）</th><th data-k="last">最後練習</th></tr></thead><tbody id="tb"></tbody></table></div>
+ </div>
+ <div class="card"><b id="wbTitle">錯字本</b><div class="tw"><table><thead><tr><th>英文</th><th>詞性</th><th>中文</th><th>Level</th><th>錯幾次</th><th>最後答錯</th><th>狀態</th></tr></thead><tbody id="wb"></tbody></table></div></div>
+ <div class="card"><b>全班最常錯的字</b><div id="top"></div></div>
+</div>
+</div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbyqsXe_iPDgQCrjss9D0-Oa2Qxp8MiadRelaAaLCghy6ZoUcRRsTm8nQZ559bm8hrBs/exec';   // ★ 和 index.html 同一個網址
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function call(fn,arg){const o=await fetch(API,{method:'POST',body:JSON.stringify({fn,arg})}).then(r=>r.json());if(!o.ok)throw new Error(o.error);return o.data;}
+let D=null,fc='全部',fg='全部',sk='mem',sd=-1,selK=null,PW='';
+try{PW=sessionStorage.getItem('xbAdm')||'';}catch(e){}
+const fmt=t=>{if(!t)return '—';const d=new Date(t),m=Math.round((Date.now()-t)/60000);return m<60?m+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':(d.getMonth()+1)+'/'+d.getDate();};
+async function load(){try{D=await call('adminData',{pw:PW});try{sessionStorage.setItem('xbAdm',PW);}catch(e){}$('loginCard').hidden=true;$('main').hidden=false;$('sheetLink').href=D.sheet;render();}catch(e){$('err').textContent=e.message;$('loginCard').hidden=false;$('main').hidden=true;}}
+$('go').onclick=()=>{PW=$('pw').value.trim();load();};$('pw').onkeydown=e=>{if(e.key==='Enter')$('go').click();};
+function students(){const m={};
+ D.rounds.forEach(r=>{const [t,c,g,n]=r,k=c+'|'+g+'|'+n;const s=m[k]||(m[k]={k,name:n,campus:c,grade:String(g),cls:c+g+'年級',rounds:0,days:new Set(),last:0,mem:0,acc:0,wrongN:0});
+  s.rounds++;s.days.add(new Date(t).toDateString());if(t>=s.last){s.last=t;s.mem=Number(r[11])||0;s.acc=Number(r[12])>=20?Math.round(Number(r[13])/Number(r[12])*100):-1;}});
+ D.wrong.forEach(w=>{const k=w[0]+'|'+w[1]+'|'+w[2];if(m[k]&&w[9]!=='已記牢')m[k].wrongN++;});
+ return Object.values(m).map(s=>(s.days=s.days.size,s));}
+function render(){
+ const all=students();
+ $('fC').innerHTML=['全部','金城','金湖'].map(c=>'<button class="'+(c===fc?'on':'')+'" data-v="'+c+'">'+c+'</button>').join('');
+ $('fG').innerHTML=['全部','7','8','9'].map(g=>'<button class="'+(g===fg?'on':'')+'" data-v="'+g+'">'+(g==='全部'?'全部年級':g+' 年級')+'</button>').join('');
+ $('fC').querySelectorAll('button').forEach(b=>b.onclick=()=>{fc=b.dataset.v;render();});$('fG').querySelectorAll('button').forEach(b=>b.onclick=()=>{fg=b.dataset.v;render();});
+ const L=all.filter(s=>(fc==='全部'||s.campus===fc)&&(fg==='全部'||s.grade===fg));
+ const today=new Date().toDateString();
+ const accs=L.filter(s=>s.acc>=0);
+ $('kpi').innerHTML='<div><b>'+L.length+'</b><span>有玩過的學生</span></div><div><b>'+L.filter(s=>new Date(s.last).toDateString()===today).length+'</b><span>今天有練習</span></div><div><b>'+(L.length?Math.round(L.reduce((a,s)=>a+s.mem,0)/L.length):0)+'</b><span>平均記牢字數</span></div><div><b>'+(accs.length?Math.round(accs.reduce((a,s)=>a+s.acc,0)/accs.length)+'%':'—')+'</b><span>平均第一次答對率</span></div>';
+ L.sort((a,b)=>{const x=a[sk],y=b[sk];return (typeof x==='string'?x.localeCompare(y):(x-y))*sd;});
+ $('tb').innerHTML=L.map(s=>'<tr data-k="'+esc(s.k)+'" class="'+(s.k===selK?'sel':'')+'"><td><b>'+esc(s.name)+'</b></td><td>'+esc(s.cls)+'</td><td>'+s.mem+'</td><td class="'+(s.acc<0?'':s.acc>=85?'g1':s.acc>=65?'g2':'g3')+'">'+(s.acc<0?'未滿20題':s.acc+'%')+'</td><td>'+s.rounds+'</td><td>'+s.days+'</td><td>'+s.wrongN+'</td><td>'+fmt(s.last)+'</td></tr>').join('')||'<tr><td colspan="8" class="mute">還沒有學生玩過</td></tr>';
+ $('tb').querySelectorAll('tr[data-k]').forEach(tr=>tr.onclick=()=>{selK=tr.dataset.k;render();});
+ document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sd=sk===k?-sd:(k==='name'||k==='cls'?1:-1);sk=k;render();});
+ const inF=w=>(fc==='全部'||w[0]===fc)&&(fg==='全部'||String(w[1])===fg);
+ if(selK){const [c,g,n]=selK.split('|');const ws=D.wrong.filter(w=>w[0]===c&&String(w[1])===g&&w[2]===n).sort((a,b)=>(a[9]==='已記牢')-(b[9]==='已記牢')||b[7]-a[7]);
+  $('wbTitle').textContent='錯字本：'+n+'（'+c+g+'年級）'+ws.filter(w=>w[9]!=='已記牢').length+' 個還沒記牢';
+  $('wb').innerHTML=ws.map(w=>'<tr><td><b>'+esc(w[3])+'</b></td><td>'+esc(w[4])+'</td><td>'+esc(w[5])+'</td><td>'+w[6]+'</td><td>'+w[7]+'</td><td>'+fmt(w[8])+'</td><td>'+(w[9]==='已記牢'?'<span class="g1">已記牢</span>':'<span class="g3">還沒記牢</span>')+'</td></tr>').join('')||'<tr><td colspan="7" class="mute">沒有錯字</td></tr>';}
+ else{$('wbTitle').textContent='錯字本（點上面一個學生）';$('wb').innerHTML='';}
+ const agg={};D.wrong.filter(inF).forEach(w=>{const k=w[3]+'|'+w[5];const a=agg[k]||(agg[k]={en:w[3],zh:w[5],n:0,p:0});a.n+=Number(w[7])||0;a.p++;});
+ const T=Object.values(agg).sort((a,b)=>b.n-a.n).slice(0,20),mx=T.length?T[0].n:1;
+ $('top').innerHTML=T.map(a=>'<div class="bar"><span><b>'+esc(a.en)+'</b> '+esc(a.zh)+'</span><i style="width:'+Math.max(6,a.n/mx*300)+'px"></i>錯 '+a.n+' 次・'+a.p+' 人</div>').join('')||'<div class="mute">還沒有資料</div>';}
+if(PW)load();
+setInterval(()=>{if(D&&PW&&!document.hidden)call('adminData',{pw:PW}).then(d=>{D=d;render();}).catch(()=>{});},60000);
+</script>
+</body>
+</html>
