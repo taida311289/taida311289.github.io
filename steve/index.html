@@ -35,6 +35,7 @@ input{width:100%;font-size:18px;padding:11px 12px;border-radius:14px;border:3px 
 @keyframes bob{50%{transform:translateY(-4px)}}@keyframes jump{40%{transform:translateY(-18px) scale(1.08)}}@keyframes shake{20%{transform:translateX(-6px) rotate(-6deg)}50%{transform:translateX(6px) rotate(6deg)}80%{transform:translateX(-3px)}}@keyframes droop{to{transform:rotate(-8deg) translateY(4px)}}
 .sech{font-size:20px;font-weight:900;margin:20px 0 8px;display:flex;align-items:center;gap:8px}
 .levels{display:grid;gap:11px;margin-top:12px}
+.subj{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:8px 2px -3px;font-weight:900;font-size:19px}.subj small{font-size:13px;font-weight:700;opacity:.6}
 .lv{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:10px;text-align:left;border:3px solid var(--line);border-radius:20px;background:var(--card);padding:8px 12px 8px 8px;box-shadow:0 5px 0 var(--line)}
 .lv .no{width:62px;height:62px;border-radius:14px;border:2.5px solid #1d1b3a;padding:3px}.lv .t{font-weight:900;font-size:17px;line-height:1.3}.lv .d{font-size:13px;color:var(--sub)}.lv .st{font-size:17px;color:var(--gold);white-space:nowrap}
 .mem{height:9px;border-radius:9px;background:var(--soft);margin-top:4px;overflow:hidden}.mem i{display:block;height:100%;background:var(--ok)}
@@ -1021,7 +1022,7 @@ function babyNews(){const b=babyNow(),seen=Math.min(+REC.gn||0,b.items.length),n
   return {grew,from,stage:b.stage,items:nw,html:'<div class="bnews">'+(grew||nw.length?steveSVG(b.stage,b.pts,'big',REC.look):'')+(grew?'<div class="bt">🎉 史帝寶長大了！</div><div class="bstat">'+AGES[from]+' → <b>'+AGES[b.stage]+'</b></div>':'')+(nw.length?'<div class="bgift">🎁 史帝寶領到新獎品：'+nw.map(t=>ITEMS[t][1]+ITEMS[t][0]).join('、')+'</div>':'')+'</div>'};}
 /* 進度存到後台；沒有後台就只存在這支手機 */
 function mergeRec(r){if(!r||typeof r!=='object'||!r.q)return false;Object.keys(r.q).forEach(id=>{const a=REC.q[id],b=r.q[id];if(a==null||(+b||0)>(+a||0)){REC.q[id]=b;if(r.qd&&r.qd[id]!=null)REC.qd[id]=r.qd[id];}});
-  if(r.lv){REC.lv.cleared=Math.max(REC.lv.cleared,+r.lv.cleared||0);for(let i=0;i<NL;i++){REC.lv.best[i]=Math.max(REC.lv.best[i],+(r.lv.best||[])[i]||0);REC.lv.hi[i]=Math.max(REC.lv.hi[i],+(r.lv.hi||[])[i]||0);}}
+  if(r.lv){REC.lv.cleared=Math.max(REC.lv.cleared,+r.lv.cleared||0);REC.lv.ok=(REC.lv.ok|0)|(+r.lv.ok|0);for(let i=0;i<NL;i++){REC.lv.best[i]=Math.max(REC.lv.best[i],+(r.lv.best||[])[i]||0);REC.lv.hi[i]=Math.max(REC.lv.hi[i],+(r.lv.hi||[])[i]||0);}}
   if(!REC.look&&lkStr(r.look))REC.look=lkStr(r.look);
   ['rounds','right','boss','gs','pts','gn'].forEach(k=>{REC[k]=Math.max(+REC[k]||0,+r[k]||0);});
   (r.badges||[]).forEach(x=>{if(!REC.badges.includes(x))REC.badges.push(x);});return true;}
@@ -1074,6 +1075,10 @@ const say=t=>{$('say').textContent=t;};
 /* 進度 */
 let USER=lsGet('sd'+GR+'User',null),REC=null,ADMIN=ssGet('sdPw');
 const recKey=()=>'sd'+GR+'|'+ROUND+'|'+USER.cls+'|'+USER.name;
+/* 地理・歷史・公民 三條路線：每科第 5 課一開始就開，第 6 課要該科第 5 課拿 2 星 */
+function passedL(i){return i>=0&&((REC.lv.best[i]||0)>=2||i<(REC.lv.cleared||0)||(((REC.lv.ok|0)>>i)&1)===1);}
+function openL(i){return !GAS||i%2===0||passedL(i-1);}
+function nPass(){let n=0;for(let i=0;i<NL;i++)if(passedL(i))n++;return n;}
 function loadRec(){const r=lsGet(recKey(),null)||{};REC={lv:{cleared:0,best:Array(NL).fill(0),hi:Array(NL).fill(0)},st:Array(N).fill(0),q:{},qd:{},badges:[],rounds:0,right:0,pts:0,gs:0,gn:0};if(r.lv&&Array.isArray(r.st)&&r.st.length===N)Object.assign(REC,r);if(!REC.qd)REC.qd={};refreshSt();}
 function saveRec(){if(USER&&REC)lsSet(recKey(),REC);}
 const starSum=()=>REC.st.reduce((a,b)=>a+b,0),streak=id=>REC.q[id]===undefined?-1:REC.q[id];
@@ -1123,9 +1128,9 @@ $('pwGo').onclick=async()=>{const pw=$('pw').value;$('pwErr').textContent='驗�
 
 /* ===== 地圖 ===== */
 function goMap(){if(!USER)return goLogin();if(!REC)loadRec();if(!REC.look)return goPick();refreshSt();show('map');const bn=babyNews();renderBaby();if(bn)toast(bn.grew?'🎉 史帝寶長大了！變成'+AGES[bn.stage]+'！':'🎁 史帝寶領到新獎品：'+bn.items.map(t=>ITEMS[t][0]).join('、'),3200);const c=REC.lv.cleared,st=due();$('mapBud').innerHTML=petSVG(N,'mb','happy');
-  $('mapSay').textContent=st.length?'有 '+st.length+' 題快忘了，先搶救記憶，再闖關！':c>=NL?'6 關全破！把小夥伴都練到神級吧！':c===0&&!REC.rounds?'先從第 1 關開始，答對就拿分，養大史帝寶！':'下一關：第 '+(c+1)+' 關「'+LVS[c][0]+'」，衝！';
-  $('levels').innerHTML=(GAS?'':'<div class="small" style="text-align:center">測試版：6 關都可以直接玩（正式版要拿到 2 顆星以上才開下一關）</div>')+LVS.map((l,i)=>{const lock=GAS&&i>c,b=REC.lv.best[i],m=memo(i),n=ALL[i].length;return '<button class="lv" data-i="'+i+'"'+(lock?' disabled':'')+'><div class="no" style="background:'+l[2]+'">'+petSVG(i*3+(i%3))+'</div><div><div class="t">第 '+(i+1)+' 關 '+l[0]+'</div><div class="d">'+l[1]+'・記牢 '+m+' / '+n+' 題</div><div class="mem"><i style="width:'+m/n*100+'%"></i></div></div><div class="st">'+(lock?'🔒':'★'.repeat(b)+'☆'.repeat(3-b))+'</div></button>';}).join('');
-  const bl=!GAS||c>=2;$('levels').insertAdjacentHTML('beforeend','<button class="lv boss" id="bossBtn"'+(bl?'':' disabled')+'><div class="no" style="background:#ff9c8f;display:grid;place-items:center;font-size:36px">👹</div><div><div class="t">段考魔王</div><div class="d">'+(bl?'20 題混合模擬考，算出你的預估段考分數':'通過 2 關後解鎖')+'</div></div><div class="st">'+(bl?(REC.boss?REC.boss+'分':'挑戰'):'🔒')+'</div></button>');
+  $('mapSay').textContent=st.length?'有 '+st.length+' 題快忘了，先搶救記憶，再闖關！':nPass()>=NL?'6 關全破！把小夥伴都練到神級吧！':nPass()===0&&!REC.rounds?'地理、歷史、公民自由選！明天考哪科就先練哪科！':(()=>{const k=[...Array(NL).keys()].find(i=>openL(i)&&!passedL(i));return k==null?'加油！再把星星拿滿！':'可以挑戰：第 '+(k+1)+' 關「'+LVS[k][0]+'」，衝！';})();
+  $('levels').innerHTML=(GAS?'':'<div class="small" style="text-align:center">測試版：6 關都可以直接玩（正式版要拿到 2 顆星以上才開下一關）</div>')+LVS.map((l,i)=>{const lock=!openL(i),hd=i%2===0?'<div class="subj">'+['🗺️ 地理','📜 歷史','⚖️ 公民'][i/2]+(i===0?'<small>三科自由選，想先練哪科都可以</small>':'')+'</div>':'',b=REC.lv.best[i],m=memo(i),n=ALL[i].length;return hd+'<button class="lv" data-i="'+i+'"'+(lock?' disabled':'')+'><div class="no" style="background:'+l[2]+'">'+petSVG(i*3+(i%3))+'</div><div><div class="t">第 '+(i+1)+' 關 '+l[0]+'</div><div class="d">'+(lock?l[1]+'・先把「'+LVS[i-1][0]+'」拿到 2 顆星就開':l[1]+'・記牢 '+m+' / '+n+' 題')+'</div><div class="mem"><i style="width:'+m/n*100+'%"></i></div></div><div class="st">'+(lock?'🔒':'★'.repeat(b)+'☆'.repeat(3-b))+'</div></button>';}).join('');
+  const bl=!GAS||nPass()>=2;$('levels').insertAdjacentHTML('beforeend','<button class="lv boss" id="bossBtn"'+(bl?'':' disabled')+'><div class="no" style="background:#ff9c8f;display:grid;place-items:center;font-size:36px">👹</div><div><div class="t">段考魔王</div><div class="d">'+(bl?'20 題混合模擬考，算出你的預估段考分數':'通過 2 關後解鎖')+'</div></div><div class="st">'+(bl?(REC.boss?REC.boss+'分':'挑戰'):'🔒')+'</div></button>');
   const wq=wrongQs();if(wq.length)$('levels').insertAdjacentHTML('afterbegin','<button class="lv boss" id="wbBtn"><div class="no" style="background:#ffd36b;display:grid;place-items:center;font-size:34px">📕</div><div><div class="t">我的錯題本</div><div class="d">'+wq.length+' 題還沒記牢，再練一次（隔天以後答對才算記牢）</div></div><div class="st">練 '+Math.min(10,wq.length)+' 題</div></button>');$('levels').querySelectorAll('.lv').forEach(b=>b.onclick=()=>b.id==='bossBtn'?startBoss():b.id==='wbBtn'?startWrong():setMode(+b.dataset.i));
   const rb=$('revBtn');rb.hidden=!st.length;rb.style.display=st.length?'':'none';rb.textContent='🚨 有 '+st.length+' 題快忘了！快搶救記憶（'+Math.min(5,st.length)+' 題）';rb.onclick=()=>startFill(-1);
   const db=$('dayBtn');db.style.display=GAS?'none':'';db.onclick=()=>{DAYOFF++;lsSet('sdDayOff',DAYOFF);goMap();toast('已經是「隔天」了，看看哪些題目要搶救');};
@@ -1133,7 +1138,7 @@ function goMap(){if(!USER)return goLogin();if(!REC)loadRec();if(!REC.look)return
   $('dex').innerHTML=TYPES.map((t,i)=>{const s=REC.st[i];return '<div class="slot r'+s+'">'+petSVG(i,null,s>3?'happy':'idle')+(s?PETS[i][0]:'？？？')+'<div style="font-weight:700">'+t[0]+'</div><span class="r">'+RARE[s]+'</span></div>';}).join('');
   $('bcount').textContent=REC.badges.length+' / '+BADGES.length;$('bwall').innerHTML=BADGES.map(b=>'<div class="bdg '+(REC.badges.includes(b.id)?'':'off')+'" title="'+b.d+'"><span class="ic">'+b.ic+'</span>'+b.n+'</div>').join('');flushBadges();}
 /* 進關前：先看 3 句必背口訣 */
-function setMode(i){if(!USER)return goLogin();if(GAS&&i>REC.lv.cleared){goMap();toast('先通過第 '+(REC.lv.cleared+1)+' 關，才能玩這一關喔！');return;}
+function setMode(i){if(!USER)return goLogin();if(!openL(i)){goMap();toast('先把「'+LVS[i-1][0]+'」拿到 2 顆星，才能玩這一關喔！');return;}
   clearTimers();show('prep');const t=[0,1,2].map(k=>i*3+k),seen=REC.lv.best[i]>0||ALL[i].some(q=>streak(q.id)>=0);
   $('prepBox').innerHTML='<div class="trio">'+t.map(k=>petSVG(k)).join('')+'</div><h2>第 '+(i+1)+' 關 '+LVS[i][0]+'</h2>'+(seen?'<div class="small">先在心裡唸出口訣，再點開對對看！</div><div class="kj">'+t.map(k=>'<button class="kjb" data-k="'+k+'"><b>'+TYPES[k][0]+'</b><span>想好了？點我對答案</span></button>').join(''):'<div class="small">先把這 3 句唸一遍，再出發！</div><div class="kj">'+t.map(k=>'<div class="kjr">'+TYPES[k][1]+ccFig(k)+'</div>').join(''))+'</div><button class="btn big red" id="pGo">記住了，出發！</button>';
   document.querySelectorAll('.kjb').forEach(b=>b.onclick=()=>{b.classList.add('open');if(b.classList.contains('shown'))return;b.classList.add('shown');b.querySelector('span').textContent=TYPES[+b.dataset.k][1];b.insertAdjacentHTML('beforeend',ccFig(+b.dataset.k));});$('pGo').onclick=()=>startFill(i);}
@@ -1144,8 +1149,8 @@ function draw(L){const d=drawer(ALL[L]);[0,1,2].forEach(k=>{d.take(q=>q.t===L*3+
 /* 答錯時，換同一個觀念的另一題再問一次（真的懂，不是背位置） */
 function alt(q){const c=BYT[q.t].filter(x=>x.id!==q.id&&!G.used.has(x.id)).sort((a,b)=>streak(a.id)-streak(b.id));return c.length?pick(c.slice(0,3)):q;}
 /* 段考魔王：已過關的單元混在一起，20 題（不限時） */
-function startBoss(){if(!USER)return goLogin();const lv=GAS?Math.min(REC.lv.cleared,NL):NL;if(lv<2){toast('通過 2 關後，段考魔王才會出現！');return;}
-  const Ls=[...Array(lv).keys()],bq=shuf(BOSSQ.filter(q=>Ls.includes(q.L))).slice(0,8),d=drawer(Ls.flatMap(L=>ALL[L]));while(d.out.length<20-bq.length&&d.left())d.take(()=>true);
+function startBoss(){if(!USER)return goLogin();const Ls=GAS?[...Array(NL).keys()].filter(passedL):[...Array(NL).keys()];if(Ls.length<2){toast('通過 2 關後，段考魔王才會出現！');return;}const lv=Ls.length;
+  const bq=shuf(BOSSQ.filter(q=>Ls.includes(q.L))).slice(0,8),d=drawer(Ls.flatMap(L=>ALL[L]));while(d.out.length<20-bq.length&&d.left())d.take(()=>true);
   begin(shuf(bq.concat(d.out)),{L:-2,boss:true,sec:30});}
 let G=null;
 /* 錯題本：只練帳號錯題本裡還沒記牢的題目 */
@@ -1191,7 +1196,7 @@ function finishBoss(){PLAYING=false;const est=Math.round(G.r/G.total*100);REC.bo
   const on=(id,f)=>{const b=$(id);if(b)b.onclick=f;};on('rWeak',()=>setMode(Math.floor(weak[0].t/3)));on('rAgain',startBoss);on('rMap',goMap);
   if(est>=70){SFX.win();confetti(est>=90?140:60);}setTimeout(flushBadges,900);}
 function finish(g){PLAYING=false;const i=G.L,rev=G.rev,stars={S:3,A:2,B:1}[g]||0,pass=stars>=2||!!G.rescueOk,next=pass&&i+1<NL;
-  if(!rev){if(pass&&i===REC.lv.cleared)REC.lv.cleared++;REC.lv.best[i]=Math.max(REC.lv.best[i],stars);REC.lv.hi[i]=Math.max(REC.lv.hi[i],G.score);REC.rounds++;award('first');if(REC.rounds>=10)award('r10');if(REC.lv.cleared>=3)award('half');if(REC.lv.cleared>=NL)award('master');}
+  if(!rev){if(pass&&i===REC.lv.cleared)REC.lv.cleared++;if(pass)REC.lv.ok=(REC.lv.ok|0)|(1<<i);REC.lv.best[i]=Math.max(REC.lv.best[i],stars);REC.lv.hi[i]=Math.max(REC.lv.hi[i],G.score);REC.rounds++;award('first');if(REC.rounds>=10)award('r10');if(nPass()>=3)award('half');if(nPass()>=NL)award('master');}
   checkStarBadges();saveRec();refreshSt();const bn=babyNews();syncSave();show('result');const bad=G.list.filter(x=>!x.ok),st=due().length;
   $('resBox').innerHTML=(rev?'<div class="trio">'+petSVG(N,'rb')+'</div><div class="rmsg">'+(st?'搶救成功！還有 '+st+' 題等你救！':'全部救回來了！明天再來看看誰想逃跑。')+'</div>':'<div class="trio">'+petSVG(i*3+(i%3),'rb')+'</div><div class="small">第 '+(i+1)+' 關 '+LVS[i][0]+'</div><div class="stamp '+g+'">'+g+'</div><div class="rstars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div><div class="rscore">'+G.score+' 分</div><div class="rmsg">'+(pass?(G.rescueOk?'補救題答對，過關！':'答對 '+G.r+' 題，過關！'):g==='B'?'還差一點！錯 1 題以內才能開下一關，再來一次！':G.hearts<=0?'愛心用完了！再來一次！':'錯了 '+G.w+' 題，再練一次就會更熟！')+'</div>')+'<div class="gain">⭐ 這一輪養成分 +'+(G.pts||0)+'</div>'+(bn?bn.html:'')+nextCard(babyNow())+
    (bad.length?'<div class="rlist"><b>再看一眼，下次就會了：</b>'+bad.map(x=>'<div><span>❌</span><span>'+x.q.why+'</span></div>').join('')+'</div>':'')+(rev?'':'<div class="up" id="upst">成績上傳中…</div>')+
