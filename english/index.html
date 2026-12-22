@@ -23,7 +23,7 @@ header .who b{color:var(--ink)}
 .scr{display:none}.scr.on{display:block;animation:fi .25s}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 6px 0 var(--line);margin-bottom:14px}
-.book{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:800;color:#7c3aed;background:#f3e8ff;border-radius:16px;padding:10px 12px;margin-bottom:12px}.book img{width:96px;height:115px;object-fit:cover;border-radius:10px;flex:none;box-shadow:0 3px 8px rgba(0,0,0,.18);transform:rotate(-3deg)}.book b{display:block;font-size:15px}.book span{display:block;color:#8b7fb0;font-size:12px;margin-top:2px}.book em{display:block;font-style:normal;margin-top:5px;color:#db2777;font-size:14px;font-weight:900}
+.book{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#f5f3ff,#fdf2f8);border:2px solid #e9d5ff;border-radius:18px;padding:12px 14px;margin-bottom:12px}.book img{width:92px;height:110px;object-fit:cover;border-radius:10px;flex:none;box-shadow:0 4px 10px rgba(0,0,0,.18)}.bk{flex:1;min-width:0;text-align:center}.bk-t{font-size:12.5px;font-weight:800;color:#7c3aed;white-space:nowrap}.bk-h{font-size:16px;font-weight:900;color:#334155;margin-top:4px;letter-spacing:1px}.bk-n{font-size:17px;font-weight:900;color:#334155;line-height:1.1}.bk-n b{font-size:36px;color:#4f46e5;margin-right:4px;letter-spacing:1px}.bk-f{margin-top:8px;background:#ef4444;color:#fff;border-radius:999px;padding:6px 10px;font-size:14px;font-weight:800;white-space:nowrap;box-shadow:0 3px 0 #b91c1c}.bk-f b{font-size:19px;color:#fef08a;display:inline-block;animation:frpulse 1.4s ease-in-out infinite}@keyframes frpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@media (prefers-reduced-motion:reduce){.bk-f b{animation:none}}
 .btn{display:block;width:100%;border:0;border-radius:16px;padding:14px;font-weight:900;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));box-shadow:0 5px 0 #3730a3}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #3730a3}
 .btn.ghost{background:#fff;color:var(--pri2);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
@@ -149,7 +149,7 @@ foot,.ft{display:block;text-align:center;font-size:12px;color:var(--mute);margin
 
 <!-- 登入 -->
 <section class="scr" id="login">
- <div class="book"><img src="cover.jpg" alt="OPA-ABC 單字闖關秘笈 封面"><div><b>📘《OPA-ABC 單字闖關秘笈》</b><em>🎁 2400 單字本<br>補習班櫃檯免費領取！</em></div></div>
+ <div class="book"><img src="cover.jpg" alt="OPA-ABC 單字闖關秘笈 封面"><div class="bk"><div class="bk-t">《OPA-ABC 單字闖關秘笈》</div><div class="bk-h">國中會考必備</div><div class="bk-n"><b>2800</b>英單字</div><div class="bk-f">班內學生・櫃台 <b>免費</b> 領取</div></div></div>
  <div class="bud"><span id="loginBud"></span><div class="say">嗨！我是<b>小雪寶</b> ☃️<br>每天背一點，一個字換 4 種方式考你，越熟越難喔！</div></div>
  <div class="card">
   <div id="accBox"></div>
@@ -165,7 +165,7 @@ foot,.ft{display:block;text-align:center;font-size:12px;color:var(--mute);margin
 
 <!-- 等級地圖 -->
 <section class="scr" id="levels">
- <div class="book"><img src="cover.jpg" alt="OPA-ABC 單字闖關秘笈 封面"><div><b>📘《OPA-ABC 單字闖關秘笈》</b><em>🎁 2400 單字本<br>補習班櫃檯免費領取！</em></div></div>
+ <div class="book"><img src="cover.jpg" alt="OPA-ABC 單字闖關秘笈 封面"><div class="bk"><div class="bk-t">《OPA-ABC 單字闖關秘笈》</div><div class="bk-h">國中會考必備</div><div class="bk-n"><b>2800</b>英單字</div><div class="bk-f">班內學生・櫃台 <b>免費</b> 領取</div></div></div>
  <div class="bud"><span id="lvBud"></span><div class="say" id="lvSay"></div></div>
  <div id="rvBox"></div><div class="card"><div class="sec" style="margin-top:0">選一個 Level <small class="small" id="lvSum"></small></div><div class="lvg" id="lvg"></div><div class="sec" style="font-size:14px">📅 年級對照：現在讀幾年級，就打這兩個 Level</div><div class="gmap" id="gmap"></div></div>
 </section>
@@ -227,7 +227,7 @@ foot,.ft{display:block;text-align:center;font-size:12px;color:var(--mute);margin
 <nav id="nav" hidden><button data-t="levels" class="on">① 闖關</button><button data-t="wrong">📕 錯字本</button><button data-t="board">② 排行榜</button></nav>
 
 <script src="../join/api.js?v=3"></script><script src="../join/acc-game.js?v=3"></script>
-<script src="words.js?v=2"></script><script src="audio.js?v=2"></script><script src="sents.js?v=1"></script>
+<script src="words.js?v=3"></script><script src="audio.js?v=2"></script><script src="sents.js?v=1"></script>
 <script>
 'use strict';
 /* ===== 英文小雪寶：搭配《OPA-ABC 單字闖關秘笈》，同一個字換 4 種方式考（看英選中→看中選英→聽音選字→拼字） ===== */
