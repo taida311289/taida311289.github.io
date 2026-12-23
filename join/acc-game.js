@@ -41,7 +41,7 @@
         + '<label for="accName">你的名字</label><input type="text" id="accName" class="nm" maxlength="12" autocomplete="off" placeholder="打你的姓，再點名字"><div class="accpk" id="accPk" aria-live="polite"></div>'
         + '<label for="accPwIn">你的密碼（4 位數字）</label><input type="tel" id="accPwIn" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">'
         + '<div class="accun" hidden>你還沒報名喔！先<a href="' + (opt.join || '../join/') + '">報名拿密碼 ➜</a></div><div class="accfg"><button type="button" class="accfgb">忘記密碼？</button><div class="accfgm" hidden>🙋 請找班導或老師查詢</div></div>'
-        + '<div class="hint">名單裡沒有你？要先<a href="' + (opt.join || '../join/') + '" style="color:inherit;font-weight:700">報名拿密碼</a></div></div>';
+        + '<div class="hint">打你的姓，就會跳出名字給你點。名單裡找不到＝非班內生，不能玩喔</div></div>';
       const nmI = el.querySelector('#accName'), pwI = el.querySelector('#accPwIn');
       const pk = window.accPick(nmI, el.querySelector('#accPk'), () => pick, { login: true, onpick: x => { const m = el.querySelector('.accun'); m.hidden = !x || x.r; if (x && x.r && !quiet) pwI.focus(); } });
       let quiet = false;

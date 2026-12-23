@@ -12,6 +12,15 @@ window.accCall = async function (fn, arg) {
 /* ===== 打一個姓就跳出同姓同學，點一下就選好（報名頁、登入畫面共用） =====
  * accPick(輸入框, 名單容器, 取得 {campus, grade}, { onpick(item), login }) → { item(), set(name), refresh(), clear() }
  * item＝{ n 帳號用的名字, t 顯示的名字, r 是否已報名 } */
+/* 名單裡找不到名字 → 跳出視窗：非班內生不能玩（同一個名字只跳一次） */
+window.accNotMember = function (key) {
+  if (window._accNmLast === key || document.querySelector('.accnm-bg')) return; window._accNmLast = key;
+  if (!document.getElementById('accnmCss')) { const st = document.createElement('style'); st.id = 'accnmCss'; st.textContent = '.accnm-bg{position:fixed;inset:0;z-index:99999;background:rgba(30,20,15,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}.accnm{width:100%;max-width:380px;background:#fff;color:#2b2522;border-radius:22px;padding:24px 20px 18px;text-align:center;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}.accnm .i{font-size:52px;line-height:1}.accnm h3{margin:8px 0 8px;font-size:22px;font-weight:900;color:#c0392b}.accnm p{margin:0 0 16px;font-size:16px;line-height:1.65;color:#5a4e46}.accnm button{width:100%;min-height:50px;border:0;border-radius:16px;background:linear-gradient(135deg,#f39a3d,#e8604c);color:#fff;font:inherit;font-size:18px;font-weight:900;cursor:pointer}'; document.head.appendChild(st); }
+  const bg = document.createElement('div'); bg.className = 'accnm-bg';
+  bg.innerHTML = '<div class="accnm" role="alertdialog" aria-label="非班內生不能玩"><div class="i">🙅</div><h3>非班內生不能玩</h3><p>這是台金大門班內學生專屬的闖關遊戲，名單裡找不到你的名字就不能玩喔！<br>如果你是班內生，請確認校區、年級有沒有選對，或找班導幫忙。</p><button type="button">我知道了</button></div>';
+  bg.querySelector('button').onclick = () => bg.remove(); bg.onclick = e => { if (e.target === bg) bg.remove(); };
+  document.body.appendChild(bg);
+};
 window.accPick = function (inp, box, where, opt) {
   opt = opt || {};
   if (!document.getElementById('accpkCss')) {
@@ -36,7 +45,7 @@ window.accPick = function (inp, box, where, opt) {
     const me = typeof saved === 'string' && L.find(function (x) { return x.n === saved; }); if (me) return choose(me);
     const m = L.filter(function (x) { return x.t.indexOf(n) === 0 || x.n.indexOf(n) === 0; });
     if (m.length === 1 && (m[0].t === n || m[0].n === n)) return choose(m[0]);
-    if (!m.length) return say(opt.login ? '這裡沒有這個名字。校區和年級選對了嗎？還沒報名要先報名' : '名單裡沒有這個名字。校區、年級選對了嗎？還是找不到，請問班導');
+    if (!m.length) { window.accNotMember(w.campus + w.grade + n); return say('名單裡找不到這個名字：非班內生不能玩喔！校區、年級選對了嗎？'); }
     say(opt.login ? '點你的名字' : '點你的名字');
     m.forEach(function (x) {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = x.t;

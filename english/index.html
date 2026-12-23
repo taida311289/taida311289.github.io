@@ -136,7 +136,7 @@ input.nm{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line)
 .clsg button.on{background:var(--pri);border-color:var(--pri);color:#fff}
 foot,.ft{display:block;text-align:center;font-size:12px;color:var(--mute);margin-top:18px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#lgPk p{margin:10px 0 6px;font-size:14px;color:#475569}#lgPk button{font:inherit;font-size:17px;font-weight:700;padding:9px 16px;margin:0 8px 8px 0;border:2px solid #93c5fd;border-radius:12px;background:#eff6ff;color:#1e3a8a;cursor:pointer;touch-action:manipulation}#lgPk button.on,#lgPk button[aria-pressed=true]{background:#2563eb;color:#fff;border-color:#2563eb}
+#lgPk button small{display:none}#lgPk p{margin:10px 0 6px;font-size:14px;color:#475569}#lgPk button{font:inherit;font-size:17px;font-weight:700;padding:9px 16px;margin:0 8px 8px 0;border:2px solid #93c5fd;border-radius:12px;background:#eff6ff;color:#1e3a8a;cursor:pointer;touch-action:manipulation}#lgPk button.on,#lgPk button[aria-pressed=true]{background:#2563eb;color:#fff;border-color:#2563eb}
 </style>
 </head>
 <body>
@@ -233,7 +233,7 @@ foot,.ft{display:block;text-align:center;font-size:12px;color:var(--mute);margin
 </div>
 <nav id="nav" hidden><button data-t="levels" class="on">① 闖關</button><button data-t="wrong">📕 錯字本</button><button data-t="board">② 排行榜</button></nav>
 
-<script src="../join/api.js?v=3"></script>
+<script src="../join/api.js?v=5"></script>
 <script src="words.js?v=3"></script><script src="audio.js?v=2"></script><script src="sents.js?v=1"></script>
 <script>
 'use strict';
@@ -326,7 +326,7 @@ $('goBtn').onclick=async()=>{const er=$('loginErr');
  if(GAS){if(!LG.campus){er.textContent='請選校區';return;}if(!LG.grade){er.textContent='請選年級';return;}const it=LGPK&&LGPK.item();if(!it){er.textContent='打你的姓，再點下面跳出來的名字';return;}
   er.textContent='登入中…';$('goBtn').disabled=true;
   try{const d=await call('check',{campus:LG.campus,grade:LG.grade,name:it.n});USER={name:d.name,cls:d.campus+d.grade+'年級英文',campus:d.campus,grade:d.grade};}
-  catch(e){er.textContent=e.message||'登入失敗，請再試一次';return;}finally{$('goBtn').disabled=false;}
+  catch(e){er.textContent=e.message||'登入失敗，請再試一次';if(/找不到/.test(e.message||'')&&window.accNotMember)accNotMember('chk'+Date.now());return;}finally{$('goBtn').disabled=false;}
   lsSet('xbUser',USER);loadRec();try{const p=await call('loadProg',{campus:USER.campus,grade:USER.grade,name:USER.name});if(p&&(p.rounds|0)>(REC.rounds|0)){Object.assign(REC,migRec(p));saveRec();}}catch(e){}
   er.textContent='';renderWho();goLevels();return;}
  else{const nm=$('pvName').value.trim().slice(0,12),cls=$('pvCls').dataset.sel;if(!nm){er.textContent='請打你的名字';return;}if(!cls){er.textContent='請選你的班級';return;}USER={name:nm,cls};}
