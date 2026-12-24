@@ -175,9 +175,7 @@ const md=d=>+d.slice(5,7)+'/'+ +d.slice(8);
 const TYPES=['停課','補課','考試','換教室','活動','提醒'];
 
 // 班級名單（試算表「班級」分頁讀不到時的備用名單）
-let CLASSES=[{"name":"金城 小布朗尼安親","campus":"金城","level":"國小","teacher":"","short":"小布朗尼安親"},
- {"name":"金城 大布朗尼安親","campus":"金城","level":"國小","teacher":"","short":"大布朗尼安親"},
- {"name":"金城 拼音基礎班","campus":"金城","level":"國小","teacher":"薛寶","short":"拼音基礎班"},
+let CLASSES=[{"name":"金城 拼音基礎班","campus":"金城","level":"國小","teacher":"薛寶","short":"拼音基礎班"},
  {"name":"金城 分級英檢A班","campus":"金城","level":"國小","teacher":"Jennifer","short":"分級英檢A班"},
  {"name":"金城 分級英檢B班","campus":"金城","level":"國小","teacher":"VIVIAN、Tina","short":"分級英檢B班"},
  {"name":"金城 五年級數學","campus":"金城","level":"國小","teacher":"小豪","short":"五年級數學"},
@@ -239,15 +237,15 @@ const sample=()=>{const t=today();return[
 // 回家聯絡簿（do＝作業、test＝下次考試、bring＝要帶的東西）
 let books=[];
 const sampleBooks=()=>{const t=today();return[
- {w:'呂佳',c:'金城 7B數學',d:add(t,-1),do:['講義 P.32～35 寫完','錯的題目用紅筆訂正','斬妖隊 A 關打到 200 分'],test:'解一元一次方程式（10 分鐘）',bring:'講義、計算紙'},
- {w:'呂佳',c:'金城 7B數學',d:add(t,-8),do:['講義 P.28～31 寫完'],test:'去括號、合併同類項',bring:'講義'},
- {w:'呂佳',c:'金城 8B數學',d:add(t,-1),do:['講義 P.40～43 寫完','背公式解，下次要默寫'],test:'配方法（10 分鐘）',bring:'講義、計算紙'},
- {w:'呂佳',c:'金城 8B數學',d:add(t,-8),do:['講義 P.36～39 寫完'],test:'十字交乘',bring:'講義'}]};
+ {w:'呂佳',c:'金城 7B數學',d:add(t,-1),p:'3-1 解一元一次方程式',do:['講義 P.32～35 寫完','錯的題目用紅筆訂正','斬妖隊 A 關打到 200 分'],test:'解一元一次方程式（10 分鐘）',bring:'講義、計算紙'},
+ {w:'呂佳',c:'金城 7B數學',d:add(t,-8),p:'2-3 去括號、合併同類項',do:['講義 P.28～31 寫完'],test:'去括號、合併同類項',bring:'講義'},
+ {w:'呂佳',c:'金城 8B數學',d:add(t,-1),p:'4-2 配方法與公式解',do:['講義 P.40～43 寫完','背公式解，下次要默寫'],test:'配方法（10 分鐘）',bring:'講義、計算紙'},
+ {w:'呂佳',c:'金城 8B數學',d:add(t,-8),p:'4-1 十字交乘',do:['講義 P.36～39 寫完'],test:'十字交乘',bring:'講義'}]};
 let done=get('news.done',{});
 const FACE={'陳刀':'chen','呂佳':'lujia','延宏':'yanhong','薛寶':'xuebao','VIVIAN':'vivian','恰吉':'chagee','ANNA':'anna','KAREN':'karen','Tina':'tina','Jennifer':'jennifer','小豪':'xiaohao','張靖':'zhangjing','倪耀':'niyao'};
 const by=n=>FACE[n]?`<div class="by"><img src="teacher/t/${FACE[n]}.jpg" alt="">${esc(n)}老師</div>`:'';
 
-const hbody=(b,tick)=>`<dl>${b.do.length?'<dt>回家作業</dt>':''}${b.do.map((x,i)=>{const k=b.c+b.d+i;return`<dd>${tick?`<label><input type="checkbox" data-k="${esc(k)}"${done[k]?' checked':''}><span>${esc(x)}</span></label>`:`<p>${esc(x)}</p>`}</dd>`}).join('')}${b.test?`<dt>下次要考</dt><dd><p>${esc(b.test)}</p></dd>`:''}${b.bring?`<dt>下次要帶</dt><dd><p>${esc(b.bring)}</p></dd>`:''}</dl>`;
+const hbody=(b,tick)=>`<dl>${b.p?`<dt>今日進度</dt><dd><p>${esc(b.p)}</p></dd>`:''}${b.do.length?'<dt>回家作業</dt>':''}${b.do.map((x,i)=>{const k=b.c+b.d+i;return`<dd>${tick?`<label><input type="checkbox" data-k="${esc(k)}"${done[k]?' checked':''}><span>${esc(x)}</span></label>`:`<p>${esc(x)}</p>`}</dd>`}).join('')}${b.test?`<dt>下次要考</dt><dd><p>${esc(b.test)}</p></dd>`:''}${b.bring?`<dt>下次要帶</dt><dd><p>${esc(b.bring)}</p></dd>`:''}</dl>`;
 const dl=d=>md(d)+'（'+wd(d)+'）';
 function paintBooks(){
  const g=my.map(c=>books.filter(b=>b.c===c).sort((a,b)=>b.d.localeCompare(a.d))).filter(x=>x.length);
@@ -325,9 +323,9 @@ function drawStart(){
  if(n===1)$('q1').innerHTML=uniq(CLASSES.map(c=>c.campus)).map(pic).join('');
  if(n===2)$('q2').innerHTML=uniq(L.map(c=>c.level)).map(pic).join('');
  // 國中、高中先分年級：英文固定在左、數學固定在右，其他科目補在後面。國小的英文不分年級，所以改用科目分
- if(n===3){const K=L.filter(c=>c.level===sl),G=c=>sl==='國小'?({m:'數學',e:'英文'})[sub(c.short)]||'安親':/^\d/.test(c.short)?c.short[0]+'年級':/^國三/.test(c.short)?'9年級':/^高[一二三]/.test(c.short)?c.short.slice(0,2):'其他';
+ if(n===3){const K=L.filter(c=>c.level===sl),G=c=>sl==='國小'?({m:'數學',e:'英文'})[sub(c.short)]||'其他':/^\d/.test(c.short)?c.short[0]+'年級':/^國三/.test(c.short)?'9年級':/^高[一二三]/.test(c.short)?c.short.slice(0,2):'其他';
   const b=c=>`<button class="${sub(c.short)}" data-v="${esc(c.name)}" aria-pressed="${tmp.includes(c.name)}">${esc(c.short)}</button>`;
-  $('q3').innerHTML=uniq(K.map(G)).sort((x,y)=>(x==='安親')-(y==='安親')).map(g=>{const a=K.filter(c=>G(c)===g),of=k=>a.filter(c=>sub(c.short)===k),e=of('e'),m=of('m'),o=[...of('s1'),...of('s2')];
+  $('q3').innerHTML=uniq(K.map(G)).sort((x,y)=>(x==='其他')-(y==='其他')).map(g=>{const a=K.filter(c=>G(c)===g),of=k=>a.filter(c=>sub(c.short)===k),e=of('e'),m=of('m'),o=[...of('s1'),...of('s2')];
    let all;if(e.length&&m.length){while(o.length&&e.length!==m.length)(e.length<m.length?e:m).push(o.shift());all=[];for(let i=0;i<Math.max(e.length,m.length);i++)all.push(e[i],m[i]);all.push(...o)}else all=a;
    return`<div class="gd"><h3>${esc(g)}</h3><div class="co">${all.map(c=>c?b(c):'<span></span>').join('')}</div></div>`}).join('')}
  $('go').hidden=!tmp.length;$('go').textContent=`看公告（${tmp.length} 個班）`;$('bk').hidden=n===1;$('skip').hidden=!!tmp.length||n===2;$('end').className=n===3&&tmp.length?'end st':'end';

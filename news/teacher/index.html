@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>老師寫聯絡簿</title>
-<meta name="claude:search" content="老師在手機上填寫回家聯絡簿的頁面：先選國小、國中或高中，再選自己的名字和班級，寫回家作業、下次要考、下次要帶，按一下就發出去。">
+<meta name="claude:search" content="老師在手機上填寫回家聯絡簿的頁面：先選國小、國中或高中，再選自己的名字和班級，寫今日進度、回家作業、下次要考、下次要帶，按一下就發出去。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <style>
@@ -46,10 +46,13 @@ section>h2{font-size:27px;text-align:center;margin:26px 0 16px}
 .now{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#e2f1ea}.now .av{width:58px;height:58px;border:3px solid #1c7556}.now div{flex:1}.now b{display:block;font-size:23px;font-weight:900;line-height:1.2}.now .lk{margin:0;padding:0}
 #dn{font-size:16px;font-weight:600}#dn button{color:#14588f;text-decoration:underline;min-height:44px;font-weight:700;padding:0 6px}
 .bd{padding:4px 16px 20px}
+.r{display:flex;align-items:flex-end;margin:14px 0 6px}.r .t{margin:0;min-height:44px}
 label.t{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:900;margin:18px 0 8px}label.t i{font-style:normal;font-size:24px}label.t small{font-size:15px;font-weight:600;color:#6b5949}
 input,textarea{width:100%;border:2px solid #cfe0ef;border-radius:12px;padding:0 14px;background:#fbfdff;font-size:18px;min-height:52px}
 textarea{display:block;resize:vertical;min-height:148px;padding-top:6px;line-height:36px;background:#fbfdff repeating-linear-gradient(transparent 0 35px,#cfe0ef 35px 36px) 0 6px/100% 36px local}
 #date{margin:12px 16px 0;width:calc(100% - 32px)}
+.pre{display:flex;align-items:center;gap:10px;background:#fff3c4;border-radius:12px;padding:8px 8px 8px 14px;margin:14px 0 0;font-size:16px;font-weight:700}.pre span{flex:1}
+.pre button,.x{min-height:44px;font-size:16px;font-weight:700;color:#14588f;text-decoration:underline;padding:0 8px;flex:none}.x{margin-left:auto}
 .warn{font-size:15px;margin:16px 0}#msg{color:#a31b10;font-weight:800;margin:0 0 10px}
 #ok{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#1f8a4c,#136b45);color:#fff;border-radius:20px;padding:16px;margin:20px 0 16px}#ok .av{width:64px;height:64px;border:3px solid #fff}#ok h2{font-size:27px}#ok p{margin:2px 0 0}
 .hb .by{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;margin-top:6px}.hb .by .av{width:34px;height:34px}
@@ -68,9 +71,11 @@ textarea{display:block;resize:vertical;min-height:148px;padding-top:6px;line-hei
  <div class="now"><span id="na"></span><div><b id="cn"></b><span id="dn"></span></div><button class="lk" id="cc">換一班</button></div>
  <input type="date" id="date" aria-label="哪一天上的課" hidden>
  <div class="bd">
-  <label class="t" for="do"><i>📝</i>回家作業 <small>一行寫一項</small></label><textarea id="do"></textarea>
-  <label class="t" for="test"><i>💯</i>下次要考 <small>沒有就空白</small></label><input id="test" maxlength="80">
-  <label class="t" for="bring"><i>🎒</i>下次要帶 <small>沒有就空白</small></label><input id="bring" maxlength="80">
+  <div class="pre" id="pre" role="status" hidden><span id="pt"></span><button id="px">全部清空</button></div>
+  <div class="r"><label class="t" for="p"><i>📖</i>今日進度 <small>今天上到哪裡</small></label><button class="x" data-k="p" aria-label="清掉這一格">清掉</button></div><input id="p" maxlength="80">
+  <div class="r"><label class="t" for="do"><i>📝</i>回家作業 <small>一行寫一項</small></label><button class="x" data-k="do" aria-label="清掉這一格">清掉</button></div><textarea id="do"></textarea>
+  <div class="r"><label class="t" for="test"><i>💯</i>下次要考 <small>沒有就空白</small></label><button class="x" data-k="test" aria-label="清掉這一格">清掉</button></div><input id="test" maxlength="80">
+  <div class="r"><label class="t" for="bring"><i>🎒</i>下次要帶 <small>沒有就空白</small></label><button class="x" data-k="bring" aria-label="清掉這一格">清掉</button></div><input id="bring" maxlength="80">
   <p class="warn">學生和家長都看得到，不要寫學生姓名或成績。</p>
   <p id="msg" role="alert" hidden></p><button class="big" id="send">發出去</button></div>
 </div></section>
@@ -87,9 +92,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const today=()=>new Date(Date.now()+288e5).toISOString().slice(0,10);
 const dl=d=>+d.slice(5,7)+'/'+ +d.slice(8)+'（'+'日一二三四五六'[new Date(d+'T00:00Z').getUTCDay()]+'）';
-let CLASSES=[{"name":"金城 小布朗尼安親","campus":"金城","level":"國小","teacher":"","short":"小布朗尼安親"},
- {"name":"金城 大布朗尼安親","campus":"金城","level":"國小","teacher":"","short":"大布朗尼安親"},
- {"name":"金城 拼音基礎班","campus":"金城","level":"國小","teacher":"薛寶","short":"拼音基礎班"},
+let CLASSES=[{"name":"金城 拼音基礎班","campus":"金城","level":"國小","teacher":"薛寶","short":"拼音基礎班"},
  {"name":"金城 分級英檢A班","campus":"金城","level":"國小","teacher":"Jennifer","short":"分級英檢A班"},
  {"name":"金城 分級英檢B班","campus":"金城","level":"國小","teacher":"VIVIAN、Tina","short":"分級英檢B班"},
  {"name":"金城 五年級數學","campus":"金城","level":"國小","teacher":"小豪","short":"五年級數學"},
@@ -141,8 +144,8 @@ let CLASSES=[{"name":"金城 小布朗尼安親","campus":"金城","level":"國�
 const FACE={'陳刀':'chen','呂佳':'lujia','延宏':'yanhong','薛寶':'xuebao','VIVIAN':'vivian','恰吉':'chagee','ANNA':'anna','KAREN':'karen','Tina':'tina','Jennifer':'jennifer','小豪':'xiaohao','張靖':'zhangjing','倪耀':'niyao'};
 const face=n=>FACE[n]?`<img class="av" src="t/${FACE[n]}.jpg" alt="">`:'';
 const uniq=a=>[...new Set(a)],btn=v=>`<button data-v="${esc(v)}">${esc(v)}</button>`,of=c=>(c.teacher||'').split(/[、,，]/).map(x=>x.trim()).filter(Boolean);
-const LV=['國小','國中','高中'],F=['do','test','bring'];
-let me=get('hw.me',null),d=get('hw.draft',{}),lv=me?.lv||'',who=me?.who||'',cls=d.cls||'',all=false,busy=false;
+const LV=['國小','國中','高中'],F=['p','do','test','bring'];
+let me=get('hw.me',null),d=get('hw.draft',{}),lv=me?.lv||'',who=me?.who||'',cls=d.cls||'',all=false,busy=false,mine=!!d.mine,src=null,sure=false,BOOKS=[],got=DEMO;
 for(const k of F)$(k).value=d[k]||'';$('date').value=$('date').max=today();
 const go=n=>{for(let i=1;i<6;i++)$('s'+i).hidden=i!==n;$('back').hidden=n<3;$('msg').hidden=true;draw(n);scrollTo(0,0)};
 function draw(n){
@@ -155,29 +158,46 @@ function draw(n){
  if(n===4){$('cn').textContent=cls;$('na').innerHTML=face(who);$('dn').innerHTML=esc(dl($('date').value))+' 上課<button id="cd">改日期</button>';$('cd').onclick=()=>{$('date').hidden=false;$('date').focus()}}
 }
 const by=n=>FACE[n]?`<div class="by">${face(n)}${esc(n)}老師</div>`:'';
-const read=()=>({who,cls,date:$('date').value,do:$('do').value.split('\n').map(x=>x.trim()).filter(Boolean),test:$('test').value.trim(),bring:$('bring').value.trim()});
-const save=()=>put('hw.draft',{cls,do:$('do').value,test:$('test').value,bring:$('bring').value});
+const read=()=>({who,cls,date:$('date').value,p:$('p').value.trim(),do:$('do').value.split('\n').map(x=>x.trim()).filter(Boolean),test:$('test').value.trim(),bring:$('bring').value.trim()});
+const save=()=>put('hw.draft',{cls,mine,p:$('p').value,do:$('do').value,test:$('test').value,bring:$('bring').value});
+// 自動帶入上次寫的；老師已經動手改過就不蓋掉
+const shift=n=>new Date(Date.now()+288e5+n*864e5).toISOString().slice(0,10);
+const demoBook=c=>{const m=/數/.test(c),e=/英|拼音|讀本|寫作/.test(c);return{c,w:who,d:shift(-7),p:m?'3-1 解一元一次方程式':e?'U7 課文＋文法':'第 3 章第 1 節',do:m?['講義 P.28～31 寫完','錯的題目用紅筆訂正']:e?['U7 習題全部寫完']:['講義第 3 章寫完'],test:m?'去括號、合併同類項':e?'U8 單字':'第 3 章',bring:m?'講義、計算紙':e?'課本、文具用品、筆記本':'講義、文具用品'}};
+function last(){const D=$('date').value,L=BOOKS.filter(b=>b.c===cls&&b.d<=D).sort((a,b)=>b.d.localeCompare(a.d));
+ return L.find(b=>b.d===D)||L.find(b=>b.w===who)||L[0]||(DEMO?demoBook(cls):null)}
+function fill(){
+ if(!mine){src=last();for(const k of F)$(k).value=src?(k==='do'?src.do.join('\n'):src[k]||''):'';sure=false;save()}
+ note()}
+function note(){const on=!mine&&(src||!got);$('pre').hidden=!on;$('px').hidden=!src;
+ if(on)$('pt').textContent=!src?'正在找上次寫的':src.d===$('date').value?'這一天已經寫過，直接改再發':`已帶入 ${dl(src.d)} 寫的，改一改就好`}
+const wipe=k=>{$(k).value='';$(k).focus();mine=true;save();note()};
 const tap=(i,f)=>$(i).onclick=e=>{const b=e.target.closest('button');if(b)f(b.dataset.v)};
 tap('q1',v=>{lv=v;go(2)});
 tap('q2',v=>{who=v;all=false;put('hw.me',{lv,who});go(3)});
-tap('q3',v=>{cls=v;save();go(4)});
+tap('q3',v=>{cls=v;go(4);fill()});
 $('b1').onclick=$('back').onclick=()=>go(1);$('more').onclick=()=>{all=true;draw(3)};$('cc').onclick=()=>go(3);
-$('s4').addEventListener('input',()=>{save();$('msg').hidden=true});$('date').onchange=()=>{if(!$('date').value)$('date').value=today();$('date').hidden=true;draw(4)};
+$('s4').addEventListener('input',e=>{if(e.target.id==='date')return;mine=true;sure=false;save();$('msg').hidden=true});
+$('px').onclick=()=>{for(const k of F)$(k).value='';wipe('p')};document.querySelectorAll('.x').forEach(b=>b.onclick=()=>wipe(b.dataset.k));
+$('date').onchange=()=>{if(!$('date').value)$('date').value=today();$('date').hidden=true;draw(4);fill()};
 const fail=m=>{$('msg').textContent=m;$('msg').hidden=false};
 $('send').onclick=async()=>{
  if(busy)return;const b=read();
- if(!(b.do.length||b.test||b.bring))return fail('還沒寫內容。');
+ if(!(b.p||b.do.length||b.test||b.bring))return fail('還沒寫內容。');
+ // 進度或作業還跟上次一模一樣，先提醒一次，避免把舊作業發出去
+ if(src&&src.d<b.date&&!sure){const s=[b.p&&b.p===src.p&&'今日進度',b.do.length&&b.do.join('\n')===src.do.join('\n')&&'回家作業'].filter(Boolean);
+  if(s.length){sure=true;return fail(s.join('、')+'還是上次的，記得改。真的一樣的話，再按一次「發出去」。')}}
  if(!DEMO){busy=true;$('send').textContent='送出中';let j;
   try{j=await(await fetch(API,{method:'POST',body:JSON.stringify(b)})).json()}catch{j={ok:false,msg:'網路不通，沒有送出去。寫的內容還在，請再按一次。'}}
   busy=false;$('send').textContent='發出去';if(!j.ok)return fail(j.msg)}
  const row=(t,a)=>a.length?`<dt>${t}</dt>`+a.map(x=>`<dd>${esc(x)}</dd>`).join(''):'';
- $('pv').innerHTML=`<h3>${esc(b.cls)}<small>${dl(b.date)} 上課</small></h3>${by(b.who)}<dl>${row('回家作業',b.do)}${row('下次要考',b.test?[b.test]:[])}${row('下次要帶',b.bring?[b.bring]:[])}</dl>`;
+ $('pv').innerHTML=`<h3>${esc(b.cls)}<small>${dl(b.date)} 上課</small></h3>${by(b.who)}<dl>${row('今日進度',b.p?[b.p]:[])}${row('回家作業',b.do)}${row('下次要考',b.test?[b.test]:[])}${row('下次要帶',b.bring?[b.bring]:[])}</dl>`;
+ BOOKS=[...BOOKS.filter(x=>x.c!==b.cls||x.d!==b.date),{...b,c:b.cls,d:b.date,w:b.who}];mine=true;save();
  $('oa').innerHTML=face(who);go(5);$('ok').focus({preventScroll:true})};
 $('edit').onclick=()=>go(4);
-$('again').onclick=()=>{cls='';for(const k of F)$(k).value='';$('date').value=today();save();go(3)};
+$('again').onclick=()=>{cls='';mine=false;src=null;for(const k of F)$(k).value='';$('date').value=today();save();go(3)};
 $('demo').hidden=!DEMO;
-go(!who?1:cls&&F.some(k=>$(k).value)?4:3);
-if(!DEMO)fetch(API).then(r=>r.json()).then(j=>{if(j.classes?.length){CLASSES=j.classes;for(const n of[1,2,3])if(!$('s'+n).hidden)draw(n)}}).catch(()=>{});
+go(!who?1:cls&&mine&&F.some(k=>$(k).value)?4:3);
+if(!DEMO)fetch(API).then(r=>r.json()).then(j=>{BOOKS=[...(j.books||[]).filter(x=>!BOOKS.some(y=>y.c===x.c&&y.d===x.d)),...BOOKS];got=true;if(!$('s4').hidden)fill();if(j.classes?.length){CLASSES=j.classes;for(const n of[1,2,3])if(!$('s'+n).hidden)draw(n)}}).catch(()=>{got=true;note()});
 }
 </script>
 </body>
