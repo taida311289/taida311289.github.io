@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>台金大門聯絡簿</title>
+<meta name="claude:search" content="手機布告欄：補習班學生點開就看到今天有沒有停課，以及這七天的停課、補課、考試、換教室公告。可以選自己的班，只看自己班的公告。上方是大色塊的今天狀態，下方是軟木板上的便利貼。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="台金大門文理補習班聯絡簿：今日公告、未來一週公告、回家作業，點開就知道。">
+<meta name="theme-color" content="#F26B38">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="聯絡簿">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:light dark;--ink:#2b1d12;--cork:light-dark(#dca86a,#4a3420);--dot:light-dark(#c98f50,#5b4129);--on:light-dark(#3a2410,#f6e3cb);--sheet:light-dark(#fff,#2a211a);--st:light-dark(#2b1d12,#f7ece0);--line:light-dark(#e2d3c3,#58483a);--acc:#c8431a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--on);font:17px/1.5 "PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;overflow-x:clip;background:var(--cork) radial-gradient(var(--dot) 1.2px,transparent 1.6px) 0 0/11px 13px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #1d6fe0;outline-offset:2px}
+.w{max-width:620px;margin:auto;padding-inline:16px}
+h2{font-size:22px;line-height:1.2;margin:0;font-weight:900}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#demo{background:#fff3c4;color:#4a3500;font-size:14px;padding:8px 0}
+#demo .w{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#demo span{flex:1 1 100%}
+#demo button{min-height:44px;padding:0 12px;border-radius:22px;border:2px solid #4a3500;font-weight:700}
+#demo button[aria-pressed=true]{background:#4a3500;color:#fff3c4}
+header{color:#fff;background:#56616e;padding:14px 0 18px}
+header.ok{background:#b93d14;padding:10px 0}header.ok #day,header.ok #big,header.ok #sub,header.ok #td{display:none}header.stop{background:#cf2217}
+.top{display:flex;align-items:center;gap:10px;font-weight:700}
+.top img{width:44px;height:44px;border-radius:50%;background:#fff}
+.top b{flex:1;font-size:18px}
+.bn span{font-size:25px;font-weight:900;letter-spacing:.06em;color:#fff;white-space:nowrap;text-shadow:2px 0 #1a120c,-2px 0 #1a120c,0 2px #1a120c,0 -2px #1a120c,1.5px 1.5px #1a120c,-1.5px 1.5px #1a120c,1.5px -1.5px #1a120c,-1.5px -1.5px #1a120c}.bn i{font-style:normal;color:#ffd52e}
+.top button{min-height:44px;padding:0 16px;border-radius:22px;background:#fff;color:#2b1d12;font-weight:800}
+#day{margin:22px 0 0;font-size:20px;font-weight:700}
+#big{margin:2px 0 8px;font-size:clamp(44px,14.5vw,80px);line-height:1.08;font-weight:900}
+#td{display:grid;gap:10px;margin-top:12px}
+#td article{background:#fff;color:#2b1d12;border-radius:12px;padding:12px 14px}
+#td p{margin:0}#td .m{font-size:21px;line-height:1.35;font-weight:900}
+#td .m span{display:inline-block;background:#cf2217;color:#fff;border-radius:6px;font-size:16px;padding:1px 9px;margin-right:8px;vertical-align:2px}
+#td .d{font-size:16px;margin-top:3px}#td .c{font-size:15px;font-weight:700;margin-top:3px}
+#sub:empty{display:none}
+#sub{margin:0;font-size:18px;font-weight:600}
+</style>
+<div id="demo" hidden><div class="w"><span>預覽版，內容都是範例。選「金城、國中、7B數學」看得最完整。</span><button id="d1" aria-pressed="true">今天有公告時</button><button id="d0" aria-pressed="false">今天沒公告時</button></div></div>
+<style>
+#start{position:relative;overflow:clip;min-height:100dvh;color:#2b1d12;background:radial-gradient(circle at 50% 170px,#ffd45e,#ff9d2b 32%,#f9593f 78%)}
+#start::before{content:"";position:absolute;left:50%;top:170px;width:1400px;height:1400px;margin:-700px;background:repeating-conic-gradient(rgb(255 255 255/.13) 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 62%);mask:radial-gradient(circle,#000 20%,transparent 62%)}
+#start .w{position:relative;display:flex;flex-direction:column;min-height:100dvh;padding-top:22px}
+.hi{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hi img{width:84px;height:84px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #fff,0 8px 18px rgb(120 40 0/.35)}
+.hi h1{font-size:clamp(38px,11.5vw,52px);line-height:1.12;font-weight:900;margin:14px 0 0}
+.hi h1 .bn{display:block}.hi h1 .bn span{font-size:1.15em}
+.cats{display:block;width:min(330px,84%);margin:14px auto -7px;position:relative;z-index:1}
+.pn{flex:1;display:flex;flex-direction:column;background:#fffaf1;margin:0 -16px;padding:26px 16px 18px;border-radius:32px 32px 0 0;box-shadow:0 -6px 20px rgb(120 40 0/.22)}
+.pn h2{font-size:27px;text-align:center}.pn .n{text-align:center;margin:4px 0 0;font-size:16px;font-weight:600}
+.dots{display:flex;justify-content:center;gap:8px;margin-bottom:12px}.dots i{width:10px;height:10px;border-radius:5px;background:#e4d2ba}.dots i.on{width:30px;background:#e2501f}
+.o{display:grid;gap:14px;margin-top:20px}
+.o button{color:#fff;font-weight:900;border-radius:22px;box-shadow:0 6px 14px rgb(80 35 0/.25)}
+#q1{grid-template-columns:repeat(2,minmax(0,1fr))}#q1 button{min-height:178px;font-size:36px;display:grid;place-content:center;gap:6px;background:linear-gradient(160deg,#f2703a,#c9331f)}#q1 button:nth-child(2){background:linear-gradient(160deg,#2f9fd6,#1a5fb0)}#q1 i{font-style:normal;font-size:60px;line-height:1.1}
+#q2 button{display:flex;align-items:center;gap:18px;min-height:88px;padding:0 22px;font-size:32px;text-align:left}#q2 i{font-style:normal;font-size:42px}
+#q2 button:nth-child(1){background:linear-gradient(120deg,#ffd94a,#ffb92e);color:#3a2a00}#q2 button:nth-child(2){background:linear-gradient(120deg,#2f78dd,#1d4fae)}#q2 button:nth-child(3){background:linear-gradient(120deg,#8f4fce,#6330a3)}
+#q3{gap:14px;margin-top:16px}
+.gd{background:#f6e9d4;border-radius:20px;padding:12px}.gd h3{margin:0 0 10px 4px;font-size:21px;font-weight:900;line-height:1.2}
+.co{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.co>button:last-child:nth-child(odd){grid-column:1/-1}
+#q3 button{position:relative;min-height:58px;font-size:19px;line-height:1.2;border-radius:16px;padding:4px 8px;background:#fff;color:var(--c);border:3px solid var(--c);box-shadow:none}
+#q3 button[aria-pressed=true]{background:var(--c);color:#fff}#q3 button[aria-pressed=true]::after{content:"✓";position:absolute;top:-9px;right:-7px;width:28px;height:28px;border-radius:50%;background:#17783f;border:2px solid #fff;font-size:16px;line-height:24px}
+.m{--c:#b23a2b}.e{--c:#2468a8}.s1{--c:#2c7a4b}.s2{--c:#7446a0}
+.end{margin-top:auto;padding-top:18px}.end.st{position:sticky;bottom:0;background:#fffaf1;padding-bottom:6px}
+#go{width:100%;min-height:62px;border-radius:31px;background:linear-gradient(120deg,#d9480f,#c0301a);color:#fff;font-size:23px;font-weight:900;box-shadow:0 5px 12px rgb(150 40 10/.35)}
+#skip,#bk{display:block;margin:6px auto 0;min-height:44px;padding:0 14px;font-weight:700;color:#14588f;text-decoration:underline}
+</style>
+<section id="start" hidden><div class="w">
+ <div class="hi"><img src="logo.png" alt=""><h1><span class="bn"><span>台<i>金</i>大<i>門</i></span></span>聯絡簿</h1></div>
+ <svg class="cats" viewBox="0 0 330 92" aria-hidden="true"><g transform="translate(60 0)"><path d="M-37 40 L-34 4 L-11 20 Z M37 40 L34 4 L11 20 Z" fill="#f2a03d" stroke="#4a3322" stroke-width="2.5" stroke-linejoin="round"/><path d="M-31 26 L-30 12 L-20 20 Z M31 26 L30 12 L20 20 Z" fill="#f6b3a5"/><ellipse cx="0" cy="48" rx="42" ry="35" fill="#f2a03d" stroke="#4a3322" stroke-width="2.5"/><path d="M0 15 V27 M-12 17 L-9 28 M12 17 L9 28 M-41 47 L-31 48 M-39 57 L-30 56 M41 47 L31 48 M39 57 L30 56" stroke="#c96f1c" stroke-width="4" stroke-linecap="round"/><ellipse cx="0" cy="66" rx="19" ry="14" fill="#ffe6c4"/><g><ellipse cx="-16" cy="48" rx="8" ry="9" fill="#cfd84a" stroke="#4a3322" stroke-width="2"/><ellipse cx="16" cy="48" rx="8" ry="9" fill="#cfd84a" stroke="#4a3322" stroke-width="2"/><ellipse cx="-16" cy="48" rx="3.6" ry="7" fill="#231a12"/><ellipse cx="16" cy="48" rx="3.6" ry="7" fill="#231a12"/><circle cx="-14" cy="45" r="1.8" fill="#fff"/><circle cx="18" cy="45" r="1.8" fill="#fff"/></g><path d="M-4 58 H4 L0 62 Z" fill="#e8837a"/><path d="M0 62 Q-1 68 -7 67 M0 62 Q1 68 7 67" fill="none" stroke="#4a3322" stroke-width="2" stroke-linecap="round"/><path d="M-24 60 L-44 57 M-24 64 L-43 67 M24 60 L44 57 M24 64 L43 67" stroke="#4a3322" stroke-width="1.4" stroke-linecap="round"/><g fill="#f2a03d" stroke="#4a3322" stroke-width="2.5"><rect x="-37" y="76" width="22" height="17" rx="8.5"/><rect x="15" y="76" width="22" height="17" rx="8.5"/></g></g><g transform="translate(165 0)"><path d="M-37 40 L-34 4 L-11 20 Z M37 40 L34 4 L11 20 Z" fill="#8d7b6c" stroke="#4a3322" stroke-width="2.5" stroke-linejoin="round"/><path d="M-31 26 L-30 12 L-20 20 Z M31 26 L30 12 L20 20 Z" fill="#f6b3a5"/><ellipse cx="0" cy="48" rx="42" ry="35" fill="#fffdf8" stroke="#4a3322" stroke-width="2.5"/><path d="M-40 41 C-37 22 -19 14 -2 13.5 L-3 22 C-9 27 -14 34 -18 42 C-26 46 -36 46 -40 41 Z M40 41 C37 22 19 14 2 13.5 L3 22 C9 27 14 34 18 42 C26 46 36 46 40 41 Z" fill="#8d7b6c"/><path d="M-29 25 L-24 33 M-21 20 L-16 28 M29 25 L24 33 M21 20 L16 28" stroke="#5f5146" stroke-width="3" stroke-linecap="round"/><g><ellipse cx="-16" cy="48" rx="8" ry="9" fill="#cfd84a" stroke="#4a3322" stroke-width="2"/><ellipse cx="16" cy="48" rx="8" ry="9" fill="#cfd84a" stroke="#4a3322" stroke-width="2"/><ellipse cx="-16" cy="48" rx="3.6" ry="7" fill="#231a12"/><ellipse cx="16" cy="48" rx="3.6" ry="7" fill="#231a12"/><circle cx="-14" cy="45" r="1.8" fill="#fff"/><circle cx="18" cy="45" r="1.8" fill="#fff"/></g><path d="M-4 58 H4 L0 62 Z" fill="#e8837a"/><path d="M0 62 Q-1 68 -7 67 M0 62 Q1 68 7 67" fill="none" stroke="#4a3322" stroke-width="2" stroke-linecap="round"/><path d="M-24 60 L-44 57 M-24 64 L-43 67 M24 60 L44 57 M24 64 L43 67" stroke="#4a3322" stroke-width="1.4" stroke-linecap="round"/><g fill="#fff" stroke="#4a3322" stroke-width="2.5"><rect x="-37" y="76" width="22" height="17" rx="8.5"/><rect x="15" y="76" width="22" height="17" rx="8.5"/></g></g><g transform="translate(270 0)"><path d="M-37 40 L-34 4 L-11 20 Z M37 40 L34 4 L11 20 Z" fill="#f2a03d" stroke="#4a3322" stroke-width="2.5" stroke-linejoin="round"/><path d="M-31 26 L-30 12 L-20 20 Z M31 26 L30 12 L20 20 Z" fill="#f6b3a5"/><ellipse cx="0" cy="48" rx="42" ry="35" fill="#f2a03d" stroke="#4a3322" stroke-width="2.5"/><path d="M0 15 V27 M-12 17 L-9 28 M12 17 L9 28 M-41 47 L-31 48 M-39 57 L-30 56 M41 47 L31 48 M39 57 L30 56" stroke="#c96f1c" stroke-width="4" stroke-linecap="round"/><ellipse cx="0" cy="66" rx="19" ry="14" fill="#ffe6c4"/><g><ellipse cx="-16" cy="48" rx="8" ry="9" fill="#cfd84a" stroke="#4a3322" stroke-width="2"/><ellipse cx="16" cy="48" rx="8" ry="9" fill="#cfd84a" stroke="#4a3322" stroke-width="2"/><ellipse cx="-16" cy="48" rx="3.6" ry="7" fill="#231a12"/><ellipse cx="16" cy="48" rx="3.6" ry="7" fill="#231a12"/><circle cx="-14" cy="45" r="1.8" fill="#fff"/><circle cx="18" cy="45" r="1.8" fill="#fff"/></g><path d="M-4 58 H4 L0 62 Z" fill="#e8837a"/><path d="M0 62 Q-1 68 -7 67 M0 62 Q1 68 7 67" fill="none" stroke="#4a3322" stroke-width="2" stroke-linecap="round"/><path d="M-24 60 L-44 57 M-24 64 L-43 67 M24 60 L44 57 M24 64 L43 67" stroke="#4a3322" stroke-width="1.4" stroke-linecap="round"/><g fill="#f2a03d" stroke="#4a3322" stroke-width="2.5"><rect x="-37" y="76" width="22" height="17" rx="8.5"/><rect x="15" y="76" width="22" height="17" rx="8.5"/></g></g></svg>
+ <div class="pn"><div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h2 id="qt"></h2><p class="n" id="qn"></p>
+  <div class="o" id="q1"></div><div class="o" id="q2"></div><div class="o" id="q3"></div>
+  <div class="end" id="end"><button id="go" hidden></button><button id="bk">回上一步</button><button id="skip">找不到我的班，看全部公告</button></div>
+ </div>
+</div></section>
+<div id="board" hidden>
+<header id="st" aria-live="polite"><div class="w">
+ <div class="top"><img src="logo.png" alt=""><b class="bn"><span>台<i>金</i>大<i>門</i></span> 聯絡簿</b><button id="pick">換班級</button></div>
+ <p id="day"></p><h1 id="big">讀取中</h1><p id="sub">正在拿最新公告</p><div id="td"></div>
+</div></header>
+<style>
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 18px;flex-wrap:wrap}
+.note{position:relative;color:var(--ink);background:#fff6b8;padding:24px 18px 16px;margin:0 2px 24px;box-shadow:0 5px 9px rgb(50 25 0/.3);transform:rotate(-.7deg)}
+.note:nth-child(even){transform:rotate(.6deg)}
+.note::before{content:"";position:absolute;top:-9px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9d8c,#d3261a 60%);box-shadow:2px 5px 4px rgb(0 0 0/.35)}
+.note.k停課{background:#ffd0c8}.note.k補課{background:#cfe6ff}.note.k考試{background:#e6d9ff}.note.k換教室{background:#c9f0dc}
+.note p{margin:0}
+.when{display:flex;gap:10px;align-items:center;font-weight:800;font-size:17px;flex-wrap:wrap}
+.when span{background:#2b1d12;color:#fff;border-radius:6px;padding:1px 10px}
+.k停課 .when span{background:#b91c12}
+.note .m{font-size:23px;line-height:1.35;font-weight:900;margin:8px 0 6px}
+.note .d{font-size:16px;margin-bottom:8px}
+.note .c{font-size:15px;font-weight:700}
+.none{background:var(--sheet);color:var(--st);border-radius:12px;padding:20px;margin:0 0 24px;font-weight:700}
+</style>
+<main class="w">
+<style>
+.hb{color:#1d2b3a;background:#fff;border-radius:10px;margin:0 0 20px;padding:14px 16px 10px 40px;position:relative;box-shadow:0 4px 9px rgb(50 25 0/.28)}
+.hb::before{content:"";position:absolute;left:28px;top:0;bottom:0;width:2px;background:#e58a8a}
+.hb h3{margin:0;font-size:22px;line-height:1.3}.hb h3 small{font-size:16px;font-weight:700;margin-left:6px}
+.hb dl{margin:0}.hb dt{font-weight:800;font-size:15px;color:#1b5fa8;margin-top:10px}
+.hb dd{margin:0;border-bottom:1px solid #b9d3ec;font-size:18px;font-weight:600}
+.hb label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.hb dd p{margin:0;padding:7px 0}
+.hb input{width:24px;height:24px;flex:none;accent-color:#17783f}.hb input:checked+span{text-decoration:line-through;color:#5b6875}
+.hb summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:#1b5fa8;cursor:pointer;margin-top:4px}
+.hb .by{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;margin-top:6px}.by img{width:36px;height:36px;border-radius:50%}
+.hb details dl{padding-bottom:8px}
+</style>
+ <div class="bar" id="ht"><h2>未來一週公告</h2></div>
+ <div id="now"></div>
+ <div id="lt" hidden><div class="bar"><h2>一週以後</h2></div><div id="later"></div></div>
+<style>
+.gm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 30px}
+.gm a{color:#fff;text-decoration:none;border-radius:14px;padding:12px 4px;text-align:center;font-size:14px;line-height:1.3}
+.en{background:#1c7556;color:#fff;border-radius:16px;padding:18px 16px;margin:0 0 30px}
+.en header{all:unset;display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.en svg{width:56px;height:56px;flex:none;background:#0b3d26;border-radius:14px;padding:11px}
+.en h2{font-size:25px}.en p{margin:2px 0 0;font-size:16px}
+.en nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.en a{display:grid;place-items:center;min-height:60px;border-radius:14px;border:2px solid #fff;color:#fff;text-decoration:none;font-size:21px;font-weight:900}
+.gm i{display:block;font-style:normal;font-size:28px}.gm b{display:block;font-size:17px}
+.box{background:var(--sheet);color:var(--st);border-radius:14px;padding:18px;margin:14px 0 30px}
+.box p{margin:0 0 12px}
+.go{width:100%;min-height:52px;border-radius:26px;background:var(--acc);color:#fff;font-weight:800;font-size:18px}
+.ask a{display:flex;align-items:center;gap:12px;min-height:56px;color:inherit;text-decoration:none;border-top:1px solid var(--line);padding:8px 0}
+.ask a:first-child{border:0}.ask img{width:40px;height:40px;border-radius:50%}.ask b{display:block}.ask small{font-size:14px}
+footer{text-align:center;font-size:14px;padding-bottom:30px}
+dialog{border:0;padding:0;width:min(620px,100%);max-width:100%;max-height:92dvh;margin:auto auto 0;border-radius:20px 20px 0 0;background:var(--sheet);color:var(--st)}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+.in{padding:20px 16px 0}.in h3{font-size:17px;margin:18px 0 8px}
+.ft{position:sticky;bottom:0;background:var(--sheet);padding:14px 0 18px;margin-top:16px}
+ol{padding-left:1.4em;margin:6px 0 16px}li{margin-bottom:6px}
+</style>
+ <section id="hw" hidden><div class="bar"><h2>回家聯絡簿</h2></div><div id="hl"></div></section>
+ <h2>國中生練功區</h2><div class="gm" id="gm"></div>
+ <section class="en"><header><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14M12 7a4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4z"/></svg><div><h2>英語作業專區</h2><p>用學生帳號登入</p></div></header><nav aria-label="英語作業專區"><a href="https://taida-englishitcom.lovable.app/student/homework" target="_blank" rel="noopener" style="background:#ffd23f;color:#3a2a00">國小</a><a href="https://taida-englishitcom.lovable.app/student/homework" target="_blank" rel="noopener" style="background:#1f5fc4">國中</a><a href="https://taida-englishitcom.lovable.app/student/homework" target="_blank" rel="noopener" style="background:#7a3db8">高中</a></nav></section>
+ <div id="inst"><h2>放到手機桌面</h2><div class="box"><p>放一次就好，以後點圖示就能看公告，不用再找網址。</p><button class="go" id="how">教我怎麼放</button></div></div>
+ <h2>有問題問班導</h2><div class="box ask" id="ask"></div>
+ <footer id="ft"></footer>
+</main>
+</div>
+<dialog id="dh" aria-labelledby="dhh"><div class="in"><h2 id="dhh">放到手機桌面</h2>
+<h3>iPhone</h3><ol><li>用 Safari 打開這個網頁。</li><li>按「分享」按鈕（方框加向上箭頭）。</li><li>往下滑，按「加入主畫面」，再按「加入」。</li></ol>
+<h3>安卓手機</h3><ol><li>用 Chrome 打開這個網頁。</li><li>按右上角的三個點。</li><li>按「加到主畫面」，再按「安裝」。</li></ol>
+<p>從 Messenger 或 LINE 點進來的話，要先選「用瀏覽器開啟」，才找得到這些按鈕。</p>
+<div class="ft"><button class="go" id="hc">知道了</button></div></div></dialog>
+<script>
+{
+// 公告和聯絡簿來源：Google 試算表「台金大門公告欄（填這裡）」，由 Apps Script 後台讀取，試算表本身不公開
+const API='https://script.google.com/macros/s/AKfycbw8bLBqaVzN_18Pr3RVvl3VpKaD4UFUqwTFH7-Ha3lf6otyDh6_Tde3lXU2pzIptT4ttw/exec';
+const DEMO=!/(^|\.)taida311289\.com$/.test(location.hostname);
+const SITE='https://taida311289.com';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+// 日期一律用台灣時間
+const today=()=>new Date(Date.now()+288e5).toISOString().slice(0,10);
+const add=(d,n)=>new Date(Date.parse(d+'T00:00Z')+n*864e5).toISOString().slice(0,10);
+const W='日一二三四五六',wd=d=>W[new Date(d+'T00:00Z').getUTCDay()];
+const md=d=>+d.slice(5,7)+'/'+ +d.slice(8);
+const TYPES=['停課','補課','考試','換教室','活動','提醒'];
+
+// 班級名單（試算表「班級」分頁讀不到時的備用名單）
+let CLASSES=[{"name":"金城 小布朗尼安親","campus":"金城","level":"國小","teacher":"","short":"小布朗尼安親"},
+ {"name":"金城 大布朗尼安親","campus":"金城","level":"國小","teacher":"","short":"大布朗尼安親"},
+ {"name":"金城 拼音基礎班","campus":"金城","level":"國小","teacher":"薛寶","short":"拼音基礎班"},
+ {"name":"金城 分級英檢A班","campus":"金城","level":"國小","teacher":"Jennifer","short":"分級英檢A班"},
+ {"name":"金城 分級英檢B班","campus":"金城","level":"國小","teacher":"VIVIAN、Tina","short":"分級英檢B班"},
+ {"name":"金城 五年級數學","campus":"金城","level":"國小","teacher":"小豪","short":"五年級數學"},
+ {"name":"金城 六年級數學","campus":"金城","level":"國小","teacher":"小豪","short":"六年級數學"},
+ {"name":"金城 7A數學","campus":"金城","level":"國中","teacher":"陳刀","short":"7A數學"},
+ {"name":"金城 7B數學","campus":"金城","level":"國中","teacher":"呂佳","short":"7B數學"},
+ {"name":"金城 8A數學","campus":"金城","level":"國中","teacher":"陳刀","short":"8A數學"},
+ {"name":"金城 8B數學","campus":"金城","level":"國中","teacher":"呂佳","short":"8B數學"},
+ {"name":"金城 9年級數學","campus":"金城","level":"國中","teacher":"陳刀、呂佳","short":"9年級數學"},
+ {"name":"金城 7A英文","campus":"金城","level":"國中","teacher":"薛寶、VIVIAN","short":"7A英文"},
+ {"name":"金城 7B英文","campus":"金城","level":"國中","teacher":"恰吉","short":"7B英文"},
+ {"name":"金城 8A英文","campus":"金城","level":"國中","teacher":"薛寶、VIVIAN","short":"8A英文"},
+ {"name":"金城 8B英文","campus":"金城","level":"國中","teacher":"恰吉","short":"8B英文"},
+ {"name":"金城 9年級英文","campus":"金城","level":"國中","teacher":"ANNA、薛寶","short":"9年級英文"},
+ {"name":"金城 7年級自然","campus":"金城","level":"國中","teacher":"小豪","short":"7年級自然"},
+ {"name":"金城 8年級自然","campus":"金城","level":"國中","teacher":"張靖","short":"8年級自然"},
+ {"name":"金城 9年級自然","campus":"金城","level":"國中","teacher":"張靖","short":"9年級自然"},
+ {"name":"金城 國三會考衝刺班","campus":"金城","level":"國中","teacher":"ANNA、KAREN","short":"國三會考衝刺班"},
+ {"name":"金城 高一英文A班","campus":"金城","level":"高中","teacher":"KAREN","short":"高一英文A班"},
+ {"name":"金城 高一英文B班","campus":"金城","level":"高中","teacher":"恰吉","short":"高一英文B班"},
+ {"name":"金城 高二英文A班","campus":"金城","level":"高中","teacher":"KAREN","short":"高二英文A班"},
+ {"name":"金城 高二英文B班","campus":"金城","level":"高中","teacher":"ANNA","short":"高二英文B班"},
+ {"name":"金城 高一數學","campus":"金城","level":"高中","teacher":"倪耀、張靖","short":"高一數學"},
+ {"name":"金城 高二數A（倪耀）","campus":"金城","level":"高中","teacher":"倪耀","short":"高二數A（倪耀）"},
+ {"name":"金城 高二數A（張靖）","campus":"金城","level":"高中","teacher":"張靖","short":"高二數A（張靖）"},
+ {"name":"金城 高二數B","campus":"金城","level":"高中","teacher":"倪耀","short":"高二數B"},
+ {"name":"金城 高一物理","campus":"金城","level":"高中","teacher":"倪耀","short":"高一物理"},
+ {"name":"金城 高二物理","campus":"金城","level":"高中","teacher":"張靖","short":"高二物理"},
+ {"name":"金城 高一化學","campus":"金城","level":"高中","teacher":"張靖","short":"高一化學"},
+ {"name":"金城 高三學測衝刺班","campus":"金城","level":"高中","teacher":"","short":"高三學測衝刺班"},
+ {"name":"金湖 初級讀本","campus":"金湖","level":"國小","teacher":"Tina","short":"初級讀本"},
+ {"name":"金湖 進階讀本","campus":"金湖","level":"國小","teacher":"Tina","short":"進階讀本"},
+ {"name":"金湖 初級寫作","campus":"金湖","level":"國小","teacher":"Tina","short":"初級寫作"},
+ {"name":"金湖 高級寫作","campus":"金湖","level":"國小","teacher":"Tina","short":"高級寫作"},
+ {"name":"金湖 進階拼音","campus":"金湖","level":"國小","teacher":"Tina","short":"進階拼音"},
+ {"name":"金湖 五年級數學","campus":"金湖","level":"國小","teacher":"小豪","short":"五年級數學"},
+ {"name":"金湖 六年級數學","campus":"金湖","level":"國小","teacher":"小豪","short":"六年級數學"},
+ {"name":"金湖 7A數學","campus":"金湖","level":"國中","teacher":"延宏","short":"7A數學"},
+ {"name":"金湖 7B數學","campus":"金湖","level":"國中","teacher":"呂佳","short":"7B數學"},
+ {"name":"金湖 8A數學","campus":"金湖","level":"國中","teacher":"延宏","short":"8A數學"},
+ {"name":"金湖 8B數學","campus":"金湖","level":"國中","teacher":"呂佳","short":"8B數學"},
+ {"name":"金湖 9年級數學","campus":"金湖","level":"國中","teacher":"呂佳、倪耀","short":"9年級數學"},
+ {"name":"金湖 7A英文","campus":"金湖","level":"國中","teacher":"恰吉","short":"7A英文"},
+ {"name":"金湖 7B英文","campus":"金湖","level":"國中","teacher":"VIVIAN","short":"7B英文"},
+ {"name":"金湖 8A英文","campus":"金湖","level":"國中","teacher":"恰吉","short":"8A英文"},
+ {"name":"金湖 8B英文","campus":"金湖","level":"國中","teacher":"VIVIAN","short":"8B英文"},
+ {"name":"金湖 9年級英文","campus":"金湖","level":"國中","teacher":"恰吉","short":"9年級英文"},
+ {"name":"金湖 7年級自然","campus":"金湖","level":"國中","teacher":"小豪","short":"7年級自然"}];
+
+let rows=[],state='load',stamp='',demoStop=true;
+let my=get('news.my',[]),skip=false,open=false;
+
+const sample=()=>{const t=today();return[
+ ...(demoStop?[{s:t,e:t,type:'停課',to:'金城 7A數學, 金城 7B數學',text:'數學課停課一次',more:'補課時間看下面那張。'},{s:t,e:t,type:'提醒',to:'全部',text:'天氣變冷，記得帶外套',more:''}]:[]),
+ {s:add(t,2),e:add(t,2),type:'補課',to:'金城 7A數學, 金城 7B數學',text:'數學補課，晚上 6:30 上課',more:'地點一樣在 4 樓，記得帶講義。'},
+ {s:add(t,3),e:add(t,3),type:'換教室',to:'金湖 7A英文',text:'這次改到大教室上課',more:''},
+ {s:add(t,5),e:add(t,5),type:'考試',to:'金城 7A英文, 金城 7B英文',text:'英文小考，記得帶課本',more:'範圍看班群。'}]};
+
+// 回家聯絡簿（do＝作業、test＝下次考試、bring＝要帶的東西）
+let books=[];
+const sampleBooks=()=>{const t=today();return[
+ {w:'呂佳',c:'金城 7B數學',d:add(t,-1),do:['講義 P.32～35 寫完','錯的題目用紅筆訂正','斬妖隊 A 關打到 200 分'],test:'解一元一次方程式（10 分鐘）',bring:'講義、計算紙'},
+ {w:'呂佳',c:'金城 7B數學',d:add(t,-8),do:['講義 P.28～31 寫完'],test:'去括號、合併同類項',bring:'講義'},
+ {w:'呂佳',c:'金城 8B數學',d:add(t,-1),do:['講義 P.40～43 寫完','背公式解，下次要默寫'],test:'配方法（10 分鐘）',bring:'講義、計算紙'},
+ {w:'呂佳',c:'金城 8B數學',d:add(t,-8),do:['講義 P.36～39 寫完'],test:'十字交乘',bring:'講義'}]};
+let done=get('news.done',{});
+const FACE={'陳刀':'chen','呂佳':'lujia','延宏':'yanhong','薛寶':'xuebao','VIVIAN':'vivian','恰吉':'chagee','ANNA':'anna','KAREN':'karen','Tina':'tina','Jennifer':'jennifer','小豪':'xiaohao','張靖':'zhangjing','倪耀':'niyao'};
+const by=n=>FACE[n]?`<div class="by"><img src="teacher/t/${FACE[n]}.jpg" alt="">${esc(n)}老師</div>`:'';
+
+const hbody=(b,tick)=>`<dl>${b.do.length?'<dt>回家作業</dt>':''}${b.do.map((x,i)=>{const k=b.c+b.d+i;return`<dd>${tick?`<label><input type="checkbox" data-k="${esc(k)}"${done[k]?' checked':''}><span>${esc(x)}</span></label>`:`<p>${esc(x)}</p>`}</dd>`}).join('')}${b.test?`<dt>下次要考</dt><dd><p>${esc(b.test)}</p></dd>`:''}${b.bring?`<dt>下次要帶</dt><dd><p>${esc(b.bring)}</p></dd>`:''}</dl>`;
+const dl=d=>md(d)+'（'+wd(d)+'）';
+function paintBooks(){
+ const g=my.map(c=>books.filter(b=>b.c===c).sort((a,b)=>b.d.localeCompare(a.d))).filter(x=>x.length);
+ $('hw').hidden=!g.length;
+ $('hl').innerHTML=g.map(([a,b])=>`<article class="hb"><h3>${esc(a.c.replace(/^金[城湖] /,''))}<small>${dl(a.d)} 上課</small></h3>${by(a.w)}${hbody(a,true)}${b?`<details><summary>看上一次 ${dl(b.d)}</summary>${hbody(b)}</details>`:''}</article>`).join('');
+}
+const items=r=>String(r.to||'全部').split(/[,，、\n]+/).map(x=>x.trim()).filter(Boolean);
+// 這則公告跟哪些班有關；看不懂的對象就給所有人看，寧可多看到，不要漏掉
+const hits=(r,cs)=>{const t=items(r);if(t.includes('全部'))return cs;
+ const known=x=>/^(金城|金湖)全部$/.test(x)||CLASSES.some(c=>c.name===x);
+ if(t.some(x=>!known(x)))return cs;
+ return cs.filter(n=>t.includes(n)||t.includes(n.slice(0,2)+'全部'))};
+const forMe=r=>!my.length||hits(r,my).length>0;
+const on=(r,d)=>r.s&&r.s<=d&&r.e>=d;
+
+const byType=(a,b)=>TYPES.indexOf(a.type)-TYPES.indexOf(b.type);
+const to=r=>items(r).map(x=>x==='全部'?'全部班級':x).join('、');
+const line=r=>`<article><p class="m"><span>${esc(r.type==='停課'?'今日停課':r.type)}</span>${esc(r.text)}</p>${r.more?`<p class="d">${esc(r.more)}</p>`:''}${r.e>today()?`<p class="d">到 ${md(r.e)}（${wd(r.e)}）為止</p>`:''}<p class="c">給：${esc(to(r))}</p></article>`;
+function paint(){
+ $('td').innerHTML='';
+ const first=open||(!my.length&&!skip);
+ $('start').hidden=!first;$('board').hidden=first;$('d1').hidden=$('d0').hidden=first;
+ if(first)return drawStart();
+ paintBooks();
+ const t=today(),h=$('st');h.className='';
+ $('day').textContent=`今天 ${+t.slice(5,7)}月${+t.slice(8)}日 星期${wd(t)}`;
+ $('pick').textContent=my.length?'換班級':'選我的班';
+ if(state==='load'&&!rows.length){$('big').textContent='讀取中';$('sub').textContent='正在拿最新公告'}
+ else if(state==='bad'){$('big').textContent='連不上';$('sub').textContent='現在讀不到最新公告，有沒有停課請看班群或問班導。'}
+ else{const a=rows.filter(forMe).filter(r=>!r.s||on(r,t)).sort(byType);
+  if(a.length){h.className='stop';$('big').textContent='今日公告';$('sub').textContent='';$('td').innerHTML=a.map(line).join('')}
+  else h.className='ok'}
+ const list=rows.filter(forMe).filter(r=>r.s>t).sort((a,b)=>a.s.localeCompare(b.s)||byType(a,b));
+ const end=add(t,7),near=list.filter(r=>r.s<=end),far=list.filter(r=>r.s>end&&r.s<=add(t,31));
+ const none=state==='ok'&&!list.length&&$('st').className==='ok';
+ $('ht').hidden=!near.length;$('now').innerHTML=near.map(card).join('')||(none?'<p class="none" style="margin-top:22px">目前沒有公告。</p>':'');
+ $('lt').hidden=!far.length;$('later').innerHTML=far.map(card).join('');
+ $('ft').textContent=(DEMO?'預覽版':stamp?`${stamp} 更新`:'')+'　台金大門文理補習班';
+}
+const card=r=>{const t=today(),n=r.s?(Date.parse(r.s)-Date.parse(t))/864e5:0;
+ const w=!r.s?(r.raw||'重要'):(n<=0?'今天 ':n===1?'明天 ':n===2?'後天 ':'')+(n<0?md(t)+'（'+wd(t)+'）':md(r.s)+'（'+wd(r.s)+'）')+(r.e>r.s&&r.e>t?' 到 '+md(r.e)+'（'+wd(r.e)+'）':'');
+ return`<article class="note k${TYPES.includes(r.type)?r.type:'提醒'}"><p class="when"><span>${esc(r.type)}</span>${esc(w)}</p><p class="m">${esc(r.text)}</p>${r.more?`<p class="d">${esc(r.more)}</p>`:''}<p class="c">給：${esc(items(r).map(x=>x==='全部'?'全部班級':x).join('、'))}</p></article>`};
+
+// ---- 讀後台 ----
+const iso=v=>{let m=/^(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(v||'');const p=(y,a,b)=>`${y}-${String(a).padStart(2,'0')}-${String(b).padStart(2,'0')}`;
+ if(m)return p(m[1],m[2],m[3]);m=/^(\d{1,2})\D+(\d{1,2})/.exec(v||'');if(!m)return'';
+ const t=today(),y=+t.slice(0,4),d=p(y,m[1],m[2]);return d<add(t,-180)?p(y+1,m[1],m[2]):d};
+const norm=a=>a.map(n=>{const s=iso(n.s),e=iso(n.e);return{...n,s,e:e>s?e:s,raw:s?'':n.s,type:n.type||'提醒',to:n.to||'全部',text:n.text||n.type}});
+let last=0;
+async function load(){
+ last=Date.now();
+ if(DEMO){rows=sample();books=sampleBooks();state='ok';return paint()}
+ try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),20000),j=await(await fetch(API+'?t='+Date.now(),{signal:c.signal})).json();clearTimeout(tm);
+  if(!j.ok)throw 0;const cs=j.classes;books=j.books;
+  if(cs.length){CLASSES=cs.map(x=>({...x,short:x.name.replace(x.campus,'').trim()}));
+   // 班級改名或取消時，請他重新選，免得一直看不到公告
+   const ok=my.filter(n=>CLASSES.some(c=>c.name===n));if(ok.length<my.length){my=ok;put('news.my',my)}}
+  rows=norm(j.notices);state='ok';stamp=new Date(Date.now()+288e5).toISOString().slice(11,16)}
+ catch{state='bad'}
+ paint()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(Date.now()-last>3e4))load()});
+setInterval(()=>{if(!document.hidden)load()},3e5);
+
+// ---- 第一頁：先選班 ----
+let tmp=[],sc='',sl='';
+const uniq=a=>[...new Set(a)],sub=n=>/數/.test(n)?'m':/英|拼音|讀本|寫作/.test(n)?'e':/自然|物理|化學/.test(n)?'s1':'s2';
+const IC={金城:'🏯',金湖:'🌊',國小:'🎒',國中:'📘',高中:'🎓'};
+const pic=v=>`<button data-v="${esc(v)}"><i>${IC[v]||''}</i>${esc(v)}</button>`;
+function drawStart(){
+ const n=!sc?1:!sl?2:3,L=CLASSES.filter(c=>c.campus===sc);
+ [...$('dots').children].forEach((e,i)=>e.className=i<n?'on':'');
+ $('qt').textContent=['你在哪裡上課？','國小、國中還是高中？','你上哪些班？'][n-1];
+ $('qn').textContent=n===3?(tmp.length?'已選：'+tmp.map(x=>x.slice(3)).join('、'):'可以選很多個'):'';
+ for(const i of[1,2,3])$('q'+i).hidden=i!==n;
+ if(n===1)$('q1').innerHTML=uniq(CLASSES.map(c=>c.campus)).map(pic).join('');
+ if(n===2)$('q2').innerHTML=uniq(L.map(c=>c.level)).map(pic).join('');
+ // 國中、高中先分年級：英文固定在左、數學固定在右，其他科目補在後面。國小的英文不分年級，所以改用科目分
+ if(n===3){const K=L.filter(c=>c.level===sl),G=c=>sl==='國小'?({m:'數學',e:'英文'})[sub(c.short)]||'安親':/^\d/.test(c.short)?c.short[0]+'年級':/^國三/.test(c.short)?'9年級':/^高[一二三]/.test(c.short)?c.short.slice(0,2):'其他';
+  const b=c=>`<button class="${sub(c.short)}" data-v="${esc(c.name)}" aria-pressed="${tmp.includes(c.name)}">${esc(c.short)}</button>`;
+  $('q3').innerHTML=uniq(K.map(G)).sort((x,y)=>(x==='安親')-(y==='安親')).map(g=>{const a=K.filter(c=>G(c)===g),of=k=>a.filter(c=>sub(c.short)===k),e=of('e'),m=of('m'),o=[...of('s1'),...of('s2')];
+   let all;if(e.length&&m.length){while(o.length&&e.length!==m.length)(e.length<m.length?e:m).push(o.shift());all=[];for(let i=0;i<Math.max(e.length,m.length);i++)all.push(e[i],m[i]);all.push(...o)}else all=a;
+   return`<div class="gd"><h3>${esc(g)}</h3><div class="co">${all.map(c=>c?b(c):'<span></span>').join('')}</div></div>`}).join('')}
+ $('go').hidden=!tmp.length;$('go').textContent=`看公告（${tmp.length} 個班）`;$('bk').hidden=n===1;$('skip').hidden=!!tmp.length||n===2;$('end').className=n===3&&tmp.length?'end st':'end';
+}
+const tap=(id,f)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;f(v);drawStart();
+ [...$(id).querySelectorAll('button')].find(x=>x.dataset.v===v)?.focus({preventScroll:true})};
+const see=()=>requestAnimationFrame(()=>document.querySelector('.pn').scrollIntoView({block:'start'}));
+tap('q1',v=>{sc=v;sl=''});tap('q2',v=>{sl=v;see()});
+tap('q3',v=>{tmp=tmp.includes(v)?tmp.filter(x=>x!==v):[...tmp,v]});
+$('bk').onclick=()=>{if(sl)sl='';else sc='';drawStart()};
+$('go').onclick=()=>{my=tmp;put('news.my',my);skip=open=false;paint();scrollTo(0,0)};
+$('skip').onclick=()=>{my=[];put('news.my',my);skip=true;open=false;paint();scrollTo(0,0)};
+$('pick').onclick=()=>{tmp=[...my];const c=CLASSES.find(c=>c.name===my[0]);sc=c?.campus||'';sl=c?.level||'';open=true;paint();scrollTo(0,0)};
+$('hl').onchange=e=>{const k=e.target.dataset.k;if(k){if(e.target.checked)done[k]=1;else delete done[k];put('news.done',done)}};
+for(const d of[$('dh')])d.onclick=e=>{if(e.target===d)d.close()};
+
+// ---- 放到桌面 ----
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('how').textContent='放到桌面'});
+$('how').onclick=()=>{if(ask){ask.prompt();ask=null;$('how').textContent='教我怎麼放'}else $('dh').showModal()};
+$('hc').onclick=()=>$('dh').close();
+if(matchMedia('(display-mode:standalone)').matches||navigator.standalone)$('inst').hidden=true;
+
+$('gm').innerHTML=[['math','⚔️','數學','斬妖隊','#a83a2c'],['english','⛄','英文','小雪寶','#2468a8'],['guowen','📖','國文','蘇軾圈','#7a5a1c'],['bio','🧋','自然','阿米寶','#2c7a4b'],['steve','🌏','社會','史帝寶','#7446a0'],['kinmen','🦁','會考','金門尋獅記','#a34e10']].map(g=>`<a href="${SITE}/${g[0]}/" target="_blank" rel="noopener" style="background:${g[4]}"><i>${g[1]}</i><b>${g[2]}</b>${g[3]}</a>`).join('');
+$('ask').innerHTML=[['profile.php?id=61582773148968','av_jx','金小數','國小'],['tai.da.122419','av_bao','寶刀班導','國中'],['chen.hong.ren.543304','av_hs','高中班導','高中'],['chong.ci.ban.dao','av_ban','衝刺班導','國三會考、高三學測衝刺班']].map(a=>`<a href="https://www.facebook.com/${a[0]}" target="_blank" rel="noopener"><img src="${a[1]}.png" alt=""><span><b>${a[2]}</b><small>${a[3]}</small></span></a>`).join('');
+
+if(DEMO){$('demo').hidden=false;const f=v=>()=>{demoStop=v;$('d1').setAttribute('aria-pressed',v);$('d0').setAttribute('aria-pressed',!v);load()};$('d1').onclick=f(true);$('d0').onclick=f(false)}
+paint();load();
+if(!DEMO&&'serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

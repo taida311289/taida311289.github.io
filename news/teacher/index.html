@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>老師寫聯絡簿</title>
+<meta name="claude:search" content="老師在手機上填寫回家聯絡簿的頁面：先選國小、國中或高中，再選自己的名字和班級，寫回家作業、下次要考、下次要帶，按一下就發出去。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#f3e3cd;color:#2b1d12;font:17px/1.5 "PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+.w{max-width:620px;margin:auto;padding-inline:16px}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #1d6fe0;outline-offset:2px}
+h1,h2{margin:0;font-weight:900;line-height:1.2}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+body{background:#f7ead8 radial-gradient(#e6d0b1 1.3px,transparent 1.7px) 0 0/16px 16px}
+#demo{background:#fff3c4;font-size:14px;padding:8px 0}
+.head{background:linear-gradient(120deg,#1c7556,#0f5a55);color:#fff;padding:12px 0;box-shadow:0 3px 10px rgb(15 60 50/.35);position:relative}
+.head .w{display:flex;align-items:center;gap:10px;min-height:52px}.head img{width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:#fff}
+.head h1{font-size:24px;flex:1}
+.head button{min-height:44px;padding:0 16px;border-radius:22px;background:#fff;color:#145a42;font-weight:800}
+section>h2{font-size:27px;text-align:center;margin:26px 0 16px}
+.lk{min-height:44px;font-weight:700;color:#14588f;text-decoration:underline;display:block;margin:12px auto 0;padding:0 12px}
+.big{width:100%;min-height:60px;border-radius:30px;background:linear-gradient(120deg,#d9480f,#c0301a);color:#fff;font-size:22px;font-weight:900;box-shadow:0 5px 12px rgb(150 40 10/.35)}
+.two{width:100%;min-height:52px;margin:12px 0 30px;border-radius:26px;border:2px solid #2b1d12;font-weight:800;background:#fff}
+.av{border-radius:50%;object-fit:cover;background:#fff;flex:none}
+.lv{display:grid;gap:14px}.lv button{display:flex;align-items:center;gap:18px;min-height:104px;padding:0 22px;border-radius:22px;color:#fff;font-size:34px;font-weight:900;text-align:left;box-shadow:0 6px 14px rgb(60 30 0/.25)}
+.lv i{font-style:normal;font-size:46px;line-height:1}.lv span{flex:1}.lv small{font-size:26px}
+.lv button:nth-child(1){background:linear-gradient(120deg,#ffd94a,#ffb92e);color:#3a2a00}.lv button:nth-child(2){background:linear-gradient(120deg,#2f78dd,#1d4fae)}.lv button:nth-child(3){background:linear-gradient(120deg,#8f4fce,#6330a3)}
+.tc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tc button{background:#fff;border-radius:20px;padding:12px 4px 10px;font-size:18px;font-weight:900;box-shadow:0 4px 10px rgb(80 45 0/.16);display:grid;justify-items:center;gap:8px;align-content:start}
+.tc .av{width:82px;height:82px;border:3px solid #1c7556}
+.tc .no{width:82px;height:82px;border-radius:50%;background:#e8dccb;color:#5a4836;display:grid;place-items:center;font-size:32px}
+.hey{display:flex;align-items:center;gap:16px;margin:22px 0 6px}.hey .av{width:88px;height:88px;border:4px solid #fff;box-shadow:0 4px 12px rgb(60 30 0/.28)}.hey b{display:block;font-size:20px}.hey span{font-size:27px;font-weight:900;line-height:1.2}
+.cl h3{font-size:18px;margin:18px 0 8px}
+.cl div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cl button{min-height:66px;border-radius:16px;font-size:20px;line-height:1.2;font-weight:900;color:#fff;background:#80551c;padding:4px 6px;box-shadow:0 4px 9px rgb(60 30 0/.22)}
+.cl .m{background:#b23a2b}.cl .e{background:#2468a8}.cl .n{background:#2c7a4b}.cl .s{background:#7446a0}
+.pg{background:#fff;border-radius:20px;margin:18px 0 28px;overflow:hidden;box-shadow:0 6px 18px rgb(80 45 0/.2)}
+.now{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#e2f1ea}.now .av{width:58px;height:58px;border:3px solid #1c7556}.now div{flex:1}.now b{display:block;font-size:23px;font-weight:900;line-height:1.2}.now .lk{margin:0;padding:0}
+#dn{font-size:16px;font-weight:600}#dn button{color:#14588f;text-decoration:underline;min-height:44px;font-weight:700;padding:0 6px}
+.bd{padding:4px 16px 20px}
+label.t{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:900;margin:18px 0 8px}label.t i{font-style:normal;font-size:24px}label.t small{font-size:15px;font-weight:600;color:#6b5949}
+input,textarea{width:100%;border:2px solid #cfe0ef;border-radius:12px;padding:0 14px;background:#fbfdff;font-size:18px;min-height:52px}
+textarea{display:block;resize:vertical;min-height:148px;padding-top:6px;line-height:36px;background:#fbfdff repeating-linear-gradient(transparent 0 35px,#cfe0ef 35px 36px) 0 6px/100% 36px local}
+#date{margin:12px 16px 0;width:calc(100% - 32px)}
+.warn{font-size:15px;margin:16px 0}#msg{color:#a31b10;font-weight:800;margin:0 0 10px}
+#ok{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#1f8a4c,#136b45);color:#fff;border-radius:20px;padding:16px;margin:20px 0 16px}#ok .av{width:64px;height:64px;border:3px solid #fff}#ok h2{font-size:27px}#ok p{margin:2px 0 0}
+.hb .by{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;margin-top:6px}.hb .by .av{width:34px;height:34px}
+.hb{color:#1d2b3a;background:#fff;border-radius:10px;margin:10px 0 18px;padding:14px 16px 14px 40px;position:relative;box-shadow:0 4px 9px rgb(50 25 0/.22)}
+.hb::before{content:"";position:absolute;left:28px;top:0;bottom:0;width:2px;background:#e58a8a}
+.hb h3{margin:0;font-size:22px}.hb h3 small{font-size:16px;margin-left:6px}.hb dl{margin:0}
+.hb dt{font-weight:800;font-size:15px;color:#1b5fa8;margin-top:10px}.hb dd{margin:0;border-bottom:1px solid #b9d3ec;font-size:18px;font-weight:600;padding:7px 0;overflow-wrap:anywhere}
+</style>
+<div id="demo" hidden><div class="w">預覽版，按發出去只是示範，學生不會看到。</div></div>
+<div class="head"><div class="w"><img src="logo.png" alt="台金大門"><h1>老師寫聯絡簿</h1><button id="back" hidden>換老師</button></div></div>
+<main class="w">
+<section id="s1"><h2>你教哪一段？</h2><div class="lv" id="q1"></div></section>
+<section id="s2" hidden><h2>你是哪一位老師？</h2><div class="tc" id="q2"></div><button class="lk" id="b1">回上一步</button></section>
+<section id="s3" hidden><div class="hey" id="hey"></div><div class="cl" id="q3"></div><button class="lk" id="more">其他班</button></section>
+<section id="s4" hidden><div class="pg">
+ <div class="now"><span id="na"></span><div><b id="cn"></b><span id="dn"></span></div><button class="lk" id="cc">換一班</button></div>
+ <input type="date" id="date" aria-label="哪一天上的課" hidden>
+ <div class="bd">
+  <label class="t" for="do"><i>📝</i>回家作業 <small>一行寫一項</small></label><textarea id="do"></textarea>
+  <label class="t" for="test"><i>💯</i>下次要考 <small>沒有就空白</small></label><input id="test" maxlength="80">
+  <label class="t" for="bring"><i>🎒</i>下次要帶 <small>沒有就空白</small></label><input id="bring" maxlength="80">
+  <p class="warn">學生和家長都看得到，不要寫學生姓名或成績。</p>
+  <p id="msg" role="alert" hidden></p><button class="big" id="send">發出去</button></div>
+</div></section>
+<section id="s5" hidden>
+ <div id="ok" tabindex="-1"><span id="oa"></span><div><h2>發出去了</h2><p>學生會看到這樣</p></div></div>
+ <article class="hb" id="pv"></article>
+ <button class="big" id="again">再寫一班</button><button class="two" id="edit">寫錯了，回去改</button>
+</section>
+</main>
+<script>
+{
+const API='https://script.google.com/macros/s/AKfycbw8bLBqaVzN_18Pr3RVvl3VpKaD4UFUqwTFH7-Ha3lf6otyDh6_Tde3lXU2pzIptT4ttw/exec',DEMO=!/(^|\.)taida311289\.com$/.test(location.hostname);
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const today=()=>new Date(Date.now()+288e5).toISOString().slice(0,10);
+const dl=d=>+d.slice(5,7)+'/'+ +d.slice(8)+'（'+'日一二三四五六'[new Date(d+'T00:00Z').getUTCDay()]+'）';
+let CLASSES=[{"name":"金城 小布朗尼安親","campus":"金城","level":"國小","teacher":"","short":"小布朗尼安親"},
+ {"name":"金城 大布朗尼安親","campus":"金城","level":"國小","teacher":"","short":"大布朗尼安親"},
+ {"name":"金城 拼音基礎班","campus":"金城","level":"國小","teacher":"薛寶","short":"拼音基礎班"},
+ {"name":"金城 分級英檢A班","campus":"金城","level":"國小","teacher":"Jennifer","short":"分級英檢A班"},
+ {"name":"金城 分級英檢B班","campus":"金城","level":"國小","teacher":"VIVIAN、Tina","short":"分級英檢B班"},
+ {"name":"金城 五年級數學","campus":"金城","level":"國小","teacher":"小豪","short":"五年級數學"},
+ {"name":"金城 六年級數學","campus":"金城","level":"國小","teacher":"小豪","short":"六年級數學"},
+ {"name":"金城 7A數學","campus":"金城","level":"國中","teacher":"陳刀","short":"7A數學"},
+ {"name":"金城 7B數學","campus":"金城","level":"國中","teacher":"呂佳","short":"7B數學"},
+ {"name":"金城 8A數學","campus":"金城","level":"國中","teacher":"陳刀","short":"8A數學"},
+ {"name":"金城 8B數學","campus":"金城","level":"國中","teacher":"呂佳","short":"8B數學"},
+ {"name":"金城 9年級數學","campus":"金城","level":"國中","teacher":"陳刀、呂佳","short":"9年級數學"},
+ {"name":"金城 7A英文","campus":"金城","level":"國中","teacher":"薛寶、VIVIAN","short":"7A英文"},
+ {"name":"金城 7B英文","campus":"金城","level":"國中","teacher":"恰吉","short":"7B英文"},
+ {"name":"金城 8A英文","campus":"金城","level":"國中","teacher":"薛寶、VIVIAN","short":"8A英文"},
+ {"name":"金城 8B英文","campus":"金城","level":"國中","teacher":"恰吉","short":"8B英文"},
+ {"name":"金城 9年級英文","campus":"金城","level":"國中","teacher":"ANNA、薛寶","short":"9年級英文"},
+ {"name":"金城 7年級自然","campus":"金城","level":"國中","teacher":"小豪","short":"7年級自然"},
+ {"name":"金城 8年級自然","campus":"金城","level":"國中","teacher":"張靖","short":"8年級自然"},
+ {"name":"金城 9年級自然","campus":"金城","level":"國中","teacher":"張靖","short":"9年級自然"},
+ {"name":"金城 國三會考衝刺班","campus":"金城","level":"國中","teacher":"ANNA、KAREN","short":"國三會考衝刺班"},
+ {"name":"金城 高一英文A班","campus":"金城","level":"高中","teacher":"KAREN","short":"高一英文A班"},
+ {"name":"金城 高一英文B班","campus":"金城","level":"高中","teacher":"恰吉","short":"高一英文B班"},
+ {"name":"金城 高二英文A班","campus":"金城","level":"高中","teacher":"KAREN","short":"高二英文A班"},
+ {"name":"金城 高二英文B班","campus":"金城","level":"高中","teacher":"ANNA","short":"高二英文B班"},
+ {"name":"金城 高一數學","campus":"金城","level":"高中","teacher":"倪耀、張靖","short":"高一數學"},
+ {"name":"金城 高二數A（倪耀）","campus":"金城","level":"高中","teacher":"倪耀","short":"高二數A（倪耀）"},
+ {"name":"金城 高二數A（張靖）","campus":"金城","level":"高中","teacher":"張靖","short":"高二數A（張靖）"},
+ {"name":"金城 高二數B","campus":"金城","level":"高中","teacher":"倪耀","short":"高二數B"},
+ {"name":"金城 高一物理","campus":"金城","level":"高中","teacher":"倪耀","short":"高一物理"},
+ {"name":"金城 高二物理","campus":"金城","level":"高中","teacher":"張靖","short":"高二物理"},
+ {"name":"金城 高一化學","campus":"金城","level":"高中","teacher":"張靖","short":"高一化學"},
+ {"name":"金城 高三學測衝刺班","campus":"金城","level":"高中","teacher":"","short":"高三學測衝刺班"},
+ {"name":"金湖 初級讀本","campus":"金湖","level":"國小","teacher":"Tina","short":"初級讀本"},
+ {"name":"金湖 進階讀本","campus":"金湖","level":"國小","teacher":"Tina","short":"進階讀本"},
+ {"name":"金湖 初級寫作","campus":"金湖","level":"國小","teacher":"Tina","short":"初級寫作"},
+ {"name":"金湖 高級寫作","campus":"金湖","level":"國小","teacher":"Tina","short":"高級寫作"},
+ {"name":"金湖 進階拼音","campus":"金湖","level":"國小","teacher":"Tina","short":"進階拼音"},
+ {"name":"金湖 五年級數學","campus":"金湖","level":"國小","teacher":"小豪","short":"五年級數學"},
+ {"name":"金湖 六年級數學","campus":"金湖","level":"國小","teacher":"小豪","short":"六年級數學"},
+ {"name":"金湖 7A數學","campus":"金湖","level":"國中","teacher":"延宏","short":"7A數學"},
+ {"name":"金湖 7B數學","campus":"金湖","level":"國中","teacher":"呂佳","short":"7B數學"},
+ {"name":"金湖 8A數學","campus":"金湖","level":"國中","teacher":"延宏","short":"8A數學"},
+ {"name":"金湖 8B數學","campus":"金湖","level":"國中","teacher":"呂佳","short":"8B數學"},
+ {"name":"金湖 9年級數學","campus":"金湖","level":"國中","teacher":"呂佳、倪耀","short":"9年級數學"},
+ {"name":"金湖 7A英文","campus":"金湖","level":"國中","teacher":"恰吉","short":"7A英文"},
+ {"name":"金湖 7B英文","campus":"金湖","level":"國中","teacher":"VIVIAN","short":"7B英文"},
+ {"name":"金湖 8A英文","campus":"金湖","level":"國中","teacher":"恰吉","short":"8A英文"},
+ {"name":"金湖 8B英文","campus":"金湖","level":"國中","teacher":"VIVIAN","short":"8B英文"},
+ {"name":"金湖 9年級英文","campus":"金湖","level":"國中","teacher":"恰吉","short":"9年級英文"},
+ {"name":"金湖 7年級自然","campus":"金湖","level":"國中","teacher":"小豪","short":"7年級自然"}];
+const FACE={'陳刀':'chen','呂佳':'lujia','延宏':'yanhong','薛寶':'xuebao','VIVIAN':'vivian','恰吉':'chagee','ANNA':'anna','KAREN':'karen','Tina':'tina','Jennifer':'jennifer','小豪':'xiaohao','張靖':'zhangjing','倪耀':'niyao'};
+const face=n=>FACE[n]?`<img class="av" src="t/${FACE[n]}.jpg" alt="">`:'';
+const uniq=a=>[...new Set(a)],btn=v=>`<button data-v="${esc(v)}">${esc(v)}</button>`,of=c=>(c.teacher||'').split(/[、,，]/).map(x=>x.trim()).filter(Boolean);
+const LV=['國小','國中','高中'],F=['do','test','bring'];
+let me=get('hw.me',null),d=get('hw.draft',{}),lv=me?.lv||'',who=me?.who||'',cls=d.cls||'',all=false,busy=false;
+for(const k of F)$(k).value=d[k]||'';$('date').value=$('date').max=today();
+const go=n=>{for(let i=1;i<6;i++)$('s'+i).hidden=i!==n;$('back').hidden=n<3;$('msg').hidden=true;draw(n);scrollTo(0,0)};
+function draw(n){
+ if(n===1)$('q1').innerHTML=LV.map((l,i)=>`<button data-v="${l}"><i>${'🎒📘🎓'.match(/./gu)[i]}</i><span>${l}</span><small>›</small></button>`).join('');
+ if(n===2)$('q2').innerHTML=[...uniq(CLASSES.filter(c=>c.level===lv).flatMap(of)),'其他老師'].map(n=>`<button data-v="${esc(n)}">${face(n)||`<span class="no">${n==='其他老師'?'＋':esc(n[0])}</span>`}${esc(n)}</button>`).join('');
+ if(n===3){const L=CLASSES.filter(c=>c.level===lv),mine=L.filter(c=>of(c).includes(who)),x=all||!mine.length;
+  const sub=n=>/數/.test(n)?'m':/英|拼音|讀本|寫作/.test(n)?'e':/自然|物理|化學/.test(n)?'n':'s',S=x?L:mine;
+  $('hey').innerHTML=face(who)+`<div><b>${who==='其他老師'?'老師':esc(who)+'老師'}</b><span>今天寫哪一班？</span></div>`;
+  $('q3').innerHTML=uniq(S.map(c=>c.campus)).map(k=>`<h3>${esc(k)}</h3><div>${S.filter(c=>c.campus===k).map(c=>`<button class="${sub(c.name)}" data-v="${esc(c.name)}">${esc(c.name.replace(k,'').trim())}</button>`).join('')}</div>`).join('');$('more').hidden=x}
+ if(n===4){$('cn').textContent=cls;$('na').innerHTML=face(who);$('dn').innerHTML=esc(dl($('date').value))+' 上課<button id="cd">改日期</button>';$('cd').onclick=()=>{$('date').hidden=false;$('date').focus()}}
+}
+const by=n=>FACE[n]?`<div class="by">${face(n)}${esc(n)}老師</div>`:'';
+const read=()=>({who,cls,date:$('date').value,do:$('do').value.split('\n').map(x=>x.trim()).filter(Boolean),test:$('test').value.trim(),bring:$('bring').value.trim()});
+const save=()=>put('hw.draft',{cls,do:$('do').value,test:$('test').value,bring:$('bring').value});
+const tap=(i,f)=>$(i).onclick=e=>{const b=e.target.closest('button');if(b)f(b.dataset.v)};
+tap('q1',v=>{lv=v;go(2)});
+tap('q2',v=>{who=v;all=false;put('hw.me',{lv,who});go(3)});
+tap('q3',v=>{cls=v;save();go(4)});
+$('b1').onclick=$('back').onclick=()=>go(1);$('more').onclick=()=>{all=true;draw(3)};$('cc').onclick=()=>go(3);
+$('s4').addEventListener('input',()=>{save();$('msg').hidden=true});$('date').onchange=()=>{if(!$('date').value)$('date').value=today();$('date').hidden=true;draw(4)};
+const fail=m=>{$('msg').textContent=m;$('msg').hidden=false};
+$('send').onclick=async()=>{
+ if(busy)return;const b=read();
+ if(!(b.do.length||b.test||b.bring))return fail('還沒寫內容。');
+ if(!DEMO){busy=true;$('send').textContent='送出中';let j;
+  try{j=await(await fetch(API,{method:'POST',body:JSON.stringify(b)})).json()}catch{j={ok:false,msg:'網路不通，沒有送出去。寫的內容還在，請再按一次。'}}
+  busy=false;$('send').textContent='發出去';if(!j.ok)return fail(j.msg)}
+ const row=(t,a)=>a.length?`<dt>${t}</dt>`+a.map(x=>`<dd>${esc(x)}</dd>`).join(''):'';
+ $('pv').innerHTML=`<h3>${esc(b.cls)}<small>${dl(b.date)} 上課</small></h3>${by(b.who)}<dl>${row('回家作業',b.do)}${row('下次要考',b.test?[b.test]:[])}${row('下次要帶',b.bring?[b.bring]:[])}</dl>`;
+ $('oa').innerHTML=face(who);go(5);$('ok').focus({preventScroll:true})};
+$('edit').onclick=()=>go(4);
+$('again').onclick=()=>{cls='';for(const k of F)$(k).value='';$('date').value=today();save();go(3)};
+$('demo').hidden=!DEMO;
+go(!who?1:cls&&F.some(k=>$(k).value)?4:3);
+if(!DEMO)fetch(API).then(r=>r.json()).then(j=>{if(j.classes?.length){CLASSES=j.classes;for(const n of[1,2,3])if(!$('s'+n).hidden)draw(n)}}).catch(()=>{});
+}
+</script>
+</body>
+</html>
