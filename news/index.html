@@ -198,7 +198,8 @@ let CLASSES=[{"name":"金城 拼音基礎班","campus":"金城","level":"國小"
  {"name":"金城 高一英文B班","campus":"金城","level":"高中","teacher":"恰吉","short":"高一英文B班"},
  {"name":"金城 高二英文A班","campus":"金城","level":"高中","teacher":"KAREN","short":"高二英文A班"},
  {"name":"金城 高二英文B班","campus":"金城","level":"高中","teacher":"ANNA","short":"高二英文B班"},
- {"name":"金城 高一數學","campus":"金城","level":"高中","teacher":"倪耀、張靖","short":"高一數學"},
+ {"name":"金城 高一數學（倪耀）","campus":"金城","level":"高中","teacher":"倪耀","short":"高一數學（倪耀）"},
+ {"name":"金城 高一數學（張靖）","campus":"金城","level":"高中","teacher":"張靖","short":"高一數學（張靖）"},
  {"name":"金城 高二數A（倪耀）","campus":"金城","level":"高中","teacher":"倪耀","short":"高二數A（倪耀）"},
  {"name":"金城 高二數A（張靖）","campus":"金城","level":"高中","teacher":"張靖","short":"高二數A（張靖）"},
  {"name":"金城 高二數B","campus":"金城","level":"高中","teacher":"倪耀","short":"高二數B"},
@@ -250,7 +251,7 @@ const dl=d=>md(d)+'（'+wd(d)+'）';
 function paintBooks(){
  const g=my.map(c=>books.filter(b=>b.c===c).sort((a,b)=>b.d.localeCompare(a.d))).filter(x=>x.length);
  $('hw').hidden=!g.length;
- $('hl').innerHTML=g.map(([a,b])=>`<article class="hb"><h3>${esc(a.c.replace(/^金[城湖] /,''))}<small>${dl(a.d)} 上課</small></h3>${by(a.w)}${hbody(a,true)}${b?`<details><summary>看上一次 ${dl(b.d)}</summary>${hbody(b)}</details>`:''}</article>`).join('');
+ $('hl').innerHTML=g.map(([a,b])=>`<article class="hb"><h3>${esc(a.c.replace(/^金[城湖] /,''))}<small>上課日 ${dl(a.d)}</small></h3>${by(a.w)}${hbody(a,true)}${b?`<details><summary>看上一次 ${dl(b.d)}</summary>${hbody(b)}</details>`:''}</article>`).join('');
 }
 const items=r=>String(r.to||'全部').split(/[,，、\n]+/).map(x=>x.trim()).filter(Boolean);
 // 這則公告跟哪些班有關；看不懂的對象就給所有人看，寧可多看到，不要漏掉
