@@ -131,6 +131,7 @@ header.ok{background:#b93d14;padding:10px 0}header.ok #day,header.ok #big,header
 .hb summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:#1b5fa8;cursor:pointer;margin-top:4px}
 .hb .by{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;margin-top:6px}.by img{width:36px;height:36px;border-radius:50%}
 .hb details dl{padding-bottom:8px}
+.hb .vid{display:block;width:fit-content;margin:6px 0 8px;padding:8px 14px;border-radius:10px;background:#1b5fa8;color:#fff;font-size:16px;font-weight:700;text-decoration:none}
 .hb .pics{display:flex;gap:10px;padding:8px 0 12px;border:0}.hb .pics a{flex:1;min-width:0;max-width:240px;color:#1b5fa8;font-size:14px;font-weight:700;text-align:center;text-decoration:none}.hb .pics img{width:100%;height:auto;display:block;border:1px solid #9fb4c8;border-radius:6px;margin-bottom:4px}
 </style>
  <div class="bar" id="ht"><h2>未來一週公告</h2></div>
@@ -259,11 +260,13 @@ let done=get('news.done',{});
 const FACE={'陳刀':'chen','呂佳':'lujia','延宏':'yanhong','薛寶':'xuebao','VIVIAN':'vivian','恰吉':'chagee','ANNA':'anna','KAREN':'karen','Tina':'tina','Jennifer':'jennifer','小豪':'xiaohao','張靖':'zhangjing','倪耀':'niyao'};
 const by=n=>FACE[n]?`<div class="by"><img src="teacher/t/${FACE[n]}.jpg" alt="">${esc(n)}老師</div>`:'';
 
+// 作業裡的網址變成按鈕
+const lk=t=>esc(t).replace(/\s*(https?:\/\/[\w./%#?=~-]+)/g,'<a class="vid" href="$1" target="_blank" rel="noopener">▶ 點這裡看教學影片</a>');
 // 聯絡簿附圖：「班級|上課日期」→ [圖檔, 圖說]，圖檔放 news/，檔名 pic- 開頭
 const PICS={
  '金城 7A數學|2026-12-24':[['pic-20261224-7a-1.jpg','正面 1～10 題'],['pic-20261224-7a-2.jpg','背面 11～20 題']]};
 const pics=b=>{const p=PICS[b.c+'|'+b.d];return p?`<dt>考卷圖片（點一下放大）</dt><dd class="pics">${p.map(x=>`<a href="${x[0]}" target="_blank" rel="noopener"><img src="${x[0]}" alt="${esc(x[1])}" loading="lazy"><span>${esc(x[1])}</span></a>`).join('')}</dd>`:''};
-const hbody=(b,tick)=>`<dl>${b.p?`<dt>今日進度</dt><dd><p>${esc(b.p)}</p></dd>`:''}${b.do.length?'<dt>回家作業</dt>':''}${b.do.map((x,i)=>{const k=b.c+b.d+i;return`<dd>${tick?`<label><input type="checkbox" data-k="${esc(k)}"${done[k]?' checked':''}><span>${esc(x)}</span></label>`:`<p>${esc(x)}</p>`}</dd>`}).join('')}${b.test?`<dt>下次要考</dt><dd><p>${esc(b.test)}</p></dd>`:''}${b.bring?`<dt>下次要帶</dt><dd><p>${esc(b.bring)}</p></dd>`:''}${pics(b)}</dl>`;
+const hbody=(b,tick)=>`<dl>${b.p?`<dt>今日進度</dt><dd><p>${esc(b.p)}</p></dd>`:''}${b.do.length?'<dt>回家作業</dt>':''}${b.do.map((x,i)=>{const k=b.c+b.d+i;return`<dd>${tick?`<label><input type="checkbox" data-k="${esc(k)}"${done[k]?' checked':''}><span>${lk(x)}</span></label>`:`<p>${lk(x)}</p>`}</dd>`}).join('')}${b.test?`<dt>下次要考</dt><dd><p>${esc(b.test)}</p></dd>`:''}${b.bring?`<dt>下次要帶</dt><dd><p>${esc(b.bring)}</p></dd>`:''}${pics(b)}</dl>`;
 const dl=d=>md(d)+'（'+wd(d)+'）';
 function paintBooks(){
  const g=my.map(c=>books.filter(b=>b.c===c).sort((a,b)=>b.d.localeCompare(a.d))).filter(x=>x.length);
