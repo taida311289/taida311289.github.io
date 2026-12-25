@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文法抓漏 試行版</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="國中英文文法練習的手機網頁，像小遊戲。學生先選 7、8、9 年級，每次抓 5 句，點出句子裡多的或錯的字，有中文對照、音效和英文朗讀，看一句話講解，再補漏掉的知識點。範圍是上學期 L5。過程中可以點選回饋，說哪一句怪、太難或太簡單。亮黃底、黑字、水管進度條。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--y:#ffd60a;--k:#111;--w:#fff;--b:#0050c8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--y);color:var(--k);font:700 18px/1.5 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--b);outline-offset:3px}
+#app{max-width:460px;min-height:100vh;min-height:100dvh;margin:auto;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px 0}
+header button,header span{border:0;background:none;padding:8px 0;min-height:44px;display:flex;align-items:center}
+header .name{font-size:22px;font-weight:900}
+.pipe{position:relative;height:62px;margin-top:10px;display:flex;justify-content:space-around;padding:0 16px}
+.pipe::before{content:'';position:absolute;left:0;right:0;top:10px;height:16px;background:var(--k)}
+.j{position:relative;width:36px;text-align:center}
+.j b{display:block;height:36px;line-height:28px;border:4px solid var(--k);border-radius:8px;background:var(--y);font-size:16px;font-weight:900}
+.j.on b{background:var(--w)}.j.ok b{background:var(--k);color:var(--w)}.j.no b{background:var(--b);color:var(--w)}
+.j svg{display:block;margin:3px auto 0;animation:drip .5s ease-in}
+@keyframes drip{from{transform:translateY(-10px) scale(.4)}}
+main{flex:1;display:flex;flex-direction:column}
+h1{margin:16px 24px 0;font-size:clamp(34px,10.4vw,42px);line-height:1.25;font-weight:900;white-space:pre-line}
+h1.q{min-height:2.5em}
+.sub{margin:16px 24px 0;font-size:18px}
+.tiles{margin:20px 24px 24px;display:flex;flex-wrap:wrap;gap:10px 8px}
+.t{min-height:54px;padding:0 12px;border:3px solid var(--k);border-radius:10px;background:var(--w);font-size:25px}
+.t.miss{background:#ffe875;border-style:dashed}
+.t.why{color:var(--b);border-color:var(--b)}
+.t.hit{background:var(--b);color:var(--w);animation:pop .3s ease-out}
+.t.cut{text-decoration:line-through;text-decoration-thickness:4px;transform:rotate(-6deg)}
+@keyframes pop{from{transform:scale(1.35)}}
+.foot{margin-top:auto;padding:12px 24px 28px;display:grid;gap:12px}
+.panel{margin-top:auto;background:var(--k);color:var(--w);padding:24px 24px 28px;display:grid;gap:18px}
+.panel p{margin:0;font-size:22px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:48px;padding:0 14px;border:3px solid currentColor;border-radius:10px;background:none;font-size:17px}
+.flag{justify-self:center;min-height:44px;border:0;background:none;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.thanks{margin:0;font-size:17px;text-align:center}
+.fb{margin:0 24px 8px;padding:16px;border:3px dashed var(--k);border-radius:10px;display:grid;gap:12px}
+.fb p{margin:0;font-size:19px}.fb input{width:100%;margin:0}
+.grade{min-height:104px;padding:14px 20px;border:4px solid var(--k);border-radius:14px;background:var(--w);text-align:left;display:grid;gap:2px;align-content:center;line-height:1.3}
+.grade b{font-size:30px;font-weight:900}.grade span{font-size:17px}
+.zh{margin:-8px 24px 20px;font-size:18px;font-weight:700}
+.say{display:inline-flex;align-items:center;gap:8px;justify-self:start;min-height:44px;padding:0 14px 0 10px;border:3px solid currentColor;border-radius:10px;background:none;font-size:17px}
+.say svg,.snd svg{width:24px;height:24px;flex:none}
+header .snd{padding:8px;margin-left:auto;margin-right:6px;min-width:44px;justify-content:center}
+.big{min-height:60px;border:0;border-radius:10px;background:var(--k);color:var(--y);font-size:21px;font-weight:900}
+.panel .big{background:var(--y);color:var(--k)}
+.line{min-height:52px;border:3px solid var(--k);border-radius:10px;background:none;font-size:17px}
+.list{margin:18px 24px 24px;display:grid;gap:10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:10px 16px;border:3px solid var(--k);border-radius:10px;background:var(--w);text-align:left;line-height:1.35}
+.row i{flex:none;font-style:normal;font-size:16px;font-weight:900}
+.row.no i{color:var(--b)}.row.ok{background:var(--k);color:var(--w)}.row.new{background:none}
+h2{margin:26px 24px 0;font-size:18px;font-weight:900}
+h2+.list{margin-top:10px}
+.rule{margin:18px 24px 0;font-size:24px;line-height:1.45}
+input{display:block;width:calc(100% - 48px);height:60px;margin:18px 24px 0;padding:0 16px;border:3px solid var(--k);border-radius:10px;background:var(--w);font-size:18px}
+input::placeholder{color:#666;opacity:1}
+a{color:inherit;font-size:16px;justify-self:center;padding:10px}
+</style>
+<div id="app"></div>
+<script>
+{
+// 句子寫法：[he]＝多的字　{who>which}＝錯的字換成對的　*who＝看出來的線索
+const V={7:'smi4rMzpMEw',8:'kHY-DpftR6E',a:'QtbMacnNkUE',b:'TULY2KivVHY'};
+const G={
+7:{t:'現在進行式',e:[1,0,2,5,3,4,6,7,8],p:[
+{id:'G7-01',z:["看！那隻貓正在沙發上睡覺。", "他們現在正在玩遊戲。", "我現在正在吃午餐。", "Ben 現在正在看書。"],n:'be 和 V-ing 缺一不可',ask:'「正在」怎麼說？',k:'正在 進行式 ing',r:'「正在做」要有兩個零件：be 動詞＋V-ing。',s:['Look! The cat *is {sleep>sleeping} on the sofa.','They *are {play>playing} games now.','I *am {eat>eating} lunch now.','Ben *is {reads>reading} a book now.']},
+{id:'G7-02',z:["我的兄弟們現在正在玩。", "我現在正在看電視。", "Amy 正在畫一隻貓。", "我們正在吃晚餐。"],n:'be 動詞跟著主詞換',ask:'什麼時候用 is，什麼時候用 are？',k:'be動詞 主詞 am is are',r:'be 動詞跟著主詞換：I am、he is、they are。',s:['My *brothers {is>are} playing now.','*I {is>am} watching TV now.','*Amy {are>is} drawing a cat.','*We {is>are} having dinner.']},
+{id:'G7-03',z:["她正在寫一封信。", "他正在做蛋糕。", "他們現在正在跳舞。", "爸爸正在開車。"],n:'去 e 加 ing',ask:'加 ing 要不要去 e？',k:'拼字 拼法 去e writing',r:'字尾的 e 不發音，先去掉再加 ing。',s:['She is {writeing>writing} a letter.','He is {makeing>making} a cake.','They are {danceing>dancing} now.','Dad is {driveing>driving} a car.']},
+{id:'G7-04',z:["Tom 正在公園跑步。", "我們現在正在游泳。", "媽媽正在切蛋糕。", "他正坐在門邊。"],n:'最後一個字母寫兩次',ask:'為什麼 running 有兩個 n？',k:'拼字 拼法 重複 兩次 running',r:'短母音加一個子音，最後一個字母要寫兩次。',s:['Tom is {runing>running} in the park.','We are {swiming>swimming} now.','Mom is {cuting>cutting} the cake.','He is {siting>sitting} by the door.']},
+{id:'G7-05',z:["他現在沒有在看電視。", "他們現在沒有在睡覺。", "她現在沒有在煮飯。", "我們現在沒有在打球。"],n:"否定用 isn't、aren't",ask:"「沒有正在」要用 don't 嗎？",k:'否定 沒有 not',r:"後面是 V-ing，否定就用 isn't、aren't，不用 don't。",s:["He {doesn't>isn't} *watching TV right now.","They {don't>aren't} *sleeping right now.","She {doesn't>isn't} *cooking right now.","We {don't>aren't} *playing ball right now."]},
+{id:'G7-06',z:["你媽媽現在正在煮晚餐嗎？", "他們現在正在唱歌嗎？", "Leo 現在正在睡覺嗎？", "你現在正在閱讀嗎？"],n:'問句把 be 搬到最前面',ask:'問句開頭用 Do 還是 Is？',k:'問句 疑問 does',r:'問「正在…嗎」，be 動詞搬到最前面，不用 Do、Does。',s:['{Does>Is} your mom *cooking right now?','{Do>Are} they *singing right now?','{Does>Is} Leo *sleeping right now?','{Do>Are} you *reading right now?']},
+{id:'G7-07',z:["他們現在正在做什麼？", "Amy 現在正在做什麼？", "你現在正要去哪裡？", "你哥哥現在正在做什麼？"],n:'問「正在做什麼」',ask:'What are you doing 怎麼排？',k:'做什麼 what doing 問句',r:'問「正在做什麼」：What＋be 動詞＋人＋doing？',s:['What {do>are} they *doing right now?','What {does>is} Amy *doing right now?','Where {do>are} you *going right now?','What {are>is} your *brother doing now?']},
+{id:'G7-08',z:["Amy 每天走路上學。", "聽！那個寶寶正在哭。", "他每天喝牛奶。", "看！正在下雨。"],n:'now 和 every day 不一樣',ask:'什麼時候用進行式？',k:'簡單式 現在式 now everyday every day look listen',r:'now、Look!、Listen! 用進行式；every day 用簡單式。',s:['Amy {walking>walks} to school *every *day.','*Listen! The baby {cries>is crying}.','He {drinking>drinks} milk *every *day.','*Look! It {rains>is raining}.']},
+{id:'G7-09',z:["Leo 喜歡那個玩具。", "我想要一台新的腳踏車。", "她知道我的名字。", "我們喜歡這首歌。"],n:'like、want 不用進行式',ask:'每個動詞都可以加 ing 嗎？',k:'like want know 喜歡',r:'like、want、know 是心裡的感覺，不用進行式，也不用加 be。',s:['Leo [is] *likes that toy.','I [am] *want a new bike.','She [is] *knows my name.','We [are] *like this song.']}
+]},
+8:{t:'三花一付：spend、cost、take、pay',e:[0,5,1,3,2,4,6,8,7,9],p:[
+{id:'G8-01',z:["這雙鞋花了我 2,000 元。", "我花了 500 元買這本書。", "這個包包花了我 900 元。", "媽媽付了 300 元買這個蛋糕。"],n:'先看主詞，再選動詞',ask:'四個花費動詞怎麼分？',k:'三花一付 主詞 差別 差在哪 spend cost take pay',r:'先看主詞：人用 spend、pay，東西用 cost，事情用 take。',s:['The *shoes {spent>cost} me NT$2,000.','*I {cost>spent} NT$500 on the book.','The *bag {paid>cost} me NT$900.','*Mom {cost>paid} NT$300 for the cake.']},
+{id:'G8-02',z:["Peter 花了 500 元買這本書。", "我花很多錢買零食。", "她花了兩個小時寫功課。", "他們花了 1,000 元買這個玩具。"],n:'spend 配 on',ask:'spend 後面用 on 還是 for？',k:'介系詞 on',r:'spend 的好搭檔是 on。',s:['Peter *spent NT$500 {for>on} the book.','I *spend much money {to>on} snacks.','She *spent two hours {for>on} her homework.','They *spent NT$1,000 {at>on} the toy.']},
+{id:'G8-03',z:["我花了兩個小時寫功課。", "Ken 花一個小時玩遊戲。", "我們花了一整個早上打掃房子。", "爸爸花了三個小時修車。"],n:'spend 時間，動詞加 ing',ask:'spend 後面是 to V 還是 V-ing？',k:'時間 ving ing 動名詞',r:'spend＋時間，後面的動詞加 ing。',s:['I *spent two hours {do>doing} my homework.','Ken *spends an hour {play>playing} games.','We *spent the morning {clean>cleaning} the house.','Dad *spent three hours {fix>fixing} the car.']},
+{id:'G8-04',z:["媽媽付了 300 元買這個蛋糕。", "我付了 50 元買這杯飲料。", "他付了 900 元買這雙鞋。", "票是誰付錢的？"],n:'pay 配 for',ask:'pay 和 spend 差在哪？',k:'付錢 介系詞 for',r:'pay 的好搭檔是 for。',s:['Mom *paid NT$300 {on>for} the cake.','I *paid NT$50 {to>for} the drink.','He *paid NT$900 {on>for} the shoes.','Who *paid {on>for} the tickets?']},
+{id:'G8-05',z:["這個包包花了你多少錢？", "這本書花了我 200 元。", "這些票花了我們 600 元。", "這支手機花了他 9,000 元。"],n:'東西＋cost＋人＋錢',ask:'可以說 I cost 嗎？',k:'多少錢 順序 受格 me',r:'東西＋cost＋人＋多少錢。人要用 me、him、us。',s:['How much did the *bag {spend>cost} you?','The book *cost {I>me} NT$200.','The *tickets {paid>cost} us NT$600.','The phone *cost {he>him} NT$9,000.']},
+{id:'G8-06',z:["這張票昨天花了我 800 元。", "我昨天付了 100 元買它。", "她昨晚花了 300 元。", "這件事昨天花了我一個小時。"],n:'四個過去式',ask:'cost 的過去式是什麼？',k:'過去式 不規則 spent paid took costed',r:'spent、paid、took，只有 cost 不變，過去式還是 cost。',s:['The ticket {costed>cost} me NT$800 *yesterday.','I {payed>paid} NT$100 for it *yesterday.','She {spended>spent} NT$300 *last *night.','It {taked>took} me an hour *yesterday.']},
+{id:'G8-07',z:["我花了一個小時打掃房間。", "他走路去那裡要十分鐘。", "我們花了兩天才完成它。", "我煮晚餐要花一個小時。"],n:'It takes 後面用 to 動詞',ask:'It takes 後面怎麼接？',k:'it take to 不定詞 時間',r:'It takes＋人＋時間＋to 動詞。',s:['It *took me an hour {cleaning>to clean} the room.','It *takes him ten minutes {walk>to walk} there.','It *took us two days {finish>to finish} it.','It *takes me an hour {cook>to cook} dinner.']},
+{id:'G8-08',z:["打掃房子花了爸爸兩個小時。", "讀這本書花了我一個星期。", "做一個蛋糕要花我一個小時。", "走路回家要花她十分鐘。"],n:'「做某件事」當主詞，用 take',ask:'V-ing 放最前面是什麼意思？',k:'動名詞 主詞 ving 事情',r:'「做某件事」放最前面當主詞，要加 ing，動詞用 take。',s:['*Cleaning the house {spent>took} Dad two hours.','*Reading this book {spent>took} me a week.','{Make>Making} a cake *takes me an hour.','*Walking home {spends>takes} her ten minutes.']},
+{id:'G8-09',z:["花了多久時間？兩個小時。", "花了多少錢？500 元。", "要花多久時間？十分鐘。", "這個包包多少錢？900 元。"],n:'How long 問時間，How much 問錢',ask:'How long 和 How much 怎麼選？',k:'問句 多久 多少錢 how long much',r:'問時間用 How long … take，問錢用 How much … cost。',s:['How {much>long} did it take? *Two *hours.','How {long>much} did it cost? *NT$500.','How {many>long} does it take? *Ten *minutes.','How much does the bag {take>cost}? *NT$900.']},
+{id:'G8-10',z:["我花了一個小時讀這本書。", "我花了一個小時讀這本書。", "這件外套花了他 3,000 元。", "他花了 3,000 元買這件外套。"],n:'換主詞，就要換動詞',ask:'改寫句子不會換',k:'改寫 換句話說 同義 互換 換',r:'意思一樣，主詞換了，動詞就要跟著換。',s:['It {spent>took} me one hour *to read the book.','*I {took>spent} one hour reading the book.','The *coat {spent>cost} him NT$3,000.','*He {cost>spent} NT$3,000 on the coat.']}
+]},
+9:{t:'介系詞片語和 who、which',e:[5,7,4,1,2,3,8,0,6,9],p:[
+{id:'G9-01',z:["桌上的那本書是我的。", "桌子底下的那隻貓很可愛。", "牆上的那張照片很舊。", "門邊的那個包包是 Amy 的。"],v:'a',n:'地點直接貼在名詞後面',ask:'「桌上的書」怎麼說？',k:'地點 桌上 介系詞',r:'地點直接貼在名詞後面，中間不用加 is。',s:['The book [is] *on the desk is mine.','The cat [is] *under the table is cute.','The picture [is] *on the wall is old.',"The bag [is] *by the door is Amy's."]},
+{id:'G9-02',z:["盒子裡的花是要給媽媽的。", "帶著兩隻狗的那個女孩是我妹妹。", "教室裡的學生們很安靜。", "那箱蘋果很重。"],v:'a',n:'動詞看最前面的主角',ask:'中間插一串，動詞要看哪一個？',k:'動詞 單數 複數 is are',r:'動詞看最前面的主角，不看離它最近的名詞。',s:['The *flowers in the box {is>are} for Mom.','The *girl with two dogs {are>is} my sister.','The *students in the classroom {is>are} quiet.','The *box of apples {are>is} heavy.']},
+{id:'G9-03',z:["你認識那個長頭髮的女孩嗎？", "那個大鼻子的男人是我的老師。", "我喜歡那間有紅色門的房子。", "那隻長尾巴的狗是我的。"],v:'a',n:'有什麼特徵，用 with',ask:'「長頭髮的女生」怎麼說？',k:'頭髮 特徵 with 有',r:'名詞後面要說「有什麼特徵」，用 with。',s:['Do you know the girl {has>with} long *hair?','The man {has>with} a big *nose is my teacher.','I like the house {has>with} a red *door.','The dog {has>with} a long *tail is mine.']},
+{id:'G9-04',z:["那個穿黑色夾克的男人是我叔叔。", "那個穿紅色洋裝的女孩是誰？", "那個戴藍色帽子的男孩是 Ken。", "那個穿白衣服的女人是護理師。"],v:'a',n:'穿什麼衣服，用 in',ask:'穿紅衣服的人，用 in 還是 with？',k:'穿 衣服 顏色 in',r:'身上穿的衣服或顏色，用 in。',s:['The man {on>in} the black *jacket is my uncle.','Who is the girl {wears>in} the red *dress?','The boy {at>in} the blue *cap is Ken.','The woman {wears>in} *white is a nurse.']},
+{id:'G9-05',z:["我有一個住在日本的朋友。", "我認識一個很會唱歌的女孩。", "她有一隻喜歡喝牛奶的狗。", "這就是幫了我的那個男孩。"],v:'b',n:'who 和 which 是膠水',ask:'who 是「誰」，為什麼放在句子中間？',k:'關代 關係代名詞 膠水 合併',r:'兩句要黏成一句，he、she、it 就換成 who 或 which。',s:['I have a *friend {he>who} lives in Japan.','I know a *girl {she>who} can sing well.','She has a *dog {it>which} likes milk.','This is the *boy {he>who} helped me.']},
+{id:'G9-06',z:["這就是那台會擦地板的機器人。", "教我們數學的那位老師很親切。", "我想要一個很輕的包包。", "你認識正在唱歌的那個男人嗎？"],v:'b',n:'人用 who，東西用 which',ask:'who、which、that 分不清楚',k:'that 人 東西 分不清',r:'人用 who，東西和動物用 which。',s:['This is the *robot {who>which} can clean the floor.','The *teacher {which>who} teaches us math is kind.','I want a *bag {who>which} is light.','Do you know the *man {which>who} is singing?']},
+{id:'G9-07',z:["站在那裡的那些男孩是我的同學。", "我有一個喜歡貓的朋友。", "路上的那些車很舊。", "她是一個網球打得很好的女孩。"],v:'b',n:'who 後面的動詞看前面的名詞',ask:'who 後面的動詞要不要加 s？',k:'動詞 加s 單數 複數',r:'who、which 後面的動詞，要看它前面那個名詞。',s:['The *boys who {is>are} standing there are my classmates.','I have a *friend who {like>likes} cats.','The *cars which {is>are} on the road are old.','She is a *girl who {play>plays} tennis well.']},
+{id:'G9-08',z:["我認識那個當醫生的男人。", "這就是贏了比賽的那個女孩。", "我有一隻很胖的貓。", "正在跑步的那些男孩是我的朋友。"],v:'b',n:'有 who 就不要再寫 he',ask:'who 後面可以再加 he 嗎？',k:'重複 he she it',r:'who 就是他，不用再叫他一次。which 也一樣。',s:['I know the man *who [he] is a doctor.','This is the girl *who [she] won the game.','I have a cat *which [it] is very fat.','The boys *who [they] are running are my friends.']},
+{id:'G9-09',z:["贏了賽跑的那個女孩是我表妹。", "住在這裡的那個男人是廚師。", "桌上的那個蛋糕是要給你的。", "打電話給你的那些男孩是我的兄弟。"],v:'b',n:'主角只要出現一次',ask:'句子太長，找不到主詞',k:'主詞 找不到 太長',r:'主角在最前面出現過了，後面直接接動詞。',s:['The *girl who won the race [she] is my cousin.','The *man who lives here [he] is a cook.','The *cake which is on the table [it] is for you.','The *boys who called you [they] are my brothers.']},
+{id:'G9-10',z:["桌子底下的那隻貓很可愛。", "長頭髮的那個女孩是我妹妹。", "椅子上的那本書是新的。", "車子裡的那個男人是李先生。"],v:'a',n:'which is 要拿掉就一起拿',ask:'which is 什麼時候可以省略？',k:'省略 不寫 which is who is',r:'who is、which is 要省就一起省，不能只留 who 或 which。',s:['The cat [which] *under the table is cute.','The girl [who] *with long hair is my sister.','The book [which] *on the chair is new.','The man [who] *in the car is Mr. Li.']}
+]}
+};
+const FLAG=['看不懂意思','答案怪怪的','太難','太簡單'],LEVEL=['太簡單','剛好','太難'],AGAIN=['會，還想玩','還好','不會'];
+const API='https://script.google.com/macros/s/AKfycbzvTGk7ex2BjmWkAc-sVkG6-JQdDsNj0uQ3V9tmqFyV0LQzOqB_F967dlsACXcNZ_f-/exec';/*收資料的網址*/
+const el=document.getElementById('app');
+let g=0,P=[],EASY=[],KEY='',save;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function setG(x){
+  g=x;P=G[x].p;EASY=G[x].e;KEY='leak-l5-g'+x;save={st:{},n:{},at:{}};ls.set('leak-l5-last',x);
+  try{const d=JSON.parse(ls.get(KEY));if(d&&d.st)save={...save,...d}}catch(e){}
+}
+// 作答和回饋：不收姓名，只有隨機代號。先放進暫存，連得上才送出
+let sid=ls.get('leak-l5-sid');if(!sid){sid=Math.random().toString(36).slice(2,8);ls.set('leak-l5-sid',sid)}
+let box=[];try{box=JSON.parse(ls.get('leak-l5-box'))||[]}catch(e){}
+let t0=Date.now();
+const put=o=>{box.push({g,...o});box=box.slice(-300);ls.set('leak-l5-box',JSON.stringify(box))};
+function send(){
+  if(!API||!box.length)return;
+  const now=box;box=[];ls.set('leak-l5-box','[]');
+  for(const x of [7,8,9]){
+    const rows=now.filter(o=>o.g===x);if(!rows.length)continue;
+    fetch(API,{method:'POST',keepalive:true,body:JSON.stringify({sid,g:x,rows})}).then(q=>q.json()).then(d=>{if(!d.ok)throw 0}).catch(()=>{box=rows.concat(box).slice(-300);ls.set('leak-l5-box',JSON.stringify(box))});
+  }
+}
+// 聲音：答對、答錯音效＋整句朗讀（audio/知識點-句子.mp3）
+let on=ls.get('leak-l5-snd')!=='0',ac=null,voice=null,fx=[];
+const buf={};
+function wake(){
+  if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=new C()}
+  if(ac.state!=='running')ac.resume().catch(()=>{});
+  return ac;
+}
+const load=key=>buf[key]||(buf[key]=fetch('audio/'+key+'.mp3').then(q=>{if(!q.ok)throw 0;return q.arrayBuffer()}).catch(()=>{delete buf[key];return null}));
+const hush=()=>{if(voice){try{voice.stop()}catch(e){}voice=null}token++};
+let token=0;
+function tone(f,at,len,type,vol){
+  const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+at;
+  o.type=type;o.frequency.setValueAtTime(f,t);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(vol,t+.012);v.gain.exponentialRampToValueAtTime(.001,t+len);
+  o.connect(v).connect(ac.destination);o.start(t);o.stop(t+len+.02);
+}
+function ding(ok){if(!on||!wake())return;if(ok){tone(659,0,.16,'triangle',.3);tone(988,.1,.32,'triangle',.3)}else{tone(233,0,.18,'square',.09);tone(175,.14,.3,'square',.09)}}
+async function read(i,s,wait){
+  hush();if(!wake())return;const my=token;
+  const [data]=await Promise.all([load(P[i].id+'-'+(s+1)),new Promise(q=>setTimeout(q,wait||0))]);
+  if(!data||my!==token)return;
+  const b=await new Promise((q,x)=>{const y=ac.decodeAudioData(data.slice(0),q,x);if(y&&y.then)y.then(q,x)}).catch(()=>null);
+  if(!b||my!==token)return;
+  voice=ac.createBufferSource();voice.buffer=b;voice.connect(ac.destination);voice.start();window.__said=P[i].id+'-'+(s+1);
+}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')send()});
+const keep=()=>ls.set(KEY,JSON.stringify(save));
+let S;
+
+const parse=str=>str.match(/\{[^}]*\}\S*|\[[^\]]*\]\S*|\S+/g).map(w=>{
+  let m;
+  if(m=w.match(/^\[(.+?)\](.*)$/))return{t:m[1]+m[2],k:'x',bare:m[1]};
+  if(m=w.match(/^\{(.+?)>(.+?)\}(.*)$/))return{t:m[1]+m[3],k:'w',bare:m[1],to:m[2],end:m[3]};
+  return w[0]==='*'?{t:w.slice(1),k:'y'}:{t:w,k:''};
+});
+const state=i=>save.st[P[i].id]||0; // 1 抓到 2 在漏
+const count=v=>P.filter((p,i)=>state(i)===v).length;
+const pickS=(i,from)=>{const id=P[i].id,n=save.n[id]||0;save.n[id]=n+1;return from?1+n%3:n%4};
+
+function round(){
+  const fresh=EASY.filter(i=>!state(i)),leak=EASY.filter(i=>state(i)===2),old=EASY.filter(i=>state(i)===1).sort((a,b)=>(save.at[P[a].id]||0)-(save.at[P[b].id]||0));
+  const ids=[...fresh,...leak,...old].slice(0,5);
+  S={v:'q',mode:'round',items:ids.map(i=>[i,state(i)?pickS(i):0]),i:0,res:[],wrong:[],done:false};
+}
+function repair(i){const k=pickS(i,true);S={v:'q',mode:'fix',p:i,items:[0,1,2].map(x=>[i,1+(k-1+x)%3]),i:0,res:[],wrong:[],done:false}}
+function tap(k){
+  if(S.done||S.wrong.includes(k))return;
+  const [i,s]=S.items[S.i],w=parse(P[i].s[s])[k];
+  if(w.k==='x'||w.k==='w'){S.done=true;S.res[S.i]=S.wrong.length?2:1}
+  else{S.wrong.push(k);if(S.wrong.length>1){S.done=true;S.res[S.i]=2}}
+  ding(w.k==='x'||w.k==='w');if(S.done&&on)read(i,s,650);
+  if(S.done){const ws=parse(P[i].s[s]);put({type:'ans',p:P[i].id,s:s+1,m:S.mode==='fix'?'補漏':'抓5句',ok:S.wrong.length?S.wrong.length>1?'沒抓到':'第二次才抓到':'一次抓到',miss:S.wrong.map(x=>ws[x].t).join('、'),sec:Math.min(999,Math.round((Date.now()-t0)/1000))})}
+  if(S.done&&S.mode==='round'){const id=P[i].id;save.st[id]=S.res[S.i];save.at[id]=Date.now();keep()}
+  draw();
+}
+function next(){
+  hush();
+  if(S.i<S.items.length-1){S.i++;S.wrong=[];S.done=false;S.flag=0}
+  else if(S.mode==='fix'){
+    const good=S.res.filter(r=>r===1).length>=2,id=P[S.p].id;
+    save.st[id]=good?1:2;save.at[id]=Date.now();keep();S={v:'fixed',p:S.p,good,res:S.res};
+  }else S={v:'end',items:S.items,res:S.res};
+  if(S.v!=='q')send();
+  draw(true);
+}
+const spk=o=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/>${o?'<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
+const sayBtn=(i,s)=>`<button class="say" data-a="say1" data-k="${i}" data-s="${s}">${spk(1)}聽整句</button>`;
+const drop='<svg width="16" height="22" viewBox="0 0 16 22" aria-hidden="true"><path d="M8 0C8 0 0 10 0 14.5a8 7.5 0 0 0 16 0C16 10 8 0 8 0Z" fill="#0050c8"/></svg>';
+const pipe=(res,n,on)=>`<div class="pipe" role="img" aria-label="共 ${n} 句，抓到 ${res.filter(r=>r===1).length} 句">${Array.from({length:n},(_,k)=>`<div class="j ${res[k]===1?'ok':res[k]===2?'no':k===on?'on':''}"><b>${k+1}</b>${res[k]===2?drop:''}</div>`).join('')}</div>`;
+const head=right=>`<header><button class="name" data-a="home">文法抓漏</button><button class="snd" data-a="snd" aria-pressed="${on}" aria-label="聲音${on?'開':'關'}">${spk(on)}</button>${right||`<button data-a="map">${g} 年級 ${count(1)}／${P.length}</button>`}</header>`;
+const rowOf=(i,tag)=>`<button class="row ${['new','ok','no'][state(i)]}" data-a="teach" data-k="${i}"><span>${esc(P[i].n)}</span><i>${tag||['還沒抓','抓到','在漏'][state(i)]}</i></button>`;
+
+const chips=(a,l)=>`<div class="chips">${l.map((t,k)=>`<button class="chip" data-a="${a}" data-k="${k}">${t}</button>`).join('')}</div>`;
+function fb(){
+  const f=S.fb||0;
+  if(!f&&+(ls.get('leak-l5-fb')||0)>=2)return '';// 每人最多問兩次，不煩人
+  return `<section class="fb" aria-label="回饋">`+(f===0?`<p>剛剛 5 句，你覺得？</p>${chips('fb0',LEVEL)}`:f===1?`<p>明天還會想玩嗎？</p>${chips('fb1',AGAIN)}`:f===2?`<p><label for="say">哪裡改掉會更好玩？一句話就好</label></p><input id="say" type="text" maxlength="120" autocomplete="off" placeholder="例如：句子太長、想要有音效"><div class="chips"><button class="chip" data-a="say">送出</button><button class="chip" data-a="nosay" style="border-color:transparent">沒有了</button></div>`:'<p class="thanks">收到，謝謝你幫忙改進！</p>')+'</section>';
+}
+const VIEW={
+grade(){
+  return `<header><span class="name">文法抓漏</span><span>試行版</span></header>${pipe([],5)}<main><h1>你的文法\n哪裡在漏？</h1><p class="sub">5 句話，3 分鐘抓出來。先選年級。</p><div class="list">${[7,8,9].map(x=>`<button class="grade" data-a="g" data-k="${x}"><b>${x} 年級</b><span>${G[x].t}</span></button>`).join('')}</div><p class="sub" style="margin-bottom:28px;font-size:16px;font-weight:500">不用登入，也不會記你的名字。</p></main>`;
+},
+q(){
+  const [i,s]=S.items[S.i],p=P[i],ws=parse(p.s[s]),x=ws.find(w=>w.k==='x'||w.k==='w'),first=S.mode==='round'&&S.i===0&&!S.done&&!S.wrong.length;
+  const hint=p.o?'有一個字可以不寫。\n點掉它。':x.k==='x'?'這句多了一個字。\n點掉它。':'這句錯了一個字。\n點出它。';
+  const what=x.k==='x'?`${p.o?'可以不寫':'多的是'} ${x.bare}。`:`${x.bare} 換 ${x.to}。`;
+  const h=!S.done?(S.wrong.length?'不是它。\n再找一次。':hint):(S.wrong.length>1?'溜走了。\n':S.wrong.length?'第二次抓到。\n':'抓到了！\n')+what;
+  const tiles=ws.map((w,k)=>{
+    const hit=S.done&&w===x,c=hit?'hit'+(w.k==='x'?' cut':''):S.done&&w.k==='y'?'why':S.wrong.includes(k)?'miss':'';
+    return `<button class="t ${c}" data-a="tap" data-k="${k}">${esc(hit&&w.to?w.to+w.end:w.t)}</button>`}).join('');
+  const last=S.i===S.items.length-1;
+  const flag=S.flag===2?'<p class="thanks">收到，謝謝你！</p>':S.flag?`<div class="chips">${FLAG.map((t,k)=>`<button class="chip" data-a="flagv" data-k="${k}">${t}</button>`).join('')}</div>`:`<button class="flag" data-a="flag">這句怪怪的？跟我們說</button>`;
+  return head()+pipe(S.res,S.items.length,S.i)+`<main><h1 class="q" aria-live="polite">${esc(h)}</h1><div class="tiles">${tiles}</div><p class="zh">${esc(p.z[s])}</p>`+
+  (S.done?`<div class="panel"><p>${esc(p.r)}</p>${sayBtn(i,s)}<button class="big" data-a="next">${last?(S.mode==='fix'?'看補好了沒':'看我漏了哪裡'):'下一句'}</button>${flag}</div>`
+  :first?`<div class="foot"><span>5 句話，3 分鐘。你抓得到幾個？</span><button class="line" data-a="ask">我知道哪裡不會，直接問</button></div>`:`<div class="foot">${flag}</div>`)+'</main>';
+},
+end(){
+  const leaks=S.items.map(x=>x[0]).filter(i=>state(i)===2),got=S.res.filter(r=>r===1).length,left=count(0);
+  return head()+pipe(S.res,S.items.length)+`<main><p class="sub">${S.items.length} 句抓到 ${got} 句</p><h1 style="margin-top:4px">${leaks.length?`還有 ${leaks.length} 個\n地方在漏。`:'滴水不漏！'}</h1><div class="list">${leaks.map(i=>rowOf(i,'補起來')).join('')}</div>${fb()}<div class="foot">`+
+  (leaks.length?`<button class="big" data-a="teach" data-k="${leaks[0]}">先補第一個</button><button class="line" data-a="round">先再抓 5 句</button>`:`<button class="big" data-a="round">再抓 5 句</button><button class="line" data-a="map">看全部 ${P.length} 個地方</button>`)+'</div></main>';
+},
+teach(){
+  const p=P[S.p],ws=parse(p.s[0]);
+  return head()+`<main><h1>${esc(p.n)}</h1><p class="rule">${esc(p.r)}</p><div class="tiles">${ws.filter(w=>w.k!=='x').map(w=>`<span class="t ${w.k==='w'?'hit':w.k==='y'?'why':''}" style="display:flex;align-items:center;animation:none">${esc(w.to?w.to+w.end:w.t)}</span>`).join('')}</div><p class="zh">${esc(p.z[0])}</p><div style="margin:0 24px">${sayBtn(S.p,0)}</div><div class="foot"><button class="big" data-a="repair" data-k="${S.p}">換我抓 3 句</button>`+
+  (V[p.v||g]?`<a href="https://www.youtube.com/watch?v=${V[p.v||g]}" target="_blank" rel="noopener">想聽薛寶老師完整講解</a>`:'')+'</div></main>';
+},
+fixed(){
+  const nextLeak=EASY.find(i=>state(i)===2&&i!==S.p);
+  return head()+pipe(S.res,3)+`<main><h1>${S.good?'補好了！':'還在滴。'}</h1><p class="rule">${S.good?esc(P[S.p].n)+'，這個地方不漏了。':'差一點點。再看一次重點，馬上補起來。'}</p><div class="foot">`+
+  (S.good?(nextLeak!==undefined?`<button class="big" data-a="teach" data-k="${nextLeak}">補下一個</button><button class="line" data-a="round">先再抓 5 句</button>`:`<button class="big" data-a="round">再抓 5 句</button><button class="line" data-a="map">看全部 ${P.length} 個地方</button>`):`<button class="big" data-a="teach" data-k="${S.p}">再補一次</button><button class="line" data-a="round">先抓別的</button>`)+'</div></main>';
+},
+map(){
+  const ok=count(1),no=count(2);
+  return head('<span>'+g+' 年級</span>')+`<main><h1>${P.length} 個地方，\n${ok===P.length?'滴水不漏！':`抓到 ${ok} 個。`}</h1><p class="sub">${no?`有 ${no} 個在漏，點一下就能補。`:'點任何一個，都可以直接練。'}</p><h2>${G[g].t}</h2><div class="list">${P.map((p,i)=>rowOf(i)).join('')}</div><div class="foot"><button class="big" data-a="round">抓 5 句</button><button class="line" data-a="grade">換年級</button>${S.sure?'<button class="line" data-a="wipe">真的要清掉全部紀錄</button>':ok+no?'<button class="line" data-a="sure">清掉紀錄，重新開始</button>':''}</div></main>`;
+},
+ask(){
+  return head()+`<main><h1><label for="stuck">哪裡卡住？</label></h1><input id="stuck" type="search" autocomplete="off" placeholder="${esc(P[EASY[1]].ask)}"><div id="hits"></div><div class="foot"><button class="line" data-a="round">不確定，先抓 5 句看看</button></div></main>`;
+}};
+// 直接問：英文字、中文兩字詞都拿來比對
+function hits(q){
+  q=q.trim().toLowerCase();
+  if(!q)return EASY;
+  const sc=P.map((p,i)=>{
+    const t=(p.ask+' '+p.n+' '+p.r).toLowerCase(),tw=new Set(t.match(/[a-z']+/g)||[]),aw=new Set((p.ask+' '+p.n).toLowerCase().match(/[a-z']+/g)||[]);
+    let s=0;
+    for(const w of new Set(q.match(/[a-z']+/g)||[]))s+=aw.has(w)?3:tw.has(w)?1:0;
+    const z=q.replace(/[^\u4e00-\u9fff]/g,'');
+    for(let k=0;k<z.length-1;k++)if((p.ask+p.n).includes(z.slice(k,k+2)))s+=1;
+    for(const a of p.k.split(' '))if(q.includes(a.toLowerCase()))s+=a.length>1?3:1;
+    return[s,i]}).filter(x=>x[0]>1).sort((a,b)=>b[0]-a[0]);
+  return sc.slice(0,5).map(x=>x[1]);
+}
+function showHits(q){
+  const h=hits(q),none=!h.length,ids=none?EASY:h;
+  document.getElementById('hits').innerHTML=`<h2>${none?'還沒找到，先看看這些':q.trim()?'你可能是卡在這裡':'常見的卡關'}</h2><div class="list">${ids.map(i=>`<button class="row" data-a="teach" data-k="${i}"><span>${esc(P[i].ask)}</span></button>`).join('')}</div>`;
+}
+function draw(top){
+  if(top&&S.v==='q')S.items.forEach(([i,s])=>load(P[i].id+'-'+(s+1)));
+  if(top||S.v==='q'&&!S.done&&!S.wrong.length&&!S.flag)t0=Date.now();
+  el.innerHTML=VIEW[S.v]();
+  if(S.v==='ask'){const f=document.getElementById('stuck');f.value=S.q||'';f.oninput=()=>{S.q=f.value;showHits(f.value)};showHits(f.value)}
+  if(top)scrollTo(0,0);
+  else if(S.done&&!S.flag){const b=el.querySelector('[data-a=next]');b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})}
+}
+el.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const k=+b.dataset.k,a=b.dataset.a;
+  if(a==='tap')return tap(k);
+  if(a==='say1')return void read(k,+b.dataset.s,0);
+  if(a==='snd'){on=!on;ls.set('leak-l5-snd',on?'1':'0');if(on)ding(true);else hush();b.setAttribute('aria-pressed',on);b.setAttribute('aria-label','聲音'+(on?'開':'關'));b.innerHTML=spk(on);return}
+  hush();
+  if(a==='flag'){S.flag=1;return draw()}
+  if(a==='flagv'){const[i,x]=S.items[S.i];put({type:'這句怪怪的',v:FLAG[k],p:P[i].id,s:x+1});S.flag=2;send();return draw()}
+  if(a==='fb0'){put({type:'難度',v:LEVEL[k]});S.fb=1;send();return draw()}
+  if(a==='fb1'){put({type:'還想玩嗎',v:AGAIN[k]});S.fb=2;send();return draw()}
+  if(a==='say'||a==='nosay'){const t=document.getElementById('say').value.trim();if(a==='say'&&!t)return;if(t&&a==='say')put({type:'建議',v:t});S.fb=3;ls.set('leak-l5-fb',+(ls.get('leak-l5-fb')||0)+1);send();return draw()}
+  if(a==='next')return next();
+  if(a==='g'){setG(k);round()}
+  else if(a==='round'||a==='home')round();
+  else if(a==='repair')repair(k);
+  else if(a==='teach')S={v:'teach',p:k};
+  else if(a==='sure'){S.sure=1;return draw()}
+  else if(a==='wipe'){save={st:{},n:{},at:{}};keep();S={v:'map'}}
+  else S={v:a};
+  draw(true);
+});
+const hot=window.claude&&window.claude.hot;
+const start=d=>{
+  const m=(location.search+location.hash).match(/g=?([789])/),want=m?+m[1]:+ls.get('leak-l5-last');
+  if(d&&d.S&&VIEW[d.S.v]){if(d.g)setG(d.g);S=d.S}
+  else if(G[want]){setG(want);round()}
+  else S={v:'grade'};
+  draw(true);send();
+};
+if(hot&&hot.snapshot)hot.snapshot(()=>({g,S}));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+window.__leak={G,parse,hits,setG,box:()=>box};
+}
+</script>
+</body>
+</html>
