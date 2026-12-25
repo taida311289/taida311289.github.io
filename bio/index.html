@@ -91,14 +91,23 @@ footer{text-align:center;font-size:13px;font-weight:700;margin-top:24px}
 .ov{position:fixed;inset:0;z-index:70;background:rgba(15,14,36,.8);display:none;place-items:center;padding:20px}.ov.on{display:grid}.bpop{position:relative;text-align:center;color:#fff;z-index:0}.rays{position:absolute;z-index:-1;left:50%;top:40%;width:420px;height:420px;margin:-210px;background:repeating-conic-gradient(rgba(255,211,61,.3) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}.nb{font-weight:900;font-size:20px;color:#ffd33d}.bpop .ic{font-size:84px;line-height:1.2}.bn{font-size:28px;font-weight:900}.bd{margin:2px 0 14px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#1d1b3a;color:#fff;padding:10px 16px;border-radius:14px;font-weight:900;z-index:80;width:max-content;max-width:90vw;text-align:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
-</style></head><body>
+</style><style>/*cover*/header{position:relative;z-index:2}
+#login{position:relative}#login::before{content:"";position:fixed;inset:-40px;z-index:-1;background:url(/img/games/bio-bg.webp) center/cover;filter:blur(30px)}#login::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(255,255,255,0.3)}
+body:has(#login.on) #brandLine{color:#fff;-webkit-text-stroke:4px #1d1b3a;paint-order:stroke fill;font-weight:900}
+.cv{position:relative;margin:-74px -12px 0;height:372px;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}.cv img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.cv+*{position:relative;margin-top:-46px}#login .parade,#login #loginBud{display:none}
+@media(min-width:660px) and (max-width:959px){.cv{margin-left:0;margin-right:0;height:520px;border-radius:26px}}
+@media(min-width:960px){body:has(#login.on) header{max-width:1080px;width:auto}
+#login{width:1080px;margin-left:calc(50% - 540px);padding-left:560px;box-sizing:border-box;min-height:min(84vh,680px)}
+.cv{position:absolute;left:12px;top:6px;margin:0;width:516px;height:min(84vh,680px);-webkit-mask-image:none;mask-image:none;border:5px solid #fff;border-radius:28px;overflow:hidden;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);box-sizing:border-box}.cv+*{margin-top:6px}}</style>
+</head><body>
 <header><div><div class="brand" id="brandLine">七年級自然・第三次段考</div><h1 id="gTitle">阿米寶 Amy 養成日記</h1></div><div class="who" id="who"></div></header>
 <nav id="nav" hidden><button data-tab="map">闖關</button><button data-tab="kids">寶寶看板</button><button data-tab="board">排行榜</button><button data-tab="admin" id="navAdmin" hidden>後台</button></nav>
 <div class="wrap">
-<section id="login" class="sec"><div class="parade" id="parade"></div><div class="card">
+<section id="login" class="sec"><div class="cv"><img src="/img/games/bio-cover.webp" alt=""></div><div class="card">
 <div class="small" style="text-align:center;font-size:16px">答題養寶寶！每 <b>20 分</b>領一個人生獎品，<br>看你的寶寶能長到多大！</div>
 <div class="clsgrid grg" id="grg" hidden></div>
-<div id="accBox"></div><div class="err" id="loginErr"></div>
+<div class="parade" id="parade" hidden></div><div id="accBox"></div><div class="err" id="loginErr"></div>
 <button class="btn big red" id="goBtn">開始養寶寶</button><div class="small" style="text-align:center;margin-top:10px">還沒有密碼？<a href="../join/" style="color:inherit;font-weight:700">先報名拿密碼</a>・<a href="../join/wrong.html" style="color:inherit;font-weight:700">📕 我的錯題本</a></div><button class="btn ghost" id="kidsOpen" style="width:100%;margin-top:10px">👀 看大家的寶寶</button>
 <div style="text-align:center;margin-top:14px"><button class="linkbtn" id="admOpen">管理員登入</button><div id="admBox" hidden><input type="password" id="pw" placeholder="管理員密碼" aria-label="管理員密碼"><button class="btn ghost" id="pwGo" style="width:100%;margin-top:8px">登入後台</button><div class="err" id="pwErr"></div></div></div></div></section>
 <section id="map" class="sec"><div class="card" id="babyBox" style="margin-top:8px"></div><div class="card" style="margin-top:12px"><div class="hero"><div id="mapBud"></div><div class="bubble" id="mapSay"></div></div></div>
