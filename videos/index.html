@@ -183,12 +183,17 @@ function hfR(g,t,e){return (t===1&&e===3?HF:t===1&&e===2?HF2:t===1&&e===1?HF1:t=
 function hfBlock(){const R=hfR(S.g,S.t,S.e);if(!R)return'';const EN=S.t===2?(S.e===3?'下三段':S.e===2?'下二段':'下一段'):S.e===3?'三段':S.e===1?'一段':'二段';const PF=S.t===2?`gaopin-g${S.g}-t2e${S.e}.pdf`:`gaopin-g${S.g}-e${S.e}.pdf`;
   const rows=R.map((r,i)=>{const ok=/^[\w-]{11}$/.test(r[1]);return `<li class="hf${ok?'':' soon'}"><span class="hfn">${S.g}-${i+1}</span><span class="hft">${esc(r[0])}</span>${ok?`<a class="hfp" href="https://www.youtube.com/shorts/${r[1]}" target="_blank" rel="noopener">▶ 解題</a>`:'<span class="hfp off">製作中</span>'}</li>`}).join('');
   return `<div class="panel hfbox"><h3>📝 ${EN}高頻 20 題</h3><p class="meta" style="margin:0">編號「${S.g}-1」＝ 考卷上的「${EN}高頻 ${S.g}-1」</p><p class="meta">先寫考卷，哪一題不會，就點那一題的解題影片。</p><a class="hfpdf" href="${PF}" target="_blank" rel="noopener">⬇ 下載考卷 PDF（含解答）</a><ol class="hfl">${rows}</ol></div>`}
+/* 應用問題 10 題：影片在 /word7/、/word8/ */
+const WP={7:['分糖果','年齡','買票','給錢','雞兔同籠','成本與打折','連續整數','剩下的幾分之幾','平均分數','幾倍少多少'],8:['年齡','連續奇數','步道','單價 × 數量','周長與面積','畢氏定理','無蓋盒子','漲價減量','握手','每 x 顆裝 x 包']};
+function wpR(g,t,e){return t===1&&e===3&&WP[g]||null}
+function wpBlock(){const R=wpR(S.g,S.t,S.e);if(!R)return'';const U=`/word${S.g}/`;
+  return `<div class="panel hfbox"><h3>✏️ 應用問題 10 題</h3><p class="meta">專門練應用問題。先自己算，再看刀哥講解。</p><a class="hfpdf" href="${U}">進入${GN[S.g]}年級應用問題</a><ol class="hfl">${R.map((r,i)=>`<li class="hf"><span class="hfn">${i+1}</span><span class="hft">${esc(r)}</span><a class="hfp" href="${U}#q${i+1}">▶ 解題</a></li>`).join('')}</ol></div>`}
 const NOW={t:1,e:3};
 let S={g:7,t:NOW.t,e:NOW.e};
 const $=id=>document.getElementById(id);
 
 function parse(){if(location.hash==='#kao'){S.g=0;return}const m=location.hash.match(/^#g([789])-t([12])-e([123])$/);if(m)S={g:+m[1],t:+m[2],e:+m[3]};else{try{const s=JSON.parse(localStorage.getItem('mv-last')||'null');if(s&&COL[s.g])S.g=s.g}catch(_){}}}
-function cnt(g,t,e){const R=hfR(g,t,e);return V.filter(v=>v.g===g&&v.t===t&&v.e===e).length+(R?R.filter(r=>/^[\w-]{11}$/.test(r[1])).length:0)}
+function cnt(g,t,e){const R=hfR(g,t,e);return V.filter(v=>v.g===g&&v.t===t&&v.e===e).length+(R?R.filter(r=>/^[\w-]{11}$/.test(r[1])).length:0)+(wpR(g,t,e)||[]).length}
 
 function render(){
   const r=document.documentElement.style;r.setProperty('--g',COL[S.g][0]);r.setProperty('--g2',COL[S.g][1]);
@@ -200,7 +205,7 @@ function render(){
   const nn=cnt(S.g,NOW.t,NOW.e);$('nowbar').innerHTML=`<span>📣 現在是${TN[NOW.t]}${EN[NOW.e]}，${GN[S.g]}年級複習影片 ${nn} 部</span>${(S.t===NOW.t&&S.e===NOW.e)?'':'<button id="gonow">馬上看</button>'}`;
   const L=V.filter(v=>v.g===S.g&&v.t===S.t&&v.e===S.e);
   const head=`<h2>${GN[S.g]}年級${TN[S.t]}・${EN[S.e]}</h2><p class="meta">${L.length?`共 ${L.length} 部解題影片，點影片就會打開 YouTube 播放。`:''}</p>`;
-  $('list').innerHTML=head+hfBlock()+(L.length||hfR(S.g,S.t,S.e)?`<div class="grid">${L.map((v,i)=>card(v,i)).join('')}</div>`:`<div class="panel empty"><b>即將上線</b>這次段考的解題影片還在製作中，敬請期待！</div>`);
+  $('list').innerHTML=head+wpBlock()+hfBlock()+(L.length||hfR(S.g,S.t,S.e)?`<div class="grid">${L.map((v,i)=>card(v,i)).join('')}</div>`:`<div class="panel empty"><b>即將上線</b>這次段考的解題影片還在製作中，敬請期待！</div>`);
   try{localStorage.setItem('mv-last',JSON.stringify(S))}catch(_){}
 }
 function card(v,i){
