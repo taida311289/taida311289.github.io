@@ -187,6 +187,8 @@ function zhBox(i,s,k,tip){
   const w=k!=null&&!a[k]?parse(P[i].s[s])[k]:null;
   return `<p class="zh">${o}${w?`<small>${esc((w.to||w.bare||w.t).replace(/[.,!?]$/,''))}：中文不用翻出來</small>`:tip?`<small>${tip}</small>`:''}</p>`;
 }
+// 回饋附上題目原句，看試算表就知道是哪一句
+const sentNo=(i,s)=>`${s+1}. ${parse(P[i].s[s]).map(w=>w.t).join(' ')}`;
 const state=i=>save.st[P[i].id]||0; // 1 抓到 2 在漏
 const count=v=>P.filter((p,i)=>state(i)===v).length;
 const pickS=(i,from)=>{const id=P[i].id,n=save.n[id]||0;save.n[id]=n+1;return from?1+n%3:n%4};
@@ -309,11 +311,11 @@ el.addEventListener('click',e=>{
   if(a==='snd'){on=!on;ls.set('leak-l5-snd',on?'1':'0');if(on)ding(true);else hush();b.setAttribute('aria-pressed',on);b.setAttribute('aria-label','聲音'+(on?'開':'關'));b.innerHTML=spk(on);return}
   hush();
   if(a==='flag'){S.flag=1;return draw()}
-  if(a==='flagv'){const[i,x]=S.items[S.i];put({type:'回報有錯',v:FLAG[k],p:P[i].id,s:x+1});S.flag=2;send();return draw()}
+  if(a==='flagv'){const[i,x]=S.items[S.i];put({type:'回報有錯',v:FLAG[k],p:P[i].id,s:sentNo(i,x)});S.flag=2;send();return draw()}
   if(a==='more'){put({type:'改什麼會更想玩',v:MORE[k]});S.fb=1;ls.set('leak-l5-fb2',+(ls.get('leak-l5-fb2')||0)+1);send();return draw()}
   if(a==='look'){S.pick=k;return draw()}
   if(a==='stuck'){
-    const[i,x]=S.items[S.i];put({type:'卡在哪裡',v:STUCK[k],p:P[i].id,s:x+1});S.stuck=2;
+    const[i,x]=S.items[S.i];put({type:'卡在哪裡',v:STUCK[k],p:P[i].id,s:sentNo(i,x)});S.stuck=2;
     if(k===4){S.slip=S.i+1;S.res[S.i]=1;if(S.mode==='round'){save.st[P[i].id]=1;keep()}}else S.slip=0;
     send();return draw();
   }
