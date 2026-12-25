@@ -44,8 +44,8 @@ renderBaby=function(){const b=babyNow(),bx=$('babyBox');if(!bx)return;const pl=h
    +'<div class="grow3">'+'<div class="bgoal">'+babyGoal(b)+'</div></div>';
   first=false;setTimeout(()=>{const m=$('me');if(m)m.classList.remove('entrance');},1700);
   $('goNow').onclick=()=>nx?setMode(nx.i):startBoss();if($('toShelf'))$('toShelf').onclick=()=>$('shelfBox').scrollIntoView({behavior:'smooth',block:'center'});
-  const lines=[$('mapSay').textContent||PLACE[pl][1],PLACE[pl][0]+'：'+PLACE[pl][1],it?'再拿 '+left+' 分，'+it[0]+'就到手！':'獎品收齊了，去打魔王！','隔天還記得，我才會長大喔！'];let k=0;
-  const talk=()=>{const t=$('talk');if(t)t.textContent=lines[k++%lines.length];};talk();
+  const lines=[()=>$('mapSay').textContent||PLACE[pl][1],PLACE[pl][0]+'：'+PLACE[pl][1],it?'再拿 '+left+' 分，'+it[0]+'就到手！':'獎品收齊了，去打魔王！','隔天還記得，我才會長大喔！'];let k=0;
+  const talk=()=>{const t=$('talk');const x=lines[k++%lines.length];if(t)t.textContent=typeof x==='function'?x():x;};talk();
   $('me').onclick=()=>{mood($('me'),'ok',900);hop($('hopper'));talk();SFX.ok();};
   clearInterval(autoT);clearInterval(talkT);if(!RM){autoT=setInterval(()=>{if(document.hidden||!$('map').classList.contains('on'))return;mood($('me'),'ok',1000);hop($('hopper'));},6500);talkT=setInterval(()=>{if(!document.hidden)talk();},6500);}
   /* 獎品櫃 */
