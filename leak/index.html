@@ -61,7 +61,10 @@ button.t.pick{box-shadow:0 0 0 4px var(--k)}
 .stuck .chip{min-height:44px;padding:0 11px;font-size:16px}
 .say{display:inline-flex;align-items:center;gap:8px;justify-self:start;min-height:44px;padding:0 14px 0 10px;border:3px solid currentColor;border-radius:10px;background:none;font-size:17px}
 .say svg,.snd svg{width:24px;height:24px;flex:none}
-header .snd{padding:8px;margin-left:auto;margin-right:6px;min-width:44px;justify-content:center}
+header{gap:8px}header button,header span{white-space:nowrap}header .cnt{font-size:16px}
+header .chg{padding:0 10px;border:3px solid var(--k);border-radius:10px;background:var(--w);font-size:17px;font-weight:900}
+@media (max-width:359px){header{padding-left:14px;padding-right:14px;gap:4px}header .name{font-size:19px}}
+header .snd{padding:8px;margin-left:auto;margin-right:0;min-width:44px;justify-content:center}
 .big{min-height:60px;border:0;border-radius:10px;background:var(--k);color:var(--y);font-size:21px;font-weight:900}
 .panel .big{background:var(--y);color:var(--k)}
 .line{min-height:52px;border:3px solid var(--k);border-radius:10px;background:none;font-size:17px}
@@ -227,7 +230,7 @@ const spk=o=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const sayBtn=(i,s)=>`<button class="say" data-a="say1" data-k="${i}" data-s="${s}">${spk(1)}聽整句</button>`;
 const drop='<svg width="16" height="22" viewBox="0 0 16 22" aria-hidden="true"><path d="M8 0C8 0 0 10 0 14.5a8 7.5 0 0 0 16 0C16 10 8 0 8 0Z" fill="#0050c8"/></svg>';
 const pipe=(res,n,on)=>`<div class="pipe" role="img" aria-label="共 ${n} 句，抓到 ${res.filter(r=>r===1).length} 句">${Array.from({length:n},(_,k)=>`<div class="j ${res[k]===1?'ok':res[k]===2?'no':k===on?'on':''}"><b>${k+1}</b>${res[k]===2?drop:''}</div>`).join('')}</div>`;
-const head=right=>`<header><button class="name" data-a="home">文法抓漏</button><button class="snd" data-a="snd" aria-pressed="${on}" aria-label="聲音${on?'開':'關'}">${spk(on)}</button>${right||`<button data-a="map">${g} 年級 ${count(1)}／${P.length}</button>`}</header>`;
+const head=right=>`<header><button class="name" data-a="home">文法抓漏</button><button class="snd" data-a="snd" aria-pressed="${on}" aria-label="聲音${on?'開':'關'}">${spk(on)}</button>${right||`<button class="cnt" data-a="map">${g}年級 ${count(1)}／${P.length}</button>`}<button class="chg" data-a="grade">換年級</button></header>`;
 const rowOf=(i,tag)=>`<button class="row ${['new','ok','no'][state(i)]}" data-a="teach" data-k="${i}"><span>${esc(P[i].n)}</span><i>${tag||['還沒抓','抓到','在漏'][state(i)]}</i></button>`;
 
 const chips=(a,l)=>`<div class="chips">${l.map((t,k)=>`<button class="chip" data-a="${a}" data-k="${k}">${t}</button>`).join('')}</div>`;
@@ -272,7 +275,7 @@ fixed(){
 },
 map(){
   const ok=count(1),no=count(2);
-  return head('<span>'+g+' 年級</span>')+`<main><h1>${P.length} 個地方，\n${ok===P.length?'滴水不漏！':`抓到 ${ok} 個。`}</h1><p class="sub">${no?`有 ${no} 個在漏，點一下就能補。`:'點任何一個，都可以直接練。'}</p><h2>${G[g].t}</h2><div class="list">${P.map((p,i)=>rowOf(i)).join('')}</div><div class="foot"><button class="big" data-a="round">抓 5 句</button><button class="line" data-a="grade">換年級</button>${S.sure?'<button class="line" data-a="wipe">真的要清掉全部紀錄</button>':ok+no?'<button class="line" data-a="sure">清掉紀錄，重新開始</button>':''}</div></main>`;
+  return head('<span class="cnt">'+g+'年級</span>')+`<main><h1>${P.length} 個地方，\n${ok===P.length?'滴水不漏！':`抓到 ${ok} 個。`}</h1><p class="sub">${no?`有 ${no} 個在漏，點一下就能補。`:'點任何一個，都可以直接練。'}</p><h2>${G[g].t}</h2><div class="list">${P.map((p,i)=>rowOf(i)).join('')}</div><div class="foot"><button class="big" data-a="round">抓 5 句</button><button class="line" data-a="grade">換年級</button>${S.sure?'<button class="line" data-a="wipe">真的要清掉全部紀錄</button>':ok+no?'<button class="line" data-a="sure">清掉紀錄，重新開始</button>':''}</div></main>`;
 },
 ask(){
   return head()+`<main><h1><label for="stuck">哪裡卡住？</label></h1><input id="stuck" type="search" autocomplete="off" placeholder="${esc(P[EASY[1]].ask)}"><div id="hits"></div><div class="foot"><button class="line" data-a="round">不確定，先抓 5 句看看</button></div></main>`;
@@ -320,7 +323,7 @@ el.addEventListener('click',e=>{
     send();return draw();
   }
   if(a==='next')return next();
-  if(a==='g'){setG(k);round()}
+  if(a==='g'){setG(k);try{history.replaceState(null,'','?g='+k)}catch(e){}round()}
   else if(a==='round'||a==='home')round();
   else if(a==='repair')repair(k);
   else if(a==='teach')S={v:'teach',p:k};
