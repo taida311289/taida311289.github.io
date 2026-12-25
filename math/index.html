@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://script.google.com">
 <title>數學斬妖隊</title>
 <meta name="description" content="每個單元都躲著一隻數學妖怪。答對一題就打掉牠一截妖力，衝上全年級排行榜！">
 <meta property="og:type" content="website">
@@ -18,11 +19,42 @@
 <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;background:#0d1238;color:#fff;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;text-align:center;overflow-x:hidden}
 .bg{position:fixed;inset:-40px;background:linear-gradient(rgba(10,14,60,.6),rgba(10,14,60,.6)),url(/img/games/math-bg.webp) center/cover;filter:blur(30px)}.k{position:relative;width:min(100vw,82svh);height:100vh;height:100svh;margin:auto;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.6);animation:in .4s}.k img{width:100%;height:100%;object-fit:cover;display:block}
 .k::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,14,60,.55),transparent 26%,transparent 56%,rgba(8,10,45,.93) 86%)}.t{position:absolute;z-index:1;left:0;right:0;top:4.5svh;font-weight:900}.t small{display:block;font-size:17px;letter-spacing:4px;color:#ffe39a;text-shadow:0 2px 6px #000}.t h1{margin:2px 0 0;font-size:clamp(54px,15vw,84px);line-height:1.1;letter-spacing:6px;padding-left:6px;color:#fff;-webkit-text-stroke:10px #1a2170;paint-order:stroke fill;text-shadow:0 5px 18px rgba(80,160,255,.9)}
-.b{position:absolute;z-index:1;left:20px;right:20px;bottom:5svh}.b a{display:block;max-width:380px;margin:0 auto;padding:15px;border-radius:99px;background:linear-gradient(#ffd75e,#ff9a1f);border:3px solid #fff;color:#4a1d00;font-size:25px;font-weight:900;text-decoration:none;box-shadow:0 6px 0 #a84d00,0 14px 30px rgba(0,0,0,.6)}.b p{margin:16px 0 0;font-size:16px;font-weight:700;color:#e4eaff}@keyframes in{from{opacity:0}}</style>
+.b{position:absolute;z-index:1;left:20px;right:20px;bottom:5svh}.b a{display:block;max-width:380px;margin:0 auto;padding:15px;border-radius:99px;background:linear-gradient(#ffd75e,#ff9a1f);border:3px solid #fff;color:#4a1d00;font-size:25px;font-weight:900;text-decoration:none;box-shadow:0 6px 0 #a84d00,0 14px 30px rgba(0,0,0,.6)}.b p{margin:16px 0 0;font-size:16px;font-weight:700;color:#e4eaff}@keyframes in{from{opacity:0}}
+.b a,.b button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.b a{animation:p 1.6s ease-in-out infinite}@keyframes p{50%{transform:scale(1.035)}}
+.mv{position:absolute;inset:0;z-index:5;background:#05071c;opacity:0;visibility:hidden;transition:opacity .18s}
+.mv.on{opacity:1;visibility:visible}
+.mv video{width:100%;height:100%;object-fit:cover;display:block}
+.mv button{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));min-width:44px;min-height:44px;padding:0 18px;border:1.5px solid rgba(255,255,255,.7);border-radius:99px;background:rgba(8,12,50,.6);color:#fff;font-weight:700;font-size:16px;line-height:1;font-family:inherit;cursor:pointer}
+.mv button:focus-visible,.b a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#skip{right:16px}#snd{left:16px}
+@media(min-aspect-ratio:3/4){.k{width:min(100vw,56.25svh)}}
+@media(prefers-reduced-motion:reduce){.b a{animation:none}}
+</style>
 </head>
 <body>
 <div class="bg"></div><main class="k"><img src="/img/games/math-cover.webp" alt="三位斬妖小劍士"><div class="t"><small>台金大門國中數學</small><h1>斬妖隊</h1></div>
-<div class="b"><a id="go" href="https://script.google.com/macros/s/AKfycbwW-CG48PRxSPmOSgrHD0eEjRchAoJo4n7HUGelWqHX_4VzoSFF2rU6N6jBISeg0pbK/exec">⚔️ 出發斬妖</a><p>正在進入遊戲大廳…</p></div></main>
-<script>setTimeout(function(){location.replace(document.getElementById('go').href)},1500);</script>
+<div class="b"><a id="go" href="https://script.google.com/macros/s/AKfycbwW-CG48PRxSPmOSgrHD0eEjRchAoJo4n7HUGelWqHX_4VzoSFF2rU6N6jBISeg0pbK/exec">⚔️ 出發斬妖</a><p>點一下開始</p></div><div class="mv" id="mv" aria-hidden="true"><video id="v" playsinline preload="auto" src="intro.mp4"></video><button id="snd" type="button">聲音：開</button><button id="skip" type="button">跳過 ›</button></div></main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},go=$('go'),mv=$('mv'),v=$('v'),snd=$('snd'),done=false,timer;
+function enter(){if(done)return;done=true;clearTimeout(timer);v.pause();location.replace(go.href)}
+function sound(on){v.muted=!on;snd.textContent=on?'聲音：開':'聲音：關';try{localStorage.setItem('zy-snd',on?'1':'0')}catch(e){}}
+try{if(localStorage.getItem('zy-snd')==='0')sound(false)}catch(e){}
+go.addEventListener('click',function(e){
+  if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();done=false;try{v.currentTime=0}catch(x){}
+  mv.classList.add('on');mv.setAttribute('aria-hidden','false');
+  timer=setTimeout(enter,4000);                       // 網路太慢：4 秒還沒開始播，就直接進大廳
+  var p=v.play();if(p&&p.catch)p.catch(function(){enter()});
+});
+v.addEventListener('playing',function(){clearTimeout(timer)});
+v.addEventListener('waiting',function(){if(!done&&mv.classList.contains('on')){clearTimeout(timer);timer=setTimeout(enter,4000)}});
+v.addEventListener('ended',enter);v.addEventListener('error',function(){if(mv.classList.contains('on'))enter()});
+snd.addEventListener('click',function(e){e.stopPropagation();sound(v.muted)});
+mv.addEventListener('click',enter);                    // 點畫面任何地方都能跳過
+window.addEventListener('pageshow',function(e){if(e.persisted){done=false;mv.classList.remove('on')}});
+})();
+</script>
 </body>
 </html>
