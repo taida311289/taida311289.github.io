@@ -121,14 +121,23 @@ h1 .en{font-family:var(--mono);font-size:22px;-webkit-text-stroke:5px #1d1b3a}
 .pd .steve.mini{width:70px;margin:0 auto}
 
 .pkprev{display:flex;gap:8px;align-items:flex-end;justify-content:center;margin:10px 0}.pkprev .steve{flex:1;min-width:0;max-width:300px}.pkold{text-align:center;flex:none}.pkold .baby{width:96px;height:94px}.pksk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.pksk button{border:2.5px solid var(--line);border-radius:12px;background:#fff;padding:6px 2px;font:inherit;font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:inherit}.pksk i{width:32px;height:32px;border-radius:50%;display:block;border:2px solid var(--line)}.pksk .sel{background:var(--chip2);outline:3px solid var(--brand)}.pkc{grid-template-columns:repeat(3,1fr)}
-</style></head><body>
+</style><style>/*cover*/header{position:relative;z-index:2}
+#login{position:relative}#login::before{content:"";position:fixed;inset:-40px;z-index:-1;background:url(/img/games/steve-bg.webp) center/cover;filter:blur(30px)}#login::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(255,255,255,0.3)}
+body:has(#login.on) #brandLine{color:#fff;-webkit-text-stroke:4px #1d1b3a;paint-order:stroke fill;font-weight:900}
+.cv{position:relative;margin:-100px -12px 0;height:372px;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}.cv img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 26%}
+.cv+*{position:relative;margin-top:-46px}#login .parade,#login #loginBud{display:none}
+@media(min-width:660px) and (max-width:959px){.cv{margin-left:0;margin-right:0;height:520px;border-radius:26px}}
+@media(min-width:960px){body:has(#login.on) header{max-width:1080px;width:auto}
+#login{width:1080px;margin-left:calc(50% - 540px);padding-left:560px;box-sizing:border-box;min-height:min(84vh,680px)}
+.cv{position:absolute;left:12px;top:6px;margin:0;width:516px;height:min(84vh,680px);-webkit-mask-image:none;mask-image:none;border:5px solid #fff;border-radius:28px;overflow:hidden;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);box-sizing:border-box}.cv+*{margin-top:6px}}</style>
+</head><body>
 <header><div><div class="brand" id="brandLine">社會・第三次段考</div><h1>史帝寶 <span class="en">Steve</span></h1><div class="sub1">養成日記</div></div><div class="who" id="who"></div></header>
 <nav id="nav" hidden><button data-tab="map">養成日記</button><button data-tab="board">排行榜</button><button data-tab="admin" id="navAdmin" hidden>後台</button></nav>
 <div class="wrap">
-<section id="login" class="sec"><div class="parade" id="parade"></div><div class="card">
+<section id="login" class="sec"><div class="cv"><img src="/img/games/steve-cover.webp" alt=""></div><div class="card">
 <div class="small" style="text-align:center;font-size:16px"><b>這一輪：<span id="rdName"></span></b><br>答對 1 題拿 1 分，<b>每 20 分領一個獎品</b>！<br>隔天還記得，史帝寶才會長大，一路上學、工作、結婚、買車、買房！</div>
 <div class="clsgrid grg" id="grg" hidden></div>
-<div id="accBox"></div><div class="err" id="loginErr"></div>
+<div class="parade" id="parade" hidden></div><div id="accBox"></div><div class="err" id="loginErr"></div>
 <button class="btn big red" id="goBtn">開始養成史帝寶</button><div class="small" style="text-align:center;margin-top:10px">還沒有密碼？<a href="../join/" style="color:inherit;font-weight:700">先報名拿密碼</a>・<a href="../join/wrong.html" style="color:inherit;font-weight:700">📕 我的錯題本</a></div>
 <div style="text-align:center;margin-top:14px"><button class="linkbtn" id="admOpen">管理員登入</button><div id="admBox" hidden><input type="password" id="pw" placeholder="管理員密碼" aria-label="管理員密碼"><button class="btn ghost" id="pwGo" style="width:100%;margin-top:8px">登入後台</button><div class="err" id="pwErr"></div></div></div></div></section>
 <section id="pick" class="sec"><div class="card" id="pickBox" style="margin-top:8px"></div></section>
