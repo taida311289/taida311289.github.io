@@ -4,8 +4,8 @@
 (function(){
 'use strict';
 var BOSS={
-  m7a:'括號脫殼妖',m7b:'變號跳跳妖',m7c:'分數疊疊妖',m7d:'等號變身妖',
-  m8a:'雙括歸零妖',m8b:'鑰匙鎖心妖',m8c:'完全平方妖',m8d:'根號公式妖',
+  m7a:'括號脫殼妖',m7b:'變號跳跳妖',m7c:'分數疊疊妖',m7d:'等號變身妖',m7e:'謎題卷妖',
+  m8a:'雙括歸零妖',m8b:'鑰匙鎖心妖',m8c:'完全平方妖',m8d:'根號公式妖',m8e:'真假雙頭妖',
   m9a:'雙心圓妖',m9b:'十圖幻妖',
   q7a:'分身狐妖',q7b:'雙頭鼎妖',q7c:'秒針雷妖',q7d:'次方塔妖',q7e:'負號翻轉妖',
   q8a:'根鬚樹妖',q8b:'三角石魔',q8c:'斜邊蛇妖',q8d:'括號鉗妖',q8e:'十字叉妖',
@@ -138,6 +138,6 @@ function start(){
   list.forEach(function(f){var i=new Image();i.onload=function(){if(++n===list.length&&!dead){clearTimeout(tm);make();ready=true;ensure();}};i.onerror=back;i.src=base+f;});
 }
 /* 答題和過關的畫面在另一支 play.js */
-function more(){if(!/^(m7[a-d]|m8[a-d]|m9[ab]|q7[a-e]|q8[a-e]|q9[a-c])$/.test(id)||D.querySelector('script[data-ykplay]'))return;var p=D.createElement('script');p.src=base+'play.js?b='+id+'&v=4';p.setAttribute('data-ykplay','1');D.head.appendChild(p);}
+function more(){if(!/^(m7[a-e]|m8[a-e]|m9[ab]|q7[a-e]|q8[a-e]|q9[a-c])$/.test(id)||D.querySelector('script[data-ykplay]'))return;var p=D.createElement('script');p.src=base+'play.js?b='+id+'&v=5';p.setAttribute('data-ykplay','1');D.head.appendChild(p);}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',function(){start();more();});else{start();more();}
 })();
