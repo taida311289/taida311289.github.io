@@ -105,7 +105,7 @@ header.ok{background:#b93d14;padding:10px 0}header.ok #day,header.ok #big,header
  <p id="day"></p><h1 id="big">讀取中</h1><p id="sub">正在拿最新公告</p><div id="td"></div>
 </div></header>
 <style>
-.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 18px;flex-wrap:wrap}
+.enlogin{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 10px;border-radius:999px;background:#2f5bd8;color:#fff;text-decoration:none;border:3px solid #0c1438;box-shadow:0 4px 0 #0c1438;animation:enp 1.8s ease-in-out infinite}.enlogin[hidden]{display:none}.enlogin i{font-style:normal;font-size:26px;background:#ffdc55;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;border:2px solid #0c1438}.enlogin span{display:flex;flex-direction:column;line-height:1.15}.enlogin small{font-size:13px;color:#ffdc55;font-weight:800}.enlogin b{font-size:17px}.enlogin:active{transform:translateY(3px);box-shadow:0 1px 0 #0c1438}@keyframes enp{50%{transform:scale(1.04)}}@media(prefers-reduced-motion:reduce){.enlogin{animation:none}}.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 18px;flex-wrap:wrap}
 .note{position:relative;color:var(--ink);background:#fff6b8;padding:24px 18px 16px;margin:0 2px 24px;box-shadow:0 5px 9px rgb(50 25 0/.3);transform:rotate(-.7deg)}
 .note:nth-child(even){transform:rotate(.6deg)}
 .note::before{content:"";position:absolute;top:-9px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9d8c,#d3261a 60%);box-shadow:2px 5px 4px rgb(0 0 0/.35)}
@@ -150,7 +150,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
 .ft{position:sticky;bottom:0;background:var(--sheet);padding:14px 0 18px;margin-top:16px}
 ol{padding-left:1.4em;margin:6px 0 16px}li{margin-bottom:6px}
 </style>
- <section id="hw" hidden><div class="bar"><h2>回家聯絡簿</h2></div><div id="hl"></div></section>
+ <section id="hw" hidden><div class="bar"><h2>回家聯絡簿</h2><a id="enlogin" class="enlogin" href="https://taida-englishitcom.lovable.app/student/homework" target="_blank" rel="noopener" hidden><i>📘</i><span><small>英文作業登入</small><b>點這裡寫線上作業 ➜</b></span></a></div><div id="hl"></div></section>
  <!--home--><style>
 @keyframes pshine{0%{left:-40%}55%,100%{left:130%}}
 @keyframes ptw{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
@@ -304,7 +304,8 @@ const hbody=(b,tick)=>`<dl>${b.p?`<dt>今日進度</dt><dd><p>${esc(b.p)}</p></d
 const dl=d=>md(d)+'（'+wd(d)+'）';
 function paintBooks(){
  const g=my.map(c=>books.filter(b=>b.c===c).sort((a,b)=>b.d.localeCompare(a.d))).filter(x=>x.length);
- $('hw').hidden=!g.length;
+ const en=my.some(c=>/英文/.test(c));$('enlogin').hidden=!en;
+ $('hw').hidden=!g.length&&!en;
  $('hl').innerHTML=g.map(([a,b])=>`<article class="hb"><h3>${esc(a.c.replace(/^金[城湖] /,''))}<small>上課日 ${dl(a.d)}</small></h3>${by(a.w)}${hbody(a,true)}${b?`<details><summary>看上一次 ${dl(b.d)}</summary>${hbody(b)}</details>`:''}</article>`).join('');
 }
 const items=r=>String(r.to||'全部').split(/[,，、\n]+/).map(x=>x.trim()).filter(Boolean);
