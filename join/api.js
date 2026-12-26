@@ -4,6 +4,7 @@ window.ACC_DEMO = (function () {   /* 網址加 ?demo=1 就是預覽模式（假
   try { if (/[?&]demo=1/.test(location.search)) sessionStorage.setItem('accDemo', '1'); return sessionStorage.getItem('accDemo') === '1'; }
   catch (e) { return /[?&]demo=1/.test(location.search); }
 })();
+window.ACC_TEST = '陳刀';   /* 老師的測試帳號（規則在這個檔案最後面；密碼只在後台核對） */
 window.accCall = async function (fn, arg) {
   if (window.ACC_DEMO) return window.accDemo(fn, arg);
   const r = await fetch(window.ACC_API, { method: 'POST', body: JSON.stringify({ fn: fn, arg: arg }) });
@@ -39,12 +40,14 @@ window.accPick = function (inp, box, where, opt) {
     if (!n) return say('');
     if (!/[\u3400-\u9fff]/.test(n[0])) return say('');
     if (!w.campus || !w.grade) return say('先選校區和年級，就會跳出你的名字');
+    if (n === window.ACC_TEST) return choose({ n: n, t: n, r: true });   /* 老師的測試帳號：要打完整名字才會出現，不在學生名單裡 */
     if (!box.children.length) say('找名字中…');
     let L; try { L = await list(w, n[0]); } catch (e) { if (my === seq) say(''); return; }
     if (my !== seq) return;
     const me = typeof saved === 'string' && L.find(function (x) { return x.n === saved; }); if (me) return choose(me);
     const m = L.filter(function (x) { return x.t.indexOf(n) === 0 || x.n.indexOf(n) === 0; });
     if (m.length === 1 && (m[0].t === n || m[0].n === n)) return choose(m[0]);
+    if (!m.length && n[0] === window.ACC_TEST[0] && saved && saved.isComposing) return say('');   /* 字還在選，先不跳視窗 */
     if (!m.length) { window.accNotMember(w.campus + w.grade + n); return say('名單裡找不到這個名字：非班內生不能玩喔！校區、年級選對了嗎？'); }
     say(opt.login ? '點你的名字' : '點你的名字');
     m.forEach(function (x) {
@@ -56,6 +59,7 @@ window.accPick = function (inp, box, where, opt) {
     });
   };
   inp.addEventListener('input', refresh);
+  inp.addEventListener('compositionend', function () { if (!cur && val()[0] === window.ACC_TEST[0]) refresh(); });
   return { item: function () { return cur; }, refresh: refresh, val: val, many: function () { return box.querySelectorAll('button').length; }, forget: function () { for (const k in cache) delete cache[k]; } };
 };
 /* ===== 預覽用假資料（不會寫進任何試算表） ===== */
@@ -165,4 +169,43 @@ window.accPick = function (inp, box, where, opt) {
       x.pw = String(1000 + Math.floor(Math.random() * 9000)); return { pw: x.pw };
     }
   };
+})();
+/* ===== 老師的測試帳號「陳刀」：國文・社會・自然・英文都能試玩 =====
+ * 密碼在後台核對，這裡沒有密碼。只有名字是陳刀的資料會被攔下來：成績、進度都不送到各科後台，所以不進排行榜、老師後台和寶寶展示。學生的資料原封不動照送。 */
+(function () {
+  const T = window.ACC_TEST, OPEN = true;   /* OPEN＝true：每一關都能直接進 */
+  const _f = window.fetch;
+  const J = function (o) { return new Response(JSON.stringify(o), { status: 200, headers: { 'Content-Type': 'application/json' } }); };
+  const saved = function () { try { const c = JSON.parse(localStorage.getItem('accUser') || 'null'); return c && c.name === T && c.pw ? c.pw : ''; } catch (e) { return ''; } };
+  window.fetch = function (u, o) {
+    if (!o || typeof o.body !== 'string' || String(u) === window.ACC_API || o.body.indexOf(T) < 0 || !/^https:\/\/script\.google\.com\//.test(String(u))) return _f.apply(this, arguments);
+    let b = null; try { b = JSON.parse(o.body); } catch (e) {}
+    if (!b || !b.arg || b.arg.name !== T) return _f.apply(this, arguments);
+    if (b.fn === 'check') return check(b.arg).then(function (d) { return J({ ok: true, data: d }); }, function (e) { return J({ ok: false, error: e.message || '連線失敗' }); });
+    if (b.fn === 'saveRound') setTimeout(function () { const s = document.getElementById('upst'); if (s) s.textContent = '測試帳號：這次分數不會記錄'; }, 300);
+    return Promise.resolve(J({ ok: true, data: b.fn === 'saveRound' || b.fn === 'saveProg' ? true : null }));
+  };
+  /* 英文平常不用密碼，所以陳刀登入英文時另外問一次 */
+  async function check(a) {
+    const go = async function (pw) { const c = { campus: a.campus, grade: a.grade, name: T, pw: pw }, d = await window.accCall('login', Object.assign({ subj: '英文' }, c)); try { localStorage.setItem('accUser', JSON.stringify(c)); } catch (e) {} return { name: d.name, campus: d.campus, grade: d.grade }; };
+    const p = saved(); if (p) { try { return await go(p); } catch (e) { if (!/不對|4 位/.test(e.message)) throw e; } }
+    return new Promise(function (ok, no) {
+      const bg = document.createElement('div'); bg.className = 'acctp';
+      bg.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(30,20,15,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+      bg.innerHTML = '<form style="width:100%;max-width:340px;background:#fff;color:#2b2522;border-radius:22px;padding:22px 20px;text-align:center"><b style="font-size:21px">測試帳號密碼</b><input type="tel" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="密碼 4 個數字" placeholder="••••" style="display:block;width:100%;box-sizing:border-box;margin:14px 0 6px;padding:12px;border:2px solid #eadccf;border-radius:14px;font:inherit;font-size:24px;font-weight:900;letter-spacing:.4em;text-align:center;color:#2b2522;background:#fff"><p style="min-height:1.4em;margin:0 0 8px;color:#c0392b;font-weight:800;font-size:15px"></p><button type="submit" style="width:100%;min-height:50px;border:0;border-radius:16px;background:linear-gradient(135deg,#f39a3d,#e8604c);color:#fff;font:inherit;font-size:18px;font-weight:900">登入</button><button type="button" style="margin-top:10px;border:0;background:none;color:#8a7d73;font:inherit;font-size:15px;text-decoration:underline">取消</button></form>';
+      const f = bg.querySelector('form'), i = bg.querySelector('input'), m = bg.querySelector('p'), B = bg.querySelectorAll('button');
+      i.oninput = function () { i.value = i.value.replace(/\D/g, '').slice(0, 4); };
+      B[1].onclick = function () { bg.remove(); no(new Error('已取消登入')); };
+      f.onsubmit = async function (e) { e.preventDefault(); if (i.value.length !== 4) { m.textContent = '密碼是 4 位數字喔'; return; } B[0].disabled = true; m.textContent = '登入中…'; try { const d = await go(i.value); bg.remove(); ok(d); } catch (x) { m.textContent = x.message || '連線失敗，請再試一次'; i.value = ''; B[0].disabled = false; } };
+      document.body.appendChild(bg); i.focus();
+    });
+  }
+  /* 每一關都打開（只有陳刀） */
+  if (OPEN) document.addEventListener('DOMContentLoaded', function () {
+    const me = function () { try { return !!USER && USER.name === T; } catch (e) { return false; } };
+    const up = function () { try { if (me() && REC && REC.lv) REC.lv.cleared = NL; } catch (e) {} };
+    if (typeof window.loadRec === 'function') { const l = window.loadRec; window.loadRec = function () { const r = l.apply(this, arguments); up(); return r; }; }
+    if (typeof window.unitOpen === 'function') { const n = window.unitOpen; window.unitOpen = function () { return me() || n.apply(this, arguments); }; }
+    if (me()) { up(); const m = document.getElementById('map'); try { if (m && m.classList.contains('on') && REC && REC.lv) goMap(); } catch (e) {} }
+  });
 })();
