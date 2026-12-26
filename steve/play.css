@@ -1,0 +1,53 @@
+/* 史帝寶：闖關裡面的華麗場景 */
+#stg{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+body.live #stage{aspect-ratio:auto;height:clamp(176px,54vw,min(36svh,330px));background:#9ed8f4;margin-top:4px}
+body.live #stage>.hm,body.live #stage #runner,body.live #stage #thief,body.live #stage .belt,body.live #stage svg.home{visibility:hidden}
+body.live #stage.gold{box-shadow:0 0 0 4px #ffc21f,0 0 34px 10px rgba(255,196,40,.95);animation:goldp 1s ease-in-out infinite}@keyframes goldp{50%{box-shadow:0 0 0 4px #ffe27a,0 0 48px 16px rgba(255,214,70,1)}}
+body.live #stage #say{left:8px;top:48px;z-index:4;animation:sayp .4s cubic-bezier(.3,1.7,.5,1) both}@keyframes sayp{from{transform:scale(.4)}}
+body.live #play{position:relative}
+body.live #playArea>.hud{position:absolute;left:10px;right:10px;top:10px;z-index:6;margin:0;background:rgba(255,250,236,.90);padding:3px 13px;min-height:34px}
+body.live #playArea>.pbar{margin-top:8px}
+/* 作答時整個畫面染上這一關的氣氛 */
+body.inplay header{display:none}body.inplay .wrap{padding-top:6px}
+body.inplay .playbox{position:relative}
+.orb{position:fixed;z-index:96;width:26px;height:26px;margin:-13px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 20%,#ffe15a 48%,rgba(255,170,30,0) 72%);box-shadow:0 0 22px 8px rgba(255,214,70,.8);animation:orb .32s cubic-bezier(.5,0,.8,.6) both}@keyframes orb{0%{transform:scale(.6)}30%{transform:scale(1.5)}100%{transform:translate(var(--x),var(--y)) scale(.7)}}
+/* 進關前的登場畫面 */
+.scn{position:relative;overflow:hidden;border-radius:22px;height:clamp(200px,60vw,330px);margin:0 0 12px!important;border:3px solid #fff;box-shadow:0 0 0 2px #e3bf80,0 10px 22px -8px rgba(100,50,0,.55);background:#9ed8f4;display:block}
+.scn .ttl{position:absolute;z-index:3;left:0;right:0;top:10px;text-align:center;font-family:var(--round);pointer-events:none;animation:ttl .7s .15s cubic-bezier(.25,1.6,.45,1) both}@keyframes ttl{from{transform:translateY(-130%) scale(1.3)}}
+.scn .ttl small{display:inline-block;background:linear-gradient(var(--brand2),var(--brand));color:#fff;border:2px solid #fff;border-radius:99px;padding:0 14px 1px;font-size:14px;box-shadow:0 3px 0 var(--deep)}
+.scn .ttl b{display:block;font-size:clamp(25px,8vw,40px);line-height:1.18;color:#ffe58a;-webkit-text-stroke:8px #6d2a05;paint-order:stroke fill;text-shadow:0 5px 0 #6d2a05,0 10px 18px rgba(0,0,0,.35)}.scn .ttl em{display:block;font-style:normal;font-size:.6em;color:#fff;-webkit-text-stroke:6px #6d2a05}
+.scn .bossn{position:absolute;z-index:3;right:8px;bottom:8px;font-family:var(--round);font-size:15px;color:#fff;background:linear-gradient(#e8503c,#a42c1b);border:2px solid #fff;border-radius:99px;padding:2px 14px 3px;box-shadow:0 3px 0 #6f1a0e;animation:bsn .5s 1.05s cubic-bezier(.3,1.7,.5,1) both;pointer-events:none}@keyframes bsn{from{transform:translateX(130%)}}
+.scn.end{height:clamp(190px,58vw,330px)}
+/* 地圖捲軸打開 */
+.gate{position:fixed;inset:0;z-index:98;pointer-events:none;overflow:hidden}
+.gate>i{position:absolute;top:-2%;bottom:-2%;width:51%;background:linear-gradient(90deg,rgba(90,45,5,.0) 88%,rgba(90,45,5,.35)),url(m/map.webp) center/cover;animation:gl .95s .16s cubic-bezier(.7,0,.25,1) both;box-shadow:0 0 40px rgba(60,30,0,.7)}
+.gate>i::after{content:"";position:absolute;top:0;bottom:0;right:-13px;width:26px;border-radius:13px;background:linear-gradient(90deg,#7a4a1c,#f0c27a 45%,#8a5520)}.gate>.l{left:0}.gate>.r{right:0;animation-name:gr}.gate>.r::after{right:auto;left:-13px}
+@keyframes gl{0%,25%{transform:none}100%{transform:translateX(-108%)}}@keyframes gr{0%,25%{transform:none}100%{transform:translateX(108%)}}
+.gt{position:absolute;left:0;right:0;top:36%;text-align:center;font-family:var(--round);animation:gt .95s both}.gt img{width:86px;animation:spin .9s cubic-bezier(.2,.7,.3,1) both}.gt b{display:block;font-size:46px;line-height:1.15;color:#ffe58a;-webkit-text-stroke:10px #6d2a05;paint-order:stroke fill}.gt span{font-size:23px;color:#fff;-webkit-text-stroke:7px #6d2a05;paint-order:stroke fill}
+@keyframes gt{0%{transform:scale(1.5);opacity:0}14%{transform:scale(1);opacity:1}52%{transform:scale(1);opacity:1}80%,100%{transform:scale(1.7);opacity:0}}
+/* 領獎寶箱 */
+.chest{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden;animation:chf 1.9s both}@keyframes chf{0%{opacity:0}8%,86%{opacity:1}100%{opacity:0}}
+.ry{position:absolute;left:50%;top:46%;width:520px;height:520px;margin:-260px;background:repeating-conic-gradient(rgba(255,226,110,.92) 0 8deg,transparent 8deg 20deg);-webkit-mask-image:radial-gradient(closest-side,#000 14%,transparent 80%);mask-image:radial-gradient(closest-side,#000 14%,transparent 80%);animation:spin 9s linear infinite}
+.chest .ry{animation:spin 9s linear infinite,chr .4s .5s both}@keyframes chr{from{opacity:0;scale:.2}}
+.chest .bx{position:absolute;left:50%;bottom:4%;width:168px;height:140px;margin-left:-84px;background:url(p/chest.webp) 0 0/1344px 140px;animation:chd .42s cubic-bezier(.4,0,.8,1.4) both,cho .34s .42s steps(7) forwards}@keyframes chd{from{transform:translateY(-240px)}}@keyframes cho{to{background-position:-1176px 0}}
+.chest img{position:absolute;left:50%;bottom:34%;width:92px;margin-left:-46px;filter:drop-shadow(0 6px 6px rgba(60,30,0,.5));animation:chi .7s .62s cubic-bezier(.2,1.5,.4,1) both}@keyframes chi{from{transform:translateY(74px) scale(.1);opacity:0}}
+.chest b{position:absolute;left:0;right:0;bottom:5%;text-align:center;font-family:var(--round);font-size:25px;color:#fff;-webkit-text-stroke:8px #7a3208;paint-order:stroke fill;animation:chi .5s .8s cubic-bezier(.2,1.6,.4,1) both}
+body.live .prize{display:none}
+/* 結算星星 */
+.rstars i{font-style:normal;display:inline-block;color:#d9cdb2;font-size:54px;line-height:1}.rstars i.on{color:#ffb800;filter:drop-shadow(0 0 12px rgba(255,190,30,.9));animation:stin .5s cubic-bezier(.3,1.5,.5,1) both}@keyframes stin{0%{transform:scale(4) rotate(-90deg);opacity:0}70%{transform:scale(.85)}}
+/* 長大 */
+.evo{position:fixed;inset:0;z-index:92;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 46%,#7a4fd8,#2b1768 60%,#140a3a);animation:fade .3s}
+.evo .ry{width:1100px;height:1100px;margin:-550px;opacity:.0;transition:opacity .4s 1.8s}.evo.go .ry{opacity:.75}
+.evo .beam{position:absolute;left:50%;top:0;bottom:0;width:250px;margin-left:-125px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);filter:blur(6px);animation:beam 1.9s both}@keyframes beam{0%{transform:scaleX(.05)}70%{transform:scaleX(1.2);opacity:1}100%{transform:scaleX(3);opacity:0}}
+.evo .nb{position:relative;font-family:var(--round);animation:evn 1.9s both}@keyframes evn{85%{opacity:1}100%{opacity:0}}
+.evo .ek{position:relative;width:min(76vw,38svh,330px);aspect-ratio:4/5}.evo .ek>div{position:absolute;inset:0}.evo .ek canvas{width:100%;height:100%}
+.evo .a{animation:eva 1.9s both}.evo .b{animation:evb 1.9s both}.evo .b canvas{animation:evb2 .6s 1.85s both}
+@keyframes eva{0%{filter:none;opacity:1}22%{filter:brightness(0) invert(1);opacity:1}35%,49%,62%,74%,84%{filter:brightness(0) invert(1);opacity:1}42%,56%,68%,79%,89%,100%{filter:brightness(0) invert(1);opacity:0}}
+@keyframes evb{0%,35%,49%,62%,74%,84%{opacity:0;filter:brightness(0) invert(1)}42%,56%,68%,79%,89%{opacity:1;filter:brightness(0) invert(1)}97%{opacity:1;filter:brightness(0) invert(1)}100%{opacity:1;filter:none}}@keyframes evb2{40%{transform:scale(1.2,.9)}70%{transform:scale(.95,1.08)}}
+.evo .en{position:relative;text-align:center;font-family:var(--round);animation:chi .6s 1.95s cubic-bezier(.2,1.6,.4,1) both}.evo .en b{display:block;font-size:36px;color:#ffe58a;-webkit-text-stroke:9px #6d2a05;paint-order:stroke fill}.evo .en span{font-size:23px;color:#fff}.evo .en em{font-style:normal;color:#ffd84a;font-size:1.3em}
+.evo .btn{position:relative;width:min(78vw,320px);margin-top:14px;animation:chi .5s 2.3s both}
+@media(max-height:700px){body.live #stage{height:clamp(160px,30svh,240px)}body.inplay .playbox{padding:8px 10px 11px}}
+@media(prefers-reduced-motion:reduce){.chest .bx{background-position:-1176px 0}.evo .a{display:none}.evo .beam{display:none}}
+#prepBox>#pGo{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5}@media(min-width:560px){#prepBox>#pGo{bottom:14px}}
+@keyframes qk{20%{transform:translateX(-5px) rotate(-1.1deg)}50%{transform:translateX(5px) rotate(1.1deg)}80%{transform:translateX(-3px)}}body.live.quake .wrap{animation:qk .35s}
+@supports(overflow:clip){body.live{overflow-x:clip;overflow-y:visible}}
