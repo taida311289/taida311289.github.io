@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陪讀專區 Study with me｜台金大門文理補習班</title>
+<meta name="description" content="學測倒數，陪你一起讀。30、60、90、120 分鐘陪讀影片，有倒數、沒倒數、番茄鐘版本，選一支就開始。">
+<link rel="canonical" href="https://taida311289.com/study-with-me/">
+<meta property="og:title" content="今天想讀多久？陪讀專區 Study with me">
+<meta property="og:description" content="30、60、90、120 分鐘，有倒數、沒倒數、番茄鐘，選一支就開始。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taida311289.com/study-with-me/">
+<meta property="og:image" content="https://taida311289.com/study-with-me/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Script;src:url(script.woff2) format('woff2');font-display:swap}
+:root{color-scheme:dark;--bg:#12160f;--card:#1c2219;--line:#343d2f;--ink:#f7f1e3;--mute:#b9bba9;--lamp:#4fd36a;--lampink:#0c2412;--warm:#ffc46a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.w{max-width:1080px;margin:0 auto;padding-inline:max(4vw,16px)}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+header{background:linear-gradient(180deg,rgba(18,22,15,.55),rgba(18,22,15,.72) 55%,var(--bg)),url(hero.webp) center 35%/cover;padding-block:16px 28px}
+.home{display:inline-block;padding:8px 0;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink)}
+.script{font-family:Script,cursive;font-size:clamp(44px,9vw,76px);line-height:1;margin:clamp(28px,7vw,72px) 0 0;color:#fff8e8}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.2;font-weight:900;margin:10px 0 18px}
+.times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:640px}
+.times button{border:2px solid rgba(247,241,227,.35);background:rgba(18,22,15,.72);border-radius:16px;padding:10px 4px 8px;line-height:1.1}
+.times b{display:block;font-size:clamp(30px,8vw,44px);font-weight:900;font-variant-numeric:tabular-nums}
+.times span{font-size:14px;color:var(--mute)}
+.times [aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:var(--lampink)}
+.times [aria-pressed=true] span{color:inherit}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+.modes button{border:1px solid var(--line);background:var(--card);border-radius:99px;min-height:44px;padding:6px 18px;font-weight:700}
+.modes [aria-pressed=true]{background:var(--ink);color:#1b1f16;border-color:var(--ink)}
+.player{margin:0 0 24px;scroll-margin-top:12px}
+.player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+.player p{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;margin:10px 0 0}
+.player a{color:var(--warm);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:20px}
+.card{display:block;text-align:left;width:100%;padding:0;border:1px solid var(--line);background:var(--card);border-radius:14px;overflow:hidden;align-self:start}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.card div{padding:12px 16px 16px}
+.card strong{display:block;font-size:20px;font-weight:900;line-height:1.35}
+.card span{color:var(--mute);font-size:15px}
+.card:not(:disabled):hover{border-color:var(--lamp)}
+.card.on{border-color:var(--lamp);box-shadow:0 0 0 2px var(--lamp)}
+.card:disabled{cursor:default}.card:disabled img{opacity:.55}.card:disabled em{font-style:normal;color:var(--warm);font-weight:700}
+.none{color:var(--mute);margin:8px 0}
+.how{margin:36px 0 0;padding:22px 0 0;border-top:1px solid var(--line)}
+.how h2{font-size:22px;margin:0 0 8px}.how ol{margin:0;padding-left:1.3em;max-width:38em}
+@media(max-width:520px){.modes{display:grid;grid-template-columns:repeat(4,auto)}.modes button{padding:6px 4px;font-size:16px}}
+footer{padding:28px 0 44px;color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="home" href="/">← 台金大門首頁</a>
+<p class="script" lang="en">Study with me</p>
+<h1>今天想讀多久？</h1>
+<div class="times" id="times" role="group" aria-label="選時間"></div>
+</div></header>
+<main class="w">
+<div class="modes" id="modes" role="group" aria-label="選版本"></div>
+<section class="player" id="player" hidden></section>
+<div class="grid" id="grid"></div>
+<p class="none" id="none" hidden>這個組合還沒有影片，換一個時間或版本看看。</p>
+<section class="how"><h2>怎麼用</h2><ol><li>先寫下這段時間要完成的一件事。</li><li>手機轉靜音，放到拿不到的地方。</li><li>按下播放，跟我們一起讀到時間結束。</li></ol></section>
+<footer>畫面是台金大門的綠燈區，學生真實讀書的樣子。<a href="/study/">看看綠燈區</a></footer>
+</main>
+<script>
+// 新增影片：在這裡加一行就好。id＝YouTube 網址最後那串；沒有 id 會顯示「即將上架」
+const V=[
+{t:30,m:'timer',id:'dqfYh9s0nOA',img:'30-timer.webp',n:'30 分鐘・有倒數',d:'不想讀的時候，先讀 30 分鐘就好'},
+{t:60,m:'timer',id:'JCM0CHQjtPo',img:'60-timer.webp',n:'60 分鐘・有倒數',d:'右上角倒數，適合寫一回題目'},
+{t:60,m:'plain',id:'1JpzR3cgF48',img:'60.webp',n:'60 分鐘・沒倒數',d:'不看時間，安靜讀，還有貓陪你'},
+{t:90,m:'timer',id:'b-OCprQtkKo',img:'90-timer.webp',n:'90 分鐘・有倒數',d:'右上角倒數，練習長時間專心'},
+{t:90,m:'plain',id:'vc_PU-si99k',img:'90.webp',n:'90 分鐘・沒倒數',d:'不看時間，放著一起讀'},
+{t:90,m:'pomo',id:'',img:'90-pomodoro.webp',n:'90 分鐘・番茄鐘＋倒數',d:'讀 25 分鐘、休息 5 分鐘，共 3 輪'},
+{t:120,m:'pomo',id:'',img:'120-pomodoro.webp',n:'120 分鐘・番茄鐘＋倒數',d:'讀 25 分鐘、休息 5 分鐘，共 4 輪'}];
+const M=[['all','全部'],['timer','有倒數'],['plain','沒倒數'],['pomo','番茄鐘']];
+let t=0,m='all',cur='';const $=i=>document.getElementById(i);
+const ok=(v,k)=>k==='all'||v.m===k||(k==='timer'&&v.m==='pomo');   // 番茄鐘也有倒數
+function btn(p,html,on,f){const b=document.createElement('button');b.type='button';b.innerHTML=html;b.setAttribute('aria-pressed',on);b.onclick=f;p.append(b)}
+function draw(){
+ $('times').replaceChildren();[30,60,90,120].forEach(x=>btn($('times'),`<b>${x}</b><span>分鐘</span>`,t===x,()=>{t=t===x?0:x;if(!V.some(v=>v.t===t&&ok(v,m)))m='all';draw()}));
+ $('modes').replaceChildren();M.forEach(([k,n])=>btn($('modes'),n,m===k,()=>{m=k;if(t&&k!=='all'&&!V.some(v=>v.t===t&&ok(v,k)))t=0;draw()}));
+ const L=V.filter(v=>(!t||v.t===t)&&ok(v,m));$('grid').replaceChildren();
+ L.forEach(v=>{const c=document.createElement('button');c.type='button';c.className='card'+(v.id&&v.id===cur?' on':'');c.disabled=!v.id;
+  c.innerHTML=`<img src="${v.img}" alt="" width="720" height="405"><div><strong>${v.n}</strong><span>${v.d}</span>${v.id?'':'<br><em>即將上架</em>'}</div>`;c.onclick=()=>play(v);$('grid').append(c)});
+ $('none').hidden=L.length>0}
+function play(v){cur=v.id;const p=$('player');p.hidden=false;
+ p.innerHTML=`<iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0" title="${v.n}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p><strong>${v.n}</strong><a href="https://youtu.be/${v.id}" target="_blank" rel="noopener">到 YouTube 觀看</a></p>`;
+ draw();p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+draw();
+</script>
+</body>
+</html>
