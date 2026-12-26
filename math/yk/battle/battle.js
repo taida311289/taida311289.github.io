@@ -95,7 +95,7 @@ function find(){
   var a=D.querySelector(C.at);if(!a)return null;
   var at=C.up?a.closest(C.up):a;if(!at||!at.parentNode)return null;
   var say=C.say?D.querySelector(C.say):null;if(C.say&&!say)return null;
-  var h=C.hide===undefined?[a]:C.hide===''?[]:C===OLD?[at]:[].slice.call(D.querySelectorAll(C.hide));
+  var h=C===OLD?[at]:C.hide===undefined?[a]:C.hide===''?[]:[].slice.call(D.querySelectorAll(C.hide));
   return {at:at,hide:h,say:say};
 }
 function make(){
