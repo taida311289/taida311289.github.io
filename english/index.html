@@ -138,28 +138,126 @@ foot,.ft{display:block;text-align:center;font-size:12px;color:var(--mute);margin
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #lgPk button small{display:none}#lgPk p{margin:10px 0 6px;font-size:14px;color:#475569}#lgPk button{font:inherit;font-size:17px;font-weight:700;padding:9px 16px;margin:0 8px 8px 0;border:2px solid #93c5fd;border-radius:12px;background:#eff6ff;color:#1e3a8a;cursor:pointer;touch-action:manipulation}#lgPk button.on,#lgPk button[aria-pressed=true]{background:#2563eb;color:#fff;border-color:#2563eb}
 </style>
-<style>/*cover*/header{position:relative;z-index:2}
-#login{position:relative}#login::before{content:"";position:fixed;inset:-40px;z-index:-1;background:url(/img/games/english-bg.webp) center/cover;filter:blur(30px)}#login::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(255,255,255,0.5)}
-body:has(#login.on) #brandLine{color:#fff;-webkit-text-stroke:4px #1d1b3a;paint-order:stroke fill;font-weight:900}
-.cv{position:relative;margin:-84px -14px 0;height:330px;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}.cv img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.cv+*{position:relative;margin-top:-46px}#login .parade,#login #loginBud{display:none}
-@media(min-width:660px) and (max-width:959px){.cv{margin-left:0;margin-right:0;height:520px;border-radius:26px}}
-@media(min-width:960px){body:has(#login.on) header{max-width:1080px;width:auto}
-#login{width:1080px;margin-left:calc(50% - 540px);padding-left:560px;box-sizing:border-box;min-height:min(84vh,680px)}
-.cv{position:absolute;left:12px;top:6px;margin:0;width:516px;height:min(84vh,680px);-webkit-mask-image:none;mask-image:none;border:5px solid #fff;border-radius:28px;overflow:hidden;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);box-sizing:border-box}.cv+*{margin-top:6px}}
-#login .say::before,#login .say::after{display:none}header .t{background:rgba(255,255,255,.88);border-radius:14px;padding:3px 14px 5px}@media(min-width:960px){body:has(#login.on) header{margin:4px calc(50% - 528px) 10px}}</style>
+<style>
+/* ===== 冰晶夜主題 ===== */
+@font-face{font-family:XB;src:url(a/xb.woff2) format("woff2");font-display:swap}
+:root{--ink:#1c2660;--mute:#5d6a9a;--line:#cfe0ff;--pri:#2f8dff;--pri2:#5a5cf0;--night:#0d1450}
+body{background:#0d1450}
+body::before{background:linear-gradient(rgba(12,18,82,.30),rgba(16,22,96,.62)),url(a/bg.webp) center top/cover;animation:none}
+#snowc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1}
+/* 舞台 */
+#stage{position:fixed;inset:0;z-index:0;background:#0d1450 url(a/bg.webp) center/cover;visibility:hidden}
+#stage.on{visibility:visible}
+#stage .k{position:relative;width:min(100vw,56.25svh);height:100vh;height:100svh;margin:auto;overflow:hidden;box-shadow:0 0 90px rgba(0,0,0,.45)}
+@media(max-aspect-ratio:9/16){#stage .k{width:100vw}}
+#stage video,#gate>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#gate{position:absolute;inset:0;z-index:6;transition:opacity .25s}#gate>img{object-position:42% 50%}#gate::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,40,120,.45),transparent 28%,transparent 60%,rgba(10,24,90,.9) 92%)}
+#gate.off{opacity:0;pointer-events:none}
+.gt{position:absolute;z-index:1;left:0;right:0;top:4.5svh;text-align:center;color:#fff;font-weight:900}.gt small{font-size:17px;letter-spacing:3px;text-shadow:0 2px 6px #0a2a70}.gt h1{margin:4px 0 0;font:900 clamp(44px,13vw,72px)/1.1 XB,"Noto Sans TC","PingFang TC",sans-serif;-webkit-text-stroke:10px #1b2a8f;paint-order:stroke fill;text-shadow:0 5px 18px rgba(80,180,255,.9)}
+@media(min-aspect-ratio:9/16){.gt h1{font-size:min(7.4svh,72px)}}
+.gb{position:absolute;z-index:2;left:20px;right:20px;bottom:5svh;text-align:center;color:#fff}.gb p{margin:16px 0 0;font-size:16px;font-weight:700}
+.gb button,.go{position:relative;display:block;width:100%;max-width:380px;margin:0 auto;padding:16px;border:3px solid #fff;border-radius:99px;font:900 25px/1.1 XB,"Noto Sans TC","PingFang TC",sans-serif;color:#5a2200;background:linear-gradient(#fff07a,#ffc32e 48%,#ff9a1f);box-shadow:0 6px 0 #b4560a,0 14px 30px rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.7);overflow:hidden;animation:pls 1.8s ease-in-out infinite}
+.gb button::after,.go::after{content:"";position:absolute;top:-20%;bottom:-20%;width:46px;left:-70px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:shn 3.2s ease-in-out infinite}
+.gb button:active,.go:active{transform:translateY(4px);box-shadow:0 2px 0 #b4560a,0 6px 14px rgba(0,0,0,.4)}
+@keyframes pls{50%{transform:scale(1.03)}}@keyframes shn{0%,55%{left:-70px}100%{left:110%}}
+#intro{position:absolute;inset:0;z-index:5;background:#fff}#intro button{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));min-width:44px;min-height:44px;padding:0 18px;border:1.5px solid rgba(255,255,255,.8);border-radius:99px;background:rgba(12,24,90,.6);color:#fff;font-weight:700;font-size:16px}#ivSkip{right:16px}#ivSnd{left:16px}
+#wipe{position:absolute;inset:0;z-index:7;background:radial-gradient(circle at 50% 45%,#fff,#d7ebff);opacity:0;pointer-events:none}#wipe.go{animation:wp .7s ease-out}@keyframes wp{0%{opacity:.95}100%{opacity:0}}
+#hm{position:absolute;inset:0;z-index:3}
+.hb{position:absolute;left:0;right:0;bottom:0;padding:34px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(20,20,110,.62) 40%,rgba(14,14,84,.82));text-align:center;color:#fff}
+.hi{font-weight:800;font-size:15px;margin-bottom:9px;text-shadow:0 1px 4px rgba(0,0,60,.8);animation:rise .5s both}.hi b{color:#ffe98a}.hi button{background:none;border:0;color:#bfe3ff;text-decoration:underline;font-size:14px;padding:6px}
+.go{animation:rise .55s .08s cubic-bezier(.2,1.5,.4,1) both,pls 1.8s 1s ease-in-out infinite}
+.h3b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:400px;margin:13px auto 0}
+.h3b button{position:relative;display:flex;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:2px 6px 2px 2px;border:2px solid rgba(255,255,255,.9);border-radius:18px;background:linear-gradient(#f7fbff,#cfe4ff);color:#24307e;box-shadow:0 4px 0 #5b78d8,0 8px 16px rgba(0,0,40,.4)}
+.h3b button:nth-child(1){animation:rise .5s .2s cubic-bezier(.2,1.5,.4,1) both}.h3b button:nth-child(2){animation:rise .5s .28s cubic-bezier(.2,1.5,.4,1) both}.h3b button:nth-child(3){animation:rise .5s .36s cubic-bezier(.2,1.5,.4,1) both}
+.h3b button:active{transform:translateY(3px);box-shadow:0 1px 0 #5b78d8}.h3b img{width:42px;height:42px;margin:-8px 0 -4px;flex:none}.h3b b{font-size:15px;font-weight:900;white-space:nowrap}.h3b i{position:absolute;right:-5px;top:-9px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#ff3f63;border:2px solid #fff;color:#fff;font:900 13px/20px system-ui,sans-serif}
+@media(max-width:350px){.h3b b{font-size:13px}.h3b img{width:34px;height:34px}}
+.rd{position:absolute;top:33%;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(28,38,130,.55);color:#fff;font-size:17px;line-height:1;padding:0;animation:rise .5s .4s both}.rd.l{left:10px}.rd.r{right:10px}.rd.r.off{opacity:.55;text-decoration:line-through}
+@keyframes rise{from{opacity:0;transform:translateY(36px) scale(.9)}}
+/* 登入：小雪寶在上面，卡片在下面 */
+body.st header,body.st .ft{display:none}body.st .wrap{pointer-events:none}body.st .wrap .scr.on{pointer-events:auto}body.st::before{display:none}body.st #snowc{display:none}
+#login{margin:52svh auto 0;max-width:460px;padding:18px 16px 26px;border-radius:30px;background:linear-gradient(#ffffff,#e4f0ff);border:3px solid #fff;box-shadow:0 -8px 40px rgba(10,10,80,.45);position:relative}
+#login.on{animation:rise .45s cubic-bezier(.2,1.3,.4,1)}
+.lgt{font:900 22px/1.2 XB,"Noto Sans TC",sans-serif;text-align:center;color:#24307e;margin:2px 40px 12px}.lgx{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:#e3ecff;color:#3b4a9a;font-size:18px}
+#login .card{border:0;box-shadow:none;background:none;padding:0;margin:0}#login .bud{display:none}#login .book{padding:8px 12px;margin:14px 0 0}#login .book img{width:58px;height:70px}#login{display:none;flex-direction:column}#login.on{display:flex}#login .book{order:3}#login .bk-n b{font-size:28px}
+/* 共用 */
+header{background:rgba(255,255,255,.93);border:3px solid #fff;border-radius:22px;padding:5px 12px 5px 6px;box-shadow:0 5px 0 rgba(70,96,220,.55),0 10px 24px rgba(0,0,40,.3)}
+#hdBud{border:0;background:none;padding:0;line-height:0;flex:none}header .t b{font-family:XB,"Noto Sans TC",sans-serif}
+.scr.on:not(#home){animation:pin .38s cubic-bezier(.2,1.2,.4,1)}@keyframes pin{from{opacity:0;transform:translateY(22px) scale(.97)}}
+.card,.qbox,.un,.rvb,.book{border-radius:24px}
+.card{background:linear-gradient(#fff,#eef5ff);border:3px solid #fff;box-shadow:0 6px 0 rgba(84,112,230,.6),0 14px 30px rgba(0,0,50,.32)}
+.sec{color:#fff;text-shadow:0 2px 6px rgba(0,0,60,.7)}.card .sec{color:var(--ink);text-shadow:none}
+#units>.small,#unList>.small,#learn>.small,#learn .sec .small,.ft,.ft .linkbtn{color:#dbe7ff!important}#units>.linkbtn,#learn .linkbtn{color:#fff;font-weight:800;font-size:15px;min-height:40px}
+#unTitle span{color:#ffe98a!important}.ft{line-height:2}
+.book{background:linear-gradient(135deg,#fff,#eaf0ff);border:3px solid #fff;box-shadow:0 5px 0 rgba(84,112,230,.55)}
+.btn{border-radius:20px;border:3px solid #fff;font-family:XB,"Noto Sans TC",sans-serif;background:linear-gradient(#5fc0ff,#2f7dff 55%,#4b57ee);box-shadow:0 6px 0 #2a35a8,0 12px 22px rgba(0,0,50,.3),inset 0 3px 0 rgba(255,255,255,.5);text-shadow:0 2px 0 rgba(20,30,120,.4)}.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #2a35a8}
+.btn.gold{color:#5a2200;text-shadow:none;background:linear-gradient(#fff07a,#ffc32e 48%,#ff9a1f);box-shadow:0 6px 0 #b4560a,0 12px 22px rgba(0,0,50,.3),inset 0 3px 0 rgba(255,255,255,.7)}.btn.ghost{background:linear-gradient(#fff,#dfeaff);color:#2b3aa8;text-shadow:none;border:3px solid #fff;box-shadow:0 5px 0 #7d95e6}
+/* 3D 小雪寶 */
+.bud{align-items:center;gap:6px}.bud>span{flex:none}
+.sx{position:relative;display:inline-block;width:124px;height:124px;margin:-10px -8px -6px -10px;filter:drop-shadow(0 8px 10px rgba(0,0,60,.35));animation:bob 2.8s ease-in-out infinite;transform-origin:50% 92%}.sx img{position:absolute;inset:0;width:100%;height:100%}
+.sx .bl{opacity:0;animation:wav 2.4s steps(1) infinite}@keyframes wav{0%,18%{opacity:1}19%,40%{opacity:0}41%,58%{opacity:1}59%,100%{opacity:0}}
+.sx:has(.bl)>img:first-child{animation:wav2 2.4s steps(1) infinite}@keyframes wav2{0%,18%{opacity:0}19%,40%{opacity:1}41%,58%{opacity:0}59%,100%{opacity:1}}
+@keyframes bob{50%{transform:translateY(-4px) scale(1.012,.988)}}
+.sx.f-wow{animation:jmp .62s cubic-bezier(.3,1.4,.5,1) 2}@keyframes jmp{0%{transform:scale(1.1,.86)}45%{transform:translateY(-26px) scale(.95,1.08) rotate(-4deg)}100%{transform:none}}
+.sx.f-sad{animation:sdw 1.6s ease-in-out infinite}@keyframes sdw{50%{transform:rotate(-3deg) scale(1.02,.97)}}
+.say{flex:1;background:linear-gradient(#fff,#eef5ff);border:3px solid #fff;border-radius:20px;box-shadow:0 5px 0 rgba(84,112,230,.55)}.say::before{left:-13px;bottom:calc(50% - 9px);border:10px solid transparent;border-right-color:#fff;border-left:0}
+/* 等級 */
+.lvg{gap:14px 10px;padding-top:26px}
+.lvb{background:linear-gradient(#fff,#e2eeff);color:var(--ink);border:3px solid var(--c);border-radius:20px;padding:34px 4px 9px;box-shadow:0 5px 0 var(--c),0 10px 18px rgba(0,0,50,.18);font-family:XB,"Noto Sans TC",sans-serif}
+.lvi{position:absolute;left:50%;top:-32px;width:74px;height:74px;margin-left:-37px;filter:drop-shadow(0 5px 5px rgba(0,0,50,.3));transition:transform .2s}.lvb:active .lvi{transform:translateY(5px) scale(1.06,.92)}
+.lvb small{opacity:1;color:var(--mute)}.lvb .gr{background:var(--c);color:#fff}.lvb .pr{background:#cfdcf5;height:8px;border-radius:4px}.lvb .pr i{background:linear-gradient(90deg,#ffe14a,#ff9a1f);border-radius:4px}
+.lvb.rec{outline:0;animation:glw 1.8s ease-in-out infinite}.lvb.rec .lvi{animation:hp 1.3s ease-in-out infinite}@keyframes hp{0%,60%,100%{transform:none}30%{transform:translateY(-9px) rotate(-5deg)}}@keyframes glw{50%{box-shadow:0 5px 0 var(--c),0 0 0 5px rgba(255,214,60,.85),0 0 26px rgba(255,214,60,.9)}}
+.lvb .rb{top:-30px;right:-8px;z-index:1}.lvb:disabled{opacity:.6;filter:grayscale(.75)}
+.rvb{border:3px solid #fff;background:linear-gradient(#ff9d5c,#ff5a6e);box-shadow:0 6px 0 #b8304a,0 12px 22px rgba(0,0,50,.3);font-family:XB,"Noto Sans TC",sans-serif}.rvb img{width:46px;height:46px;vertical-align:middle;margin:-10px 6px -6px 0}
+.un{border:3px solid #fff;background:linear-gradient(#fff,#e9f2ff);box-shadow:0 5px 0 rgba(84,112,230,.6)}.un:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 rgba(84,112,230,.6)}.un .no{border-radius:17px;box-shadow:inset 0 4px 0 rgba(255,255,255,.4),inset 0 -5px 0 rgba(0,0,40,.18);font-family:XB,sans-serif;font-size:23px}.un.wb .no{background:none;box-shadow:none}.un.wb .no img{width:58px;height:58px}.un:disabled{opacity:.72}.un .st{color:#e79a00;font-size:18px}
+/* 單字卡、作答 */
+.fcs{border:4px solid #fff;border-radius:28px;background:linear-gradient(160deg,#fff,#dcebff);box-shadow:0 7px 0 rgba(84,112,230,.7),0 16px 30px rgba(0,0,50,.35)}.fcs .en{font-family:XB,system-ui,sans-serif}
+.spk,.sp{background:linear-gradient(#7fd4ff,#3a86ff);color:#fff;box-shadow:0 3px 0 #2b52c4}.spk{border:2px solid #fff;min-height:44px}
+.hud{color:#fff;text-shadow:0 2px 4px rgba(0,0,60,.6)}.hud .sc{color:#ffe98a;font-size:20px}.hud .pg{height:14px;border-radius:8px;border:2px solid rgba(255,255,255,.9);background:rgba(255,255,255,.25)}.hud .pg i{background:linear-gradient(90deg,#7fe9ff,#ffe14a)}
+.qtype{border:2px solid #fff;font-size:14px}
+.qbox{border:4px solid #fff;background:linear-gradient(160deg,#fff,#e4f0ff);box-shadow:0 7px 0 rgba(84,112,230,.7),0 16px 30px rgba(0,0,50,.35)}
+.opt{border:3px solid #fff;border-radius:20px;background:linear-gradient(#fff,#e6f1ff);box-shadow:0 5px 0 #7d95e6;transition:transform .08s}.opt:active:not(:disabled){transform:translateY(4px) scale(.99);box-shadow:0 1px 0 #7d95e6}
+.opt.ok{background:linear-gradient(#e9ffe9,#a9f0b8);box-shadow:0 5px 0 #15803d;animation:okp .45s}.opt.bad{background:linear-gradient(#fff0f0,#ffc4c8);box-shadow:0 5px 0 #b91c1c}@keyframes okp{40%{transform:scale(1.05)}}
+#play .opts>*{animation:opi .34s cubic-bezier(.2,1.4,.4,1) both}#play .opts>*:nth-child(2){animation-delay:.05s}#play .opts>*:nth-child(3){animation-delay:.1s}#play .opts>*:nth-child(4){animation-delay:.15s}#play .opts>.ok{animation:okp .45s}@keyframes opi{from{opacity:0;transform:translateX(40px)}}
+.tile{border:2px solid #fff;border-radius:13px;font-family:XB,system-ui,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,60,.3);box-shadow:0 5px 0 rgba(20,20,90,.45),inset 0 3px 0 rgba(255,255,255,.45)}.tile:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(20,20,90,.45)}
+.tiles .tile:nth-child(6n+1){background:#ff4b57}.tiles .tile:nth-child(6n+2){background:#ff9322}.tiles .tile:nth-child(6n+3){background:#22b35a}.tiles .tile:nth-child(6n+4){background:#2492f0}.tiles .tile:nth-child(6n+5){background:#8a5cff}.tiles .tile:nth-child(6n){background:#f2569d}
+.spell{background:rgba(255,255,255,.94);border-radius:20px;padding:8px 10px 12px;box-shadow:0 5px 0 rgba(84,112,230,.6)}
+.fb{border:3px solid #fff}.wl div{border:2px solid #fff;background:linear-gradient(#fff,#edf4ff)}
+.lbr{border:3px solid #fff;background:linear-gradient(#fff,#eaf2ff)}.lbr.me{background:linear-gradient(#fff7cf,#ffe48a);border-color:#ffc32e}.chip{border-color:#fff}.chip.on{background:linear-gradient(#5fc0ff,#3a6bff);border-color:#fff}
+.pop{color:#fff;-webkit-text-stroke:7px #2b3aa8;paint-order:stroke fill;font-family:XB,sans-serif}.pop.c{color:#ffe14a}
+nav{background:rgba(18,26,110,.82);border-top:2px solid rgba(255,255,255,.35)}nav button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 2px 5px;font-size:13px;background:none;color:#dfe9ff;min-height:52px}nav button img{width:36px;height:36px;margin-top:-8px}nav button.on{background:rgba(255,255,255,.18);color:#ffe98a}nav button.on img{transform:translateY(-4px) scale(1.12)}
+button:focus-visible{outline:3px solid #ffe14a;outline-offset:2px}
+#unTitle{justify-content:flex-start;gap:4px}
+@media(min-aspect-ratio:9/16){#login{margin-top:48svh}}
+@media(prefers-reduced-motion:reduce){#stage *{animation:none!important}}
+</style>
 </head>
 <body>
 <canvas id="fx"></canvas>
+<!-- 開場動畫與主畫面 -->
+<div id="stage" class="on" aria-label="英文小雪寶主畫面"><div class="k">
+ <video id="hv" muted loop playsinline preload="auto" poster="a/home.webp?v=1" src="a/home.mp4?v=1"></video>
+ <div id="hm" hidden>
+  <button class="rd l" id="hmRe" type="button" aria-label="再看一次開場動畫">▶</button><button class="rd r" id="hmSnd" type="button" aria-label="聲音">♪</button>
+  <div class="hb"><div class="hi" id="hmHi"></div>
+   <button class="go" id="hmGo" type="button"><span>開始闖關</span></button>
+   <div class="h3b"><button type="button" id="hmRv"><img src="a/cal.webp" alt=""><b>今日複習</b><i id="hmRvN" hidden></i></button><button type="button" id="hmWb"><img src="a/book.webp" alt=""><b>錯字本</b></button><button type="button" id="hmLb"><img src="a/cup.webp" alt=""><b>排行榜</b></button></div></div>
+ </div>
+ <div id="intro" hidden><video id="iv" playsinline preload="auto" src="a/intro.mp4?v=1"></video><button id="ivSnd" type="button">聲音：開</button><button id="ivSkip" type="button">跳過 ›</button></div>
+ <div id="gate"><img src="/img/games/english-cover.webp" alt="抱著彩色積木的小雪寶"><div class="gt"><small>台金大門國中英文</small><h1>英文小雪寶</h1></div><div class="gb"><button id="gateGo" type="button">出發練功</button><p>點一下開始</p></div></div>
+ <i id="wipe"></i>
+</div></div>
+
 <div class="wrap">
 <header>
- <svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true" id="hdBud"></svg>
+ <button id="hdBud" type="button" aria-label="回主畫面"><img src="a/face.webp" alt="" width="52" height="52"></button>
  <div class="t"><small>台金大門・國中英文單字</small><b>英文小雪寶</b></div>
  <div class="who" id="who"></div>
 </header>
 
 <!-- 登入 -->
-<section class="scr" id="login"><div class="cv"><img src="/img/games/english-cover.webp" alt=""></div>
+<section class="scr" id="home"></section>
+<section class="scr" id="login"><button class="lgx" id="lgX" type="button" aria-label="回主畫面">✕</button><div class="lgt">選你的名字，出發！</div>
  <div class="book"><img src="cover.jpg" alt="OPA-ABC 單字闖關秘笈 封面"><div class="bk"><div class="bk-t">《OPA-ABC 單字闖關秘笈》</div><div class="bk-h">國中會考必備</div><div class="bk-n"><b>2800</b>英單字</div><div class="bk-f">班內學生・櫃台 <b>免費</b> 領取</div></div></div>
  <div class="bud"><span id="loginBud"></span><div class="say">嗨！我是<b>小雪寶</b> ☃️<br>每天背一點，一個字換 4 種方式考你，越熟越難喔！</div></div>
  <div class="card">
@@ -241,7 +339,7 @@ body:has(#login.on) #brandLine{color:#fff;-webkit-text-stroke:4px #1d1b3a;paint-
 
 <span class="ft">台金大門文理補習班・英文小雪寶｜題目依《OPA-ABC 單字闖關秘笈》單字自編｜發音：美式真人錄音（字典）　<button class="linkbtn" id="sndBtn">音效：開</button>　<a class="linkbtn" href="admin.html" style="color:#94a3b8">老師後台</a></span>
 </div>
-<nav id="nav" hidden><button data-t="levels" class="on">① 闖關</button><button data-t="wrong">📕 錯字本</button><button data-t="board">② 排行榜</button></nav>
+<nav id="nav" hidden><button data-t="home"><img src="a/face.webp" alt="">主畫面</button><button data-t="levels" class="on"><img src="a/star.webp" alt="">闖關</button><button data-t="wrong"><img src="a/book.webp" alt="">錯字本</button><button data-t="board"><img src="a/cup.webp" alt="">排行榜</button></nav>
 
 <script src="../join/api.js?v=5"></script>
 <script src="words.js?v=3"></script><script src="audio.js?v=2"></script><script src="sents.js?v=1"></script>
@@ -286,13 +384,12 @@ function tts(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtt
 let SOUND=lsGet('xbSound',true),AC=null;
 function tone(f,d,t,v,dl){if(!SOUND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+(dl||0);o.type=t||'sine';o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime((v||.18)*.45,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d);}catch(e){}}
 const SFX={ok:()=>{tone(880,.12,'triangle');tone(1320,.18,'triangle',.15,.08);},bad:()=>{tone(200,.25,'sawtooth',.12);},tick:()=>tone(1000,.05,'square',.05),win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.16,i*.12)),combo:()=>[784,988,1175].forEach((f,i)=>tone(f,.12,'triangle',.14,i*.06))};
-$('sndBtn').onclick=()=>{SOUND=!SOUND;lsSet('xbSound',SOUND);$('sndBtn').textContent='音效：'+(SOUND?'開':'關');};$('sndBtn').textContent='音效：'+(SOUND?'開':'關');
+$('sndBtn').onclick=()=>{SOUND=!SOUND;lsSet('xbSound',SOUND);$('sndBtn').textContent='音效：'+(SOUND?'開':'關');sndUI();};$('sndBtn').textContent='音效：'+(SOUND?'開':'關');
 
 /* ---------- 小雪寶（原創吉祥物） ---------- */
-function bud(face,size){face=face||'happy';const eyes={happy:'<path d="M37 47q4-5 8 0M55 47q4-5 8 0" stroke="#22304a" stroke-width="3.2" fill="none" stroke-linecap="round"/>',wow:'<circle cx="41" cy="46" r="4.5" fill="#22304a"/><circle cx="59" cy="46" r="4.5" fill="#22304a"/><circle cx="42.5" cy="44.5" r="1.5" fill="#fff"/><circle cx="60.5" cy="44.5" r="1.5" fill="#fff"/>',sad:'<path d="M36 44l9 3M64 44l-9 3" stroke="#22304a" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="49" r="3" fill="#22304a"/><circle cx="59" cy="49" r="3" fill="#22304a"/>',panic:'<circle cx="41" cy="46" r="5.5" fill="#fff" stroke="#22304a" stroke-width="2.5"/><circle cx="59" cy="46" r="5.5" fill="#fff" stroke="#22304a" stroke-width="2.5"/><circle cx="41" cy="46" r="2" fill="#22304a"/><circle cx="59" cy="46" r="2" fill="#22304a"/>'}[face]||'';
- const mouth={happy:'<path d="M43 56q7 7 14 0" fill="#f87171" stroke="#22304a" stroke-width="2.4"/>',wow:'<ellipse cx="50" cy="58" rx="5" ry="6" fill="#f87171" stroke="#22304a" stroke-width="2.4"/>',sad:'<path d="M43 60q7-6 14 0" fill="none" stroke="#22304a" stroke-width="2.6" stroke-linecap="round"/>',panic:'<path d="M42 58h16" stroke="#22304a" stroke-width="2.6" stroke-linecap="round"/>'}[face];
- return '<svg viewBox="0 0 100 100" width="'+(size||86)+'" height="'+(size||86)+'"><ellipse cx="50" cy="94" rx="26" ry="4" fill="#94a3b8" opacity=".3"/><circle cx="50" cy="74" r="20" fill="#fff" stroke="#bcd3ee" stroke-width="2.5"/><circle cx="50" cy="48" r="24" fill="#fff" stroke="#bcd3ee" stroke-width="2.5"/><path d="M30 34q20-24 40 0q-6-4-20-4t-20 4z" fill="#3b82f6"/><circle cx="50" cy="12" r="6" fill="#ec4899"/><rect x="27" y="62" width="46" height="9" rx="4.5" fill="#ec4899"/><rect x="58" y="66" width="9" height="20" rx="4" fill="#db2777"/>'+eyes+mouth+'<circle cx="33" cy="55" r="3.5" fill="#fbcfe8"/><circle cx="67" cy="55" r="3.5" fill="#fbcfe8"/><text x="50" y="83" text-anchor="middle" font-size="11" font-weight="900" fill="#6366f1" font-family="Arial">ABC</text></svg>';}
-$('hdBud').outerHTML=bud('happy',44);
+const BUDV='1';
+function bud(face){face=face||'happy';return '<span class="sx f-'+face+'"><img src="a/'+face+'.webp?v='+BUDV+'" alt="">'+(face==='happy'?'<img class="bl" src="a/happy2.webp?v='+BUDV+'" alt="">':'')+'</span>';}
+$('hdBud').onclick=()=>{if(!PLAYING)goHome();};['happy','happy2','wow','sad','panic'].forEach(f=>{new Image().src='a/'+f+'.webp?v='+BUDV;});
 const budAt=(id,f,s)=>{const e=$(id);if(e)e.innerHTML=bud(f,s);};
 
 /* ---------- 使用者與紀錄 ---------- */
@@ -321,8 +418,8 @@ function unitOpen(l,u){return u===0||(REC.best[unitKey(l,u-1)]|0)>=2;}
 function toast(t,ms){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),ms||2200);}
 function pop(t,c){const d=document.createElement('div');d.className='pop '+(c||'');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),900);}
 
-function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id||(id==='units'&&b.dataset.t==='levels')));$('nav').hidden=!USER||id==='play'||id==='learn';window.scrollTo(0,0);}
-function renderWho(){$('who').innerHTML=USER?'<b>'+esc(USER.name)+'</b><br>'+esc(USER.cls.replace('英文',''))+' <button class="linkbtn" id="swap">換人</button>':'';const s=$('swap');if(s)s.onclick=()=>{USER=null;lsSet('xbUser',null);renderWho();goLogin();};}
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id||(id==='units'&&b.dataset.t==='levels')));$('nav').hidden=!USER||id==='play'||id==='learn'||id==='home'||id==='login';onShow(id);window.scrollTo(0,0);}
+function renderWho(){$('who').innerHTML=USER?'<b>'+esc(USER.name)+'</b><br>'+esc(USER.cls.replace('英文',''))+' <button class="linkbtn" id="swap">換人</button>':'';const s=$('swap');if(s)s.onclick=()=>{USER=null;lsSet('xbUser',null);renderWho();goHome();};}
 
 /* ---------- 登入 ---------- */
 let LG={campus:'',grade:''},LGPK=null;
@@ -350,10 +447,10 @@ function goLevels(){if(!USER)return goLogin();show('levels');budAt('lvBud','happ
  $('lvSum').textContent='已記牢 '+mm+' 字';
  $('lvSay').innerHTML=mm===0?'從 <b>Level 1</b> 開始！每一關 20 個字，先背再考 💪':'你已經記牢 <b>'+mm+'</b> 個字了！今天再拚一關？';
  const R=recLv(),dl=dueList();
- $('rvBox').innerHTML=dl.length?'<button class="rvb" id="rvGo">📅 今日複習 <b>'+dl.length+'</b> 個字<small>隔天、第3天、第7天再答對，才算真的記牢</small></button>':(seenN(ALLW)?'<div class="rvok">✅ 今天的複習都做完了！明天再回來喔</div>':'');
+ $('rvBox').innerHTML=dl.length?'<button class="rvb" id="rvGo"><img src="a/cal.webp" alt="">今日複習 <b>'+dl.length+'</b> 個字<small>隔天、第3天、第7天再答對，才算真的記牢</small></button>':(seenN(ALLW)?'<div class="rvok">✅ 今天的複習都做完了！明天再回來喔</div>':'');
  const rg=$('rvGo');if(rg)rg.onclick=()=>{const d=shuf(dueList()).slice(0,QN);CUR_LV=d[0].lv;startRound(d,{wb:true,rv:true,u:-1});};
  if(R)$('lvSay').innerHTML+='<br>你是 <b>'+R.g+'</b>，最適合打 <b>Level '+R.a+'、'+R.b+'</b> ⭐'+(LV[R.a-1].words.length?'':'（快上架了，先複習前面的 Level！）');
- $('lvg').innerHTML=LV.map((l,i)=>{const n=l.words.length,ok=n>0,m=ok?lvMem(l.n):0,rc=R&&(l.n===R.a||l.n===R.b);return '<button class="lvb'+(rc?' rec':'')+'" data-l="'+l.n+'" style="background:'+LVCOL[i]+'"'+(ok?'':' disabled')+'>'+(rc?'<span class="rb">⭐推薦你</span>':'')+'Level '+l.n+'<br><span class="gr">適合'+GRADE[i]+'</span><small>'+(ok?n+' 字・記牢 '+m:'即將上架')+'</small>'+(ok?'<span class="pr"><i style="width:'+(m/n*100)+'%"></i></span>':'')+'</button>';}).join('');
+ $('lvg').innerHTML=LV.map((l,i)=>{const n=l.words.length,ok=n>0,m=ok?lvMem(l.n):0,rc=R&&(l.n===R.a||l.n===R.b);return '<button class="lvb'+(rc?' rec':'')+'" data-l="'+l.n+'" style="--c:'+LVCOL[i]+'"'+(ok?'':' disabled')+'><img class="lvi" src="a/n'+l.n+'.webp" alt="" loading="lazy">'+(rc?'<span class="rb">⭐推薦你</span>':'')+'Level '+l.n+'<br><span class="gr">適合'+GRADE[i]+'</span><small>'+(ok?n+' 字・記牢 '+m:'即將上架')+'</small>'+(ok?'<span class="pr"><i style="width:'+(m/n*100)+'%"></i></span>':'')+'</button>';}).join('');
  $('gmap').innerHTML=['七上','七下','八上','八下','九上','九下'].map((g,k)=>'<span'+(R&&R.g===g?' class="on"':'')+'>'+g+'｜L'+(k*2+1)+'・L'+(k*2+2)+'</span>').join('');
  $('lvg').querySelectorAll('.lvb').forEach(b=>b.onclick=()=>{CUR_LV=+b.dataset.l;lsSet('xbLv',CUR_LV);goUnits();});}
 $('backLv').onclick=goLevels;
@@ -363,7 +460,7 @@ function goUnits(){if(!USER)return goLogin();const L=LV[CUR_LV-1];show('units');
  $('unTitle').innerHTML='<span style="color:'+LVCOL[CUR_LV-1]+'">Level '+CUR_LV+'</span>・'+L.words.length+' 字';
  $('unSub').textContent='對照書本 OPA-ABC 等級 '+CUR_LV+'（適合'+GRADE[CUR_LV-1]+'）。每關拿 2 顆星，就會打開下一關。';
  const wl=wrongList(CUR_LV);
- let h='<div class="small" style="margin:0 2px 8px">💡 過關＝今天會了；<b>記牢</b>＝隔天、第3天、第7天都答對</div>';h+=wl.length?'<button class="un wb" id="wbBtn"><div class="no">📕</div><div><div class="tt">我的錯字本</div><div class="dd">'+wl.length+' 個字還沒記牢，再練一次</div></div><div class="st">練 '+Math.min(QN,wl.length)+' 題</div></button>':'';
+ let h='<div class="small" style="margin:0 2px 8px">💡 過關＝今天會了；<b>記牢</b>＝隔天、第3天、第7天都答對</div>';h+=wl.length?'<button class="un wb" id="wbBtn"><div class="no"><img src="a/book.webp" alt=""></div><div><div class="tt">我的錯字本</div><div class="dd">'+wl.length+' 個字還沒記牢，再練一次</div></div><div class="st">練 '+Math.min(QN,wl.length)+' 題</div></button>':'';
  h+=L.units.map((u,i)=>{const op=unitOpen(CUR_LV,i),b=REC.best[unitKey(CUR_LV,i)]|0,m=memo(u);return '<button class="un" data-u="'+i+'"'+(op?'':' disabled')+'><div class="no" style="background:'+LVCOL[CUR_LV-1]+'">'+(i+1)+'</div><div><div class="tt">第 '+(i+1)+' 關　'+esc(u[0].en)+' ～ '+esc(u[u.length-1].en)+'</div><div class="dd">'+(op?'考過 '+seenN(u)+'・記牢 '+m+' / '+u.length:'先把第 '+i+' 關拿到 2 顆星就開')+'</div><div class="mem"><i style="width:'+(m/u.length*100)+'%"></i></div></div><div class="st">'+(op?'★'.repeat(b)+'☆'.repeat(3-b):'🔒')+'</div></button>';}).join('');
  $('unList').innerHTML=h;
  $('unList').querySelectorAll('.un[data-u]').forEach(b=>b.onclick=()=>startLearn(+b.dataset.u));
@@ -479,10 +576,54 @@ async function goBoard(){show('board');budAt('lbBud','happy');if(!lbCls)lbCls=US
 function confetti(){const c=$('fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const ps=Array.from({length:90},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.3,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:4+Math.random()*5,c:rnd(['#3b82f6','#ec4899','#f59e0b','#22c55e','#a855f7']),a:Math.random()*6}));let f=0;(function tick(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);x.restore();});if(++f<130)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height);})();}
 
 /* ---------- 導覽 ---------- */
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(PLAYING)return;const t=b.dataset.t;t==='levels'?goLevels():t==='wrong'?goWrong():goBoard();});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(PLAYING)return;const t=b.dataset.t;t==='home'?goHome():t==='levels'?goLevels():t==='wrong'?goWrong():goBoard();});
 window.addEventListener('pagehide',saveRec);
 if(USER&&GAS&&!USER.campus){USER=null;lsSet('xbUser',null);}
-if(USER){loadRec();renderWho();goLevels();}else{renderWho();goLogin();}
+
+
+/* ===== 開場動畫、主畫面、飄雪、配樂 ===== */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let STAGE=true,GATE=true,CURS='';
+function onShow(id){CURS=id;STAGE=id==='home'||id==='login';$('stage').classList.toggle('on',STAGE);document.body.classList.toggle('st',STAGE);$('hm').hidden=id!=='home'||GATE;
+ const v=$('hv');if(STAGE&&!GATE){const p=v.play();if(p)p.catch(()=>{});}else if(!STAGE)v.pause();bgm();}
+function goHome(){show('home');if(GATE)return;
+ $('hmHi').innerHTML=USER?'嗨，<b>'+esc(USER.name)+'</b>！已經記牢 <b>'+memo(ALLW)+'</b> 個字 <button type="button" id="hmSw">換人</button>':'和小雪寶一起，把單字變成你的超能力！';
+ const sw=$('hmSw');if(sw)sw.onclick=()=>{USER=null;lsSet('xbUser',null);renderWho();goHome();};
+ const n=USER?dueList().length:0;$('hmRvN').hidden=!n;$('hmRvN').textContent=n>99?'99+':n;}
+const need=f=>()=>{SFX.tick();if(!USER)return goLogin();f();};
+$('hmGo').onclick=need(()=>goLevels());$('hmWb').onclick=need(()=>goWrong());$('hmLb').onclick=need(()=>goBoard());
+$('hmRv').onclick=need(()=>{const d=shuf(dueList()).slice(0,QN);if(!d.length){toast('今天沒有要複習的字，去闖新關卡吧！');return;}CUR_LV=d[0].lv;startRound(d,{wb:true,rv:true,u:-1});});
+$('lgX').onclick=()=>goHome();
+function sndUI(){$('hmSnd').classList.toggle('off',!SOUND);$('hmSnd').setAttribute('aria-label','聲音：'+(SOUND?'開':'關'));const v=$('iv');v.muted=!SOUND;$('ivSnd').textContent='聲音：'+(SOUND?'開':'關');bgm();}
+$('hmSnd').onclick=()=>$('sndBtn').onclick();
+/* 開場：點「出發練功」→ 動畫 → 主畫面（動畫最後一格＝主畫面第一格） */
+let ivT=0,ivDone=true;
+function home0(skipped){if(ivDone)return;ivDone=true;clearTimeout(ivT);$('iv').pause();const h=$('hv');try{h.currentTime=0;}catch(e){}const p=h.play();if(p)p.catch(()=>{});
+ if(skipped&&!RM){$('wipe').classList.remove('go');void $('wipe').offsetWidth;$('wipe').classList.add('go');}
+ const off=()=>{$('intro').hidden=true;};let o=false;const once=()=>{if(!o){o=true;off();}};if('requestVideoFrameCallback' in h)h.requestVideoFrameCallback(once);setTimeout(once,skipped?60:350);GATE=false;goHome();}
+function intro(){const v=$('iv');ivDone=false;$('hm').hidden=true;$('intro').hidden=false;$('gate').classList.add('off');v.muted=!SOUND;try{v.currentTime=0;}catch(e){}if(RM)return home0(true);
+ ivT=setTimeout(()=>home0(true),4000);                     // 網路太慢：4 秒還沒開始就直接進主畫面
+ const p=v.play();if(p)p.catch(()=>{v.muted=true;const q=v.play();if(q)q.catch(()=>home0(true));});}
+$('iv').addEventListener('playing',()=>clearTimeout(ivT));$('iv').addEventListener('waiting',()=>{if(!ivDone){clearTimeout(ivT);ivT=setTimeout(()=>home0(true),4000);}});
+$('iv').addEventListener('ended',()=>home0(false));$('iv').addEventListener('error',()=>home0(true));
+$('intro').onclick=()=>home0(true);$('ivSnd').onclick=e=>{e.stopPropagation();$('sndBtn').onclick();};
+$('gateGo').onclick=()=>{audioOn();intro();};$('hmRe').onclick=()=>{GATE=true;bgm();intro();};
+/* 主畫面配樂：只在選單播，背單字和作答時安靜，才聽得清楚發音 */
+let BG=null,BGS=null,BGG=null;
+function audioOn(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();if(!BG){BG='…';fetch('a/menu.mp3?v=1').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(b=>{BG=b;bgm();}).catch(()=>{BG=null;});}}catch(e){}}
+function bgm(){try{const on=SOUND&&!GATE&&!document.hidden&&['home','login','levels','units','board'].includes(CURS);if(on&&BG&&BG.duration&&!BGS){BGG=AC.createGain();BGG.gain.setValueAtTime(.0001,AC.currentTime);BGG.gain.linearRampToValueAtTime(.30,AC.currentTime+.8);BGS=AC.createBufferSource();BGS.buffer=BG;BGS.loop=true;BGS.loopStart=.5;BGS.loopEnd=16.5;BGS.connect(BGG).connect(AC.destination);BGS.start(0,.5);}
+ else if(!on&&BGS){const s=BGS,g=BGG;BGS=null;g.gain.cancelScheduledValues(AC.currentTime);g.gain.setValueAtTime(g.gain.value,AC.currentTime);g.gain.linearRampToValueAtTime(.0001,AC.currentTime+.35);s.stop(AC.currentTime+.4);}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{bgm();const v=$('hv');if(document.hidden)v.pause();else if(STAGE&&!GATE){const p=v.play();if(p)p.catch(()=>{});}});
+/* 飄雪（主畫面以外的頁面），一秒約 30 格、30 片，手機不會吃力 */
+{const c=document.createElement('canvas');c.id='snowc';c.setAttribute('aria-hidden','true');document.body.prepend(c);const x=c.getContext('2d');let W=0,H=0,P=[];const fit=()=>{W=c.width=innerWidth;H=c.height=innerHeight;};fit();addEventListener('resize',fit);for(let i=0;i<30;i++)P.push([Math.random(),Math.random(),1+Math.random()*2.6,Math.random()*6.28]);
+ const draw=t=>{x.clearRect(0,0,W,H);x.fillStyle='#fff';for(const p of P){const y=(p[1]+t*(.018+p[2]*.012))%1.05,X=p[0]*W+Math.sin(t*.7+p[3])*14;x.globalAlpha=.25+p[2]*.16;x.beginPath();x.arc(X,y*H,p[2],0,6.283);x.fill();}};
+ let last=0;const tick=n=>{requestAnimationFrame(tick);if(STAGE||document.hidden||n-last<33)return;last=n;draw(n/1000);};if(RM)draw(1);else requestAnimationFrame(tick);}
+/* 答對：從手指的位置噴出冰晶 */
+let PX=innerWidth/2,PY=innerHeight/2;addEventListener('pointerdown',e=>{PX=e.clientX;PY=e.clientY;},{passive:true});
+function burst(n){if(RM)return;const cs=['#fff','#7fe9ff','#ffe14a','#ff8ad0','#a9f0b8'];for(let i=0;i<n;i++){const d=document.createElement('i'),a=i/n*6.283+Math.random()*.4,r=70+Math.random()*90,s=9+Math.random()*13;d.style.cssText='position:fixed;z-index:46;pointer-events:none;left:'+(PX-s/2)+'px;top:'+(PY-s/2)+'px;width:'+s+'px;height:'+s+'px;background:'+cs[i%5]+';clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)';document.body.appendChild(d);d.animate([{transform:'scale(.3)',opacity:1},{transform:'translate('+Math.cos(a)*r+'px,'+(Math.sin(a)*r-20)+'px) rotate(200deg) scale(1)',opacity:1,offset:.6},{transform:'translate('+Math.cos(a)*r*1.15+'px,'+(Math.sin(a)*r+30)+'px) rotate(300deg) scale(.2)',opacity:0}],{duration:760,easing:'cubic-bezier(.1,.7,.4,1)'}).onfinish=()=>d.remove();}}
+{const ok=SFX.ok;SFX.ok=()=>{ok();burst(G&&G.combo>=3?22:13);};}
+function boot(){sndUI();show('home');$('hm').hidden=true;}
+if(USER)loadRec();renderWho();boot();
 </script>
 </body>
 </html>
