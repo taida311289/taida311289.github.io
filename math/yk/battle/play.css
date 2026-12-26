@@ -1,0 +1,93 @@
+/* 斬妖隊：關卡裡面的答題、過關畫面（play.js 用） */
+#ykc{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;border-radius:inherit}
+body.ykp,body.ykr{background:radial-gradient(120% 60% at 50% 0,var(--yk1),transparent 70%),linear-gradient(var(--yk0),#0c0818)!important;background-attachment:fixed!important}
+body.ykp header,body.ykr header{display:none}
+body.ykr .wrap{padding-top:8px}
+body.ykp .wrap{padding-top:calc(8px + env(safe-area-inset-top))}
+body.ykl #play{position:relative}
+body.ykl .stage{height:clamp(140px,40.5vw,min(33svh,320px));margin-top:3px;border:0;border-radius:18px;overflow:hidden;background:#2a1838;box-shadow:0 0 0 2px #f6cf6a,0 0 0 5px #3a1c14,0 0 0 6px #c98a2e,0 12px 26px rgba(0,0,0,.5)}
+body.ykl .stage>*:not(#ykc):not(.say){display:none!important}
+body.ykl .stage .say{z-index:4;left:50%;right:auto;top:47px;bottom:auto;max-width:94%;transform:translateX(-50%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;font-weight:700;line-height:1.35;padding:3px 13px;border-radius:99px;background:rgba(18,10,34,.78);color:#fff3d0;border:1px solid rgba(246,207,106,.55)}
+body.ykl .stage .say.new{animation:yksay 2.6s both}@keyframes yksay{0%{opacity:0;transform:translateX(-50%) scale(.6)}9%,82%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translateX(-50%)}}
+body.ykl .stage .say:before{display:none}
+body.ykl #playArea>.hud{position:absolute;left:9px;right:9px;top:11px;z-index:6;margin:0;padding:2px 12px;min-height:30px;border-radius:99px;background:rgba(18,10,34,.66);color:#fff6df}
+body.ykl #playArea>.hud .score{color:#ffd86a}
+body.ykl .tbar{height:9px;margin-top:12px;background:rgba(255,255,255,.16);box-shadow:0 0 0 1px rgba(246,207,106,.4)}
+body.ykl .tbar i{background:linear-gradient(90deg,#ff5a2a,#ffb52e 60%,#fff3a8)}
+body.ykl .playbox{border:2px solid #e2b45a;box-shadow:0 0 0 3px rgba(58,28,20,.9),0 10px 24px rgba(0,0,0,.45)}
+body.ykl.danger .playbox{box-shadow:0 0 0 3px #e03a2a,0 0 26px rgba(255,80,50,.75)}
+body.ykl footer,body.ykr footer{color:#cdbfe0}body.ykl footer .linkbtn,body.ykr footer .linkbtn{color:#ffd86a}
+body.ykl .opt{position:relative;overflow:hidden}
+/* 答對：選項被一刀劃過；答錯：抖一下 */
+body.ykl .opt.right{animation:ykok .5s cubic-bezier(.3,1.6,.5,1)}
+body.ykl .opt.right::after{content:"";position:absolute;left:-20%;top:50%;width:140%;height:7px;margin-top:-3px;border-radius:50%;background:linear-gradient(90deg,transparent,#fff 30%,#fff8c0 70%,transparent);box-shadow:0 0 16px 5px rgba(255,236,150,.95);transform:rotate(-13deg);animation:ykcut .42s cubic-bezier(.2,.8,.3,1) both;pointer-events:none}
+@keyframes ykcut{0%{clip-path:inset(-30px 100% -30px 0);opacity:1}45%{clip-path:inset(-30px 0 -30px 0);opacity:1}100%{clip-path:inset(-30px 0 -30px 60%);opacity:0}}
+@keyframes ykok{40%{transform:scale(1.05)}}
+body.ykl .opt.wrong{animation:ykno .38s}@keyframes ykno{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+body.ykl .pop,body.ykr .pop{color:#ffe27a;-webkit-text-stroke:6px #5a1c0c;paint-order:stroke fill;text-shadow:none}body.ykl .pop.bad{color:#fff;-webkit-text-stroke-color:#b01c1c}body.ykl .pop.combo{color:#fff;-webkit-text-stroke-color:#d8480c;font-size:38px}
+/* ---------- 二段的遊戲：舞台框、深色背景，題目卡和答案按鈕保留原本的樣子 ---------- */
+body.yqp,body.yqr{background:radial-gradient(120% 60% at 50% 0,var(--yk1),transparent 70%),linear-gradient(var(--yk0),#0c0818)!important;background-attachment:fixed!important}
+.ykst{position:relative!important;display:block!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-height:0!important;height:clamp(126px,37vw,min(30svh,300px))!important;margin:6px 0 12px!important;padding:0!important;border:0!important;border-radius:18px!important;overflow:hidden!important;background:#2a1838!important;box-shadow:0 0 0 2px #f6cf6a,0 0 0 5px #3a1c14,0 0 0 6px #c98a2e,0 10px 22px rgba(0,0,0,.45)!important;transform:none!important}
+.ykst::before,.ykst::after{display:none!important}
+.ykst>*:not(#ykc){visibility:hidden!important;position:absolute!important;pointer-events:none!important}
+.ykst .pop,.ykst .dmg,.ykst .float{display:none!important}
+body.yqp :is(#tm,#tbar i,#tbar,#tfill,#tbi,#tb i,#ti){background-image:linear-gradient(90deg,#ff5a2a,#ffb52e 60%,#fff3a8)}
+body.yqr .ykw{margin:0 0 12px;width:100%;max-width:none;flex:none;align-self:stretch;justify-self:stretch;grid-column:1/-1}
+@media(max-height:640px){.ykst{height:clamp(112px,21svh,190px)!important}}
+/* 各遊戲：玩的時候把標題收起來，讓題目和答案留在同一個畫面；深色背景上的字改淺色 */
+body.yqp[data-yk=q7a] .playtop,body.yqp[data-yk=q8a] .playtop,body.yqp[data-yk=q7b] #hud,body.yqp[data-yk=q7d] #gbox .hud>:not(button),body.yqp[data-yk=q7e] #qNo,body.yqp[data-yk=q7e] #qScore,body.yqp[data-yk=q8c] #qn,body.yqp[data-yk=q8c] #sc{color:#fff6df!important}
+body.yqp[data-yk=q7a] #arena,body.yqp[data-yk=q8a] #arena{padding:9px 11px}
+body.yqp[data-yk=q7a] .qcard .opt,body.yqp[data-yk=q8a] .qcard .opt{min-height:50px;padding-top:6px;padding-bottom:6px}
+body.yqp[data-yk=q7a] .qcard,body.yqp[data-yk=q8a] .qcard{padding-top:10px}
+body.yqp[data-yk=q7b] .top,body.yqp[data-yk=q7d] #app>.top,body.yqp[data-yk=q7d] header.top,body.yqp[data-yk=q7e] .wrap>.brand,body.yqp[data-yk=q7e] .wrap>h1,body.yqp[data-yk=q8b] header,body.yqp[data-yk=q8c] #hdr,body.yqp[data-yk=q8c] #nav,body.yqp[data-yk=q8e] .top,body.yqr[data-yk=q7b] .top,body.yqr[data-yk=q7d] #app>.top,body.yqr[data-yk=q7d] header.top,body.yqr[data-yk=q7e] .wrap>.brand,body.yqr[data-yk=q7e] .wrap>h1,body.yqr[data-yk=q8b] header,body.yqr[data-yk=q8c] #hdr,body.yqr[data-yk=q8e] .top{display:none!important}
+body.yqp[data-yk=q7d] #gbox{padding-top:8px}
+body.yqp[data-yk=q7e] #bSkip{color:#ffe9bd;border-color:rgba(255,233,189,.6);background:rgba(18,10,34,.35)}
+body.yqp[data-yk=q8b]{padding-top:8px}
+body.yqp[data-yk=q8b] .wrap{padding-top:0;gap:8px}
+body.yqp[data-yk=q8b] .qbody{gap:4px;margin-top:4px}
+body.yqp[data-yk=q8b] .ask{margin:0}
+body.yqp[data-yk=q8b] #nav{grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:0}
+body.yqp[data-yk=q8b] #nav button{padding:4px 2px;align-items:center;min-height:42px;justify-content:center}
+body.yqp[data-yk=q8b] #nav button span{display:none}
+body.yqp[data-yk=q8b] #stage{padding:10px 14px 12px}
+body.yqp[data-yk=q8b] .qbody svg{max-height:118px}
+body.yqp[data-yk=q8c] .qcard .fig{max-height:168px}
+body.yqp[data-yk=q8e] #vPlay,body.yqp[data-yk=q8d] #playArea,body.yqp[data-yk=q9b] #s-play,body.yqp[data-yk=q9c] #pPlay{background:linear-gradient(#fffdf7,#fbf4e4);border-radius:20px;padding:10px 11px 13px!important;box-shadow:0 0 0 2px #e2b45a,0 12px 30px rgba(0,0,0,.45)}
+body.yqp[data-yk=q7c] #play{background:linear-gradient(#fffdf7,#f3e6cc)!important;border-radius:18px}
+body.yqp[data-yk=q8e] #vPlay .ykst{height:clamp(112px,32vw,min(28svh,280px))!important}
+body.yqp[data-yk=q9a] .play{background:radial-gradient(120% 60% at 50% 0,var(--yk1),transparent 70%),linear-gradient(var(--yk0),#0c0818)!important}
+body.yqp[data-yk=q9a] :is(.pt,.pt small,.pt b,.pmeta,.pmeta span,#tnum,.qq){color:#fff6df!important}
+body:is(.yqp,.yqr) :is(footer,.foot,.foot button,footer button,footer a){color:#cdbfe0}
+body.yqr[data-yk=q8b] .prog{color:#fff6df}
+@media(max-height:640px){body.yqp[data-yk=q7a] .qcard .opt{min-height:44px;padding-top:3px;padding-bottom:3px}body.yqp[data-yk=q8c] .qcard .fig{max-height:132px}body.yqp[data-yk=q8b] .qbody svg{max-height:100px}}
+/* 刀氣：從答案飛到小劍士手上 */
+.ykq{position:fixed;z-index:9100;width:54px;height:54px;margin:-27px;pointer-events:none;background:radial-gradient(circle,#fff 12%,var(--c) 34%,transparent 68%);animation:ykq .24s cubic-bezier(.5,0,.8,.6) both}
+@keyframes ykq{0%{transform:scale(.4)}25%{transform:scale(1.25)}100%{transform:translate(var(--x),var(--y)) scale(.5)}}
+/* 進關：紙門關上、打開 */
+.ykd{position:fixed;inset:0;z-index:9300;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none}
+.ykd .d{position:absolute;top:0;bottom:0;width:50.2%;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 5px),var(--w2) calc(25% - 5px) 25%),repeating-linear-gradient(0deg,transparent 0 calc(12.5% - 5px),var(--w2) calc(12.5% - 5px) 12.5%),radial-gradient(90% 60% at 50% 45%,var(--p1),var(--p2));border:12px solid var(--w1);box-shadow:inset 0 0 40px rgba(60,20,0,.45),0 0 40px #000}
+.ykd .l{left:0;animation:ykl .34s cubic-bezier(.5,0,.9,.6) both}.ykd .r{right:0;animation:ykrr .34s cubic-bezier(.5,0,.9,.6) both}
+@keyframes ykl{from{transform:translateX(-101%)}}@keyframes ykrr{from{transform:translateX(101%)}}
+.ykd .c{position:absolute;left:50%;top:44%;width:min(92vw,520px);transform:translate(-50%,-50%);text-align:center;animation:ykti .5s .30s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes ykti{from{transform:translate(-50%,-50%) scale(2.4);opacity:0}}
+.ykd .ring{position:absolute;left:50%;top:46%;width:min(86vw,400px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(20,8,30,.94) 0 58%,rgba(20,8,30,.75) 64%,transparent 71%)}
+.ykd .c>*:not(.ring){position:relative}
+.ykd img{display:block;width:min(52vw,250px);aspect-ratio:4/3;object-fit:contain;margin:0 auto -6px;filter:drop-shadow(0 0 18px var(--g))}
+.ykd small{display:inline-block;font:700 17px/1.5 "LXGW WenKai TC","Kaiti TC","DFKai-SB",serif;color:#fff;background:#b3261a;border-radius:4px;padding:1px 14px;letter-spacing:.12em}
+.ykd b{display:block;font:700 clamp(30px,9.6vw,50px)/1.25 "LXGW WenKai TC","Kaiti TC","DFKai-SB",serif;color:#fff;-webkit-text-stroke:9px #1a0a14;paint-order:stroke fill;margin-top:4px}
+.ykd em{display:block;font:700 16px/1.5 "Noto Sans TC",sans-serif;color:#ffd86a}
+.ykd.o{pointer-events:none}.ykd.o .l{animation:yklo .40s cubic-bezier(.4,0,.7,.4) both}.ykd.o .r{animation:ykro .40s cubic-bezier(.4,0,.7,.4) both}.ykd.o .c{animation:ykco .26s both}
+@keyframes yklo{to{transform:translateX(-102%)}}@keyframes ykro{to{transform:translateX(102%)}}@keyframes ykco{to{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+/* 過關、沒過 */
+.ykw{position:relative;overflow:hidden;height:clamp(200px,60vw,340px);margin:-6px -6px 12px;border-radius:14px;background:#2a1838;box-shadow:0 0 0 2px #f6cf6a,0 0 0 5px #3a1c14}
+.ykw .t{position:absolute;z-index:3;left:0;right:0;top:9px;text-align:center;font:700 clamp(29px,9vw,46px)/1.15 "LXGW WenKai TC","Kaiti TC","DFKai-SB",serif;color:#ffe48a;-webkit-text-stroke:9px #5a1408;paint-order:stroke fill;pointer-events:none;animation:ykt .55s var(--dl,.2s) cubic-bezier(.2,1.6,.4,1) both}
+.ykw.no .t{color:#dfe8ff;-webkit-text-stroke-color:#1a1c3a}
+@keyframes ykt{from{transform:scale(3);opacity:0}}
+body.ykr #resBox{border:2px solid #e2b45a}
+body.ykr #resBox>.hero{display:none!important}
+body.ykr #resBox .stamp{animation:ykst .5s 1.15s cubic-bezier(.2,1.6,.5,1) both;box-shadow:0 0 0 4px rgba(192,57,43,.14)}
+@keyframes ykst{from{transform:scale(4) rotate(16deg);opacity:0}to{transform:rotate(-12deg);opacity:1}}
+.yks i{font-style:normal;display:inline-block;font-size:44px;line-height:1.1;color:rgba(128,128,128,.32)}.yks i.on{color:#ffb800;filter:drop-shadow(0 0 9px rgba(255,190,30,.9));animation:ykstar .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes ykstar{0%{transform:scale(4) rotate(-90deg);opacity:0}70%{transform:scale(.85)}}
+@media(max-height:640px){body.ykl .stage{height:clamp(130px,24svh,210px)}}
+@media(prefers-reduced-motion:reduce){.ykd{display:none}}

@@ -137,5 +137,7 @@ function start(){
   var n=0,tm=setTimeout(back,4000),list=[id+'.webp','bg'+g+'.jpg'];TEAM.forEach(function(h){list.push(h.k+'1.webp',h.k+'2.webp');});
   list.forEach(function(f){var i=new Image();i.onload=function(){if(++n===list.length&&!dead){clearTimeout(tm);make();ready=true;ensure();}};i.onerror=back;i.src=base+f;});
 }
-if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start();
+/* 答題和過關的畫面在另一支 play.js */
+function more(){if(!/^(m7[a-d]|m8[a-d]|m9[ab]|q7[a-e]|q8[a-e]|q9[a-c])$/.test(id)||D.querySelector('script[data-ykplay]'))return;var p=D.createElement('script');p.src=base+'play.js?b='+id+'&v=2';p.setAttribute('data-ykplay','1');D.head.appendChild(p);}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',function(){start();more();});else{start();more();}
 })();
