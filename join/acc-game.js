@@ -43,7 +43,7 @@
         + '<div class="accun" hidden>你還沒報名喔！先<a href="' + (opt.join || '../join/') + '">報名拿密碼 ➜</a></div><div class="accfg"><button type="button" class="accfgb">忘記密碼？</button><div class="accfgm" hidden>🙋 請找班導或老師查詢</div></div>'
         + '<div class="hint">打你的姓，就會跳出名字給你點。名單裡找不到＝非班內生，不能玩喔</div></div>';
       const nmI = el.querySelector('#accName'), pwI = el.querySelector('#accPwIn');
-      const pk = window.accPick(nmI, el.querySelector('#accPk'), () => pick, { login: true, onpick: x => { const m = el.querySelector('.accun'); m.hidden = !x || x.r; if (x && x.r && !quiet) pwI.focus(); } });
+      const pk = window.accPick(nmI, el.querySelector('#accPk'), () => pick, { login: true, onpick: x => { const m = el.querySelector('.accun'); m.hidden = !x || x.r; pwI.placeholder = x && x.n === window.ACC_TEST ? '不用打' : '••••'; if (x && x.r && !quiet) pwI.focus(); } });
       let quiet = false;
       el.querySelector('.accfgb').onclick = () => { const m = el.querySelector('.accfgm'); m.hidden = !m.hidden; };
       const paint = () => el.querySelectorAll('.accp').forEach(p => p.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === pick[p.dataset.k])));
@@ -56,6 +56,7 @@
         if (!nm) throw new Error('請先打你的姓，再點你的名字');
         if (it && !it.r) throw new Error('「' + it.t + '」還沒報名，請先報名拿密碼');
         if (!it && (nm.length < 2 || pk.many() > 0)) throw new Error('請點選你的名字');
+        if (nm === window.ACC_TEST) return { campus: pick.campus, grade: pick.grade, name: nm, pw: '0000' };   /* 老師的測試帳號不用密碼 */
         const pw = pwI.value.replace(/\D/g, '');
         if (pw.length !== 4) throw new Error('密碼是 4 位數字喔');
         return { campus: pick.campus, grade: pick.grade, name: nm, pw: pw };
