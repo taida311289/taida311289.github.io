@@ -5,7 +5,7 @@
 <meta name="description" content="七年級自然第三次段考闖關：答題養寶寶，每 20 分領一個人生獎品！">
 <meta property="og:type" content="website"><meta property="og:url" content="https://taida311289.com/bio/"><meta property="og:site_name" content="台金大門文理補習班"><meta property="og:title" content="阿米寶 Amy 養成日記"><meta property="og:description" content="七年級自然第三次段考：答題養寶寶，每 20 分領一個人生獎品！"><meta property="og:image" content="https://taida311289.com/bio/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Chiron+GoRound+TC:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--sky:#49c5f1;--sky2:#a6e4fb;--ground:#57c266;--paper:#fff7e0;--card:#fff;--ink:#1d1b3a;--sub:#565a78;--line:#1d1b3a;--soft:#e7ebf5;--mute:#e3e6ef;--mute2:#c9cede;--skin:#ffe6d1;--brand:#ff5a4f;--acc:#2a6fe0;--ok:#1f9d55;--bad:#e0342b;--warn:#d98200;--gold:#f2a900;--chip:#e9f6ff;--chip2:#fff1bf;--paper2:#fff;
 --sans:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Noto Sans CJK TC',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
@@ -100,11 +100,11 @@ body:has(#login.on) #brandLine{color:#fff;-webkit-text-stroke:4px #1d1b3a;paint-
 @media(min-width:960px){body:has(#login.on) header{max-width:1080px;width:auto}
 #login{width:1080px;margin-left:calc(50% - 540px);padding-left:560px;box-sizing:border-box;min-height:min(84vh,680px)}
 .cv{position:absolute;left:12px;top:6px;margin:0;width:516px;height:min(84vh,680px);-webkit-mask-image:none;mask-image:none;border:5px solid #fff;border-radius:28px;overflow:hidden;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);box-sizing:border-box}.cv+*{margin-top:6px}}</style>
-</head><body>
+<link rel="stylesheet" href="ax/lux.css?v=1"><script>document.documentElement.classList.add("lux");document.documentElement.dataset.theme="light"</script></head><body>
 <header><div><div class="brand" id="brandLine">七年級自然・第三次段考</div><h1 id="gTitle">阿米寶 Amy 養成日記</h1></div><div class="who" id="who"></div></header>
 <nav id="nav" hidden><button data-tab="map">闖關</button><button data-tab="kids">寶寶看板</button><button data-tab="board">排行榜</button><button data-tab="admin" id="navAdmin" hidden>後台</button></nav>
 <div class="wrap">
-<section id="login" class="sec"><div class="cv"><img src="/img/games/bio-cover.webp" alt=""></div><div class="card">
+<section id="login" class="sec"><div class="cv"></div><div class="card">
 <div class="small" style="text-align:center;font-size:16px">答題養寶寶！每 <b>20 分</b>領一個人生獎品，<br>看你的寶寶能長到多大！</div>
 <div class="clsgrid grg" id="grg" hidden></div>
 <div class="parade" id="parade" hidden></div><div id="accBox"></div><div class="err" id="loginErr"></div>
@@ -383,7 +383,7 @@ const PETS7=[
 ['水水仙人掌',50,50,()=>P('M34 74 H66 L62 94 H38Z','#e08a4a')+P('M28 60 Q10 60 12 36 Q18 30 22 36 Q22 48 32 48Z','#48b86a')+P('M72 54 Q90 54 88 28 Q82 22 78 28 Q78 42 68 42Z','#48b86a')+RECT(28,14,44,62,22,'#5fd07f')+P('M50 2 Q60 2 58 14 Q50 20 42 14 Q40 2 50 2Z','#ff8ac4')]
 ];
 function petSVG(i,id,mood){const p=PETS[i];return '<svg class="pet" '+(id?'id="'+id+'" ':'')+'viewBox="-2 -4 104 106" aria-hidden="true">'+p[3]()+'<g transform="translate('+p[1]+' '+p[2]+')"><g class="bface">'+FACES[mood||'idle']+'</g></g></svg>';}
-const THIEF='<svg id="monster" viewBox="0 0 110 110" aria-hidden="true">'+P('M66 46 Q108 34 104 76 Q98 100 70 92Z','#b98a5a')+L('M78 46 q4 -8 12 -6',4,'#7a5532')+P('M14 24 L66 12 L78 78 L26 92 Z','#fff')+P('M14 24 L66 12 L71 40 L19 53 Z','#3f7de0')+L('M24 44 L34 47 M62 34 L52 41',4)+'<circle cx="33" cy="56" r="5" fill="'+K+'"/><circle cx="57" cy="50" r="5" fill="'+K+'"/>'+P('M32 70 Q48 60 64 62 Q60 78 48 80 Q38 82 32 70Z','#8a1030')+P('M40 66 l4 6 l4 -8z M52 62 l3 6 l5 -7z','#fff')+L('M30 92 L26 104 M64 84 L68 100',5)+'</svg>';
+let THIEF='<svg id="monster" viewBox="0 0 110 110" aria-hidden="true">'+P('M66 46 Q108 34 104 76 Q98 100 70 92Z','#b98a5a')+L('M78 46 q4 -8 12 -6',4,'#7a5532')+P('M14 24 L66 12 L78 78 L26 92 Z','#fff')+P('M14 24 L66 12 L71 40 L19 53 Z','#3f7de0')+L('M24 44 L34 47 M62 34 L52 41',4)+'<circle cx="33" cy="56" r="5" fill="'+K+'"/><circle cx="57" cy="50" r="5" fill="'+K+'"/>'+P('M32 70 Q48 60 64 62 Q60 78 48 80 Q38 82 32 70Z','#8a1030')+P('M40 66 l4 6 l4 -8z M52 62 l3 6 l5 -7z','#fff')+L('M30 92 L26 104 M64 84 L68 100',5)+'</svg>';
 
 /* ===== 教學圖（全部自己畫） ===== */
 const T=(x,y,t,o)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+((o&&o.a)||'middle')+'" font-size="'+((o&&o.s)||14)+'" font-weight="900" fill="'+((o&&o.c)||'var(--ink)')+'">'+t+'</text>';
@@ -1616,7 +1616,7 @@ const SFX={ok:()=>{tone(784,.14);tone(1047,.2,'sine',.08,.09);},bad:()=>{tone(39
 const BGM_URL='bgm.mp3';let BGM=null;
 function bgmPlay(){if(!SOUND||document.hidden)return;try{if(!BGM){BGM=new Audio(BGM_URL);BGM.loop=true;BGM.volume=.26;}BGM.play().catch(()=>{});}catch(e){}}
 function bgmStop(){try{if(BGM)BGM.pause();}catch(e){}}
-document.addEventListener('click',bgmPlay,{once:true});document.addEventListener('visibilitychange',()=>document.hidden?bgmStop():bgmPlay());
+document.addEventListener('click',()=>bgmPlay(),{once:true});document.addEventListener('visibilitychange',()=>document.hidden?bgmStop():bgmPlay());
 function face(id,m,an){const s=$(id);if(!s)return;s.querySelector('.bface').innerHTML=FACES[m]||FACES.idle;s.classList.remove('jump','shake','droop','idle');void s.getBoundingClientRect();s.classList.add(an||'idle');}
 const say=t=>{$('say').textContent=t;};
 /* 進度 */
@@ -1803,5 +1803,5 @@ function renderAdmin(){const cls=['全部'].concat(CLASSES);$('adCls').innerHTML
 
 const sndT=()=>{$('sndBtn').textContent='音樂和音效：'+(SOUND?'開':'關');};sndT();$('sndBtn').onclick=()=>{SOUND=!SOUND;lsSet('zbSound',SOUND);sndT();SOUND?bgmPlay():bgmStop();};
 window.addEventListener('pagehide',saveRec);
-if(USER&&USER.acc&&CLASSES.includes(USER.cls)){accGame.resume('自然',USER.acc,m=>{USER=null;lsSet('zbUser'+GSUF,null);REC=null;renderWho();goLogin(m);});loadRec();renderWho();goMap();syncLoad();}else{USER=null;renderWho();goLogin();}
-</script></body></html>
+function amyBoot(){if(USER&&USER.acc&&CLASSES.includes(USER.cls)){accGame.resume('自然',USER.acc,m=>{USER=null;lsSet('zbUser'+GSUF,null);REC=null;renderWho();goLogin(m);});loadRec();renderWho();goMap();syncLoad();}else{USER=null;renderWho();goLogin();}}
+</script><script src="ax/lux.js?v=1" onerror="amyBoot()"></script></body></html>
