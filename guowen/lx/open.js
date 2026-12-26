@@ -56,7 +56,7 @@ let css=`
 #opx{--k:3.9px;position:relative;margin:4px -12px 0;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1.5px #ffe19a,0 0 0 4px #8a5a1c,0 14px 30px -6px rgba(0,0,0,.75);background:#1c1226;isolation:isolate}
 #opx *{box-sizing:border-box}
 #opx .sc{position:relative;height:calc(var(--k)*${HT});overflow:hidden}
-#opx .sk{position:absolute;inset:0}
+#opx .sk0,#opx .sk{position:absolute;inset:0}
 #opx .bg{position:absolute;inset:-4%;background:var(--bg) 50% 82%/cover;animation:opbg 14s ease-in-out infinite alternate}
 @keyframes opbg{from{transform:scale(1.04) translateX(-1.4%)}to{transform:scale(1.12) translateX(1.4%)}}
 #opx .dk{position:absolute;inset:0;background:radial-gradient(48% 46% at 71% 52%,rgba(var(--au),.62),rgba(var(--au),.16) 60%,transparent 78%),radial-gradient(120% 90% at 50% 60%,transparent 45%,rgba(14,4,24,.62)),linear-gradient(rgba(18,6,30,.72),rgba(18,6,30,.12) 34%,transparent 62%,rgba(18,6,16,.55))}
@@ -92,6 +92,8 @@ let css=`
 #opx .sy{position:relative;z-index:13;padding:9px 12px 10px;text-align:center;font:800 16px/1.35 var(--sans);color:#fff3cf;background:linear-gradient(90deg,#5e1d16,#8c261c 50%,#5e1d16);border-top:2px solid #ffd970}
 #prep.opon .prep>.trio,#prep.opon .prep>h2{display:none}
 #prep.opon .prep{margin-top:14px}
+/* 手機：出發鈕固定在下面，不用往下滑找 */
+@media(max-width:559px){#prep.opon #pGo{position:fixed;left:16px;right:16px;width:auto;bottom:calc(74px + env(safe-area-inset-bottom));z-index:25}#prep.opon #prepBox{padding-bottom:84px}}
 @media(min-width:660px){#opx{margin-left:0;margin-right:0}}
 /* 登場：橡皮怪從天而降、小夥伴衝進來、蘇寶躍入 */
 #opx.go .mo .e{animation:opdr .62s .12s cubic-bezier(.5,0,.8,.5) both,opld .4s .74s ease-out}
@@ -135,7 +137,7 @@ const st=document.createElement('style');st.id='opcss';st.textContent=css;docume
 
 /* ---------- 擺出場面 ---------- */
 let KEEP=null;
-const fit=()=>{const b=$('opx');if(b&&b.clientWidth)b.style.setProperty('--k',Math.min(b.clientWidth/100,5.2)+'px');};
+const fit=()=>{const b=$('opx');if(b&&b.clientWidth)b.style.setProperty('--k',Math.min(b.clientWidth/100,5.2,Math.max(2.9,innerHeight*.42/HT)).toFixed(3)+'px');};
 window.addEventListener('resize',fit);
 const drop=()=>{const b=$('opx');if(b)b.remove();$('prep').classList.remove('opon');if(KEEP){KEEP.disconnect();KEEP=null;}};
 const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(1);i.onerror=no;i.src=u;});
