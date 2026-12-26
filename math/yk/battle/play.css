@@ -95,5 +95,4 @@ body.ykr #resBox .stamp{animation:ykst .5s 1.15s cubic-bezier(.2,1.6,.5,1) both;
 body.yqp[data-yk=q8d] header,body.yqr[data-yk=q8d] header,body.yqp[data-yk=q9b] header,body.yqr[data-yk=q9b] header{display:none!important}
 body.yqr[data-yk=q9b] #resBox{background:linear-gradient(#fffdf7,#fbf4e4);border-radius:20px;padding:10px 11px 14px;box-shadow:0 0 0 2px #e2b45a,0 12px 30px rgba(0,0,0,.45)}
 body.yqp[data-yk=q9b] #playBody svg{max-height:min(34svh,300px)}
-body.yqp[data-yk=q9c] #pPlay .buddyRow~svg~:not(svg){visibility:hidden!important}
 body.yqp[data-yk=q9c] #pPlay .ykst{width:calc(100% - 12px)!important;margin:8px 6px 12px!important}

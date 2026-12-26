@@ -288,6 +288,7 @@ else{
   if(m.ins&&(!h||h.nextElementSibling!==q(m.ins))){if(h)h.remove();h=D.createElement('div');h.dataset.ykin='1';q(m.ins).before(h);}
   if(!h)return;if(!h.classList.contains('ykst'))h.classList.add('ykst');
   bon(CL[0],CL[1]);
+  if(id==='q9c')D.querySelectorAll('#pPlay svg').forEach(e=>{if(!e.style.visibility&&e.textContent.replace(/\s/g,'')==='考卷')e.style.visibility='hidden';});
   const o=read(m),fresh=mode!=='play'||M!==m||(!cv.isConnected&&!m.k&&m.auto);
   if(cv.parentNode!==h&&!fresh){h.prepend(cv);fit();wake();}
   if(fresh){M=m;S=Object.assign(o,{ok:0,c:0,d:0});question(true,lvl(),h);return;}
