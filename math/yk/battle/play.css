@@ -91,3 +91,9 @@ body.ykr #resBox .stamp{animation:ykst .5s 1.15s cubic-bezier(.2,1.6,.5,1) both;
 @keyframes ykstar{0%{transform:scale(4) rotate(-90deg);opacity:0}70%{transform:scale(.85)}}
 @media(max-height:640px){body.ykl .stage{height:clamp(130px,24svh,210px)}}
 @media(prefers-reduced-motion:reduce){.ykd{display:none}}
+/* 12/26 正式頁檢查後補的：標題在深色背景上看不清楚就收起來，結算加淺色底，舊的考卷怪不要疊在場景上 */
+body.yqp[data-yk=q8d] header,body.yqr[data-yk=q8d] header,body.yqp[data-yk=q9b] header,body.yqr[data-yk=q9b] header{display:none!important}
+body.yqr[data-yk=q9b] #resBox{background:linear-gradient(#fffdf7,#fbf4e4);border-radius:20px;padding:10px 11px 14px;box-shadow:0 0 0 2px #e2b45a,0 12px 30px rgba(0,0,0,.45)}
+body.yqp[data-yk=q9b] #playBody svg{max-height:min(34svh,300px)}
+body.yqp[data-yk=q9c] #pPlay .buddyRow~svg~:not(svg){visibility:hidden!important}
+body.yqp[data-yk=q9c] #pPlay .ykst{width:calc(100% - 12px)!important;margin:8px 6px 12px!important}
