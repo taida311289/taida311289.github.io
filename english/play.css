@@ -1,0 +1,36 @@
+/* 英文小雪寶：關卡裡面的雪國單字大冒險 */
+@font-face{font-family:XB;src:url(p/xb2.woff2) format("woff2");font-display:swap;unicode-range:U+30FB,U+4E09,U+4E1F,U+4E82,U+4F01,U+4F0F,U+4FEE,U+502B,U+5149,U+5154,U+5177,U+5192,U+51CD,U+52F5,U+5317,U+53CB,U+54C8,U+5708,U+5712,U+574A,U+5750,U+5821,U+584A,U+58EB,U+5947,U+597D,U+5C64,U+5CF6,U+5DE5,U+5E02,U+5E45,U+62B5,U+6372,U+642C,U+6536,U+653E,U+6551,U+6572,U+6574,U+65E9,U+665A,U+666F,U+6696,U+670B,U+6751,U+677F,U+67D3,U+6846,U+689D,U+68EE,U+6975,U+6A6B,U+6BCD,U+6BDB,U+6C34,U+6CC9,U+6D1E,U+6D63,U+6D6A,U+6D77,U+6EAB,U+6ED1,U+706B,U+70E4,U+718A,U+71C8,U+72D0,U+72F8,U+7403,U+758A,U+79FB,U+7A0B,U+7AEF,U+7C92,U+7CD6,U+7D42,U+82B1,U+84CB,U+85CD,U+865F,U+88AB,U+88C2,U+88E1,U+8A08,U+8A71,U+8C61,U+8C79,U+900F,U+9053,U+9054,U+9577,U+96AA,U+96F2,U+9732,U+98DB,U+9D1E,U+9D5D,U+9E7F,U+9E8B,U+9F13,U+9F8D,U+FF01,U+FF08,U+FF09,U+FF0B,U+FF0C,U+FF1A,U+FF1B,U+FF1D,U+FF1F,U+FF5C,U+FF5E}
+.xsb{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(#5aa4ff,#dff0ff 70%,#fff);box-shadow:0 0 0 3px #fff,0 0 0 6px #7fc4ff,0 12px 26px rgba(0,0,60,.45);margin:6px 6px 14px}
+#xbv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.xsb::after{content:attr(data-t);position:absolute;z-index:2;left:50%;bottom:3px;transform:translateX(-50%);max-width:96%;padding:3px 14px 4px;border-radius:99px;border:2px solid #fff;background:linear-gradient(#5fc0ff,#3f63f0);color:#fff;font:900 14px/1.3 XB,"Noto Sans TC",sans-serif;white-space:nowrap;box-shadow:0 3px 0 #2a35a8}
+.xsb:not([data-t])::after,.xsb.p::after{display:none}
+.xsb.p{height:clamp(168px,min(50vw,34svh),300px)}.xsb.l{height:clamp(140px,min(42vw,25svh),240px)}.xsb.r{height:clamp(170px,48vw,280px);margin:2px 2px 16px}.xsb.u{height:clamp(150px,42vw,240px);margin-top:10px}
+/* 作答：題號、分數、題型、鼓勵的話都放進畫面裡，題目往上移 */
+body.xplay header,body.xlearn header{display:none}
+body.xplay .wrap,body.xlearn .wrap{padding-top:calc(8px + env(safe-area-inset-top))}
+.xsb .hud{position:absolute;z-index:3;left:10px;right:10px;top:8px;margin:0;gap:9px}.xsb .hud .pg{height:12px}.xsb .hud span{padding:1px 10px;border-radius:99px;background:rgba(18,30,120,.55);font-size:15px}.xsb .hud .sc{font-size:17px}
+.xsb .qtype{position:absolute;z-index:3;left:8px;bottom:4px;margin:0;box-shadow:0 3px 8px rgba(0,0,60,.35)}
+.xsb .say{position:absolute;z-index:3;right:8px;bottom:4px;flex:none;max-width:62%;padding:3px 12px;border-width:2px;border-radius:99px;font-size:14px;line-height:1.4;box-shadow:0 3px 8px rgba(0,0,60,.3)}.xsb .say::before{display:none}
+body.xplay .qbox{min-height:92px;padding:12px;margin-bottom:11px}body.xplay .opts{gap:9px}body.xplay .opt{padding:11px 10px}body.xplay .ear{width:78px;height:78px;font-size:36px}
+/* 背單字 */
+#learn .fc{height:clamp(150px,23svh,210px)}#learn .dots{margin:0 0 6px}
+@media(max-height:700px){#learn>.small{display:none}}
+/* 結果 */
+#rStars i{font-style:normal;display:inline-block;color:#c6d2ec;font-size:46px;line-height:1}#rStars i.on{color:#ffb800;filter:drop-shadow(0 0 10px rgba(255,190,30,.9));animation:xst .5s cubic-bezier(.3,1.5,.5,1) both}@keyframes xst{0%{transform:scale(4) rotate(-90deg);opacity:0}70%{transform:scale(.85)}}
+#result .stamp{width:88px;height:88px;font-size:46px}
+/* 關卡地圖上的朋友：還沒過關就凍在冰裡 */
+.un.hp{grid-template-columns:52px 1fr 54px auto}.un .pal{position:relative;width:54px;height:54px;margin:-6px 0;border-radius:14px;background:var(--f) 100% 100%/300% 300%}
+.un .pal:not(.free)::after{content:"";position:absolute;inset:0;background:url(p/ice.webp) center/112%;opacity:.92}.un .pal.free{background-position:0 0;width:58px;height:58px;animation:xpl 1.6s ease-in-out infinite}@keyframes xpl{50%{transform:translateY(-4px) rotate(3deg)}}
+@media(max-width:400px){.un.hp{grid-template-columns:44px 1fr 44px auto;gap:8px}.un.hp .no{width:44px;height:44px}.un .pal,.un .pal.free{width:44px;height:44px}.un.hp .st{font-size:15px;letter-spacing:0}}
+/* 出發 */
+.xgo{position:fixed;inset:0;z-index:60;overflow:hidden}
+.xgo .wv{position:absolute;top:0;bottom:0;width:150%;left:0;background-color:#fff;background-image:linear-gradient(var(--t),var(--t)),var(--g),var(--m),linear-gradient(var(--a),var(--b) 62%,#fff);background-size:100% 100%,auto 50vh,auto 70.3vh,100% 100%;background-position:0 0,30% 100%,20% calc(100% - 7.8vh),0 0;background-repeat:no-repeat,repeat-x,repeat-x,no-repeat;background-blend-mode:multiply,normal,normal,normal;-webkit-mask:radial-gradient(circle at 60px 50%,#000 51px,transparent 52px) 0 0/60px 84px repeat-y,linear-gradient(#000,#000) 59px 0/calc(100% - 118px) 100% no-repeat,radial-gradient(circle at 0 50%,#000 51px,transparent 52px) 100% 0/60px 84px repeat-y;mask:radial-gradient(circle at 60px 50%,#000 51px,transparent 52px) 0 0/60px 84px repeat-y,linear-gradient(#000,#000) 59px 0/calc(100% - 118px) 100% no-repeat,radial-gradient(circle at 0 50%,#000 51px,transparent 52px) 100% 0/60px 84px repeat-y;animation:xwv 1.42s cubic-bezier(.45,.05,.35,1) both}
+.xgo .w1{background:linear-gradient(#ffffff,#a9ccff);animation-duration:1.5s;width:166%}
+@keyframes xwv{0%{transform:translateX(100vw)}24%,60%{transform:translateX(-14vw)}100%{transform:translateX(-172%)}}
+.xgo .hs{position:absolute;left:0;bottom:calc(10.6vh - min(6.5vw,33px));width:min(66vw,340px);aspect-ratio:1;background:url(p/h.webp) 0 0/800% 600%;animation:xhs 1.42s cubic-bezier(.3,.3,.6,.9) both,xhf .7s steps(8) infinite}
+@keyframes xhs{0%{transform:translate(-90%,-14%) rotate(8deg)}35%{transform:translate(20vw,0)}62%{transform:translate(27vw,0) rotate(-2deg)}76%{transform:translate(50vw,-34%) rotate(-14deg)}100%{transform:translate(125vw,-60%) rotate(-20deg)}}@keyframes xhf{to{background-position:114.2857% 0}}
+.xgo .tx{position:absolute;left:0;right:0;top:13%;text-align:center;font-family:XB,"Noto Sans TC",sans-serif;font-weight:900;animation:xtx 1.34s both}
+.xgo small{display:inline-block;padding:2px 18px 4px;border-radius:99px;border:3px solid #fff;background:linear-gradient(#ff7a8a,#f0305a);color:#fff;font-size:22px;box-shadow:0 4px 0 #a01840}.xgo b{display:block;font-size:clamp(56px,17vw,96px);line-height:1.15;color:#ffe14a;-webkit-text-stroke:14px #2b3aa8;paint-order:stroke fill}.xgo em{display:block;font-style:normal;font-size:30px;color:#fff;-webkit-text-stroke:9px #2b3aa8;paint-order:stroke fill}
+@keyframes xtx{0%,14%{transform:scale(.3);opacity:0}30%{transform:scale(1.1);opacity:1}38%,66%{transform:none;opacity:1}88%,100%{transform:translateX(-90vw) skewX(12deg);opacity:0}}
+@media(min-width:700px){.xgo .hs{left:16vw}}
+@media(prefers-reduced-motion:reduce){.un .pal.free{animation:none!important}}

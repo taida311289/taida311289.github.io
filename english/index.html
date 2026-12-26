@@ -231,6 +231,7 @@ button:focus-visible{outline:3px solid #ffe14a;outline-offset:2px}
 @media(min-aspect-ratio:9/16){#login{margin-top:48svh}}
 @media(prefers-reduced-motion:reduce){#stage *{animation:none!important}}
 </style>
+<link rel="stylesheet" href="play.css?v=1">
 </head>
 <body>
 <canvas id="fx"></canvas>
@@ -625,5 +626,6 @@ function burst(n){if(RM)return;const cs=['#fff','#7fe9ff','#ffe14a','#ff8ad0','#
 function boot(){sndUI();show('home');$('hm').hidden=true;}
 if(USER)loadRec();renderWho();boot();
 </script>
+<script src="play.js?v=1"></script>
 </body>
 </html>
