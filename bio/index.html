@@ -1804,4 +1804,4 @@ function renderAdmin(){const cls=['全部'].concat(CLASSES);$('adCls').innerHTML
 const sndT=()=>{$('sndBtn').textContent='音樂和音效：'+(SOUND?'開':'關');};sndT();$('sndBtn').onclick=()=>{SOUND=!SOUND;lsSet('zbSound',SOUND);sndT();SOUND?bgmPlay():bgmStop();};
 window.addEventListener('pagehide',saveRec);
 function amyBoot(){if(USER&&USER.acc&&CLASSES.includes(USER.cls)){accGame.resume('自然',USER.acc,m=>{USER=null;lsSet('zbUser'+GSUF,null);REC=null;renderWho();goLogin(m);});loadRec();renderWho();goMap();syncLoad();}else{USER=null;renderWho();goLogin();}}
-</script><script src="ax/lux.js?v=1" onerror="amyBoot()"></script><script src="play.js?v=1"></script></body></html>
+</script><script src="ax/lux.js?v=1" onerror="amyBoot()"></script><script src="play.js?v=2"></script></body></html>
