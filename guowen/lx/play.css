@@ -1,0 +1,25 @@
+/* 蘇軾圈：關卡裡面的長卷場景 */
+#stg{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+body.live #stage{height:clamp(204px,66vw,min(40svh,360px));background:#fbf5e6;margin-top:4px;animation:none}
+body.live #stage>*:not(#stg):not(#say){display:none!important}
+body.live #stage::before{display:none}
+body.live #stage #say{left:10px;top:52px;z-index:4;animation:sayp .4s cubic-bezier(.3,1.7,.5,1) both}@keyframes sayp{from{transform:scale(.4)}}
+body.live #play{position:relative}
+body.live #playArea>.hud{position:absolute;left:8px;right:8px;top:12px;z-index:6;margin:0;background:rgba(40,14,20,.72);border:1.5px solid #ffd970;border-radius:99px;padding:3px 14px;min-height:36px;color:#fff3cf;align-items:center}
+body.live #playArea>.pbar{margin-top:10px}
+body.inplay header{display:none}body.inplay .wrap{padding-top:6px}
+/* 題目卡：宣紙從上面展開 */
+body.live .playbox{animation:unroll .42s cubic-bezier(.2,.9,.3,1) both}@keyframes unroll{from{clip-path:inset(0 0 100% 0);transform:translateY(-10px)}to{clip-path:inset(-20px -20px -20px -20px)}}
+body.live .playbox .opt{animation:optin .3s cubic-bezier(.2,1.4,.4,1) both}body.live .playbox .opt:nth-child(1){animation-delay:.14s}body.live .playbox .opt:nth-child(2){animation-delay:.2s}body.live .playbox .opt:nth-child(3){animation-delay:.26s}body.live .playbox .opt:nth-child(4){animation-delay:.32s}@keyframes optin{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.opt{position:relative}
+.zhu{position:absolute;left:-7px;top:-9px;width:calc(100% + 14px);height:calc(100% + 18px);pointer-events:none;overflow:visible;z-index:2}.zhu path{fill:none;stroke:#e0231a;stroke-width:4.5;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:900;stroke-dashoffset:900;animation:zhu .5s .08s cubic-bezier(.4,0,.3,1) forwards;filter:drop-shadow(0 1px 1px rgba(80,0,0,.4))}.zhu.x path{stroke:rgba(255,255,255,.72);stroke-width:3.5}.zhu.x path+path{animation-delay:.28s}@keyframes zhu{to{stroke-dashoffset:0}}
+.orb{position:fixed;z-index:96;width:26px;height:26px;margin:-13px;border-radius:50% 50% 50% 8px;pointer-events:none;background:radial-gradient(circle at 40% 35%,#fff,#ffe15a 38%,#e08a10 70%);box-shadow:0 0 20px 7px rgba(255,204,70,.8);animation:orb .36s cubic-bezier(.5,0,.8,.6) both}@keyframes orb{0%{transform:scale(.6)}30%{transform:scale(1.5)}100%{transform:translate(var(--x),var(--y)) scale(.6)}}
+/* 結算 */
+.scn{position:relative;overflow:hidden;border-radius:16px;height:clamp(210px,64vw,360px);margin:0 0 10px!important;background:#fbf5e6;box-shadow:0 0 0 1.5px #ffe19a,0 0 0 4px #8a5a1c,0 12px 24px -6px rgba(0,0,0,.5);display:block}
+.scn::before,.scn::after{content:"";position:absolute;z-index:3;top:-3px;bottom:-3px;width:13px;border-radius:7px;background:linear-gradient(90deg,#5a2a12,#e0a860 45%,#7a3f1a);box-shadow:0 0 12px rgba(40,10,0,.5)}.scn::before{left:0}.scn::after{right:0}
+.won .scn::before{animation:rodl .8s cubic-bezier(.3,.7,.2,1) both}.won .scn::after{animation:rodr .8s cubic-bezier(.3,.7,.2,1) both}@keyframes rodl{from{left:48%}}@keyframes rodr{from{right:48%}}
+.won .scn>#stg{animation:open .8s cubic-bezier(.3,.7,.2,1) both}@keyframes open{from{clip-path:inset(0 49% 0 49%)}to{clip-path:inset(0)}}
+.scn+.small{margin-top:2px}.scn~.stamp{margin-top:6px;animation:stampin .45s .5s cubic-bezier(.3,1.5,.5,1) both}@keyframes stampin{from{transform:scale(3.2) rotate(-26deg);opacity:0}}
+.won .rstars{animation:stampin .5s .8s cubic-bezier(.3,1.5,.5,1) both}
+@media(max-height:700px){body.live #stage{height:clamp(170px,31svh,260px)}}
+@media(prefers-reduced-motion:reduce){.zhu path{animation:none;stroke-dashoffset:0}body.live .playbox,body.live .playbox .opt,.won .scn::before,.won .scn::after,.won .scn>#stg,.scn~.stamp,.won .rstars{animation:none}}

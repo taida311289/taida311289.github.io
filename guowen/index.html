@@ -129,7 +129,7 @@ body:has(#login.on) #brandLine{color:#fff;-webkit-text-stroke:4px #1d1b3a;paint-
 @media(min-width:960px){body:has(#login.on) header{max-width:1080px;width:auto}
 #login{width:1080px;margin-left:calc(50% - 540px);padding-left:560px;box-sizing:border-box;min-height:min(84vh,680px)}
 .cv{position:absolute;left:12px;top:6px;margin:0;width:516px;height:min(84vh,680px);-webkit-mask-image:none;mask-image:none;border:5px solid #fff;border-radius:28px;overflow:hidden;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);box-sizing:border-box}.cv+*{margin-top:6px}}</style>
-<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="lx/lux.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="lx/lux.css?v=1"><link rel="stylesheet" href="lx/play.css?v=1">
 <style id="introCss">
 #intro{position:fixed;inset:0;z-index:9999;overflow:hidden;background:#c9d6a4;display:flex;justify-content:center;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;transition:opacity .55s}
 #intro::before{content:"";position:absolute;inset:-50px;background:url(/img/games/guowen-bg.webp) center/cover;filter:blur(30px)}#intro[hidden]{display:none}#intro.out{opacity:0;pointer-events:none}html.intro-on,html.intro-on body{overflow:hidden}
@@ -1377,6 +1377,7 @@ window.addEventListener('pagehide',saveRec);
 </script>
 <script src="lx/lux.js?v=2"></script>
 <script src="lx/open.js?v=2"></script>
+<script src="lx/play.js?v=1"></script>
 <script>
 if(USER&&USER.acc&&CLASSES.includes(USER.cls)){accGame.resume('國文',USER.acc,m=>{USER=null;lsSet('gw'+GR+'User',null);REC=null;renderWho();goLogin(m);});loadRec();renderWho();goMap();syncLoad();}else{USER=null;renderWho();goLogin();}
 </script></body></html>
