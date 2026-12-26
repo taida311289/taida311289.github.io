@@ -1376,6 +1376,7 @@ const sndT=()=>{$('sndBtn').textContent='音樂和音效：'+(SOUND?'開':'關')
 window.addEventListener('pagehide',saveRec);
 </script>
 <script src="lx/lux.js?v=2"></script>
+<script src="lx/open.js?v=1"></script>
 <script>
 if(USER&&USER.acc&&CLASSES.includes(USER.cls)){accGame.resume('國文',USER.acc,m=>{USER=null;lsSet('gw'+GR+'User',null);REC=null;renderWho();goLogin(m);});loadRec();renderWho();goMap();syncLoad();}else{USER=null;renderWho();goLogin();}
 </script></body></html>
