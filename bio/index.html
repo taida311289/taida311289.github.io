@@ -100,7 +100,7 @@ body:has(#login.on) #brandLine{color:#fff;-webkit-text-stroke:4px #1d1b3a;paint-
 @media(min-width:960px){body:has(#login.on) header{max-width:1080px;width:auto}
 #login{width:1080px;margin-left:calc(50% - 540px);padding-left:560px;box-sizing:border-box;min-height:min(84vh,680px)}
 .cv{position:absolute;left:12px;top:6px;margin:0;width:516px;height:min(84vh,680px);-webkit-mask-image:none;mask-image:none;border:5px solid #fff;border-radius:28px;overflow:hidden;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);box-sizing:border-box}.cv+*{margin-top:6px}}</style>
-<link rel="stylesheet" href="ax/lux.css?v=1"><script>document.documentElement.classList.add("lux");document.documentElement.dataset.theme="light"</script></head><body>
+<link rel="stylesheet" href="ax/lux.css?v=1"><link rel="stylesheet" href="play.css?v=1"><script>document.documentElement.classList.add("lux");document.documentElement.dataset.theme="light"</script></head><body>
 <header><div><div class="brand" id="brandLine">七年級自然・第三次段考</div><h1 id="gTitle">阿米寶 Amy 養成日記</h1></div><div class="who" id="who"></div></header>
 <nav id="nav" hidden><button data-tab="map">闖關</button><button data-tab="kids">寶寶看板</button><button data-tab="board">排行榜</button><button data-tab="admin" id="navAdmin" hidden>後台</button></nav>
 <div class="wrap">
@@ -1804,4 +1804,4 @@ function renderAdmin(){const cls=['全部'].concat(CLASSES);$('adCls').innerHTML
 const sndT=()=>{$('sndBtn').textContent='音樂和音效：'+(SOUND?'開':'關');};sndT();$('sndBtn').onclick=()=>{SOUND=!SOUND;lsSet('zbSound',SOUND);sndT();SOUND?bgmPlay():bgmStop();};
 window.addEventListener('pagehide',saveRec);
 function amyBoot(){if(USER&&USER.acc&&CLASSES.includes(USER.cls)){accGame.resume('自然',USER.acc,m=>{USER=null;lsSet('zbUser'+GSUF,null);REC=null;renderWho();goLogin(m);});loadRec();renderWho();goMap();syncLoad();}else{USER=null;renderWho();goLogin();}}
-</script><script src="ax/lux.js?v=1" onerror="amyBoot()"></script></body></html>
+</script><script src="ax/lux.js?v=1" onerror="amyBoot()"></script><script src="play.js?v=1"></script></body></html>

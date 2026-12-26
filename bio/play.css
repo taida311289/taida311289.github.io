@@ -1,0 +1,69 @@
+/* 阿米寶：關卡裡面的「顯微鏡大冒險」 */
+#amv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;border-radius:inherit}
+body.live .stage{height:clamp(186px,55vw,min(37svh,344px))!important;background:#9fd8b0;margin-top:6px;box-shadow:0 0 0 3px #fff,0 0 0 6px #7cc63e,0 14px 22px -6px rgba(40,80,10,.5)}
+body.live .stage>.amy,body.live .stage #runner,body.live .stage #thief,body.live .stage .belt,body.live .stage svg.home{display:none!important}
+body.live .stage.gold{box-shadow:0 0 0 3px #fff,0 0 0 7px #ffc02a,0 0 34px 10px rgba(255,196,40,.9);animation:amg 1s ease-in-out infinite}
+body.live .stage.gold::after{display:none}
+@keyframes amg{50%{box-shadow:0 0 0 3px #fff,0 0 0 8px #ffe27a,0 0 48px 16px rgba(255,214,70,1)}}
+body.live .stage #say{z-index:4;top:auto;bottom:8px;left:50%;font-size:15px;padding:4px 14px;background:rgba(255,255,248,.94);animation:amsay .4s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes amsay{from{transform:translateX(-50%) scale(.4)}to{transform:translateX(-50%)}}
+body.live #play{position:relative}
+body.live #playArea>.hud{position:absolute;left:10px;right:10px;top:14px;z-index:6;margin:0;padding:3px 14px;min-height:34px;background:rgba(255,255,248,.88)}
+/* 作答時把上面的標題收起來，手機看得到更多題目 */
+body.inplay header{display:none}
+body.inplay .wrap{padding-top:calc(8px + env(safe-area-inset-top))}
+body.inplay.lux .playbox,.lux body.inplay .playbox{margin-top:15px}
+/* 答對：選項飛出一顆能量球，飛進探險艇 */
+.qorb{position:fixed;z-index:9100;width:28px;height:28px;margin:-14px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 20%,#c8ff8a 48%,rgba(110,220,60,0) 72%);box-shadow:0 0 24px 9px rgba(150,240,90,.85);animation:amorb .33s cubic-bezier(.5,0,.8,.6) both}
+@keyframes amorb{0%{transform:scale(.6)}30%{transform:scale(1.5)}100%{transform:translate(var(--x),var(--y)) scale(.7)}}
+/* 進關前、過關後的大畫面 */
+.scn{position:relative;overflow:hidden;display:block;height:clamp(208px,62vw,344px);margin:0 0 14px!important;border-radius:24px;background:#9fd8b0;box-shadow:0 0 0 3px #fff,0 0 0 6px #7cc63e,0 12px 22px -8px rgba(40,80,10,.6)}
+.scn.end{height:clamp(196px,58vw,344px)}
+.ttl2{position:absolute;z-index:3;left:0;right:0;top:9px;text-align:center;pointer-events:none;animation:amttl .7s .15s cubic-bezier(.25,1.6,.45,1) both}
+@keyframes amttl{from{transform:translateY(-130%) scale(1.3)}}
+.ttl2 small{display:inline-block;background:linear-gradient(#7fd84a,#3f9f2c);color:#fff;border:2px solid #fff;border-radius:99px;padding:0 14px 1px;font-size:14px;font-weight:900;box-shadow:0 3px 0 #2a6d1a}
+.ttl2 b{display:block;font-weight:900;font-size:clamp(25px,8vw,40px);line-height:1.18;color:#fff;-webkit-text-stroke:8px #1f5a2a;paint-order:stroke fill;text-shadow:0 5px 0 #1f5a2a,0 10px 18px rgba(0,0,0,.35)}
+.ttl2 em{display:block;font-style:normal;font-size:.6em;color:#ffe98a;-webkit-text-stroke:6px #1f5a2a}
+.bossn{position:absolute;z-index:3;right:9px;bottom:9px;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(#a05be0,#5f2aa8);border:2px solid #fff;border-radius:99px;padding:2px 14px 3px;box-shadow:0 3px 0 #3a1470;animation:ambn .5s 1.2s cubic-bezier(.3,1.7,.5,1) both;pointer-events:none}
+@keyframes ambn{from{transform:translateX(130%)}}
+/* 進關：顯微鏡鏡頭 ×10 ×100 ×1000，咻地鑽進去 */
+@property --lr{syntax:'<length-percentage>';inherits:true;initial-value:18vmin}
+.lens{--lr:18vmin;position:fixed;inset:0;z-index:9250;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 50% 44%,rgba(255,255,255,0) 0 calc(var(--lr) - 1px),#10220f calc(var(--lr) + 1px));animation:amlens 1.5s cubic-bezier(.7,0,.3,1) both}
+@keyframes amlens{0%{--lr:4vmin}12%,28%{--lr:20vmin}36%,50%{--lr:29vmin}58%,66%{--lr:38vmin}100%{--lr:130vmax}}
+.lens .rim{position:absolute;left:50%;top:44%;width:calc(var(--lr)*2);height:calc(var(--lr)*2);transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 14px #e8eef2,0 0 0 18px #8fa2ad,0 0 0 30px #3f5560,0 0 0 34px #b9c8d0,inset 0 0 50px 12px var(--c)}
+.lens .mag b{position:absolute;left:0;right:0;top:44%;margin-top:-.62em;text-align:center;font-weight:900;font-size:clamp(46px,15vmin,86px);line-height:1.2;color:#fff;-webkit-text-stroke:12px #1f5a2a;paint-order:stroke fill;opacity:0;animation:ammag .42s both}
+.lens .mag b:nth-child(1){animation-delay:.12s}.lens .mag b:nth-child(2){animation-delay:.46s}.lens .mag b:nth-child(3){animation-delay:.80s}
+@keyframes ammag{0%{transform:scale(.4);opacity:0}25%,60%{transform:scale(1);opacity:1}100%{transform:scale(2.3);opacity:0}}
+.lens .lt{position:absolute;left:0;right:0;bottom:15%;text-align:center;font-weight:900;animation:amlt 1.5s both}
+.lens .lt b{display:block;font-size:40px;line-height:1.2;color:#ffe98a;-webkit-text-stroke:9px #1f5a2a;paint-order:stroke fill}.lens .lt span{font-size:23px;color:#fff;-webkit-text-stroke:7px #1f5a2a;paint-order:stroke fill}
+@keyframes amlt{0%{transform:translateY(40px);opacity:0}16%,66%{transform:none;opacity:1}86%,100%{transform:scale(1.5);opacity:0}}
+/* 領獎：扭蛋打開 */
+.egg{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden;border-radius:inherit;animation:amef 1.9s both}@keyframes amef{0%{opacity:0}8%,86%{opacity:1}100%{opacity:0}}
+.ry{position:absolute;left:50%;top:48%;width:540px;height:540px;margin:-270px;background:repeating-conic-gradient(rgba(214,255,140,.92) 0 8deg,transparent 8deg 20deg);-webkit-mask-image:radial-gradient(closest-side,#000 14%,transparent 80%);mask-image:radial-gradient(closest-side,#000 14%,transparent 80%);animation:amspin 9s linear infinite}@keyframes amspin{to{rotate:1turn}}
+.egg .ry{animation:amspin 9s linear infinite,amry .4s .55s both}@keyframes amry{from{opacity:0;scale:.2}}
+.egg .cap{position:absolute;left:50%;top:44%;width:112px;height:56px;margin-left:-56px}
+.egg .a{margin-top:-56px;border-radius:56px 56px 0 0;background:radial-gradient(circle at 34% 46%,#fff 0 9px,transparent 10px),linear-gradient(100deg,#ff9a8a,#ff5a4f 60%,#d83a34);animation:amca .62s cubic-bezier(.4,0,.6,1) both}
+.egg .b{border-radius:0 0 56px 56px;background:linear-gradient(100deg,#fff,#eef7e0 60%,#c8dcae);animation:amcb .62s cubic-bezier(.4,0,.6,1) both}
+@keyframes amca{0%{transform:translateY(-240px)}55%{transform:none}66%{transform:translateY(-6px)}100%{transform:translate(-64px,-46px) rotate(-52deg)}}
+@keyframes amcb{0%{transform:translateY(-240px)}55%,66%{transform:none}100%{transform:translate(20px,48px) rotate(8deg)}}
+.egg .gi{position:absolute;left:50%;top:44%;width:104px;margin:-60px 0 0 -52px;animation:amgi .7s .5s cubic-bezier(.2,1.5,.4,1) both}.egg .gi img{display:block;width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(30,60,0,.5))}
+.egg b{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-weight:900;font-size:25px;color:#fff;-webkit-text-stroke:8px #1f5a2a;paint-order:stroke fill;animation:amgi .5s .72s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes amgi{from{transform:translateY(40px) scale(.1);opacity:0}}
+/* 結算星星 */
+.rstars i{font-style:normal;display:inline-block;color:#d3dcc0;font-size:54px;line-height:1;text-shadow:none}.rstars i.on{color:#ffb800;filter:drop-shadow(0 0 12px rgba(255,190,30,.9));animation:amstar .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes amstar{0%{transform:scale(4) rotate(-90deg);opacity:0}70%{transform:scale(.85)}}
+/* 長大：DNA 的光裡變身 */
+.evo{position:fixed;inset:0;z-index:9240;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 46%,#3fae7a,#14593f 60%,#082a1e);animation:fade .3s}
+.evo .ry{top:46%;width:1100px;height:1100px;margin:-550px;animation:amspin 14s linear infinite,amev .5s 1.8s both}@keyframes amev{from{opacity:0}to{opacity:.7}}
+.dna{position:absolute;left:50%;top:0;bottom:0;width:240px;margin-left:-120px;opacity:.8}.dna i{position:absolute;left:0;right:0;top:calc(var(--i)*7.4%);height:5px;border-radius:9px;background:rgba(255,255,255,.55);animation:amdna 2.2s linear infinite;animation-delay:calc(var(--i)*-.16s)}
+.dna i::before,.dna i::after{content:"";position:absolute;top:-10px;width:25px;height:25px;border-radius:50%}.dna i::before{left:-8px;background:radial-gradient(circle at 35% 30%,#fff,#ffd23a 55%)}.dna i::after{right:-8px;background:radial-gradient(circle at 35% 30%,#fff,#ff7ac0 55%)}
+@keyframes amdna{0%{transform:scaleX(1)}25%{transform:scaleX(.08)}50%{transform:scaleX(-1)}75%{transform:scaleX(-.08)}100%{transform:scaleX(1)}}
+.evo .nb{position:relative;font-weight:900;font-size:25px;color:#fff;-webkit-text-stroke:8px #0c3a28;paint-order:stroke fill;animation:amnb 1.9s both}@keyframes amnb{85%{opacity:1}100%{opacity:0}}
+.evo .ek{position:relative;width:min(76vw,38svh,330px);aspect-ratio:380/480}.evo .ek img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.evo .a{animation:ameva 1.9s both}.evo .b{animation:amevb 1.9s both,amevc .6s 1.85s both}
+@keyframes ameva{0%{filter:none;opacity:1}22%,35%,49%,62%,74%,84%{filter:brightness(0) invert(1);opacity:1}42%,56%,68%,79%,89%,100%{filter:brightness(0) invert(1);opacity:0}}
+@keyframes amevb{0%,35%,49%,62%,74%,84%{opacity:0;filter:brightness(0) invert(1)}42%,56%,68%,79%,89%,97%{opacity:1;filter:brightness(0) invert(1)}100%{opacity:1;filter:none}}@keyframes amevc{40%{transform:scale(1.2,.9)}70%{transform:scale(.95,1.08)}}
+.evo .en{position:relative;text-align:center;font-weight:900;animation:amgi .6s 1.95s cubic-bezier(.2,1.6,.4,1) both}.evo .en b{display:block;font-size:36px;color:#ffe98a;-webkit-text-stroke:9px #0c3a28;paint-order:stroke fill}.evo .en span{font-size:22px;color:#fff}.evo .en em{font-style:normal;color:#ffe14d;font-size:1.25em}
+.evo .btn{position:relative;width:min(78vw,320px);margin-top:14px;animation:amgi .5s 2.3s both}
+@media(max-height:700px){body.live .stage{height:clamp(164px,31svh,250px)!important}.lux body.inplay .playbox{padding:9px 11px 12px}}
+@media(prefers-reduced-motion:reduce){.evo .a{display:none}.dna{display:none}}
