@@ -176,7 +176,17 @@ window.accPick = function (inp, box, where, opt) {
   const T = window.ACC_TEST, OPEN = true;   /* OPEN＝true：每一關都能直接進 */
   const _f = window.fetch;
   const J = function (o) { return new Response(JSON.stringify(o), { status: 200, headers: { 'Content-Type': 'application/json' } }); };
+  /* 以前用陳刀報名過的舊成績：排行榜、寶寶看板不顯示（資料還在，沒有刪；讀不懂就原樣還給網頁） */
+  const hide = function (r) {
+    return r.clone().json().then(function (j) {
+      const d = j && j.data, L = Array.isArray(d) ? d : d && d.rows, no = function (x) { return !x || x.name !== T; };
+      if (!Array.isArray(L) || L.every(no)) return r;
+      if (Array.isArray(d)) j.data = d.filter(no); else d.rows = L.filter(no);
+      return J(j);
+    }).catch(function () { return r; });
+  };
   window.fetch = function (u, o) {
+    if (o && typeof o.body === 'string' && /"fn":"get(Leaderboard|Babies)"/.test(o.body) && /^https:\/\/script\.google\.com\//.test(String(u))) return _f.apply(this, arguments).then(hide);
     if (!o || typeof o.body !== 'string' || String(u) === window.ACC_API || o.body.indexOf(T) < 0 || !/^https:\/\/script\.google\.com\//.test(String(u))) return _f.apply(this, arguments);
     let b = null; try { b = JSON.parse(o.body); } catch (e) {}
     if (!b || !b.arg || b.arg.name !== T) return _f.apply(this, arguments);
