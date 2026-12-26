@@ -32,7 +32,7 @@ window.accPick = function (inp, box, where, opt) {
   }
   const cache = {}; let cur = null, seq = 0;
   const val = function () { return inp.value.replace(/\s/g, '').replace(/\(/g, '（').replace(/\)/g, '）'); };
-  const list = function (w, c) { const k = w.campus + w.grade + c; return cache[k] || (cache[k] = window.accCall('find', { campus: w.campus, grade: w.grade, q: c }).then(function (r) { return r.list; }).catch(function (e) { delete cache[k]; throw e; })); };
+  const list = function (w, c) { const k = w.campus + w.grade + c; return cache[k] || (cache[k] = window.accCall('find', { campus: w.campus, grade: w.grade, q: c }).then(function (r) { return r.list.filter(function (x) { return x.n !== window.ACC_TEST; }); /* 以前用陳刀報名過的舊帳號，不要出現在學生名單 */ }).catch(function (e) { delete cache[k]; throw e; })); };
   const say = function (t) { box.innerHTML = ''; if (t) { const p = document.createElement('p'); p.textContent = t; box.appendChild(p); } };
   const choose = function (x, quiet) { cur = x; inp.value = x.t; say(''); if (opt.onpick && !quiet) opt.onpick(x); };
   const refresh = async function (saved) {
