@@ -842,11 +842,46 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const blank=()=>({done:{},seen:{},miss:{},at:{},vid:{},slow:{},help:{},chk:{},hole:{},lv:1,run:0,bad:0});
 function setG(x){
-  if(g===x&&save)return;g=x;P=G[x].p;EASY=G[x].e;graded=!!P[0].lv;KEY='leak-v2-'+x+'a3';save=blank();if(!ls.get(KEY)&&ls.get('leak-v2-g'+x))ls.set(KEY,ls.get('leak-v2-g'+x));ls.set('leak-l5-last',x);
+  if(g===x&&save)return;g=x;P=G[x].p;EASY=G[x].e;graded=!!P[0].lv;KEY=keyOf(x);save=blank();ls.set('leak-l5-last',x);
   try{const d=JSON.parse(ls.get(KEY));if(d&&d.done)save={...save,...d}}catch(e){}
   if(graded){slots();rise()}
 }
 const keep=()=>ls.set(KEY,JSON.stringify(save));
+/* 雲端節點：從英文 APP 進來會帶學生代號（#s=…），每練完一輪存一次；換手機用同一個 APP 帳號進來就接著玩 */
+const UID=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+let who=(()=>{const h=(location.hash.match(/s=([0-9a-f-]{36})/)||[])[1];
+  if(h&&UID.test(h)){ls.set('rescue-me',h);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return h}
+  const o=ls.get('rescue-me');return o&&UID.test(o)?o:''})();
+const keyOf=x=>{const a='leak-v2-'+x+'a3';if(!who)return a;const k=a+'@'+who.slice(0,8);
+  /* 之前沒有名字的進度，第一次從 APP 進來時補上，只給一個人 */
+  if(!ls.get(k)&&ls.get(a)&&!ls.get('rescue-claim-'+x)){ls.set(k,ls.get(a));ls.set('rescue-claim-'+x,who)}
+  return k};
+let cloud=0,busy=null,again_=false;/* 0 還沒存、1 已存、2 沒連上 */
+const pack_=d=>({done:d.done||{},chk:d.chk||{},hole:d.hole||{},help:d.help||{},lv:d.lv||1,mapq:d.mapq?1:0});
+const progOf=x=>{if(x===g&&save)return save;try{const d=JSON.parse(ls.get(keyOf(x)));if(d&&d.done)return d}catch(e){}return blank()};
+function join(d,c){/* 兩邊合併：已經救回的不會不見 */
+  for(const k in c.done)d.done[k]=[...new Set([...(d.done[k]||[]),...c.done[k]])];
+  const full=k=>(d.done[k]||[]).length>=NEED;
+  for(const k in c.chk){const a=d.chk[k],b=c.chk[k];d.chk[k]=a===1||b===1?1:a===2||b===2?2:a||b}
+  for(const k in c.hole)d.hole[k]=1;for(const k in d.hole)if(full(k))delete d.hole[k];
+  Object.assign(d.help,c.help);d.lv=Math.max(d.lv||1,c.lv||1);if(c.mapq)d.mapq=1;return d}
+function sync(retry){
+  if(!who||!API)return Promise.resolve();
+  if(busy){again_=true;return busy}
+  const list=[7,8,9].filter(x=>x<=(me||9)),reset={};
+  const items=list.map(x=>{const r=ls.get('rescue-reset-'+keyOf(x));if(r)reset[x]=r;return {g:x,d:pack_(progOf(x)),...(r?{reset:1}:{})}});
+  const me0=who;
+  busy=fetch(API,{method:'POST',keepalive:true,body:JSON.stringify({act:'sync',k:who,items})}).then(q=>q.json()).then(r=>{
+    if(!r.ok||!r.d||who!==me0)throw 0;
+    for(const x of list){const rk='rescue-reset-'+keyOf(x);if(!r.d[x])continue;
+      if(ls.get(rk)!==(reset[x]||null))continue;/* 等待時又按了重來，下一次再合 */
+      if(reset[x])ls.set(rk,'');
+      const d=join(progOf(x),r.d[x]);ls.set(keyOf(x),JSON.stringify(d));if(x===g&&graded)rise()}
+    cloud=1;
+  }).catch(()=>{cloud=2;if(!retry)setTimeout(()=>sync(1),6000+Math.random()*9000)}).then(()=>{
+    busy=null;if(S&&(S.v==='grade'||S.v==='map'))draw();if(again_){again_=false;sync()}});
+  return busy}
+addEventListener('online',()=>sync());
 // 作答和回饋：不收姓名，只有隨機代號。先放進暫存，連得上才送出
 let sid=ls.get('leak-l5-sid');if(!sid){sid=Math.random().toString(36).slice(2,8);ls.set('leak-l5-sid',sid)}
 let box=[];try{box=JSON.parse(ls.get('rescue-box'))||[]}catch(e){}
@@ -1126,7 +1161,7 @@ function next(){
   else if(S.i<S.n-1){S.i++;clear();if(!S.items[S.i])S.items.push(pick())}
   else if(S.mode==='fix')S={v:'fixed',p:S.p,good:S.res.filter(r=>r===1).length>=2,res:S.res,got:S.got,win:S.win};
   else S={v:'end',items:S.items,res:S.res,n:S.n,got:S.got,hole:S.hole?1:0,chk:S.mode==='check'?S.part:0};
-  if(S.v!=='q'){send();if(S.got&&S.got.length)clack(S.got.length,S.win)}
+  if(S.v!=='q'){send();sync();if(S.got&&S.got.length)clack(S.got.length,S.win)}
   draw(true);
 }
 // 看完短片：馬上再練同一個重點的新句子
@@ -1270,7 +1305,7 @@ function mapTap(k){
 function mapNext(){
   hush();
   if(S.k<MAPQ.length-1){S.k++;S.wrong=[];S.done=false;return draw(true)}
-  save.mapq=1;keep();
+  save.mapq=1;keep();sync();
   if(S.win)S={v:'end',items:[],res:S.res,n:3,got:S.got,win:1};else S.v='mapend';
   if(S.got.length)clack(S.got.length,S.win);send();draw(true);
 }
@@ -1294,7 +1329,7 @@ grade(){
     const soon=e=>`<div class="room"><div class="thumb" aria-hidden="true">${demoPuz(e.x,0)}</div><div><b>${e.x}${e.t}${e.seg}</b><span>${e.kind}級名畫<br>題目準備中</span></div>${TRIAL?`<button class="big" data-a="pre" data-k="${e.x*100}">試看拼圖和故事</button>`:''}</div>`;
     return `<h2>${x} 年級${x===me?'':'（複習）'}</h2>`+EXAMS.filter(e=>e.x===x&&e.on).map(e=>e.on===1?card(e):soon(e)).join('');
   };
-  const rooms=old.map(room).join('')+`<p class="sub" style="margin:20px 24px 32px"><button class="line" data-a="repick">我是 ${me} 年級，要換年級</button></p>`;setG(g0);
+  const rooms=old.map(room).join('')+`<p class="sub" style="margin:20px 24px 32px"><button class="line" data-a="repick">我是 ${me} 年級，要換年級</button></p><p class="sub" role="status" style="margin:0 24px 32px">${!who?'':cloud===1?'進度已存到雲端。換手機時，從英文 APP 點進來就能接著玩。':cloud===2?'現在連不上雲端，進度先存在這支手機。':'正在讀取你的雲端進度…'}</p>`;setG(g0);
   return `<div class="hall"><header><button class="replay" data-a="replay">重看動畫</button><button class="snd" data-a="snd" aria-pressed="${on}" aria-label="聲音${on?'開':'關'}">${spk(on)}</button></header>${HERO()}<section class="task"><p class="k">你的任務</p><h1>學會一個文法，\n就救回一片國寶。</h1><p>讓國寶重見天日，讓大家看見它的美，還有它背後不為人知的故事。</p></section></div><main><p class="sub" style="margin-top:20px">${me===9?'三個年級的國寶都開放。學過的先健檢，只補破洞。':me===8?'8 年級和 7 年級的國寶都開放。':'每次段考，救回一件國寶。'}已收藏 ${got} 件。</p>${rooms}`+
   (TRIAL?`<section class="tool" style="margin-top:28px"><p>老師試玩工具（學生看不到）</p><div class="chips">${[7,8,9].map(x=>`<button class="chip" data-a="me" data-k="${x}" aria-pressed="${x===me}">${x===me?'✓ ':''}${x} 年級帳號</button>`).join('')}<button class="chip" data-g="${me}" data-a="todone">直接看拼好的國寶</button><button class="chip" data-g="${me}" data-a="demo">健檢前半剛做完</button><button class="chip" data-g="${me}" data-a="demo2">健檢全做完，剩 4 個洞</button></div></section>`:'')+'</main>';
 },
@@ -1429,7 +1464,7 @@ el.addEventListener('click',e=>{
   if(a==='pre')S={v:'pre',x:k/100|0,k:k%100};
   else if(a==='peek'){aid=k;S={v:'art'};fanfare(.2)}
   else if(a==='repick'){me=0;S={v:'grade'}}
-  else if(a==='me'){me=k;ls.set('leak-me',k);S={v:'grade'}}
+  else if(a==='me'){me=k;ls.set('leak-me',k);S={v:'grade'};sync()}
   else if(a==='check')check();
   else if(a==='holes')round(true);
   else if(a==='demo'||a==='demo2'){save=blank();P.forEach((p,i)=>{if(a==='demo'&&!front(i))return;const bad=[3,9,14,24].includes(i);save.chk[p.id]=bad?2:1;save.seen[p.id]=[0];if(bad)save.hole[p.id]=1;else save.done[p.id]=[0,1]});rise();keep();S={v:'map'}}
@@ -1443,7 +1478,7 @@ el.addEventListener('click',e=>{
   else if(a==='repair')repair(k);
   else if(a==='teach')S={v:'teach',p:k};
   else if(a==='sure'){S.sure=1;return draw()}
-  else if(a==='wipe'){save=blank();keep();S={v:'map'}}
+  else if(a==='wipe'){save=blank();keep();if(who){ls.set('rescue-reset-'+KEY,String(Date.now()));sync()}S={v:'map'}}
   else S={v:a};
   draw(true);
 });
@@ -1454,7 +1489,7 @@ const start=d=>{
   else if(G[7]){setG(me||7);S={v:ls.get('leak-intro')?'grade':'intro'}}
   else if(G[want]){setG(want);round()}
   else S={v:'grade'};
-  draw(true);send();
+  draw(true);send();sync();
 };
 if(hot&&hot.snapshot)hot.snapshot(()=>({g,S}));
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
