@@ -76,7 +76,9 @@ function check(done){
     tell('名單現在讀不到，不是你的名字有問題。看一下網路，等一下再按一次開始；一直不行請跟班導說。',1);});
 }
 /* 開始鈕：先認代號，認不得就找登入框後面寫著「開始…」的那一顆 */
-function go(){return [].slice.call(D.querySelectorAll(GO)).filter(vis)[0]||(inp&&inp.form&&inp.form.querySelector('[type=submit]'))||(inp&&[].slice.call(D.querySelectorAll('button')).filter(function(b){return vis(b)&&(inp.compareDocumentPosition(b)&4)&&/^\W*(開始|出發|進入|登入)/.test(b.textContent)&&!/管理|老師/.test(b.textContent);})[0])||null;}
+var ADM=/管理|老師/;   /* 有的遊戲「管理員登入」用的代號跟別的遊戲的開始鈕一樣，要排除 */
+function go(){var ok=function(b){return vis(b)&&!ADM.test(b.textContent);};
+  return [].slice.call(D.querySelectorAll(GO)).filter(ok)[0]||(inp&&inp.form&&[].slice.call(inp.form.querySelectorAll('[type=submit]')).filter(ok)[0])||(inp&&[].slice.call(D.querySelectorAll('button')).filter(function(b){return ok(b)&&(inp.compareDocumentPosition(b)&4)&&/^\W*(開始|出發|進入|登入)/.test(b.textContent);})[0])||null;}
 function isOut(b){return b.matches(OUT)||(!!who()&&/^\W*換人\W*$/.test(b.textContent));}
 function press(){var b=go();if(b&&cur())b.click();}
 function stop(e){e.preventDefault();e.stopImmediatePropagation();}

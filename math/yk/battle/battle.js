@@ -138,7 +138,7 @@ function start(){
   list.forEach(function(f){var i=new Image();i.onload=function(){if(++n===list.length&&!dead){clearTimeout(tm);make();ready=true;ensure();}};i.onerror=back;i.src=base+f;});
 }
 /* 登入檢查（只有名單上的學生能進、金湖不排名、陳刀測試帳號）在另一支 gate.js；拿掉下面這行就恢復原樣 */
-if(/^(m7[a-e]|m8[a-e]|m9[ab]|q7[a-e]|q8[a-e]|q9[a-c])$/.test(id)&&!D.querySelector('script[data-ykgate]')){var gt=D.createElement('script');gt.src=base+'gate.js?b='+id+'&v=3';gt.setAttribute('data-ykgate','1');D.head.appendChild(gt);}
+if(/^(m7[a-e]|m8[a-e]|m9[ab]|q7[a-e]|q8[a-e]|q9[a-c])$/.test(id)&&!D.querySelector('script[data-ykgate]')){var gt=D.createElement('script');gt.src=base+'gate.js?b='+id+'&v=4';gt.setAttribute('data-ykgate','1');D.head.appendChild(gt);}
 /* 答題和過關的畫面在另一支 play.js */
 function more(){if(!/^(m7[a-e]|m8[a-e]|m9[ab]|q7[a-e]|q8[a-e]|q9[a-c])$/.test(id)||D.querySelector('script[data-ykplay]'))return;var p=D.createElement('script');p.src=base+'play.js?b='+id+'&v=5';p.setAttribute('data-ykplay','1');D.head.appendChild(p);}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',function(){start();more();});else{start();more();}
