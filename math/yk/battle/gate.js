@@ -75,7 +75,9 @@ function check(done){
     var k=(get('ykKnow')||{})[n];if(k){choose(k);if(done)press();return;}   /* 這支手機以前對過的名字，名單讀不到也能進 */
     tell('名單現在讀不到，不是你的名字有問題。看一下網路，等一下再按一次開始；一直不行請跟班導說。',1);});
 }
-function go(){return [].slice.call(D.querySelectorAll(GO)).filter(vis)[0]||(inp&&inp.form&&inp.form.querySelector('[type=submit]'));}
+/* 開始鈕：先認代號，認不得就找登入框後面寫著「開始…」的那一顆 */
+function go(){return [].slice.call(D.querySelectorAll(GO)).filter(vis)[0]||(inp&&inp.form&&inp.form.querySelector('[type=submit]'))||(inp&&[].slice.call(D.querySelectorAll('button')).filter(function(b){return vis(b)&&(inp.compareDocumentPosition(b)&4)&&/^\W*(開始|出發|進入|登入)/.test(b.textContent)&&!/管理|老師/.test(b.textContent);})[0])||null;}
+function isOut(b){return b.matches(OUT)||(!!who()&&/^\W*換人\W*$/.test(b.textContent));}
 function press(){var b=go();if(b&&cur())b.click();}
 function stop(e){e.preventDefault();e.stopImmediatePropagation();}
 /* 按開始：名字對了才放行，後面全部是遊戲原本的登入 */
@@ -141,7 +143,7 @@ function again(){var u=who();if(!u||!u.name||u.name==='老師'||u.teacher||u.adm
     if(x&&x.n===u.name&&(x.h===/^金湖/.test(u.cls))){put('ykOk',{n:u.name,c:u.cls});return;}
     if(busy()){setTimeout(again,20000);return;}
     say=x?(x.h?'你是金湖的同學，請重新按一次開始。':'請重新選你的名字和班級。'):'名單裡找不到「'+u.name+'」。打你的姓，再點自己的名字，以前的進度會接上。';
-    var b=[].slice.call(D.querySelectorAll(OUT))[0];if(!b)return;var msg=say;b.click();setTimeout(function(){attach();if(!inp)return;inp.value=x?x.n:'';if(x){sel=x;setCls();}tell(msg,1);say='';},50);
+    var b=[].slice.call(D.querySelectorAll(OUT))[0]||[].slice.call(D.querySelectorAll('button')).filter(isOut)[0];if(!b)return;var msg=say;b.click();setTimeout(function(){attach();if(!inp)return;inp.value=x?x.n:'';if(x){sel=x;setCls();}tell(msg,1);say='';},50);
   }).catch(function(){});}
 
 function start(){
@@ -149,13 +151,15 @@ function start(){
   wrap('loadRec',function(){full(rec());});['newRec','blankRec'].forEach(function(f){wrap(f,function(r){full(r);});});wrap('loadLocal',best);
   if(typeof window.useRec==='function'){var ur=window.useRec;window.useRec=function(r){try{if(isT())full(r);}catch(e){}return ur.apply(this,arguments);};}
   hook();
-  D.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button');if(!t)return;if(t.matches(OUT)){put('ykOk',null);sel=null;setTimeout(attach,0);return;}if(t.matches(GO)&&t===go())guard(e);},true);
+  D.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button');if(!t)return;if(isOut(t)){put('ykOk',null);sel=null;setTimeout(attach,0);return;}if(inp&&vis(inp)&&t===go())guard(e);},true);
   D.addEventListener('submit',function(e){if(inp&&inp.form===e.target)guard(e);},true);
   D.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.target!==inp||e.isComposing||inp.form)return;stop(e);var b=go();if(b)b.click();},true);
   var i0=D.querySelector(IN);if(!who()&&vis(i0)){var v=i0.value;redraw();i0=D.querySelector(IN);if(v&&i0&&!i0.value)i0.value=v;}
   attach();
   new MutationObserver(function(){if(!inp||!inp.isConnected||!D.querySelector('.ykg'))attach();else if(vis(inp))addJH();}).observe(D.body,{childList:true,subtree:true});
   again();
+  /* 萬一有遊戲繞過上面的檢查就登入，補查一次 */
+  var last=(who()||{}).name||'';setInterval(function(){var u=who(),n=u&&u.name||'';if(n!==last){last=n;if(n)again();}},1500);
 }
 var l0=list;list=function(g,q){return l0(g,q).then(function(L){L.forEach(function(x){seen[x.n]=1;});return L;});};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start();
