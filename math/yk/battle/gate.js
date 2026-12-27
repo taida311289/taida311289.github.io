@@ -65,7 +65,7 @@ function show(m){box.textContent='';var p=D.createElement('p');p.textContent='�
 function check(done){
   var n=clean(inp.value),my=++seq;sel=null;
   if(!n||!/[\u3400-\u9fff]/.test(n[0])){tell(done&&n?'請打中文名字':'',1);return;}
-  if(n===T){tell('');return;}
+  if(n===T){tell('');if(!cur()){var a=opts()[0];if(a)a.click();}return;}   /* 沒選班級就幫他選第一個，有的遊戲沒選班級按鈕是灰的 */
   if(!box.querySelector('button'))tell('找名字中…');
   look(n).then(function(m){if(my!==seq)return;var e=exact(m,n);
     if(e&&(done||m.length===1||n.length>2)){choose(e);if(done)press();return;}
