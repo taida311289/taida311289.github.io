@@ -33,7 +33,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
 /* 開場動畫 */
 #intro{z-index:9999;transition:opacity .5s}#intro.out{opacity:0;pointer-events:none}html.io,html.io body{overflow:hidden}
 #intro .mv{visibility:hidden;opacity:0;transition:opacity .15s}#intro.on .mv{visibility:visible;opacity:1}#intro.on .dock{display:none}#intro.on .k::after{display:none}
-#intro .ct{position:absolute;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));display:none;justify-content:space-between;z-index:4}#intro.on .ct{display:flex}
+#intro .ct{position:absolute;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));display:none;justify-content:space-between;z-index:4}#intro.on .ct{display:flex}#intro.must #inSkip,#intro.must:not(.calm) #inNo{display:none}#intro.must .ct button{opacity:.8}#intro.load .ct::after{content:'動畫載入中…';align-self:center;color:#fff;font:700 16px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;text-shadow:0 1px 4px #000}
 #intro .ct button{min-height:46px;padding:0 18px;border:1.5px solid #ffffffb0;border-radius:99px;background:#14100ca8;color:#fff;font:700 16px/1 "Noto Sans TC","Microsoft JhengHei",sans-serif}
 /* 其他頁面的外皮：深色戰地底、羊皮紙卡片、金框 */
 #app:not(.lg) .bar,#app:not(.lg) .bar small,.left,.crew,.tm{color:var(--cream);text-shadow:0 1px 4px #000c}
