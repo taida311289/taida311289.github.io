@@ -96,7 +96,7 @@ header{background:var(--main);color:var(--on)}header .in{max-width:900px;margin:
 .row.bt{justify-content:space-between}.go .sb{color:inherit}.sb{display:block;font-weight:500;font-size:14px}.pg{display:grid;gap:6px}.pg p{margin:0}.wx{display:flex;width:100%;justify-content:space-between;align-items:center;gap:14px;text-align:start;background:#ffc83d;color:#3a2500;padding:14px 20px;border-radius:16px;box-shadow:0 4px 0 #0002}.wx b{font-size:20px}.sub em small,.wx em small{font:500 14px/1.2 "Noto Sans TC",sans-serif;margin:0 4px}.sub em{white-space:nowrap;text-align:end}.sub i{font-weight:400}.wx small{font-weight:500}.wx em{font:700 34px/1 Huninn,sans-serif}.tw{justify-self:start;background:#ffc83d;color:#3a2500;border-radius:99px;padding:3px 14px;font-weight:700;font-size:15px}
 .wq{border:2px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:8px}.wq .a{color:var(--ok);font-weight:700}.wq .b{color:var(--no)}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tabs button[aria-pressed=true],.pick button[aria-pressed=true]{background:var(--main);color:#fff}.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-form{display:grid;gap:14px;max-width:520px;width:100%;margin:auto}.pw{font:700 64px/1.1 Huninn,sans-serif;letter-spacing:.18em;text-align:center;background:var(--sun);color:#3a2500;border-radius:18px;padding:18px 0 18px .18em}
+form{display:grid;gap:14px;max-width:520px;width:100%;margin:auto}.fgb{background:none;border:0;box-shadow:none;color:inherit;font-weight:700;font-size:17px;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:4px 0;justify-self:start}.pw{font:700 64px/1.1 Huninn,sans-serif;letter-spacing:.18em;text-align:center;background:var(--sun);color:#3a2500;border-radius:18px;padding:18px 0 18px .18em}
 .subs{display:grid;gap:12px}.sub{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;text-align:start;background:var(--soft);border-radius:16px;padding:12px 16px;width:100%}.sub i{width:64px;height:64px;border-radius:14px;background:center 30%/cover}.sub em{font:700 26px Huninn;font-style:normal}
 .bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar b{display:block;height:100%;background:var(--main)}
 .units{display:grid;gap:10px}.units button{text-align:start;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:54px;border-radius:14px}
@@ -1975,7 +1975,7 @@ const DROP=new Set();let fl=null;const flush=()=>fl||(fl=(async()=>{const u=me;t
 const saved=async k=>{await flush();if(OUT.get().some(o=>o.r.k===k))await flush();if(DROP.has(k)||OUT.get().some(o=>o.r.k===k))throw Error('還沒存好')};
 const enter=u=>{u.rounds=u.rounds.map(unpack);me=u;const has=new Set(u.rounds.map(r=>r.k));OUT.mine().forEach(o=>{if(has.has(o.r.k))OUT.del(o.r.k);else u.rounds.push(unpack({...o.r,ok:o.ok,score:o.score}))});u.rounds.sort((a,b)=>a.t-b.t);if(OUT.mine().length)flush().catch(()=>{}).then(unsent);return u};
 const unsent=()=>{const e=$('us'),n=OUT.mine().length;if(!e)return;e.style.display=n?'':'none';if(n){e.innerHTML=`<b>還有 ${n} 回成績沒存到雲端。</b><button id="usb">再存一次</button>`;on('usb',async()=>{$('usb').disabled=true;$('usb').textContent='存檔中…';await flush().catch(()=>{});unsent()})}};
-let apw='',me=null,rd=null,reg=true,gr=5,form={};
+let apw='',me=null,rd=null,reg=true,fgt=false,gr=5,form={};
 const theme=()=>me?document.body.dataset.g=me.grade:delete document.body.dataset.g;
 /* s 有給科目：那一科的場景；沒給：星空；'-'：後台用素色 */
 let cur=null;
@@ -1999,29 +1999,36 @@ const days=()=>`<div class="free"><b class="f">限時<em>免費</em>開放</b><d
 let want=false,pick=null,came=false;
 const hvs=()=>'<small class="hv">★ 英數自另有資優生題庫</small>';
 const sign=()=>`<div class="sch f"><img src="${LOGO}" alt="" width="64" height="64"><span>台金大門國小部</span></div>`;
-function home(){pick=null;
+function home(){pick=null;fgt=false;
  if(closed()){show(`<div class="hero"><div class="in">${sign()}${art()}<p class="slo f">這一期已經結束</p><p class="slo">下一次在期中考前兩週，限時再開放。</p></div></div>`);document.body.classList.add('home');return}
  show(`<div class="hero${came?'':' in0 hold'}"><div class="in">${sign()}${art()}<p class="slo f">每個孩子，都有一本雲端<mark>專屬錯題本</mark>！</p>${days()}<div class="cta"><button class="go f" id="c1">免費領取密碼</button><button class="l2 f" id="c2">已有密碼，登入</button></div><p class="five"><b>國 英 數 社 自</b><b class="al">五科全開放</b>${hvs()}</p></div></div><div id="fz"></div>`);
  came=true;document.body.classList.add('home');drawForm();
- const to=()=>$('fz').scrollIntoView({behavior:RM?'auto':'smooth'});on('c1',()=>{reg=true;drawForm();to()});on('c2',()=>{reg=false;drawForm();to()});
- document.querySelectorAll('.orb').forEach(b=>b.onclick=()=>{pick=b.dataset.s;drawForm();to()})
+ const to=()=>$('fz').scrollIntoView({behavior:RM?'auto':'smooth'});on('c1',()=>{reg=true;fgt=false;drawForm();to()});on('c2',()=>{reg=false;fgt=false;drawForm();to()});
+ document.querySelectorAll('.orb').forEach(b=>b.onclick=()=>{pick=b.dataset.s;fgt=false;drawForm();to()})
  const he=document.querySelector('.hero');const im=[...he.querySelectorAll('.kv img')].map(i=>i.decode?i.decode().catch(()=>{}):0);Promise.race([Promise.all(im),new Promise(r=>setTimeout(r,2500))]).then(()=>he.classList.remove('hold'));if(!RM)he.onpointermove=e=>{if(e.pointerType!=='mouse'||he._t)return;he._t=requestAnimationFrame(()=>{he._t=0;he.style.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3));he.style.setProperty('--my',(e.clientY/innerHeight*2-1).toFixed(3))})}}
 function drawForm(){
  $('fz').innerHTML=`<div class="wrap"><div class="tabs" style="max-width:520px;width:100%;margin:auto"><button id="t1" aria-pressed="${reg}">第一次使用</button><button id="t2" aria-pressed="${!reg}">已有密碼</button></div>
- <form id="fm" novalidate>${pick?`<div class="pk"><img src="${pic('h_'+TH[pick].k)}" alt=""><span><b>你選了${SUB[pick][0]}</b><br><small>${reg?'填好資料':'登入後'}就直接出發</small></span></div>`:''}${reg?`<p>請家長填完下面資料，就能免費使用。</p>
+ <form id="fm" novalidate>${pick?`<div class="pk"><img src="${pic('h_'+TH[pick].k)}" alt=""><span><b>你選了${SUB[pick][0]}</b><br><small>${reg?'填好資料':'登入後'}就直接出發</small></span></div>`:''}${fgt?`<h2 style="font-size:24px">忘記密碼？自己就能查</h2><p>這三項都要和登記時填的一樣。</p>
+ <label>學生姓名<input id="st" type="text" maxlength="12"></label><label>家長姓名<input id="pa" type="text" maxlength="20" autocomplete="name"></label>
+ <label>家長臉書名稱<input id="fb" type="text" maxlength="50" placeholder="和臉書上一樣，大小寫沒關係"></label>`:reg?`<p>請家長填完下面資料，就能免費使用。</p>
  <label>家長姓名<input id="pa" type="text" maxlength="20" autocomplete="name"></label><label>學生姓名<input id="st" type="text" maxlength="12"></label>
  <div role="group" aria-label="學生年級"><b>學生年級</b><div class="pick" style="margin-top:4px"><button type="button" id="g5" aria-pressed="${gr===5}">五年級</button><button type="button" id="g6" aria-pressed="${gr===6}">六年級</button></div></div>
  <label>家長臉書名稱<input id="fb" type="text" maxlength="50" placeholder="中文或英文都可以，和臉書上一樣"></label>`
- :`<label>學生姓名<input id="st" type="text" maxlength="12"></label><label>4 位數密碼<input id="pw" type="tel" inputmode="numeric" maxlength="4" autocomplete="off"></label><p class="m">忘記密碼請私訊班導。</p>`}
- <p class="err" id="er" role="alert"></p><button class="go w" id="sb">${reg?'免費領取密碼，馬上開始':'開始練習'}</button>${reg?'':'<button type="button" class="link w" id="bk">直接拿我的錯題本</button>'}</form></div>`;
+ :`<label>學生姓名<input id="st" type="text" maxlength="12"></label><label>4 位數密碼<input id="pw" type="tel" inputmode="numeric" maxlength="4" autocomplete="off"></label><button type="button" class="fgb" id="fg">忘記密碼？按這裡自己查</button>`}
+ <p class="err" id="er" role="alert"></p><button class="go w" id="sb">${fgt?'查我的密碼':reg?'免費領取密碼，馬上開始':'開始練習'}</button>${fgt?'<button type="button" class="link w" id="fb0">想起來了，回去登入</button>':reg?'':'<button type="button" class="link w" id="bk">直接拿我的錯題本</button>'}</form></div>`;
  for(const i of ['pa','st','fb']){const e=$(i);if(e){e.value=form[i]||'';e.oninput=()=>form[i]=e.value}}
- on('t1',()=>{reg=true;drawForm()});on('t2',()=>{reg=false;drawForm()});on('g5',()=>{gr=5;drawForm()});on('g6',()=>{gr=6;drawForm()});
+ on('t1',()=>{reg=true;fgt=false;drawForm()});on('t2',()=>{reg=false;fgt=false;drawForm()});on('fg',()=>{fgt=true;drawForm()});on('fb0',()=>{fgt=false;drawForm()});on('g5',()=>{gr=5;drawForm()});on('g6',()=>{gr=6;drawForm()});
  on('bk',()=>{want=true;$('fm').requestSubmit()});
- $('fm').onsubmit=async e=>{e.preventDefault();const bk=want;want=false;const v=i=>$(i).value.trim(),er=t=>$('er').textContent=t;if($('bk'))$('bk').disabled=false;
+ $('fm').onsubmit=async e=>{e.preventDefault();const bk=want;want=false;const v=i=>$(i).value.trim(),er=t=>$('er').textContent=t;if($('bk'))$('bk').disabled=false;if(fgt)return lost(v,er);
   try{if(v('st')===DAO.n){if(closed())return home();form={};DAO.in(reg?gr:5);bk?book():menu();return remind()}let u;if(reg){if(v('pa').length<2)return er('請填家長姓名。');if(v('st').length<2)return er('請填學生姓名。');if(v('fb').length<2)return er('請填家長臉書名稱。');if(/https?:|www\.|\.com|\.me\//i.test(v('fb')))return er('只要填臉書上顯示的名稱，不用貼連結。');
    $('sb').disabled=true;er('');form.rid=form.rid||rkey();u=enter(await api('register',{parent:v('pa'),student:v('st'),grade:gr,fb:v('fb'),rid:form.rid}));form={};return gotPw()}
    if(!v('st')||!/^\d{4}$/.test(v('pw')))return er('請填學生姓名和 4 位數密碼。');$('sb').disabled=true;er('');enter(await api('login',v('st'),v('pw')));bk?book():menu();remind()}catch(x){if(x.code==='closed')return home();er(x.message);if($('sb'))$('sb').disabled=false}}
 }
+/* 忘記密碼：三項都對，後台才會給密碼；對不上時不說是哪一項 */
+const lost=async(v,er)=>{if(v('st').length<2)return er('請填學生姓名。');if(v('pa').length<2)return er('請填家長姓名。');if(v('fb').length<2)return er('請填家長臉書名稱。');if(/https?:|www\.|\.com|\.me\//i.test(v('fb')))return er('只要填臉書上顯示的名稱，不用貼連結。');
+ const f=$('fm'),here=()=>$('fm')===f;$('sb').disabled=true;er('');try{const a=await api('forgot',{student:v('st'),parent:v('pa'),fb:v('fb')});if(!here())return;form={};fgt=false;foundPw(a)}catch(x){if(!here())return;if(closed()||x.code==='closed')return home();er(x.message);$('sb').disabled=false}};
+function foundPw(a){show(top_('查到密碼了')+`<div class="wrap" style="max-width:520px">${say("yay","<h2>"+esc(a[0].student)+"，這是你的密碼！</h2>")}<p style="font-size:19px"><b>請現在截圖存起來！</b><br>下次用學生姓名和這組密碼登入。</p>${a.map((o,i)=>`${a.length>1?`<b>${esc(o.grade)} 年級</b>`:''}<div class="pw">${esc(o.pw)}</div><button class="go w fp" data-i="${i}">${a.length>1?`用 ${esc(o.grade)} 年級開始練習`:'我記好了，開始練習'}</button>`).join('')}<p class="err" id="er" role="alert"></p></div>`);
+ document.querySelectorAll('.fp').forEach(b=>b.onclick=async()=>{const o=a[b.dataset.i],all=x=>document.querySelectorAll('.fp').forEach(y=>y.disabled=x);all(true);$('er').textContent='';try{enter(await api('login',o.student,o.pw));menu();remind()}catch(x){if(closed()||x.code==='closed')return home();if($('er'))$('er').textContent=x.message;all(false)}})}
 function gotPw(){show(top_('登記完成')+`<div class="wrap" style="max-width:520px">${say("yay","<h2>"+esc(me.student)+"，這是你的密碼！</h2>")}<div class="pw">${me.pw}</div><p>請截圖或抄下來。下次用<b>學生姓名＋這組密碼</b>登入，就不用再填資料。</p><button class="go w" id="a">我記好了，開始練習</button></div>`);on('a',()=>{menu();remind()})}
 /* ---- 選科目 ---- */
 const cnt=s=>me.rounds.filter(r=>r.s===s).reduce((a,r)=>[a[0]+r.ok,a[1]+r.n],[0,0]);
