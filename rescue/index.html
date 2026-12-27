@@ -160,6 +160,9 @@ a{color:inherit;font-size:16px;justify-self:center;padding:10px}
 // r＝白話規則　c＝對照小表　h＝每句亮哪一列　w＝這一句為什麼（不用主詞、動詞這些名詞）
 // a＝每個英文字對到中文的哪裡，｜隔開，+＝兩處，#2＝第二次出現，空白＝中文不用翻
 // 句子寫法：[he]＝多的字　{who>which}＝錯的字換成對的　*who＝看出來的線索
+/* 薛寶老師完整講解：依板書內容配對；逗號用法（G9-5）目前沒有影片 */
+const FV={'G8-1':'Rmxfo3INhdU','G8-2':'kHY-DpftR6E','G8-3':'Jc_eMmrkgu0','G8-4':'fU85WHr79wo','G9-1':'QtbMacnNkUE','G9-2':'TULY2KivVHY','G9-3':'-aEpg5eREbc','G9-4':'TULY2KivVHY','G9-4-6':'-aEpg5eREbc','G9-5':'','G9-6':'Hz7iLBib6F4','G9-7':'-aEpg5eREbc'};
+const TALK=p=>FV[p.id]??FV[p.id.replace(/-\d+$/,'')]??p.v??'';
 const V={7:'smi4rMzpMEw',8:'kHY-DpftR6E',a:'QtbMacnNkUE',b:'TULY2KivVHY'};
 const G={
 7:{t:"第三次段考文法",e:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28],ch:["現在進行式","時間和地點","什麼東西在哪裡"],p:[
@@ -1338,7 +1341,7 @@ end(){
 teach(){
   const p=P[S.p],e=S.ex||0,ws=parse(p.s[e]);
   return head()+`<main>${p.code?`<p class="tag">${graded?examName()+"・":""}${codeOf(p)}</p>`:''}<h1 ${p.code?'style="margin-top:8px"':''}>${esc(p.n)}</h1><p class="rule">${esc(p.r)}</p>${table(p,-1)}<p class="sub">正確的句子</p><div class="tiles" style="margin-top:8px">${ws.map((w,k)=>w.k==='x'?'':`<button class="t ${w.k==='w'?'hit':w.k==='y'?'why':''}${S.pick===k?' pick':''}" data-a="look" data-k="${k}" style="animation:none">${esc(w.to?w.to+w.end:w.t)}</button>`).join('')}</div>${zhBox(S.p,e,S.pick,'點英文字，中文會亮起來')}<div class="two out">${sayBtn(S.p,e)}${VIDEO[p.id]?`<button class="say" data-a="clip">看 ${long(VIDEO[p.id].sec)}短片</button>${VIDEO[p.id].map?'<button class="say" data-a="mapq">看地圖抓錯（3 題）</button>':''}`:''}</div><div class="foot">${S.back?'<button class="big" data-a="back">回到題目</button>':`<button class="big" data-a="repair" data-k="${S.p}">換我試 3 句</button>`}`+
-  (V[p.v||g]||p.v?`<a href="https://www.youtube.com/watch?v=${V[p.v||g]||p.v}" target="_blank" rel="noopener">想聽薛寶老師完整講解</a>`:'')+'</div></main>';
+  (TALK(p)?`<a href="https://www.youtube.com/watch?v=${TALK(p)}" target="_blank" rel="noopener">想聽薛寶老師完整講解</a>`:'')+'</div></main>';
 },
 fixed(){
   const ok=state(S.p)===1;
