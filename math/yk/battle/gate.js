@@ -77,8 +77,9 @@ function check(done){
 }
 /* 開始鈕：先認代號，認不得就找登入框後面寫著「開始…」的那一顆 */
 var ADM=/管理|老師/;   /* 有的遊戲「管理員登入」用的代號跟別的遊戲的開始鈕一樣，要排除 */
-function go(){var ok=function(b){return vis(b)&&!ADM.test(b.textContent);};
-  return [].slice.call(D.querySelectorAll(GO)).filter(ok)[0]||(inp&&inp.form&&[].slice.call(inp.form.querySelectorAll('[type=submit]')).filter(ok)[0])||(inp&&[].slice.call(D.querySelectorAll('button')).filter(function(b){return ok(b)&&(inp.compareDocumentPosition(b)&4)&&/^\W*(開始|出發|進入|登入)/.test(b.textContent);})[0])||null;}
+var ST=/^\W*(開始|出發|進入|登入)/;
+function isGo(b){return !!b&&b.tagName==='BUTTON'&&vis(b)&&!ADM.test(b.textContent)&&!!inp&&!!(inp.compareDocumentPosition(b)&4)&&(b.matches(GO)||ST.test(b.textContent)||(!!inp.form&&b.form===inp.form&&b.type==='submit'));}
+function go(){var L=[].slice.call(D.querySelectorAll('button')).filter(isGo);return L.filter(function(b){return b.matches(GO)&&ST.test(b.textContent);})[0]||L.filter(function(b){return b.matches(GO);})[0]||L[0]||null;}
 function isOut(b){return b.matches(OUT)||(!!who()&&/^\W*換人\W*$/.test(b.textContent));}
 function press(){var b=go();if(b&&cur())b.click();}
 function stop(e){e.preventDefault();e.stopImmediatePropagation();}
@@ -153,7 +154,7 @@ function start(){
   wrap('loadRec',function(){full(rec());});['newRec','blankRec'].forEach(function(f){wrap(f,function(r){full(r);});});wrap('loadLocal',best);
   if(typeof window.useRec==='function'){var ur=window.useRec;window.useRec=function(r){try{if(isT())full(r);}catch(e){}return ur.apply(this,arguments);};}
   hook();
-  D.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button');if(!t)return;if(isOut(t)){put('ykOk',null);sel=null;setTimeout(attach,0);return;}if(inp&&vis(inp)&&t===go())guard(e);},true);
+  D.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button');if(!t)return;if(isOut(t)){put('ykOk',null);sel=null;setTimeout(attach,0);return;}if(inp&&vis(inp)&&isGo(t))guard(e);},true);
   D.addEventListener('submit',function(e){if(inp&&inp.form===e.target)guard(e);},true);
   D.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.target!==inp||e.isComposing||inp.form)return;stop(e);var b=go();if(b)b.click();},true);
   var i0=D.querySelector(IN);if(!who()&&vis(i0)){var v=i0.value;redraw();i0=D.querySelector(IN);if(v&&i0&&!i0.value)i0.value=v;}
