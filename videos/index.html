@@ -188,6 +188,9 @@ const WP={7:['分糖果','年齡','買票','給錢','雞兔同籠','成本與打
 function wpR(g,t,e){return t===1&&e===3&&WP[g]||null}
 function wpBlock(){const R=wpR(S.g,S.t,S.e);if(!R)return'';const U=`/word${S.g}/`;
   return `<div class="panel hfbox"><h3>✏️ 應用問題 10 題</h3><p class="meta">專門練應用問題。先自己算，再看刀哥講解。</p><a class="hfpdf" href="${U}">進入${GN[S.g]}年級應用問題</a><ol class="hfl">${R.map((r,i)=>`<li class="hf"><span class="hfn">${i+1}</span><span class="hft">${esc(r)}</span><a class="hfp" href="${U}#q${i+1}">▶ 解題</a></li>`).join('')}</ol></div>`}
+/* 段考複習高頻應用問題 10 題：頁面在 /exam-word7/、/exam-word8/ */
+function ewBlock(){const K={7:'一元一次方程式',8:'一元二次方程式'}[S.g];if(!K||S.t!==1||S.e!==3)return'';
+  return `<div class="panel hfbox"><h3>🎯 段考複習高頻應用問題 10 題</h3><p class="meta">${K}的應用問題。先自己算，再看刀哥講解。</p><a class="hfpdf" href="/exam-word${S.g}/" style="margin-bottom:0">進入${GN[S.g]}年級高頻應用問題</a></div>`}
 const NOW={t:1,e:3};
 let S={g:7,t:NOW.t,e:NOW.e};
 const $=id=>document.getElementById(id);
@@ -205,7 +208,7 @@ function render(){
   const nn=cnt(S.g,NOW.t,NOW.e);$('nowbar').innerHTML=`<span>📣 現在是${TN[NOW.t]}${EN[NOW.e]}，${GN[S.g]}年級複習影片 ${nn} 部</span>${(S.t===NOW.t&&S.e===NOW.e)?'':'<button id="gonow">馬上看</button>'}`;
   const L=V.filter(v=>v.g===S.g&&v.t===S.t&&v.e===S.e);
   const head=`<h2>${GN[S.g]}年級${TN[S.t]}・${EN[S.e]}</h2><p class="meta">${L.length?`共 ${L.length} 部解題影片，點影片就會打開 YouTube 播放。`:''}</p>`;
-  $('list').innerHTML=head+wpBlock()+hfBlock()+(L.length||hfR(S.g,S.t,S.e)?`<div class="grid">${L.map((v,i)=>card(v,i)).join('')}</div>`:`<div class="panel empty"><b>即將上線</b>這次段考的解題影片還在製作中，敬請期待！</div>`);
+  $('list').innerHTML=head+ewBlock()+wpBlock()+hfBlock()+(L.length||hfR(S.g,S.t,S.e)?`<div class="grid">${L.map((v,i)=>card(v,i)).join('')}</div>`:`<div class="panel empty"><b>即將上線</b>這次段考的解題影片還在製作中，敬請期待！</div>`);
   try{localStorage.setItem('mv-last',JSON.stringify(S))}catch(_){}
 }
 function card(v,i){
