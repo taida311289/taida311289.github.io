@@ -1,0 +1,6 @@
+const Q=(e,s)=>[...e.querySelectorAll(s)];
+// 圖：切掉空白，照最小的字決定大小
+function crop(g){const q=g.getBBox(),p=5,v=g.viewBox.baseVal,y=Math.max(0,q.y-p),x=Math.max(0,q.x-p),w=Math.min(v.width,q.x+q.width+p)-x,h=Math.min(v.height,q.y+q.height+p)-y,f=Math.min(...Q(g,'text').map(t=>parseFloat(getComputedStyle(t).fontSize)||99),40);g.setAttribute('viewBox',`${x} ${y} ${w} ${h}`);g._={w,h,f}}
+function size(g,cap,min,m=1,mx=1.15){const {w,h,f}=g._,B=g.parentElement.clientWidth,k=Math.min(B/w,mx,Math.max(cap/h,min/f)*m);g.style.cssText=`width:${w*k}px;height:${h*k}px;margin:auto`;return f*k}
+// 手機版：寬度會跟著螢幕變，--k 是字的比例
+function one(O){Q(O,'.fig').forEach(crop);const k=Math.min(1.08,O.clientWidth/420);O.style.setProperty('--k',k);const h=O.querySelector('h1');h.style.whiteSpace='nowrap';let z=46;h.style.fontSize=z+'px';while(h.scrollWidth>h.clientWidth&&z>31*k)h.style.fontSize=--z+'px';if(h.scrollWidth>h.clientWidth){h.style.whiteSpace='';h.style.fontSize=35*k+'px'}Q(O,'.eq').forEach(e=>{let z=parseFloat(getComputedStyle(e).fontSize);const R=e.parentElement.getBoundingClientRect().right-13;while(z>14&&Math.max(...Q(e,'span,.one').map(x=>x.getBoundingClientRect().right))>R)e.style.fontSize=(z-=.5)+'px'});Q(O,'.fig').forEach(g=>size(g,152*k,13))}
