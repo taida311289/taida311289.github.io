@@ -295,7 +295,7 @@ const FACE={'陳刀':'chen','呂佳':'lujia','延宏':'yanhong','薛寶':'xuebao
 const by=n=>FACE[n]?`<div class="by"><img src="teacher/t/${FACE[n]}.jpg" alt="">${esc(n)}老師</div>`:'';
 
 // 作業裡的網址變成按鈕
-const lk=t=>esc(t).replace(/\s*(https?:\/\/[\w./%#?=~-]+)/g,'<a class="vid" href="$1" target="_blank" rel="noopener">▶ 點這裡看教學影片</a>');
+const lk=t=>esc(t).replace(/\s*(https?:\/\/[\w./%#?=~-]+)/g,(m,u)=>`<a class="vid" href="${u}" target="_blank" rel="noopener">${/taida311289\.com\/math/.test(u)?'⚔️ 點這裡玩斬妖隊':'▶ 點這裡看教學影片'}</a>`);
 // 聯絡簿附圖：「班級|上課日期」→ [圖檔, 圖說]，圖檔放 news/，檔名 pic- 開頭
 const PICS={
  '金城 7A數學|2026-12-24':[['pic-20261224-7a-1.jpg','正面 1～10 題'],['pic-20261224-7a-2.jpg','背面 11～20 題']]};
