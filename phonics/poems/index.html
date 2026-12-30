@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>短母音小詩朗讀</title>
+<meta name="robots" content="noindex,nofollow"><meta name="claude:search" content="兒童英文拼音小詩朗讀動畫：每首小詩有卡通故事動畫和輕音樂，下方大字逐字亮起跟著老師朗讀，可慢速、重播。上方可切換不同單元。類似卡拉OK字幕的自然發音跟讀練習。">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nunito","Noto Sans TC",system-ui,sans-serif;background:#fff7ec;color:#222;display:flex;justify-content:center}
+.app{width:100%;max-width:560px;padding:12px 12px 24px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.badge{background:#f97316;color:#fff;font-weight:900;border-radius:10px;padding:4px 10px;font-size:15px}
+.top h1{font-size:19px;margin:0;font-weight:900}
+.stage{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px #0002;background:#bfe8ff;aspect-ratio:4/3}
+svg{display:block;width:100%;height:100%}
+.capx{position:absolute;left:10px;right:10px;bottom:10px;background:#fffffff0;border-radius:14px;padding:8px 12px;font-size:17px;font-weight:800;text-align:center;opacity:0;transform:translateY(8px);transition:.3s}
+.cap.on{opacity:1;transform:none}
+.poem{margin-top:14px;background:#fff;border-radius:20px;padding:18px 12px 14px;min-height:150px;text-align:center;box-shadow:0 2px 8px #0001}
+.line{font-size:clamp(34px,9vw,48px);font-weight:900;line-height:1.25;letter-spacing:.5px}
+.w{display:inline-block;margin:0 .12em;color:#94a3b8;transition:color .15s}
+.w.done{color:#1e293b}
+.w.now{color:#f97316;animation:pop .45s ease-out}
+@keyframes pop{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-14px) scale(1.35)}100%{transform:translateY(0) scale(1.15)}}
+.w.now{transform:scale(1.15)}
+.zh{margin-top:6px;font-size:17px;color:#64748b;font-weight:700;min-height:1.4em}
+.dots{margin-top:8px;display:flex;justify-content:center;gap:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#e2e8f0}.dots i.on{background:#f97316}
+.ctl{display:flex;gap:10px;margin-top:14px}
+.ctl button{flex:1;border:0;border-radius:14px;padding:14px 6px;font-size:18px;font-weight:900;color:#fff;background:#f97316;box-shadow:0 3px 0 #c2410c}
+.ctl button.slow{background:#22c55e;box-shadow:0 3px 0 #15803d}.ctl button.slow.on{background:#15803d}
+.ctl button.re{background:#3b82f6;box-shadow:0 3px 0 #1d4ed8}
+.ctl button:active{transform:translateY(2px);box-shadow:none}
+
+.menu{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.menu button{flex:none;border:2px solid #fdba74;background:#fff;border-radius:12px;padding:6px 12px;font-size:15px;font-weight:900;color:#c2410c}
+.menu button.on{background:#f97316;color:#fff;border-color:#f97316}
+.ln2{display:flex;gap:8px;margin-top:12px}.ln2 button{flex:1;border:2px solid #fdba74;background:#fff;color:#c2410c;border-radius:12px;padding:10px 4px;font-size:16px;font-weight:900}.ln2 button:active{background:#ffedd5}
+.hint{margin:8px 0 0;text-align:center;font-size:13px;color:#94a3b8;font-weight:700}
+.dots i{cursor:pointer;width:12px;height:12px}
+</style><style id="scss"></style></head>
+<body><div class="app" id="app"><div style="padding:0 0 8px"><a href="../" style="font-weight:900;color:#c2410c;text-decoration:none;font-size:16px">← 回 60 分鐘學會自然發音</a></div>
+<div class="menu" id="menu"></div>
+<div class="top"><span class="badge" id="badge"></span><h1 id="ttl"></h1></div>
+<div class="stage" id="stage"></div>
+<div class="poem"><div class="line" id="line"></div><div class="zh" id="zh"></div><div class="dots" id="dots"></div></div>
+<div class="ln2"><button id="prev" aria-label="上一句">◀ 上一句</button><button id="again">🔊 這句再聽</button><button id="next" aria-label="下一句">下一句 ▶</button></div>
+<p class="hint">播完後可以左右滑動畫面，一句一句重聽</p>
+<div class="ctl"><button id="play">▶ 播放</button><button class="slow" id="slow">🐢 慢速</button><button class="re" id="re">🔁 重播</button></div>
+<audio id="au" preload="auto"></audio><audio id="bgm" preload="auto" loop></audio>
+</div>
+<script>
+function init(POEMS){
+const $=id=>document.getElementById(id),au=$('au'),bg=$('bgm'),stage=$('stage');
+let P,W,L,S,lineIdx=-1,spans=[],mode='idle',fade=null,stopAt=0,cur1=0;
+const lineStart=i=>Math.max(0,W[L[i][1]][1]-0.25),lineEnd=i=>W[((L[i+1]||[0,W.length])[1])-1][2]+0.35;
+function setScene(cls){stage.className='stage '+cls}
+function load(i){stopAll();P=POEMS[i];W=P.W;L=P.L;S=P.S;au.src=P.mp3;stage.innerHTML=P.svg;$('scss').textContent=P.css;setScene('');
+ $('badge').textContent=P.id;$('ttl').textContent=P.title+'｜小詩朗讀';$('dots').innerHTML=L.map(()=>'<i></i>').join('');
+ [...$('menu').children].forEach((b,k)=>b.classList.toggle('on',k===i));lineIdx=-1;showLine(0);mode='idle';$('play').textContent='▶ 播放';
+ try{history.replaceState(null,'','#p'+P.id)}catch(e){}}
+function showLine(i){if(i===lineIdx)return;lineIdx=i;const [t,start]=L[i];spans=[];$('line').innerHTML='';
+ t.split(' ').forEach((tk,k)=>{const s=document.createElement('span');s.className='w';s.textContent=tk;s.dataset.i=start+k;$('line').appendChild(s);$('line').append(' ');spans.push(s)});
+ $('zh').textContent=L[i][2];[...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===i))}
+function tick(){const t=au.currentTime;let cur=-1;for(let i=0;i<W.length;i++)if(t>=W[i][1]-0.05)cur=i;
+ let li=0;for(let i=0;i<L.length;i++)if(cur>=L[i][1])li=i;if(mode!=='line')showLine(li);
+ spans.forEach(s=>{const i=+s.dataset.i;const on=i===cur&&t<W[i][2]+0.15;s.classList.toggle('now',on);s.classList.toggle('done',i<cur||(i===cur&&!on))});
+ setScene(S.filter(([i])=>cur>=i).map(x=>x[1]).join(' '));
+ if(mode==='line'&&t>=stopAt){au.pause();mode='done';spans.forEach(s=>{s.classList.remove('now');s.classList.add('done')});const last=(L[lineIdx+1]||[0,W.length])[1]-1;setScene(S.filter(([i])=>last>=i).map(x=>x[1]).join(' '));$('play').textContent='▶ 全部播放';return}
+ if(!au.paused)requestAnimationFrame(tick)}
+function playLine(i){i=Math.max(0,Math.min(L.length-1,i));clearInterval(fade);bg.pause();mode='line';lineIdx=-1;showLine(i);stopAt=lineEnd(i);au.currentTime=lineStart(i);au.play();$('play').textContent='▶ 全部播放'}
+function stopAll(){au.pause();bg.pause();clearInterval(fade)}
+let lastBg=-1;function pickBg(){let n;do{n=Math.floor(Math.random()*5)}while(n===lastBg);lastBg=n;bg.src='bgm'+(n+1)+'.mp3'}
+function start(){clearInterval(fade);pickBg();lineIdx=-1;showLine(0);au.currentTime=0;bg.currentTime=0;bg.volume=.16;bg.play().catch(()=>{});au.play();mode='poem';$('play').textContent='⏸ 暫停'}
+$('menu').innerHTML=POEMS.map(p=>`<button>${p.id} ${p.title}</button>`).join('');
+[...$('menu').children].forEach((b,k)=>b.onclick=()=>load(k));
+$('play').onclick=()=>{if(mode!=='poem')return start();if(au.paused){au.play();bg.play().catch(()=>{});$('play').textContent='⏸ 暫停'}else{au.pause();bg.pause();$('play').textContent='▶ 繼續'}};
+$('re').onclick=start;
+$('prev').onclick=()=>playLine(lineIdx-1);$('next').onclick=()=>playLine(lineIdx+1);$('again').onclick=()=>playLine(lineIdx);
+$('dots').onclick=e=>{const k=[...$('dots').children].indexOf(e.target);if(k>=0)playLine(k)};
+$('line').onclick=()=>playLine(lineIdx);
+let sx=null;for(const el of [stage,document.querySelector('.poem')]){el.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>45&&mode!=='poem')playLine(lineIdx+(dx<0?1:-1))})}
+$('slow').onclick=()=>{const on=$('slow').classList.toggle('on');au.playbackRate=on?0.75:1;au.preservesPitch=true;$('slow').textContent=on?'🐢 慢速中':'🐢 慢速'};
+au.onplay=()=>requestAnimationFrame(tick);
+au.onended=()=>{$('play').textContent='▶ 再聽一次';mode='done';tick();let v=bg.volume;fade=setInterval(()=>{v-=.02;if(v<=0){clearInterval(fade);bg.pause()}else bg.volume=v},120)};
+const qp=new URLSearchParams(location.search).get('p');
+if(qp){$('menu').style.display='none';const k=POEMS.findIndex(p=>p.id===qp);load(k<0?0:k)}
+else{const h=POEMS.findIndex(p=>'#p'+p.id===location.hash);load(h<0?0:h)}
+if(parent!==window){const r=()=>parent.postMessage({poemH:document.documentElement.scrollHeight},'*');new ResizeObserver(r).observe(document.body);r()}
+}
+(async()=>{const KN='taidaPK';let k=null;const m=location.hash.match(/k=([\w-]+)/);
+try{if(m){localStorage.setItem(KN,m[1]);history.replaceState(null,'',location.pathname+location.search)}k=localStorage.getItem(KN)}catch(e){k=m&&m[1]}
+const lock=()=>{document.getElementById('app').innerHTML='<a href="../" style="font-weight:900;color:#c2410c;text-decoration:none">← 回 60 分鐘學會自然發音</a><div style="text-align:center;padding:60px 20px"><div style="font-size:64px">🔒</div><h2 style="color:#c2410c">這是上課教材</h2><p style="font-size:18px;color:#64748b;font-weight:700">請從「台金大門英文APP」登入後，<br>點「初階拼音複習」進來就能看囉！</p></div>'};
+if(!k)return lock();
+try{const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const ck=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);
+const buf=new Uint8Array(await (await fetch('data.bin',{cache:'no-cache'})).arrayBuffer());
+const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},ck,buf.slice(12));
+const B=JSON.parse(new TextDecoder().decode(pt));
+B.poems.forEach(p=>{const a=b64(B.audio[p.id]);p.mp3=URL.createObjectURL(new Blob([a],{type:'audio/mpeg'}))});
+init(B.poems)}catch(e){try{localStorage.removeItem(KN)}catch(_){}lock()}})();
+</script></body></html>
