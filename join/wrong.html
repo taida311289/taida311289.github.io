@@ -58,17 +58,19 @@ main{max-width:640px;margin:-50px auto 40px;padding:0 14px;position:relative;z-i
   <div id="body"></div></div>
 </div>
 </main>
-<script src="api.js?v=3"></script><script src="acc-game.js?v=3"></script>
+<script src="api.js?v=3"></script><script src="acc-game.js?v=3"></script><script src="open.js"></script>
 <script>
 const $=id=>document.getElementById(id),S=['國文','社會','自然'],IC={'國文':'📜','社會':'🧭','自然':'🔬'};
 const GAME={'國文':{name:'蘇軾圈',url:g=>'../guowen/?g='+g+'&wrong=1&t='},'社會':{name:'史帝寶',url:g=>'../steve/?g='+g+'&wrong=1&t='},'自然':{name:'阿米寶',url:g=>'../bio/?g='+g+'&wrong=1&t='}};
 /* 下學期的錯題，課名前面有記號；每次段考分開練。[代號, 名稱, 記號] */
-const RDS=[['a3','上學期第三次段考',''],['b1','下學期第一次段考','【下學期一段】'],['b2','下學期第二次段考','【下學期二段】'],['b3','下學期第三次段考','【下學期三段】']],rdL=l=>RDS.find(r=>r[2]&&String(l||'').startsWith(r[2]))||RDS[0],rdOf=x=>rdL(x.lesson)[0];
+const RDS=[['a1','上學期第一次段考','【上學期一段】'],['a2','上學期第二次段考','【上學期二段】'],['a3','上學期第三次段考',''],['b1','下學期第一次段考','【下學期一段】'],['b2','下學期第二次段考','【下學期二段】'],['b3','下學期第三次段考','【下學期三段】']],rdL=l=>RDS.find(r=>r[2]&&String(l||'').startsWith(r[2]))||RDS.find(r=>!r[2]),rdOf=x=>rdL(x.lesson)[0];
 if(window.ACC_DEMO)$('demo').hidden=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let D=null,CUR=null,SHOW='待練';
+/* 還沒開放的段考（open.js），錯題先收起來不顯示，資料都留著；「陳刀」看得到全部 */
+const OPEN=(window.RD_OPEN||[]).filter(k=>RDS.some(r=>r[0]===k)),can=k=>!!D&&D.name===window.ACC_TEST||(OPEN.length?OPEN:['a3']).includes(k);
+let D=null,CUR=null,SHOW='待練',HID=[];
 async function open_(c){$('err').textContent='';$('go').disabled=true;
- try{D=await accCall('wrongList',c);localStorage.setItem('accUser',JSON.stringify(c));accGame.cred=c;accGame.subj='';$('gate').hidden=true;$('app').hidden=false;render();}
+ try{D=await accCall('wrongList',c);localStorage.setItem('accUser',JSON.stringify(c));HID=D.list.filter(x=>!can(rdOf(x)));D.list=D.list.filter(x=>can(rdOf(x)));accGame.cred=c;accGame.subj='';$('gate').hidden=true;$('app').hidden=false;render();}
  catch(e){$('err').textContent=e.message;}finally{$('go').disabled=false;}}
 $('go').onclick=()=>{let c;try{c=accGame.readLogin()}catch(e){$('err').textContent=e.message;return}open_(c)};
 accGame.mountLogin($('accBox'),{join:'./',onEnter:()=>$('go').click()});
@@ -82,9 +84,10 @@ function render(){
  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{CUR=b.dataset.s;render()});
  const L=D.list.filter(x=>x.subj===CUR),t=L.filter(x=>x.st==='待練'),ok=L.filter(x=>x.st==='記牢'),G=GAME[CUR];
  let h='<div class="sum"><div><b>'+t.length+'</b>還要練</div><div><b>'+ok.length+'</b>已經記牢</div></div>';
- const has=new Set(L.map(rdOf)),both=['b1','b2','b3'].some(k=>has.has(k));
- h+=RDS.filter(r=>r[0]==='a3'||has.has(r[0])).map(r=>{const n=t.filter(x=>rdOf(x)===r[0]).length;return '<a class="play'+(n?'':' off')+'" style="background:var(--'+CUR+')" href="'+G.url(D.grade)+r[0]+'">▶ 去'+G.name+'練錯題'+(both?'<br>'+r[1]:'')+'（'+n+' 題）</a>';}).join('');
+ const has=new Set(L.map(rdOf)),first=(OPEN[0]||'a3'),RL=RDS.filter(r=>can(r[0])&&(r[0]===first||has.has(r[0]))),both=RL.length>1;
+ h+=RL.map(r=>{const n=t.filter(x=>rdOf(x)===r[0]).length;return '<a class="play'+(n?'':' off')+'" style="background:var(--'+CUR+')" href="'+G.url(D.grade)+r[0]+'">▶ 去'+G.name+'練錯題'+(both?'<br>'+r[1]:'')+'（'+n+' 題）</a>';}).join('');
  h+='<p class="rule">答錯的題目會留在「還要練」。今天練對了，要<b>明天以後再答對一次</b>才會移到「已經記牢」，這樣才是真的記住了。</p>';
+ if(HID.some(x=>x.subj===CUR))h+='<p class="rule">其他次段考現在沒有開放，你的錯題都有幫你留著，開放以後就會出現。</p>';
  h+='<div class="seg" id="seg"><button data-v="待練" class="'+(SHOW==='待練'?'on':'')+'">還要練</button><button data-v="記牢" class="'+(SHOW==='記牢'?'on':'')+'">已經記牢</button></div>';
  const show=SHOW==='待練'?t:ok;
  if(!show.length)h+='<p class="empty">'+(SHOW==='待練'?(L.length?'🎉 全部記牢了！':'還沒有錯題，去闖關吧！'):'還沒有記牢的題目')+'</p>';

@@ -57,7 +57,7 @@ h2.sec{font-size:20px;margin:22px 2px 8px}
   <input id="q" placeholder="🔍 找名字">
  </div>
  <div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
- <p class="note">「進入」＝用密碼登入遊戲的次數；「玩」＝打完的關數；「最高分合計」＝每一關最高分加起來。上面可以切換上學期三段、下學期一段、下學期二段、下學期三段，每次段考的成績分開算，9 年級沒有下學期三段；「進入」和「錯題待練」是全部段考合計。各科成績直接讀各遊戲自己的成績表，這裡不會改到成績。點欄位標題可以排序。</p>
+ <p class="note">「進入」＝用密碼登入遊戲的次數；「玩」＝打完的關數；「最高分合計」＝每一關最高分加起來。上面可以切換上、下學期的一段、二段、三段，每次段考的成績分開算，9 年級沒有下學期三段；「進入」和「錯題待練」是全部段考合計。各科成績直接讀各遊戲自己的成績表，這裡不會改到成績。點欄位標題可以排序。</p>
  <p class="note" id="errs"></p>
  <h2 class="sec">📕 全班最常錯的題目 <small id="topsub" style="font-size:14px;color:var(--mute)"></small></h2>
  <div class="tw"><table class="tops" style="min-width:640px"><thead><tr><th>科目・課</th><th>題目</th><th>答案</th><th>幾人錯</th><th>還沒記牢</th></tr></thead><tbody id="tops"></tbody></table></div>
@@ -75,7 +75,7 @@ let PW=sessionStorage.getItem('accPw'),D=null,F={rd:'上學期三段',c:'全部'
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ago=t=>{if(!t)return '';const m=(Date.now()-t)/60e3;return m<60?Math.max(1,Math.round(m))+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'};
 /* 每次段考分開看：直接向各遊戲的成績表要「那一次段考」的成績再算 */
-const RDS={'上學期三段':'115上-3','下學期一段':'115下-1','下學期二段':'115下-2','下學期三段':'115下-3'},rdL=l=>{const m=/^【(.+?)】/.exec(String(l||''));return m&&RDS[m[1]]?m[1]:'上學期三段'},GAPI={'國文':'https://script.google.com/macros/s/AKfycbzGAOMx9HTMKAD1j3BZxbn8vqdyEtQ-nYNM6hWfTO9zJEvInYRzON0lDT_96Uo4LiuQHA/exec','社會':'https://script.google.com/macros/s/AKfycbyk3Dk5MYB5MQKGezX_ycicdYGpe0_n0D0rDlrCZRAOUmf84JJAHqBf8BcolaCUZgHe/exec','自然':'https://script.google.com/macros/s/AKfycbwwdMItmcx0YTAj8afABh56ZRsTynL7bw_6XpkWoMMC8M3pLTUaq9EmUl9Whjh58WwPHQ/exec'};
+const RDS={'上學期一段':'115上-1','上學期二段':'115上-2','上學期三段':'115上-3','下學期一段':'115下-1','下學期二段':'115下-2','下學期三段':'115下-3'},rdL=l=>{const m=/^【(.+?)】/.exec(String(l||''));return m&&RDS[m[1]]?m[1]:'上學期三段'},GAPI={'國文':'https://script.google.com/macros/s/AKfycbzGAOMx9HTMKAD1j3BZxbn8vqdyEtQ-nYNM6hWfTO9zJEvInYRzON0lDT_96Uo4LiuQHA/exec','社會':'https://script.google.com/macros/s/AKfycbyk3Dk5MYB5MQKGezX_ycicdYGpe0_n0D0rDlrCZRAOUmf84JJAHqBf8BcolaCUZgHe/exec','自然':'https://script.google.com/macros/s/AKfycbwwdMItmcx0YTAj8afABh56ZRsTynL7bw_6XpkWoMMC8M3pLTUaq9EmUl9Whjh58WwPHQ/exec'};
 async function rounds(){D.byR={};D.rerr={};if(window.ACC_DEMO)return;await Promise.all(Object.keys(RDS).flatMap(k=>S.map(async s=>{try{
   const o=await fetch(GAPI[s],{method:'POST',body:JSON.stringify({fn:'getData',arg:s==='自然'&&k==='上學期三段'?PW:{pw:PW,round:RDS[k]}})}).then(r=>r.json());if(!o.ok)throw new Error(o.error);
   const m={};o.data.forEach(x=>{const a=m[x[1]+'|'+x[2]]||(m[x[1]+'|'+x[2]]={n:0,r:0,w:0,b:{},last:0});a.n++;a.r+=x[4];a.w+=x[5];a.b[x[3]]=Math.max(a.b[x[3]]||0,x[6]);a.last=Math.max(a.last,x[0]);});

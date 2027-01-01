@@ -2,8 +2,8 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>國文蘇軾圈・蘇寶養成記</title>
 <meta name="claude:search" content="國文蘇軾圈：康軒 7、8、9 年級國文第三次段考闖關遊戲（每年級 6 關：課文、字音字形、修辭），題目全部原創。學生答對拿養成分，每 20 分領一個人生獎品，隔天還記得蘇寶才長大，含小夥伴圖鑑、段考魔王、排行榜和老師後台。">
-<meta name="description" content="7、8、9年級國文段考闖關（上學期第三次、下學期第一、二、三次）：走出舒適圈，答對拿分養大蘇寶，每 20 分領一個獎品！">
-<meta property="og:type" content="website"><meta property="og:site_name" content="台金大門文理補習班"><meta property="og:title" content="國文蘇軾圈・蘇寶養成記"><meta property="og:description" content="7、8、9年級國文段考闖關（上學期第三次、下學期第一、二、三次）：走出舒適圈，答對拿分養大蘇寶，每 20 分領一個獎品！">
+<meta name="description" content="7、8、9年級國文段考闖關：走出舒適圈，答對拿分養大蘇寶，每 20 分領一個獎品！">
+<meta property="og:type" content="website"><meta property="og:site_name" content="台金大門文理補習班"><meta property="og:title" content="國文蘇軾圈・蘇寶養成記"><meta property="og:description" content="7、8、9年級國文段考闖關：走出舒適圈，答對拿分養大蘇寶，每 20 分領一個獎品！">
 <meta property="og:image" content="https://taida311289.com/guowen/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
@@ -209,7 +209,7 @@ v.addEventListener('ended',enter);v.addEventListener('error',function(){if(mv.cl
 <footer><button class="linkbtn" id="sndBtn"></button><br>台金大門・<span id="ftG"></span>年級國文</footer></div>
 <canvas id="cf"></canvas>
 <div class="ov" id="bov"><div class="bpop"><div class="rays"></div><div class="nb">拿到新徽章！</div><div class="ic" id="bIc"></div><div class="bn" id="bNm"></div><div class="bd" id="bDs"></div><button class="btn red" id="bOk">太棒了！</button></div></div>
-<script src="../join/api.js?v=5"></script><script src="../join/acc-game.js?v=4"></script><script src="../join/round.js?v=4" data-key="gwGrade"></script>
+<script src="../join/api.js?v=5"></script><script src="../join/acc-game.js?v=4"></script><script src="../join/open.js"></script><script src="../join/round.js?v=6" data-key="gwGrade"></script>
 <script>
 'use strict';
 /* ===== 國文蘇軾圈（蘇寶養成記）：康軒 7、8、9 年級國文 第三次段考，題目全部自編 ===== */
@@ -934,7 +934,7 @@ const CARD=[
 ];
 return {TYPES,BANK,BOSS,CARD};})()
 };
-/* R2＝下學期段考的題目（第一次 r2/年級.js、第二次 r3/年級.js、第三次 r4/年級.js）；沒選就是 null，全部照原本的走 */
+/* R2＝其他段考的題目（下學期第一次 r2/年級.js、第二次 r3、第三次 r4；上學期第一次 r5、第二次 r6）；沒選就是 null，全部照原本的走 */
 const R2=RD.data(),D=R2||GRADES[GR],TYPES=D.TYPES,BANK=D.BANK,BOSSB=D.BOSS,CARD=D.CARD;
 const LVS=R2?R2.LVS:{'7':[['兒時記趣','第7課・沈復','#ffe08a'],['紙船印象','第8課・洪醒夫','#bfe9ff'],['下雨天，真好','第9課・琦君','#a8f0e6'],['鬧元宵','第10課・朱天衣','#ffd0a8'],['字音字形大會考','第7～10課','#ffb9c6'],['修辭與語文常識','綜合題','#c9f0b8']],
  '8':[['愛蓮說','第7課・周敦頤','#ffb9c6'],['鳥','第8課・梁實秋','#bfe9ff'],['我在圖書館的一天','第9課・鍾文音','#a8f0e6'],['拆牆','第10課・袁勁梅','#ffd0a8'],['字音字形大會考','第7～10課','#ffe08a'],['修辭與寫作手法','綜合題','#e0ccff']],
@@ -1226,7 +1226,7 @@ let TIMERS=[];
 function clearTimers(){TIMERS.forEach(t=>{clearInterval(t);clearTimeout(t);});TIMERS=[];document.body.classList.remove('danger','feveron');}
 function show(id){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id||(id!=='board'&&id!=='admin'&&b.dataset.tab==='map'&&USER)));window.scrollTo(0,0);}
 function abortPlay(){if(PLAYING){clearTimers();PLAYING=false;toast('這一輪沒有完成，不算成績喔');flushBadges();}}
-function renderWho(){const w=$('who');let h='';if(USER)h+='<div><span class="nm">'+esc(USER.name)+'</span> · '+esc(USER.cls)+' <button class="linkbtn" id="swapBtn">換人</button></div>';if(ADMIN)h+='<div><span class="tag">管理員</span> <button class="linkbtn" id="admOut">登出管理員</button></div>';w.innerHTML=h;
+function renderWho(){RD.sync(USER,ADMIN);const w=$('who');let h='';if(USER)h+='<div><span class="nm">'+esc(USER.name)+'</span> · '+esc(USER.cls)+' <button class="linkbtn" id="swapBtn">換人</button></div>';if(ADMIN)h+='<div><span class="tag">管理員</span> <button class="linkbtn" id="admOut">登出管理員</button></div>';w.innerHTML=h;
   const sb=$('swapBtn');if(sb)sb.onclick=()=>{abortPlay();accGame.logout();USER=null;lsSet('gw'+GR+'User',null);REC=null;renderWho();goLogin();};
   const ao=$('admOut');if(ao)ao.onclick=()=>{ADMIN=null;ssSet('gwPw',null);renderWho();if(USER)goMap();else goLogin();};
   $('nav').hidden=!(USER||ADMIN);$('navAdmin').hidden=!ADMIN;}
