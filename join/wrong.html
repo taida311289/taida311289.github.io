@@ -63,7 +63,7 @@ main{max-width:640px;margin:-50px auto 40px;padding:0 14px;position:relative;z-i
 const $=id=>document.getElementById(id),S=['國文','社會','自然'],IC={'國文':'📜','社會':'🧭','自然':'🔬'};
 const GAME={'國文':{name:'蘇軾圈',url:g=>'../guowen/?g='+g+'&wrong=1&t='},'社會':{name:'史帝寶',url:g=>'../steve/?g='+g+'&wrong=1&t='},'自然':{name:'阿米寶',url:g=>'../bio/?g='+g+'&wrong=1&t='}};
 /* 下學期的錯題，課名前面有記號；每次段考分開練。[代號, 名稱, 記號] */
-const RDS=[['a3','上學期第三次段考',''],['b1','下學期第一次段考','【下學期一段】'],['b2','下學期第二次段考','【下學期二段】']],rdL=l=>RDS.find(r=>r[2]&&String(l||'').startsWith(r[2]))||RDS[0],rdOf=x=>rdL(x.lesson)[0];
+const RDS=[['a3','上學期第三次段考',''],['b1','下學期第一次段考','【下學期一段】'],['b2','下學期第二次段考','【下學期二段】'],['b3','下學期第三次段考','【下學期三段】']],rdL=l=>RDS.find(r=>r[2]&&String(l||'').startsWith(r[2]))||RDS[0],rdOf=x=>rdL(x.lesson)[0];
 if(window.ACC_DEMO)$('demo').hidden=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let D=null,CUR=null,SHOW='待練';
@@ -82,7 +82,7 @@ function render(){
  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{CUR=b.dataset.s;render()});
  const L=D.list.filter(x=>x.subj===CUR),t=L.filter(x=>x.st==='待練'),ok=L.filter(x=>x.st==='記牢'),G=GAME[CUR];
  let h='<div class="sum"><div><b>'+t.length+'</b>還要練</div><div><b>'+ok.length+'</b>已經記牢</div></div>';
- const has=new Set(L.map(rdOf)),both=has.has('b1')||has.has('b2');
+ const has=new Set(L.map(rdOf)),both=['b1','b2','b3'].some(k=>has.has(k));
  h+=RDS.filter(r=>r[0]==='a3'||has.has(r[0])).map(r=>{const n=t.filter(x=>rdOf(x)===r[0]).length;return '<a class="play'+(n?'':' off')+'" style="background:var(--'+CUR+')" href="'+G.url(D.grade)+r[0]+'">▶ 去'+G.name+'練錯題'+(both?'<br>'+r[1]:'')+'（'+n+' 題）</a>';}).join('');
  h+='<p class="rule">答錯的題目會留在「還要練」。今天練對了，要<b>明天以後再答對一次</b>才會移到「已經記牢」，這樣才是真的記住了。</p>';
  h+='<div class="seg" id="seg"><button data-v="待練" class="'+(SHOW==='待練'?'on':'')+'">還要練</button><button data-v="記牢" class="'+(SHOW==='記牢'?'on':'')+'">已經記牢</button></div>';
