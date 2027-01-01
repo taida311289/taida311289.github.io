@@ -1,8 +1,9 @@
 /* 國文蘇軾圈 華麗版：接在原本遊戲程式後面，只換畫面和演出。
    原程式的題目、計分、登入、進度、排行榜、後台完全沒動。圖都是自製。 */
 {
+const R2=window.RD&&RD.R2||null;
 const LX='lx/',CH='沈文趣農船排琦晨聽燈點龍音形成修量節濂蓮君雅羽籠椅嵐樹飯籬拆襯虛吳碧山張衣舟墉造鏡星洞石義讀';
-const PC={'7':'沈文趣農船排琦晨聽燈點龍音形成修量節','8':'濂蓮君雅羽籠椅嵐樹飯籬拆音形成修襯虛','9':'吳碧山張衣舟墉造鏡星洞石音形成修義讀'}[GR];
+const PC=R2?R2.PET.map(p=>p[2]):{'7':'沈文趣農船排琦晨聽燈點龍音形成修量節','8':'濂蓮君雅羽籠椅嵐樹飯籬拆音形成修襯虛','9':'吳碧山張衣舟墉造鏡星洞石音形成修義讀'}[GR];
 /* 六個地方：蘇軾一生走過的路 */
 const PLACE=[['眉山','蘇軾的家鄉，小時候在這裡長大。'],['汴京','來京城考上進士，主考官是歐陽脩。'],['密州','中秋想念弟弟子由，寫下〈水調歌頭〉。'],['黃州','被貶到這裡，開墾東坡、夜遊赤壁。'],['惠州','被貶到嶺南，愛上這裡的荔枝。'],['儋州','到了海南島，還在教人讀書。']];
 const DRIFT=[['leaf',0],['lamp',1],['osm',0],['spark',1],['petal',0],['spark',1]];
@@ -20,7 +21,7 @@ const hop=el=>{if(!el)return;el.classList.remove('hop');void el.offsetWidth;el.c
 /* ---------- 圖換成新的 ---------- */
 ITEMS.forEach((x,i)=>{x[1]='<img class="pi" src="'+LX+'i'+i+'.webp" alt="" loading="lazy">';});
 petSVG=function(i,id){const a=id?' id="'+id+'"':'';if(i>=N)return '<img class="pet"'+a+' src="'+src(my(),REC&&REC.look,'ok')+'" alt="蘇寶" draggable="false">';
-  return '<img class="pet"'+a+' src="'+LX+'p'+CH.indexOf(PC[i])+'.webp" alt="" draggable="false">';};
+  return '<img class="pet"'+a+' src="'+(R2?'r2/p/'+GR+'_'+i:LX+'p'+CH.indexOf(PC[i]))+'.webp" alt="" draggable="false">';};
 face=function(id,m,an){const s=$(id);if(!s)return;s.classList.remove('jump','shake','droop','idle');void s.offsetWidth;s.classList.add(an||'idle');};
 THIEF='<img id="monster" src="'+LX+'m_idle.webp" alt="忘光光橡皮怪" draggable="false">';
 babySVG=function(stage,items,cls,look){return '<div class="steve" style="width:128px;aspect-ratio:3/4;--p:url('+abs('b5.webp')+')"><img class="who3" src="'+src(stage-1,look,'idle')+'" alt=""></div>';};

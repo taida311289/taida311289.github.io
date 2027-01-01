@@ -2,8 +2,10 @@
    世界被橡皮怪擦成白紙，答對一題，蘇寶就用大毛筆把一段風景畫回來；答錯會被擦掉一塊。
    題目、計分、錯題本、登入、上傳都用原本的程式，這裡只畫畫面。圖讀不到就自動回到原本的畫面。 */
 (function(){'use strict';
+const R2=window.RD&&RD.R2||null;
 const V='1',A='lx/play/',HT=440,FOOT=372,PW=3000,MS=.4,TAU=Math.PI*2;
-const S0={'7':0,'8':6,'9':12}[GR],READY=window.LXREADY||null;      /* READY：預覽用，只開做好的場景 */
+const S0={'7':0,'8':6,'9':12}[GR],SI=i=>R2?R2.SC[i]:S0+i,LI=s=>R2?Math.max(0,R2.SC.indexOf(s)):s%6,   /* 第幾關用哪個場景、場景是第幾關 */
+ READY=window.LXREADY||null;      /* READY：預覽用，只開做好的場景 */
 /* 天空[上,下]、太陽或月亮[x,y,半徑,顏色]、飄的東西、大招 */
 const SK={day:['#5fbdf0','#eafbe0'],rain:['#7f9cb4','#dbe8ee'],soft:['#8fb0e0','#eef0ff'],dusk:['#4a4a9a','#ffb08a'],gold:['#7ac4f0','#fff0d0'],night:['#0d1240','#5a3a7a'],snow:['#9ab8dc','#f4f8ff'],moon:['#0c1a4a','#4a6ac0'],pink:['#b8a0f0','#ffe4f4'],hell:['#14061e','#a8203a']};
 const W={
@@ -27,7 +29,7 @@ const W={
 17:{sky:['#120a48','#5a3ab0'],moon:[.70,74,30],star:1,air:['spark','fly'],amb:'pcrane',ult:'comet',fx:['pcrane','comet']},
 18:{sky:SK.hell,moon:[.66,84,44,'#ff4a3a'],star:1,air:['ember'],ult:'ink',fx:['ihead','iseg','itail']}};
 const CHS='沈文趣農船排琦晨聽燈點龍音形成修量節濂蓮君雅羽籠椅嵐樹飯籬拆襯虛吳碧山張衣舟墉造鏡星洞石義讀';
-const PCH={'7':'沈文趣農船排琦晨聽燈點龍音形成修量節','8':'濂蓮君雅羽籠椅嵐樹飯籬拆音形成修襯虛','9':'吳碧山張衣舟墉造鏡星洞石音形成修義讀'}[GR];
+const PCH=R2?R2.PET.map(p=>p[2]):{'7':'沈文趣農船排琦晨聽燈點龍音形成修量節','8':'濂蓮君雅羽籠椅嵐樹飯籬拆音形成修襯虛','9':'吳碧山張衣舟墉造鏡星洞石音形成修義讀'}[GR];
 const KF='"LXGW WenKai TC","Kaiti TC","DFKai-SB",serif';
 /* 動作表的格子：每格寬、高、腳的位置、幾欄 */
 const HC=/*HERO*/{w:416,h:352,ax:184,ay:306,n:8}/**/,EC=/*MON*/{w:364,h:330,ax:188,ay:290,n:8}/**/;
@@ -47,7 +49,7 @@ let K=1,VW=720,T=0,last=0,raf=0,idle=0,mode='',sc=0,cam=0,camA=0,camB=0,camT=0,c
 const newH=()=>({a:'i',t:T,x:0,xa:0,xb:0,xt:0,xd:1,y:0,vy:0}),newM=()=>({a:'i',t:T,x:0,xa:0,xb:0,xt:0,xd:1,on:false,fall:0,fly:0,sq:0});hero=newH();mon=newM();
 const at=(ms,f)=>evs.push({t:T+ms,f}),slide=(o,to,ms)=>{o.xa=o.x;o.xb=to;o.xt=T;o.xd=ms;},act=(o,a)=>{o.a=a;o.t=T;};
 const hx=()=>VW*.255+hero.x,mx=()=>VW*.755+mon.x,panTo=(x,ms)=>{camA=cam;camB=Math.max(0,Math.min(PW-VW,x));camT=T;camD=ms;};
-const boss=()=>sc===18,mi=()=>boss()?6:sc%6;
+const boss=()=>sc===18,mi=()=>boss()?6:LI(sc);
 /* 粗糙的筆刷印：邊緣有飛白 */
 const DAB=[0,1,2].map(()=>{const c=mk(96,96),x=c.getContext('2d');x.fillStyle='#000';x.beginPath();for(let i=0;i<=40;i++){const a=i/40*TAU,r=36+7*Math.sin(a*5+rr()*2)+rnd(-3,4);x.lineTo(48+Math.cos(a)*r,48+Math.sin(a)*r);}x.fill();for(let i=0;i<26;i++){const a=rnd(0,TAU),r=rnd(36,47);x.beginPath();x.arc(48+Math.cos(a)*r,48+Math.sin(a)*r,rnd(.8,3.4),0,TAU);x.fill();}return c;});
 function dab(x,y,r,er){mg.globalCompositeOperation=er?'destination-out':'source-over';const s=r*2*MS;mg.save();mg.translate(x*MS,y*MS);mg.rotate(rnd(0,TAU));mg.drawImage(pk(DAB),-s/2,-s/2,s,s);mg.restore();mDirty=true;if(er)full=false;}
@@ -99,7 +101,7 @@ function drawP(dt){pt=pt.filter(p=>(p.l-=dt)>0&&p.y<HT+60);for(const p of pt){p.
 const frm=(F,o,once)=>{const f=F[o.a]||F.i,n=Math.floor((T-o.t)/f[2]);return f[0]+(once?Math.min(f[1]-1,n):n%f[1]);};
 const shadow=(x,w,a)=>{g.fillStyle='rgba(30,16,20,'+a+')';g.beginPath();g.ellipse(x,FOOT+2,w,w*.16,0,0,TAU);g.fill();};
 function cell(i,f,C,x,y,s,rot,sx,sy){if(!ok(i))return false;g.save();g.translate(x,y);if(rot)g.rotate(rot);g.scale(s*(sx||1),s*(sy||1));g.drawImage(i,f%C.n*C.w,Math.floor(f/C.n)*C.h,C.w,C.h,-C.ax,-C.ay,C.w,C.h);g.restore();return true;}
-const petIm=(t,run)=>im((run?'lx/op/p':'lx/p')+CHS.indexOf(PCH[t])+'.webp');
+const petIm=(t,run)=>im(R2?(run?'r2/op/':'r2/p/')+GR+'_'+t+'.webp':(run?'lx/op/p':'lx/p')+CHS.indexOf(PCH[t])+'.webp');
 function drawPet(t,x,y,h,o){o=o||{};const run=petIm(t,1),i=o.run||!ok(petIm(t))?run:petIm(t);if(!ok(i))return;const r=o.run;g.save();g.globalAlpha=o.al==null?1:o.al;g.translate(x,y);if(o.rot)g.rotate(o.rot);g.scale(o.sx||1,o.sy||1);const hh=h*(r?1.12:1),w=hh*i.naturalWidth/i.naturalHeight;g.drawImage(i,-w*(r?.52:.5),-hh*.97,w,hh);g.restore();}
 const HS=[.80,.86,.92,.98,1,1.02,1.03];
 /* ---------- 畫一格 ---------- */
@@ -233,9 +235,9 @@ window.addEventListener('resize',()=>{if(cv.isConnected){fit();panTo(camB,1);}})
 function off_(){document.body.classList.remove('live');cancelAnimationFrame(raf);raf=0;cv.remove();}
 /* ---------- 接到原本的程式 ---------- */
 const can=s=>!!W[s]&&(!READY||READY.includes(s));
-const sid=()=>G.boss?18:G.rev?(G._ps==null?G._ps=S0+G.cur.q.L:G._ps):S0+G.cur.q.L;
+const sid=()=>G.boss?18:G.rev?(G._ps==null?G._ps=SI(G.cur.q.L):G._ps):SI(G.cur.q.L);
 const load=u=>new Promise((y,n)=>{const i=im(u);if(ok(i))return y();i.addEventListener('load',()=>y());i.addEventListener('error',n);});
-const need=s=>['m','f','i','g'].map(k=>A+'w'+s+k+'.webp?v='+V).concat(A+'e'+(s===18?6:s%6)+'.webp?v='+V,(W[s].fx||[]).map(f=>A+f+'.webp?v='+V));
+const need=s=>['m','f','i','g'].map(k=>A+'w'+s+k+'.webp?v='+V).concat(A+'e'+(s===18?6:LI(s))+'.webp?v='+V,(W[s].fx||[]).map(f=>A+f+'.webp?v='+V));
 const heroId=()=>{const L=lkObj(REC&&REC.look)||{x:'m',k:1};return Math.max(0,Math.min(6,Math.max(babyNow().stage,+REC.gs||0)))+L.x+L.k;};
 const warm=s=>{if(!can(s))return;need(s).concat(A+'h/'+heroId()+'.webp?v='+V).forEach(u=>load(u).catch(()=>{}));};
 function attach(box){if(cv.parentNode!==box)box.insertBefore(cv,box.firstChild);fit();wake();}
@@ -271,14 +273,14 @@ function lose(t){const X=mx();act(mon,'k');cheer=false;fever=0;at(170,()=>slide(
 const _end=endFill;endFill=function(){_end();if(document.body.classList.contains('live')&&$('rsGo')&&cv.isConnected){wake();mon.on=true;act(mon,'l');act(hero,'i');}};
 /* ---------- 過關／沒過關 ---------- */
 function ending(okk,box,s){const t=box.querySelector('.trio');if(!t||!can(s))return;const keep=curG===G&&sc===s;if(!keep)begin_(s);t.className='scn';t.innerHTML='';attach(t);evs=[];strokes=[];arcs=[];big=ult=pet=seal=null;gold=false;hero.y=hero.vy=0;mode='end';box.classList.toggle('won',okk);
- const pets=[...new Set(par.map(p=>p.t).concat(s===18?[0,3,6]:[0,1,2].map(k=>s%6*3+k)))].slice(0,4);
+ const pets=[...new Set(par.map(p=>p.t).concat(s===18?[0,3,6]:[0,1,2].map(k=>LI(s)*3+k)))].slice(0,4);
  if(okk){par=pets.map(p=>({t:p}));fillAll();cam=camA=camB=0;camT=T;mon=newM();hero.x=hero.xa=hero.xb=-VW*.4;slide(hero,VW*.16,700);act(hero,'r');panTo(PW,RM?1:2700);flash=.5;
   for(let k=0;k<7;k++)at(200+k*380,()=>stars(rnd(VW*.3,VW),rnd(40,180),7));at(2700,()=>{act(hero,'c');cheer=true;confettiIn(46);FX.free();});at(2950,()=>{seal={s:G.rev&&!G.boss?'溫故知新':'妙筆生花',t:T,x:.82,y:112};try{document.fonts.load('700 60px "LXGW WenKai TC"','妙筆生花溫故知新');}catch(e){}});for(let k=1;k<9;k++)at(2950+k*900,()=>confettiIn(12));}
  else{par=[];hero.x=hero.xa=hero.xb=0;act(hero,'s');mon=newM();mon.on=true;act(mon,'l');FX.rub();const c=cam+VW*.5;[[-.1,.2],[.2,.6]].forEach((q,i)=>stroke([[c+q[0]*VW,60],[c+q[0]*VW-60,200],[c+q[0]*VW+70,330]],700,64,true,i*200));at(100,()=>crumb(mx()-100,FOOT-90,14));}}
-const _fin=finish;finish=function(gd){const rev=G.rev&&!G.boss,s=rev?G._ps:S0+Math.max(0,G.L),was=document.body.classList.contains('live');_fin(gd);document.body.classList.remove('inplay');if(!was)return;const pass=rev||gd==='S'||gd==='A'||!!G.rescueOk;ending(pass,$('resBox'),s);};
+const _fin=finish;finish=function(gd){const rev=G.rev&&!G.boss,s=rev?G._ps:SI(Math.max(0,G.L)),was=document.body.classList.contains('live');_fin(gd);document.body.classList.remove('inplay');if(!was)return;const pass=rev||gd==='S'||gd==='A'||!!G.rescueOk;ending(pass,$('resBox'),s);};
 const _fb=finishBoss;finishBoss=function(){const was=document.body.classList.contains('live');_fb();document.body.classList.remove('inplay');if(was)ending(G.r/G.total>=.7,$('resBox'),18);};
 const _show=show;show=function(id){_show(id);if(id!=='play'){document.body.classList.remove('inplay');if(id!=='result'){document.body.classList.remove('live');curG=null;}}};
-const _sm=setMode;setMode=function(i){_sm(i);warm(S0+i);};
+const _sm=setMode;setMode=function(i){_sm(i);warm(SI(i));};
 const _bs=startBoss;startBoss=function(){_bs();warm(18);};
 window.PLAYFX={step,cv,get T(){return T;},get mode(){return mode;},W,can,st:()=>({sc,cam,full,hero:hero.a,mon:mon.a,on:mon.on,par:par.length,VW,pid,ult:!!ult})};
 })();

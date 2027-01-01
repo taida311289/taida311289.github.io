@@ -1,7 +1,8 @@
 /* ===== 阿米寶：關卡裡面的「顯微鏡大冒險」。坐進探險艇，飛進神經森林、血管、岩漿、太空……
    題目、計分、進度、登入都用原本的程式，這裡只畫畫面 ===== */
 (function(){'use strict';
-const V='1',A='px/',HT=440,TAU=Math.PI*2,S0={'7':0,'8':7,'9':14}[GR];
+const R2=window.RD&&RD.R2||null;
+const V='1',A='px/',HT=440,TAU=Math.PI*2,S0={'7':0,'8':7,'9':14}[GR],SI=i=>R2?R2.SC[i]:S0+i;   /* 第幾關用哪個場景 */
 /* 每一關：背景[亮,中,暗]、三個觀念各自的飛行小東西、武器[種類,顏色,第二色]、關主名字、進關倍率文字 */
 const W=[
  [['#f3d8ff','#7a55d8','#24125c'],['spark','dots','star'],['zap','#ffe14d','#fff'],'短路橡皮怪','飛進神經森林'],
@@ -90,7 +91,7 @@ function drawP(dt){pt=pt.filter(p=>(p.l-=dt)>0&&p.y<HT+70);for(const p of pt){p.
  g.globalAlpha=1;}
 /* ---------- 精靈：立體身體＋會變的表情 ---------- */
 const faceIm=m=>im('data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="176" height="152" viewBox="-22 -17 44 38">'+(FACES[m]||FACES.idle)+'</svg>'));
-function petDraw(t,x,y,size,m,rot,qx,qy,al){const p=PETS[t],b=im('ax/p/'+GR+'_'+t+'.webp');if(!p||!ok(b))return;const s=size/112;g.save();if(al!=null)g.globalAlpha=al;g.translate(x,y);if(rot)g.rotate(rot);g.scale(s*(qx||1),s*(qy||1));g.drawImage(b,-56,-56,112,112);const f=faceIm(m||'idle');if(ok(f)){const bl=m==='idle'&&(T+t*431)%3300<130;g.translate(p[1]-50,p[2]-48);if(bl)g.scale(1,.2);g.drawImage(f,-22,-17,44,38);}g.restore();}
+function petDraw(t,x,y,size,m,rot,qx,qy,al){const p=PETS[t],b=im((R2?'r2/p/':'ax/p/')+GR+'_'+t+'.webp');if(!p||!ok(b))return;const s=size/112;g.save();if(al!=null)g.globalAlpha=al;g.translate(x,y);if(rot)g.rotate(rot);g.scale(s*(qx||1),s*(qy||1));g.drawImage(b,-56,-56,112,112);const f=faceIm(m||'idle');if(ok(f)){const bl=m==='idle'&&(T+t*431)%3300<130;g.translate(p[1]-50,p[2]-48);if(bl)g.scale(1,.2);g.drawImage(f,-22,-17,44,38);}g.restore();}
 /* ---------- 探險艇＋寶寶 ---------- */
 function kf(){const d=T-ship.t;switch(ship.a){case'boost':return 7+Math.floor(d/90)%2;case'fire':return 9+Math.min(3,Math.floor(d/80));case'cheer':return 13+Math.floor(d/95)%5;case'hurt':return d<520?18:19+Math.floor(d/420)%2;}return T%3400<140?6:Math.floor(T/135)%6;}
 function sheet(i,f,cols,z,x,y,w){if(!ok(i))return false;g.drawImage(i,(f%cols)*z,Math.floor(f/cols)*z,z,z,x,y,w,w);return true;}
@@ -173,7 +174,7 @@ function load(i){[0,1,2,3].forEach(k=>px('s'+i+'_'+k));px('l'+i);px('m/'+i);px('
 function mount(el,m,i){el.prepend(cv);mode=m;sc=i;evs=[];pt=[];shots=[];beam=0;pet=null;gold=false;cheer=false;red=0;slow=0;goo=0;smoke=0;sp3=[];pid=look();if(!lay.length||hzk!==i)newLay();load(i);set3();fit();wake();}
 const enter=ms=>at(ms,()=>{mon=mon0();mon.on=true;mon.inT=T;});
 /* ---------- 一題開始：往前衝到下一站，關主從遠處撲過來 ---------- */
-function question(){const it=G.cur,q=it.q,i=G.rev?22:G.boss?21:S0+G.L,first=mode!=='play'||sc!==i||cv.parentNode!==$('stage');
+function question(){const it=G.cur,q=it.q,i=G.rev?22:G.boss?21:SI(G.L),first=mode!=='play'||sc!==i||cv.parentNode!==$('stage');
  if(first){mount($('stage'),'play',i);par=[];ship=ship0();mon=mon0();ship.x=ship.xa=-VW*.5;slide(ship,0,760);act(ship,'boost');warp=.8;vel=1.4;at(800,()=>act(ship,'fly'));}
  evs=evs.filter(e=>e.keep);slow=0;fxi=q.t%3;gold=!!$('stage').classList.contains('gold');beam=0;shots=[];const boss=!!G.boss;pet=null;ship.sp=0;ship.y=0;
  if(!first){warp=.62;act(ship,'boost');slide(ship,26,320);FXS.warp();at(640,()=>{if(ship.a==='boost')act(ship,'fly');slide(ship,0,420);});}
@@ -202,16 +203,16 @@ function lose(){settle();act(mon,'atk');slide(mon,-(mx()-sx())+(G.boss?210:170),
 const hide=()=>document.body.classList.add('live');
 const _n=nextFill;nextFill=function(){const c=G&&G.cur;_n();if(!PLAYING||!G||!G.cur||G.locked||(G.cur===c&&!$('opts')))return;if($('opts')){hide();document.body.classList.add('inplay');question();}};
 const _a=answerFill;answerFill=function(i){if(!G||G.locked)return _a(i);const o=i>=0&&G.opts[i]===G.cur.q.a,b=document.querySelectorAll('#opts .opt')[i],f=$('fb');/* 先讓學生看到畫面，再捲到詳解 */if(f&&!o)f.scrollIntoView=q=>setTimeout(()=>{if(f.isConnected)Element.prototype.scrollIntoView.call(f,q);},950);_a(i);if(mode==='play'){try{o?win(b):lose();}catch(e){console.error(e);}}};
-const _b=begin;begin=function(l,o){const t=o.boss?'段考魔王':o.wb?'錯題本':o.rev?'搶救精靈':'第 '+(o.L+1)+' 關',i=o.boss?21:o.rev?22:S0+o.L;mode='';_b(l,o);if(PLAYING)lens(t,W[i][4],i);};
+const _b=begin;begin=function(l,o){const t=o.boss?'段考魔王':o.wb?'錯題本':o.rev?'搶救精靈':'第 '+(o.L+1)+' 關',i=o.boss?21:o.rev?22:SI(o.L);mode='';_b(l,o);if(PLAYING)lens(t,R2&&!o.boss&&!o.rev?R2.WT[o.L]:W[i][4],i);};
 /* 進關：顯微鏡越放越大，咻地縮小鑽進去 */
 function lens(t,s,i){if(RM)return;document.querySelectorAll('.lens').forEach(e=>e.remove());const d=document.createElement('div');d.className='lens';d.style.setProperty('--c',W[i][0][1]);d.innerHTML='<i class="rim"></i><div class="mag"><b>×10</b><b>×100</b><b>×1000</b></div><div class="lt"><b>'+t+'</b><span>'+s+'</span></div>';document.body.append(d);setTimeout(()=>d.remove(),1500);FXS.zoom();}
-const _m=setMode;setMode=function(i){_m(i);if(!$('prep').classList.contains('on'))return;const x=$('prepBox').querySelector('.trio'),h=$('prepBox').querySelector('h2');if(!x)return;hide();const k=S0+i,w=W[k];x.className='scn';x.innerHTML='<div class="ttl2"><small>課本 '+LVS[i][1]+'</small><b><em>第 '+(i+1)+' 關</em>'+LVS[i][0]+'</b></div><div class="bossn">關主・'+w[3]+'</div>';if(h)h.remove();
+const _m=setMode;setMode=function(i){_m(i);if(!$('prep').classList.contains('on'))return;const x=$('prepBox').querySelector('.trio'),h=$('prepBox').querySelector('h2');if(!x)return;hide();const k=SI(i),w=W[k];x.className='scn';x.innerHTML='<div class="ttl2"><small>課本 '+LVS[i][1]+'</small><b><em>第 '+(i+1)+' 關</em>'+LVS[i][0]+'</b></div><div class="bossn">關主・'+w[3]+'</div>';if(h)h.remove();
  mount(x,'intro',k);fxi=0;ship=ship0();mon=mon0();par=[0,1,2].map(j=>({t:i*3+j}));ship.x=ship.xa=-VW*.5;slide(ship,0,900);act(ship,'boost');warp=.7;at(900,()=>act(ship,'fly'));enter(900);
  const more=()=>at(3400,()=>{if(mode!=='intro')return;act(mon,'atk');slide(mon,-50,260);FXS.roar();at(460,()=>{act(mon,'idle');slide(mon,0,320);});at(900,()=>{warp=.5;act(ship,'boost');fxi=(fxi+1)%3;});at(1500,()=>act(ship,'fly'));more();});more();};
 function ending(p,i,box){hide();const o=box.querySelector('.trio');if(!o)return;o.className='scn end';o.innerHTML='';const keep=par.slice();mount(o,p?'win':'lose',i);fxi=0;ship=ship0();mon=mon0();mon.on=true;mon.ld=1;par=keep;
  if(p){act(ship,'cheer');act(mon,'dizzy');cheer=true;const f=()=>{if(mode!=='win')return;const x=rnd(VW*.08,VW*.95),y=rnd(40,190),c=pk(CF);for(let k=0;k<20;k++){const a=k/20*TAU,v=rnd(100,160);add('twk',x,y,cos(a)*v,sin(a)*v,rnd(.8,1.3),{r:rnd(9,15),c,gy:60});}for(let k=0;k<5;k++)add('conf',rnd(0,VW),-10,rnd(-30,30),rnd(80,150),3,{r:rnd(5,9),c:pk(CF)});at(rnd(380,760),f);};at(250,f);const l=()=>{if(mode==='win'&&!RM)loopFly(900);at(3200,l);};at(500,l);}
  else{act(ship,'hurt');ship.t-=600;mon.fast=true;par=[];const s=()=>{if(mode!=='lose')return;smoke=.6;at(900,s);};s();}}
-const _f=finish;finish=function(r){const i=G.rev?22:S0+G.L;_f(r);const b=$('resBox'),s={S:3,A:2,B:1}[r]||0,p=!!G.rev||s>=2||!!G.rescueOk;document.body.classList.remove('inplay');ending(p,i,b);dress(b,s);grown();};
+const _f=finish;finish=function(r){const i=G.rev?22:SI(G.L);_f(r);const b=$('resBox'),s={S:3,A:2,B:1}[r]||0,p=!!G.rev||s>=2||!!G.rescueOk;document.body.classList.remove('inplay');ending(p,i,b);dress(b,s);grown();};
 const _fb=finishBoss;finishBoss=function(){_fb();document.body.classList.remove('inplay');ending(G.r/G.total>=.7,21,$('resBox'));dress($('resBox'),0);grown();};
 /* 結算：星星一顆一顆蓋上、分數跳動 */
 function dress(b,s){const r=b.querySelector('.rstars');if(r)r.innerHTML=[0,1,2].map(i=>'<i class="'+(i<s?'on':'')+'" style="animation-delay:'+(.35+i*.32)+'s">★</i>').join('');if(r)for(let i=0;i<s;i++)setTimeout(()=>tone(660+i*220,.18,'triangle',.09),560+i*320);const c=b.querySelector('.rscore');if(c&&!RM){const m=/^(\d+)( 分)$/.exec(c.textContent);if(m){const t=+m[1],t0=performance.now();(function f(n){const u=cl((n-t0)/900);c.textContent=Math.round(t*eo(u))+m[2];if(u<1&&c.isConnected)requestAnimationFrame(f);})(t0);}}}

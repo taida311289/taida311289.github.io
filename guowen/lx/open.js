@@ -2,15 +2,16 @@
    只換「進關前」畫面的上半部，並把答題時的橡皮怪換成同一隻。題目、口訣、計分、登入、排行榜都沒動。
    圖讀不到時，自動回到原本三個小夥伴站一排的畫面。 */
 {
+const R2=window.RD&&RD.R2||null;
 const P='lx/op/',LP=8.6,D0=1.7;          /* 一輪幾秒、登場花幾秒 */
 const CH='沈文趣農船排琦晨聽燈點龍音形成修量節濂蓮君雅羽籠椅嵐樹飯籬拆襯虛吳碧山張衣舟墉造鏡星洞石義讀';
-const PC={'7':'沈文趣農船排琦晨聽燈點龍音形成修量節','8':'濂蓮君雅羽籠椅嵐樹飯籬拆音形成修襯虛','9':'吳碧山張衣舟墉造鏡星洞石音形成修義讀'}[GR];
+const PC=R2?R2.PET.map(p=>p[2]):{'7':'沈文趣農船排琦晨聽燈點龍音形成修量節','8':'濂蓮君雅羽籠椅嵐樹飯籬拆音形成修襯虛','9':'吳碧山張衣舟墉造鏡星洞石音形成修義讀'}[GR];
 /* 每一站的橡皮怪：站名、名字、妖氣顏色 */
 const MON=[['眉山','竹林橡皮怪','140,230,90'],['汴京','燈籠橡皮怪','255,120,50'],['密州','月影橡皮怪','150,170,255'],['黃州','赤壁橡皮怪','255,80,40'],['惠州','荔枝橡皮怪','255,90,140'],['儋州','海螺橡皮怪','60,220,230'],['汴京','大魔王橡皮怪','190,80,255']];
 const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const stg=()=>REC?Math.min(6,Math.max(babyNow().stage,+REC.gs||0)):3;
 const suSrc=m=>{const L=lkObj(REC&&REC.look)||{x:'m',k:1};return P+'s'+Math.max(0,stg())+L.x+L.k+'_'+m+'.webp';};
-const petSrc=t=>P+'p'+CH.indexOf(PC[t])+'.webp',monSrc=(i,m)=>P+'e'+(i>5?'boss':i)+'_'+m+'.webp';
+const petSrc=t=>(R2?'r2/op/'+GR+'_'+t:P+'p'+CH.indexOf(PC[t]))+'.webp',monSrc=(i,m)=>P+'e'+(i>5?'boss':i)+'_'+m+'.webp';
 
 /* ---------- 動作表：[第幾秒, 往右, 往下, 轉幾度, 大小, 透明度, 這一段的快慢] 單位是畫面寬度的 1/100 ---------- */
 const IN='cubic-bezier(.5,0,.9,.4)',OUT='cubic-bezier(.1,.8,.3,1)';

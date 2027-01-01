@@ -1,7 +1,8 @@
 /* ===== 史帝寶：闖關裡面的華麗場景（題目、計分、進度、登入都用原本的程式，這裡只畫畫面） ===== */
 (function(){'use strict';
+const R2=window.RD&&RD.R2||null;
 const V='1',A='p/',HT=440,FOOT=366,NW=2404;            /* 場景圖的高度、地面線、寬度 */
-const S0={'7':0,'8':6,'9':12}[GR];
+const S0={'7':0,'8':6,'9':12}[GR],SI=i=>R2?R2.SC[i]:S0+i;   /* 第幾關用哪個場景 */
 /* 每一關：天空[上,中,下]、星星、三個觀念各自的天氣或特效、關主名字 */
 const W=[
  [['#3f9fe6','#a9dcf8','#e9f7ff'],0,['rain','leaf','storm'],'颱風橡皮怪'],
@@ -138,7 +139,7 @@ function mount(el,m,i){el.prepend(cv);mode=m;sc=i;evs=[];pt=[];stop=0;wipeT=0;ar
 function load(i){im('n'+i+'.webp');im('f'+i+'.webp');im('m'+i+'.webp');im('h/'+pid+'.webp');im('petS.webp');}
 const camTo=(v,ms)=>{camA=cam;camB=v;camT0=T;camD=ms;},drop=(ms)=>at(ms,()=>{mon=M0();mon.on=true;mon.fall=T;mon.fast=false;});
 /* ---------- 一題開始：往前跑到下一站，關主帶著泡泡從天而降 ---------- */
-function question(){const it=G.cur,q=it.q,i=G.rev?19:G.boss?18:S0+G.L,first=mode!=='play'||sc!==i||!cv.isConnected||cv.parentNode!==$('stage');
+function question(){const it=G.cur,q=it.q,i=G.rev?19:G.boss?18:SI(G.L),first=mode!=='play'||sc!==i||!cv.isConnected||cv.parentNode!==$('stage');
  if(first){mount($('stage'),'play',i);par=[];hero=H0();mon=M0();cam=camA=camB=0;hero.x=hero.xa=-VW*.42;slide(hero,0,620);act(hero,'run');at(640,()=>act(hero,'ready'));}
  evs=evs.filter(e=>e.keep);stop=0;fxi=q.t%3;gold=!!$('stage').classList.contains('gold');wipeT=0;const boss=!!G.boss;
  const p=cl((G.done-1)/Math.max(1,G.total-1));
@@ -167,12 +168,12 @@ const _n=nextFill;nextFill=function(){const c=G&&G.cur;_n();if(!PLAYING||!G||!G.
 const _a=answerFill;answerFill=function(i){if(!G||G.locked)return _a(i);const o=G.opts[i]===G.cur.q.a&&i>=0,b=document.querySelectorAll('#opts .opt')[i],f=$('fb');/* 先讓學生看到畫面，再捲到詳解 */if(f&&!o)f.scrollIntoView=q=>setTimeout(()=>{if(f.isConnected)Element.prototype.scrollIntoView.call(f,q);},900);_a(i);if(mode==='play'){try{o?win(b):lose();}catch(e){console.error(e);}}};
 const _b=begin;begin=function(l,o){const t=o.boss?'段考魔王':o.wb?'錯題本':o.rev?'搶救記憶':'第 '+(o.L+1)+' 關',s=o.boss?'20 題大決戰':o.wb||o.rev?'把小夥伴救回來':LVS[o.L][0];mode='';_b(l,o);if(PLAYING)gate(t,s);};
 function gate(t,s){if(REDUCE)return;document.querySelectorAll('.gate').forEach(e=>e.remove());const d=document.createElement('div');d.className='gate';d.innerHTML='<i class="l"></i><i class="r"></i><div class="gt"><img src="m/i/1f9ed.webp" alt=""><b>'+t+'</b><span>'+s+'</span></div>';document.body.append(d);setTimeout(()=>d.remove(),1150);FXS.whoosh();}
-const _m=setMode;setMode=function(i){_m(i);const x=$('prepBox').querySelector('.trio'),h=$('prepBox').querySelector('h2');if(!$('prep').classList.contains('on')||!x)return;hide();const w=W[S0+i];x.className='scn';x.innerHTML='<div class="ttl"><small>'+LVS[i][1]+'</small><b><em>第 '+(i+1)+' 關</em>'+LVS[i][0]+'</b></div><div class="bossn">關主・'+w[3]+'</div>';if(h)h.remove();
- mount(x,'intro',S0+i);fxi=0;hero=H0();mon=M0();par=[0,1,2].map(k=>({t:i*3+k}));hero.x=hero.xa=-VW*.4;slide(hero,0,800);act(hero,'run');at(820,()=>act(hero,'ready'));drop(700);const more=()=>{at(3200,()=>{if(mode!=='intro')return;act(mon,'atk');slide(mon,-60,260);FXS.whoosh();at(420,()=>{shake=5;dust(mx(),5);});at(560,()=>{act(mon,'idle');slide(mon,0,300);fxi=(fxi+1)%3;});more();});};more();};
+const _m=setMode;setMode=function(i){_m(i);const x=$('prepBox').querySelector('.trio'),h=$('prepBox').querySelector('h2');if(!$('prep').classList.contains('on')||!x)return;hide();const w=W[SI(i)];x.className='scn';x.innerHTML='<div class="ttl"><small>'+LVS[i][1]+'</small><b><em>第 '+(i+1)+' 關</em>'+LVS[i][0]+'</b></div><div class="bossn">關主・'+w[3]+'</div>';if(h)h.remove();
+ mount(x,'intro',SI(i));fxi=0;hero=H0();mon=M0();par=[0,1,2].map(k=>({t:i*3+k}));hero.x=hero.xa=-VW*.4;slide(hero,0,800);act(hero,'run');at(820,()=>act(hero,'ready'));drop(700);const more=()=>{at(3200,()=>{if(mode!=='intro')return;act(mon,'atk');slide(mon,-60,260);FXS.whoosh();at(420,()=>{shake=5;dust(mx(),5);});at(560,()=>{act(mon,'idle');slide(mon,0,300);fxi=(fxi+1)%3;});more();});};more();};
 function ending(p,i,box){hide();const o=box.querySelector('.trio');if(!o)return;o.className='scn end';o.innerHTML='';const keep=par.slice();mount(o,p?'win':'lose',i);fxi=0;cam=camA=camB=1;hero=H0();mon=M0();mon.on=true;mon.ld=1;par=keep;
  if(p){act(hero,'cheer');act(mon,'dizzy');cheerAll=true;const f=()=>{if(mode!=='win')return;const x=rnd(VW*.12,VW*.9),y=rnd(40,150),c=pk(CF);for(let k=0;k<20;k++){const a=k/20*TAU,v=rnd(100,150);add('twk',x,y,Math.cos(a)*v,Math.sin(a)*v,rnd(.8,1.3),{r:rnd(8,13),c,gy:60});}at(rnd(420,800),f);};at(250,f);}
  else{act(hero,'hurt');hero.t-=400;mon.fast=true;par=[];}}
-const _f=finish;finish=function(r){const i=G.rev?19:S0+G.L;_f(r);const b=$('resBox'),s={S:3,A:2,B:1}[r]||0,p=G.rev||s>=2||!!G.rescueOk;document.body.classList.remove('inplay');ending(p,i,b);dress(b,s);};
+const _f=finish;finish=function(r){const i=G.rev?19:SI(G.L);_f(r);const b=$('resBox'),s={S:3,A:2,B:1}[r]||0,p=G.rev||s>=2||!!G.rescueOk;document.body.classList.remove('inplay');ending(p,i,b);dress(b,s);};
 const _fb=finishBoss;finishBoss=function(){_fb();document.body.classList.remove('inplay');ending(G.r/G.total>=.7,18,$('resBox'));dress($('resBox'),0);};
 /* 結算：星星一顆一顆蓋上、分數跳動 */
 function dress(b,s){const r=b.querySelector('.rstars');if(r)r.innerHTML=[0,1,2].map(i=>'<i class="'+(i<s?'on':'')+'" style="animation-delay:'+(.35+i*.32)+'s">★</i>').join('');if(r)for(let i=0;i<s;i++)setTimeout(()=>tone(660+i*220,.18,'triangle',.09),560+i*320);const c=b.querySelector('.rscore');if(c&&!REDUCE){const m=/^(\d+)( 分)$/.exec(c.textContent);if(m){const t=+m[1],t0=performance.now();(function f(n){const u=cl((n-t0)/900);c.textContent=Math.round(t*eo(u))+m[2];if(u<1&&c.isConnected)requestAnimationFrame(f);})(t0);}}}
