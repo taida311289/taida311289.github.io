@@ -105,12 +105,15 @@ h1 span{display:block;white-space:nowrap;background:var(--foil);-webkit-backgrou
 /* 方案 */
 .plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.1rem;align-items:stretch}
 .plan{position:relative;border-radius:1.3rem;padding:1.3rem 1.6rem 1.4rem;background:#fff;box-shadow:inset 0 0 0 1.5px #dcc08a,0 1rem 2rem -1.4rem #5a2a10}
-.plan h3{font-size:1.9rem;color:var(--ruby)}.plan .sub1{font-weight:700;color:var(--mute)}
-.plan ul{margin:.6rem 0 0;padding:0;list-style:none}.plan li{position:relative;padding-left:1.6rem;margin:.32rem 0;font-weight:500}
-.plan li::before{content:"";position:absolute;left:.15rem;top:.52em;width:.62rem;height:.62rem;rotate:45deg;background:linear-gradient(135deg,#ffeeb4,#c98f2c)}
+.plan h3{font-size:2.5rem;color:var(--ruby)}.plan .sub1{font-weight:900;font-size:1.5rem;color:var(--ink)}
+.plan ul{margin:.6rem 0 0;padding:0;list-style:none}.plan li{position:relative;padding-left:1.6rem;margin:.32rem 0;font-weight:700;font-size:1.22rem;line-height:1.5}
+.plan li::before{content:"";position:absolute;left:.15rem;top:.48em;width:.62rem;height:.62rem;rotate:45deg;background:linear-gradient(135deg,#ffeeb4,#c98f2c)}
 .best{overflow:hidden;color:#fff;background:linear-gradient(#1c040833,#1c0408a6),var(--velvet);box-shadow:inset 0 0 0 .22rem #e9bd60,inset 0 0 0 .45rem #4a0710,inset 0 0 0 .5rem #e9bd60aa,0 1.4rem 2.4rem -1.4rem #5d0812;padding:1.5rem 2rem 1.6rem}
-.best h3{color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem;font-size:2.1rem}
-.best .sub1{font:900 1.5rem/1.4 "Noto Serif TC",serif;color:var(--gold)}
+.best{display:flex;flex-direction:column;justify-content:center}.best li{font-size:1.45rem;margin:.4rem 0}.best h3{color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem}
+.best .sub1{font:900 2.1rem/1.4 "Noto Serif TC",serif;color:var(--gold)}
+.plan:not(.best){display:grid;grid-template-columns:auto 1fr;align-items:center;align-content:center;column-gap:1.2rem}.plan:not(.best) ul,.plates{grid-column:1/-1}.plan:not(.best) ul{order:1}
+.plates{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.7rem}.plates div{display:grid;justify-items:center;text-align:center;border-radius:1rem;padding:.6rem .3rem .7rem;background:#fff6df;box-shadow:inset 0 0 0 1.5px #e0ae4d;white-space:nowrap}
+.plates b{font-weight:900;font-size:1.22rem}.plates strong{font:900 2.3rem/1.15 "Noto Serif TC",serif;color:var(--red)}.plates small,.sub .p small{font:900 .5em "Noto Sans TC",sans-serif;margin-left:.15em;color:var(--ink)}.plates span{font-weight:900;font-size:1.06rem;color:var(--ink)}
 .tag{font:900 1.06rem/1 "Noto Sans TC",sans-serif;color:#3d0810;background:var(--foil);padding:.45rem .9rem;border-radius:99px}
 .calc{margin-top:1.1rem;display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:1.1rem}
 .subs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
@@ -120,7 +123,7 @@ h1 span{display:block;white-space:nowrap;background:var(--foil);-webkit-backgrou
 .sub input{position:absolute;top:.6rem;right:.6rem;width:1.4rem;height:1.4rem;margin:0;accent-color:var(--red)}
 .sub input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .dot{width:1.5rem;height:1.5rem;border-radius:50%;box-shadow:inset 0 0 0 .2rem #fff8,0 0 0 .14rem #0001}
-.sub b{font:900 1.5rem/1.3 "Noto Serif TC",serif}.sub .p{font-weight:900;font-size:1.25rem;color:var(--ruby)}.sub .n{color:var(--mute)}
+.sub b{font:900 2.2rem/1.25 "Noto Serif TC",serif}.sub .p{font-weight:900;font-size:1.8rem;line-height:1.25;color:var(--ruby)}.sub .n{display:grid;justify-items:center;line-height:1.35;color:var(--ink);white-space:nowrap}.sub .n strong{font-weight:900;font-size:1.4rem}.sub .n em{font-style:normal;font-weight:700;font-size:1.14rem}
 .total{border-radius:1.1rem;padding:1.1rem 1.5rem;color:#fdeede;background:radial-gradient(90% 130% at 85% 0,#8d0c17,#2a050b 75%);box-shadow:inset 0 0 0 2px #e0ae4d;display:flex;flex-direction:column;justify-content:center}
 .total>span{font-weight:900}.big{font:900 clamp(2.8rem,4.6vw,4.3rem)/1.1 "Noto Serif TC",serif;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
 .total p{margin:.3rem 0 0;min-height:3.3em}
@@ -189,7 +192,7 @@ dialog p{margin:.9rem 0;font-weight:900;font-size:1.2rem;color:var(--gold2)}
 .tap{display:block;width:fit-content;margin:.3rem auto 1.2rem;background:#fffaf0;color:var(--ink);font-size:1.1rem;font-weight:700;padding:.45rem 1.2rem;border-radius:99px;box-shadow:inset 0 0 0 2px #e0ae4d}.tap b{color:var(--red);font-weight:900}
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;align-items:start}.rules>div{display:grid;gap:.7rem}
 details{border-radius:1rem;background:#fffaf0;color:var(--ink);box-shadow:inset 0 0 0 1.5px #e0ae4d,0 .9rem 1.6rem -1.2rem #000;overflow:hidden}
-summary{cursor:pointer;min-height:3.3rem;padding:.5rem .7rem .5rem 1.2rem;font-weight:900;font-size:1.14rem;list-style:none;display:flex;justify-content:space-between;gap:.6rem;align-items:center}
+summary{cursor:pointer;min-height:3.7rem;padding:.5rem .7rem .5rem 1.2rem;font-weight:900;font-size:1.14rem;list-style:none;display:flex;justify-content:space-between;gap:.6rem;align-items:center}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"點我看 ＋";flex:none;background:linear-gradient(#c4161f,#8d0c17);color:#fff;font-size:.94rem;padding:.3rem .9rem;border-radius:99px;white-space:nowrap}
 details[open] summary{background:linear-gradient(#8d0c17,#6a0913);color:var(--gold2)}
@@ -209,17 +212,32 @@ details>div{padding:.8rem 1.2rem 1rem}details ul{margin:0;padding-left:1.2em}det
 .step{position:relative;background:#fffaf0;color:var(--ink);border-radius:1.2rem;padding:.8rem .8rem 1rem;box-shadow:inset 0 0 0 1.5px #e0ae4d,0 1.2rem 2rem -1.2rem #000;display:grid;grid-template-columns:auto 1fr;column-gap:.8rem;align-items:center}
 .step::before{counter-increment:s;content:counter(s);grid-row:2/4;display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--foil);color:#8d0c17;font:900 1.7rem/1 "Noto Serif TC",serif;box-shadow:inset 0 0 0 2px #a8741d}
 .step>:first-child{grid-column:1/-1;grid-row:1;margin-bottom:.8rem}
-.step h3{font-size:1.35rem;grid-column:2}.step p{margin:0;word-break:keep-all;text-wrap:balance;color:var(--mute);grid-column:2}
+.step h3{font-size:1.5rem;grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .7rem;white-space:nowrap}.who{font:900 1.36rem/1 "Noto Sans TC",sans-serif;color:#fff;background:linear-gradient(#c4161f,#8d0c17);padding:.36rem .8rem .42rem;border-radius:99px}.step p{margin:.15rem 0 0;word-break:keep-all;font-size:1.2rem;font-weight:700;color:var(--ink);grid-column:2;letter-spacing:-.01em}
 .app{display:flex;align-items:center;gap:.8rem;width:100%;aspect-ratio:16/7;border-radius:.8rem;padding:0 1.2rem;color:#fff;overflow:hidden}
 .app.ms2{background:linear-gradient(135deg,#1f8bff,#7b3fe4 55%,#ff5b8a)}.app.ln{background:linear-gradient(135deg,#06c755,#04a648)}
-.app svg{width:3.3rem;flex:none}.app b{display:block;font-size:1.6rem;font-weight:900;line-height:1.1}.app small{font-size:1rem;font-weight:700}
+.app svg{width:3.3rem;flex:none}.app b{display:block;font-size:1.9rem;font-weight:900;line-height:1.1}.app small{font-size:1.3rem;font-weight:700}
 .cover{width:100%;aspect-ratio:16/7;object-fit:cover;object-position:center 30%;border-radius:.8rem}
 .gav{margin-left:auto;flex:none;width:5.2rem;height:5.2rem;border-radius:50%;object-fit:cover;border:3px solid #fff}
 .gav.ms{background:linear-gradient(140deg,#ff8a3d,#ef5a3c);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .gav.ms span{font-size:.75rem;font-weight:700;line-height:1}.gav.ms b{font-size:1rem;line-height:1.15;margin-top:2px}
-.ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;padding:.4rem}
-.ask h3{font-size:1.7rem;color:var(--ruby);white-space:nowrap}.ask .sign{padding:1.2rem 1.5rem}.ask p{margin:.1rem 0 .7rem}
+.ask{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;padding:.4rem}
+.ask h3{font-size:1.7rem;color:var(--ruby);white-space:nowrap}.ask .sign{padding:1.2rem 1rem;gap:1.2rem}.ask p{margin:.1rem 0 .7rem;font-size:1.06rem;font-weight:700;color:var(--ink);white-space:nowrap}
 .pic2{width:7rem;height:7rem;border-radius:50%;object-fit:cover;flex:none;background:#fff;box-shadow:0 0 0 .2rem #fff,0 0 0 .4rem #c98f2c}
+.ask .av{background:radial-gradient(circle at 35% 28%,#fff3c9,#f0c044 62%,#c98f2c);gap:.25rem}.ask .lb{font-size:.8rem}.ask .nm{font-size:1.3rem}
+/* 練功專區 */
+.lion{position:relative;display:block;overflow:hidden;border-radius:1.4rem;color:#fff;text-decoration:none;box-shadow:0 0 0 .2rem #5d0812,0 0 0 .45rem #f0c869,0 1.8rem 3rem -1rem #000;margin:.5rem .5rem 1.5rem}
+.lion picture>img{width:100%;aspect-ratio:2080/680;object-fit:cover;transition:transform .6s}.lion:hover picture>img{transform:scale(1.03)}
+.lion::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#140803e6,#14080399 30%,#14080300 52%)}
+.lt{position:absolute;z-index:1;inset:0 auto 0 3%;width:39%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(.5rem,1vw,1.1rem)}
+.lt b{font-weight:900;font-size:clamp(.95rem,1.35vw,1.6rem);white-space:nowrap;color:var(--gold2);text-shadow:0 2px 6px #000}.lt>img{width:104%;margin-left:-4%}
+.rule{display:flex;flex-wrap:wrap;gap:.5rem}.rule i{font-style:normal;font-weight:900;font-size:clamp(.9rem,1.1vw,1.3rem);white-space:nowrap;padding:.3rem .9rem;border-radius:99px;background:#1c0408cc;box-shadow:inset 0 0 0 1.5px #f0c869}
+.lion .btn{font-size:clamp(1.14rem,1.5vw,1.7rem);min-height:clamp(3rem,4.2vw,4.6rem);padding:0 2em}
+.games{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.9rem;margin:0 .5rem}
+.games a{position:relative;overflow:hidden;border-radius:1.1rem;text-decoration:none;color:#fff;background:var(--c);box-shadow:0 0 0 .18rem #f0c869,0 1rem 1.8rem -1rem #000}
+.games img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 45%;transition:transform .35s}.games a:hover img{transform:scale(1.05)}
+.games span{position:relative;display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.55rem .3rem .65rem;background:linear-gradient(#0000,#0005),var(--c);white-space:nowrap}
+.games b{font:900 clamp(1.3rem,1.75vw,2rem)/1.2 "Noto Serif TC",serif}.games i{font-style:normal;font-weight:900;font-size:1.06rem;line-height:1;padding:.32rem .6rem .36rem;border-radius:99px;color:#35060c;background:var(--foil)}
+.first{text-align:center;font-weight:900;font-size:1.14rem;margin:1.1rem 0 0}.first a{display:inline-block;color:var(--gold);padding:.4rem .2rem;white-space:nowrap}.credit{text-align:center;font-size:.85rem;margin:.1rem 0 0;color:#e9c9b4}
 /* 地圖、頁尾 */
 #gmap{background:#170307;padding:1.3rem var(--pad) .9rem;border-top:3px solid #e0ae4d}
 #gmap a{max-width:60rem;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:.9rem;padding:.9rem 1.2rem;border-radius:1rem;text-decoration:none;color:#fdeede;box-shadow:inset 0 0 0 1.5px #e0ae4d}
@@ -231,26 +249,30 @@ footer{background:#170307;color:#d9b9a2;padding:.4rem var(--pad) 1.6rem;text-ali
 .sch{grid-template-columns:repeat(5,minmax(0,1fr))}.sch .top{grid-column:1/-1}.cast{padding:.8rem .6rem;gap:.2rem}.cast a{font-size:min(1rem,1.95vw)}}
 @media(max-width:900px){.wall{grid:auto-flow auto/none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:10.4rem;overflow-x:auto;scroll-snap-type:x proximity;padding:3px var(--pad) .8rem;margin:0 calc(var(--pad)*-1);scroll-padding:var(--pad)}.wall figure{scroll-snap-align:start}
 .calc{grid-template-columns:1fr}.grids,.ask{grid-template-columns:1fr}.g{table-layout:fixed}.weeks{justify-content:flex-start;margin-right:calc(var(--pad)*-1)}}
-@media(min-width:561px) and (max-width:920px){.steps{grid-template-columns:1fr!important}.step{grid-template-columns:44% auto 1fr!important;padding:.7rem}.step>:first-child{grid-column:1!important;grid-row:1/3!important;margin:0!important}.step::before{grid-column:2;grid-row:1/3!important}.step h3,.step p{grid-column:3!important}.step h3{align-self:end}.step p{align-self:start}}
+@media(min-width:1001px) and (max-width:1500px){.ask .pic2{width:5.4rem;height:5.4rem}.ask .nm{font-size:1.06rem}.ask .lb{font-size:.68rem}.ask p{font-size:.94rem}.ask .sign{padding:1rem .8rem;gap:1rem}.ask .url{font-size:.84rem}.step h3{font-size:1.3rem;gap:.5rem}.who{font-size:1.12rem;padding:.32rem .65rem .38rem}}
+@media(min-width:1001px) and (max-width:1279px){.ask .sign{flex-direction:column;text-align:center}.ask .st{width:100%}}
+@media(min-width:1101px) and (max-width:1310px){.t small{font-size:.8rem}.ppl{gap:.4rem}}
+@media(max-width:1000px){.plans,.ask{grid-template-columns:1fr}.best{order:-1}}
+@media(min-width:561px) and (max-width:1200px){.app small{white-space:nowrap}.steps{grid-template-columns:1fr!important}.step{grid-template-columns:44% auto 1fr!important;padding:.7rem}.step>:first-child{grid-column:1!important;grid-row:1/3!important;margin:0!important}.step::before{grid-column:2;grid-row:1/3!important}.step h3,.step p{grid-column:3!important}.step h3{align-self:end}.step p{align-self:start}}
 @media(max-width:760px){.sw{display:inline}nav a{padding:0 .85rem}nav a.home{margin-right:0}
 .hero{padding-left:1.15rem;padding-right:1.15rem}.cur.l{--to:calc(-100% + .42rem)}.cur.r{--to:calc(100% - .42rem)}.cur{border-width:.16rem!important}.hero .wrap{padding:0}.stage{grid-template-columns:1fr;text-align:center;gap:.9rem}.btns{justify-content:center}h1{font-size:min(15.4vw,5.6rem)}.hero p{font-size:1.06rem}.dial{max-width:21rem}
 .cast{flex-wrap:wrap;justify-content:center;max-width:27rem;margin-left:auto;margin-right:auto;gap:.7rem min(.45rem,1vw);padding:.8rem 0}.cast img{width:min(3.1rem,11.8vw)}.cast a{font-size:clamp(11px,3.35vw,.95rem);letter-spacing:-.02em}
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3)::before{display:none}.stat:nth-child(n+3){border-top:1.5px solid #e0ae4d55}.stat{padding:.7rem .3rem}.stat strong{font-size:2rem}.stat span{font-size:.94rem}.daily{gap:.45rem}.pill{font-size:min(.9rem,3.6vw);padding:.3rem min(.8rem,3vw)}
-.plans,.rules,.steps{grid-template-columns:1fr}.rules,.rules>div{gap:.6rem}.best{order:-1;padding:1.3rem 1.3rem 1.4rem}.best .sub1{font-size:min(1.3rem,5vw)}.plan{padding-left:1.3rem;padding-right:1.1rem}
-.subs{grid-template-columns:1fr;gap:.45rem}.sub{display:flex;align-items:center;gap:.7rem;padding:.35rem .9rem;min-height:3.2rem}.sub input{position:static}.sub b{flex:1;text-align:left;font-size:1.25rem}.sub .p{min-width:3.6rem;text-align:right}
+.plans,.rules,.steps{grid-template-columns:1fr}.plan h3{font-size:2rem}.plan .sub1{font-size:1.3rem}.plan li{font-size:min(1.1rem,4.4vw)}.plates{gap:.5rem}.plates b{font-size:min(1.06rem,4vw)}.plates strong{font-size:min(1.9rem,8vw)}.plates span{font-size:min(.94rem,3.4vw);letter-spacing:-.03em}.plan:not(.best){padding-left:1rem;padding-right:1rem}.lion{margin:.4rem .4rem 1.2rem}.lion picture>img{aspect-ratio:1/1.12;object-position:50% 0}.lion::after{background:linear-gradient(#14080300 45%,#140803d9 72%)}.lt{inset:auto 4% 5%;width:auto;align-items:center;gap:.55rem}.lt b{font-size:min(1rem,4vw)}.lt>img{width:min(100%,24rem);margin:0}.best li{font-size:min(1.1rem,4.4vw);margin:.32rem 0}.rule{justify-content:center;gap:.35rem}.rule i{font-size:min(.9rem,3.3vw);padding:.25rem .6rem}.games{grid-template-columns:repeat(6,minmax(0,1fr));gap:.7rem;margin:0 .4rem}.games a{grid-column:span 2}.games a:nth-child(-n+2){grid-column:span 3}.games span{gap:.35rem;padding:.45rem .1rem .5rem}.games b{font-size:min(1.3rem,4.6vw)}.games i{font-size:min(.9rem,3.1vw);padding:.25rem .4rem}.games a:nth-child(-n+2) b{font-size:min(1.6rem,6vw)}.first a{display:block}.rules,.rules>div{gap:.6rem}.best{order:-1;padding:1.3rem 1.3rem 1.4rem}.best .sub1{font-size:min(1.3rem,5vw)}.plan{padding-left:1.3rem;padding-right:1.1rem}
+.subs{grid-template-columns:1fr;gap:.45rem}.sub{display:flex;align-items:center;gap:.6rem;padding:.45rem .9rem;min-height:3.6rem}.sub input{position:static;flex:none}.dot{flex:none}.sub b{flex:1;text-align:left;font-size:min(1.6rem,7vw);white-space:nowrap}.sub .n strong{font-size:1.2rem}.sub .n em{font-size:min(1rem,4.1vw)}.sub .p{min-width:4.9rem;text-align:right;font-size:min(1.45rem,6vw);white-space:nowrap}
 .sch{grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem}.sch div{grid-column:span 2;padding:.7rem .2rem}.sch div:nth-child(n+5){grid-column:span 3}.sch .top{grid-column:1/-1}
 .only{font-size:min(1.06rem,4vw)}.alum-p{font-size:min(1rem,3.75vw)}.top3{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 1rem}.top3 figure:first-child{grid-column:1/-1}.top3 figcaption{font-size:min(.84rem,3.2vw)}.top3 figure:first-child figcaption{font-size:1.1rem}
 .t,.t:nth-child(1),.t:nth-child(3){grid-column:span 3}.t:nth-child(4),.t:nth-child(5){grid-column:span 3}.t{padding:.8rem .4rem .9rem}.ppl{gap:.4rem;margin:.7rem 0 .5rem}.ppl li{font-size:min(1rem,4vw)}.ppl img{width:min(100%,5.4rem)}.t small{font-size:clamp(12px,3.1vw,.84rem);line-height:1.45;padding:0 .3rem}
 .sheet{margin:.5rem .5rem 1.7rem;padding:.6rem .4rem}.shead{justify-content:center;gap:.5rem .7rem}.shead h3{font-size:min(1.3rem,5vw)}.shead h3 span{margin-left:.5rem}.badge{font-size:.8rem}.g th,.g td{height:3.7rem;padding:.2rem 0;border-width:1.5px}.g .tm{width:15%;font-size:.75rem}.mini{font-size:clamp(10.4px,2.7vw,.8rem);letter-spacing:-.02em}.g thead th{font-size:.82rem}.chip{font-size:min(.84rem,3.6vw);padding:.1rem .2rem}.g.we .chip{font-size:1rem;padding:.1rem .5rem}
 .daytbl,.daytbl tbody,.daytbl td{display:block}.daytbl tr{display:block}.daytbl tr:first-child{display:none}.daytbl td{padding:.5rem 1rem}.daytbl td:first-child{background:linear-gradient(#8d0c17,#6a0913);color:var(--gold2)}.daytbl tr+tr+tr td{border:0}.daytbl td[data-l]::before{content:attr(data-l);display:block;font-weight:900;color:var(--ruby)}
-.sign{flex-direction:column;text-align:center;padding:1.3rem 1rem;margin:0 .4rem}.sign h2{justify-content:center}.st{width:100%}.sign .btns{flex-direction:column}.btn.xl,.sign .btn{width:100%;padding:0 .5rem;font-size:min(1.2rem,4.9vw)}.ask{padding:0;gap:1.5rem}.ask .sign{padding:1.2rem 1rem}
-.tap{font-size:min(1.02rem,4vw);padding:.45rem .9rem;white-space:nowrap}summary{font-size:min(1.06rem,4.3vw);padding-left:.9rem}summary::after{font-size:.84rem;padding:.3rem .7rem}#gmap a{padding:.8rem .7rem;gap:.5rem}#gmap i{flex:none;font-size:1.4rem}#gmap b{font-size:min(1.14rem,3.75vw);white-space:nowrap}#gmap small{text-wrap:balance;font-size:.88rem}.app{aspect-ratio:16/5.4;gap:.6rem;padding:0 .9rem}.app b{font-size:min(1.6rem,5.8vw)}.app svg{width:min(3.3rem,12vw)}.gav{width:min(5.2rem,18vw);height:min(5.2rem,18vw)}.gav.ms span{font-size:min(.75rem,2.9vw)}.gav.ms b{font-size:min(1rem,3.7vw)}h2[style*="16.5"]::before,h2[style*="16.5"]::after,h2[style*="15.5"]::before,h2[style*="15.5"]::after,h2[style*="12.5"]::before,h2[style*="12.5"]::after{display:none}.step p{font-size:min(.94rem,3.9vw)}.top3{gap:.9rem}.top3 figure:first-child img{aspect-ratio:3/2}}
+.sign{flex-direction:column;text-align:center;padding:1.3rem 1rem;margin:0 .4rem}.sign h2{justify-content:center}.st{width:100%}.sign .btns{flex-direction:column}.btn.xl,.sign .btn{width:100%;padding:0 .5rem;font-size:min(1.2rem,4.9vw)}.ask{padding:0;gap:1.5rem}.ask .sign{flex-direction:row;text-align:left;gap:.8rem;padding:.9rem .8rem}.ask .st{flex:1}.ask .pic2{width:3.7rem;height:3.7rem}.ask h3{font-size:min(1.4rem,5.6vw)}.ask p{font-size:min(.94rem,3.4vw);margin:0 0 .45rem}.ask .btn{min-height:2.9rem;font-size:min(1.06rem,4.4vw)}.ask .url{margin-top:.5rem;font-size:.82rem}.ask .lb{display:none}.ask .nm{font-size:.84rem}
+.tap{font-size:min(1.02rem,4vw);padding:.45rem .9rem;white-space:nowrap}summary{font-size:min(1.06rem,4.3vw);padding-left:.9rem}summary::after{font-size:.84rem;padding:.3rem .7rem}#gmap a{padding:.8rem .7rem;gap:.5rem}#gmap i{flex:none;font-size:1.4rem}#gmap b{font-size:min(1.14rem,3.75vw);white-space:nowrap}#gmap small{text-wrap:balance;font-size:.88rem}.app{aspect-ratio:16/5.4;gap:.6rem;padding:0 .9rem}.app b{font-size:min(1.6rem,5.8vw)}.app svg{width:min(3.3rem,12vw)}.gav{width:min(5.2rem,18vw);height:min(5.2rem,18vw)}.gav.ms span{font-size:min(.75rem,2.9vw)}.gav.ms b{font-size:min(1rem,3.7vw)}h2[style*="16.5"]::before,h2[style*="16.5"]::after,h2[style*="15.5"]::before,h2[style*="15.5"]::after,h2[style*="12.5"]::before,h2[style*="12.5"]::after{display:none}.step h3{font-size:min(1.3rem,5vw);gap:.2rem .45rem}.who{font-size:min(1.08rem,4vw);padding:.32rem .6rem .38rem}.step p{font-size:min(1.08rem,4.2vw);white-space:nowrap}.top3{gap:.9rem}.top3 figure:first-child img{aspect-ratio:3/2}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 <script type="application/ld+json" id="seo-ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"台金大門文理補習班","item":"https://taida311289.com/"},{"@type":"ListItem","position":2,"name":"2027 金門國三會考衝刺班","item":"https://taida311289.com/g9/"}]},{"@type":"Course","name":"2027 金門國三會考衝刺班","url":"https://taida311289.com/g9/","inLanguage":"zh-Hant","provider":{"@type":"EducationalOrganization","@id":"https://taida311289.com/#org","name":"台金大門文理補習班","url":"https://taida311289.com/","telephone":"+886-82-311289","address":{"@type":"PostalAddress","streetAddress":"民權路 182 號 4 樓（中華電信大樓）","postalCode":"893","addressLocality":"金城鎮","addressRegion":"金門縣","addressCountry":"TW"},"hasMap":"https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E9%87%91%E5%A4%A7%E9%96%80%E6%96%87%E7%90%86%E8%A3%9C%E7%BF%92%E7%8F%AD%20%E9%87%91%E5%9F%8E%E6%9C%AC%E9%83%A8&query_place_id=ChIJobhKTWqiFDQRJ-jq0dCtOgM"},"description":"金門台金大門文理補習班 2027 國三會考衝刺班：九下開學到會考 100 天衝刺，國英數社自五科、台北名師飛金授課、每日 K 書、全科獎學金、週課表與報名方式。"}]}</script>
 </head>
 <body>
-<nav><div class="wrap"><a class="home" href="https://taida311289.com/">← 台金大門首頁</a><span class="hint">點選查看<span class="sw">・可左右滑</span> ➜</span><a href="#about">課程</a><a href="#plan">方案學費</a><a href="#award">獎學金</a><a href="#teach">師資</a><a href="#week">週課表</a><a href="#rules">班規</a><a href="#join">報名</a></div></nav>
+<nav><div class="wrap"><a class="home" href="https://taida311289.com/">← 台金大門首頁</a><span class="hint">點選查看<span class="sw">・可左右滑</span> ➜</span><a href="#about">課程</a><a href="#plan">方案學費</a><a href="#award">獎學金</a><a href="#teach">師資</a><a href="#play">練功專區</a><a href="#week">週課表</a><a href="#rules">班規</a><a href="#join">報名</a></div></nav>
 
 <header class="hero">
  <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="dust"></div>
@@ -273,7 +295,7 @@ footer{background:#170307;color:#d9b9a2;padding:.4rem var(--pad) 1.6rem;text-ali
     <g class="orb" style="--i:0"><circle cx="250" cy="26" r="41" fill="#2a050b"/><circle cx="250" cy="26" r="39" fill="#f5d90a" stroke="url(#gd)" stroke-width="5"/><text x="250" y="35" text-anchor="middle" font-size="26" fill="#1d1716">國文</text></g><g class="orb" style="--i:1"><circle cx="463" cy="181" r="41" fill="#2a050b"/><circle cx="463" cy="181" r="39" fill="#e91ec8" stroke="url(#gd)" stroke-width="5"/><text x="463" y="190" text-anchor="middle" font-size="26" fill="#fff">英文</text></g><g class="orb" style="--i:2"><circle cx="382" cy="431" r="41" fill="#2a050b"/><circle cx="382" cy="431" r="39" fill="#2f7de1" stroke="url(#gd)" stroke-width="5"/><text x="382" y="440" text-anchor="middle" font-size="26" fill="#fff">數學</text></g><g class="orb" style="--i:3"><circle cx="118" cy="431" r="41" fill="#2a050b"/><circle cx="118" cy="431" r="39" fill="#3fa34d" stroke="url(#gd)" stroke-width="5"/><text x="118" y="440" text-anchor="middle" font-size="26" fill="#fff">自然</text></g><g class="orb" style="--i:4"><circle cx="37" cy="181" r="41" fill="#2a050b"/><circle cx="37" cy="181" r="39" fill="#ee8c8c" stroke="url(#gd)" stroke-width="5"/><text x="37" y="190" text-anchor="middle" font-size="26" fill="#1d1716">社會</text></g>
    </svg>
   </div>
-  <ul class="cast" aria-label="師資陣容"><li style="--c:var(--ch)"><a href="#teach"><img src="/img/79065731a8db.jpg" width="144" height="144" alt="">曾正老師</a></li><li style="--c:var(--ch)"><a href="#teach"><img src="/img/f3d4d897a72a.jpg" width="144" height="144" alt="">張凱老師</a></li><li style="--c:var(--en)"><a href="#teach"><img src="/img/f0701b401f90.jpg" width="144" height="144" alt="">ANNA老師</a></li><li style="--c:var(--en)"><a href="#teach"><img src="/img/692076187828.jpg" width="144" height="144" alt="">薛寶老師</a></li><li style="--c:var(--en)"><a href="#teach"><img src="/img/0ae1a2c5a13a.jpg" width="144" height="144" alt="">KAREN老師</a></li><li style="--c:var(--ma)"><a href="#teach"><img src="/img/92e61ceaa49d.jpg" width="144" height="144" alt="">陳刀老師</a></li><li style="--c:var(--ma)"><a href="#teach"><img src="/img/4e22f0cc639d.jpg" width="144" height="144" alt="">呂佳老師</a></li><li style="--c:var(--so)"><a href="#teach"><img src="/img/32db9761ac14.jpg" width="144" height="144" alt="">祐子老師</a></li><li style="--c:var(--sc)"><a href="#teach"><img src="/img/85699a41af5e.jpg" width="144" height="144" alt="">東東老師</a></li></ul>
+  <ul class="cast" aria-label="師資陣容"><li style="--c:var(--ch)"><a href="#teach"><img src="/g9/t-zengzheng.jpg" width="480" height="480" alt="">曾正老師</a></li><li style="--c:var(--ch)"><a href="#teach"><img src="/g9/t-zhangkai.jpg" width="480" height="480" alt="">張凱老師</a></li><li style="--c:var(--en)"><a href="#teach"><img src="/g9/t-anna.jpg" width="480" height="480" alt="">ANNA老師</a></li><li style="--c:var(--en)"><a href="#teach"><img src="/g9/t-xuebao.jpg" width="480" height="480" alt="">薛寶老師</a></li><li style="--c:var(--en)"><a href="#teach"><img src="/g9/t-karen.jpg" width="480" height="480" alt="">KAREN老師</a></li><li style="--c:var(--ma)"><a href="#teach"><img src="/g9/t-chendao.jpg" width="480" height="480" alt="">陳刀老師</a></li><li style="--c:var(--ma)"><a href="#teach"><img src="/g9/t-lujia.jpg" width="480" height="480" alt="">呂佳老師</a></li><li style="--c:var(--so)"><a href="#teach"><img src="/g9/t-youzi.jpg" width="480" height="480" alt="">祐子老師</a></li><li style="--c:var(--sc)"><a href="#teach"><img src="/g9/t-dongdong.jpg" width="480" height="480" alt="">東東老師</a></li></ul>
  </div>
  <div class="cur l"></div><div class="cur r"></div>
 </header>
@@ -295,6 +317,7 @@ footer{background:#170307;color:#d9b9a2;padding:.4rem var(--pad) 1.6rem;text-ali
  <p class="lead">每科明碼標價。學費含課程＋教材，一次繳清不另收費；每日 K 書、模考不收費。</p>
  <div class="plans rv">
   <div class="plan"><h3>單科</h3><div class="sub1">選 1～4 科參加</div>
+   <div class="plates"><div><b>國文・社會</b><strong>7,000<small>元</small></strong><span>20 堂・每堂 1.5 小時</span></div><div><b>英文・數學・自然</b><strong>8,500<small>元</small></strong><span>24 堂・每堂 1.5 小時</span></div></div>
    <ul><li>如同一般補習，有課到班上課即可</li><li>不用劃位，選未劃的空位自由入座</li><li>九下全縣模考前 60 名也能領獎學金</li></ul></div>
   <div class="plan best"><h3>全科（5 科）<span class="tag">最划算</span></h3><div class="sub1">33,000 元・112 堂 × 1.5 小時</div>
    <ul><li>唯一可領台金大門全科獎學金</li><li>加贈每日強迫到班 K 書「斯巴達訓練」</li><li>100 天固定座位＋專屬置物櫃</li><li>建議校排前 30、區排前 60 的同學選全科，CP 值最高</li></ul></div>
@@ -332,12 +355,28 @@ footer{background:#170307;color:#d9b9a2;padding:.4rem var(--pad) 1.6rem;text-ali
  <h2 style="--n:15.5">金門唯一，台北一流師資飛金授課</h2>
  <p class="lead">台金大門粉絲專頁可搜尋近 5 年國三衝刺課程的影音紀錄。</p>
  <div class="tgrid rv">
-  <div class="t" data-z="國" style="--c:var(--ch);--k:#1d1716"><h3>國文</h3><ul class="ppl"><li><img src="/img/79065731a8db.jpg" alt="曾正老師"><span>曾正老師</span></li><li><img loading="lazy" decoding="async" src="/img/f3d4d897a72a.jpg" alt="張凱老師"><span>張凱老師</span></li></ul><small>自編講義＋歷屆</small></div>
-  <div class="t" data-z="英" style="--c:var(--en)"><h3>英文</h3><ul class="ppl"><li><img loading="lazy" decoding="async" src="/img/f0701b401f90.jpg" alt="ANNA老師"><span>ANNA老師</span></li><li><img loading="lazy" decoding="async" src="/img/692076187828.jpg" alt="薛寶老師"><span>薛寶老師</span></li><li><img loading="lazy" decoding="async" src="/img/0ae1a2c5a13a.jpg" alt="KAREN老師"><span>KAREN老師</span></li></ul><small>自編講義＋歷屆</small></div>
-  <div class="t" data-z="數" style="--c:var(--ma)"><h3>數學</h3><ul class="ppl"><li><img loading="lazy" decoding="async" src="/img/92e61ceaa49d.jpg" alt="陳刀老師"><span>陳刀老師</span></li><li><img loading="lazy" decoding="async" src="/img/4e22f0cc639d.jpg" alt="呂佳老師"><span>呂佳老師</span></li></ul><small>康軒＋自編講義＋歷屆</small></div>
-  <div class="t" data-z="社" style="--c:var(--so);--k:#1d1716"><h3>社會</h3><ul class="ppl"><li><img loading="lazy" decoding="async" src="/img/32db9761ac14.jpg" alt="祐子老師"><span>祐子老師</span></li></ul><small>史地公｜自編講義＋歷屆＋迎戰 5 月天</small></div>
-  <div class="t" data-z="自" style="--c:var(--sc)"><h3>自然</h3><ul class="ppl"><li><img loading="lazy" decoding="async" src="/img/85699a41af5e.jpg" alt="東東老師"><span>東東老師</span></li></ul><small>物化生科｜自編講義＋歷屆</small></div>
+  <div class="t" data-z="國" style="--c:var(--ch);--k:#1d1716"><h3>國文</h3><ul class="ppl"><li><img src="/g9/t-zengzheng.jpg" alt="曾正老師" width="480" height="480"><span>曾正老師</span></li><li><img loading="lazy" decoding="async" src="/g9/t-zhangkai.jpg" alt="張凱老師" width="480" height="480"><span>張凱老師</span></li></ul><small>自編講義＋歷屆</small></div>
+  <div class="t" data-z="英" style="--c:var(--en)"><h3>英文</h3><ul class="ppl"><li><img loading="lazy" decoding="async" src="/g9/t-anna.jpg" alt="ANNA老師" width="480" height="480"><span>ANNA老師</span></li><li><img loading="lazy" decoding="async" src="/g9/t-xuebao.jpg" alt="薛寶老師" width="480" height="480"><span>薛寶老師</span></li><li><img loading="lazy" decoding="async" src="/g9/t-karen.jpg" alt="KAREN老師" width="480" height="480"><span>KAREN老師</span></li></ul><small>自編講義＋歷屆</small></div>
+  <div class="t" data-z="數" style="--c:var(--ma)"><h3>數學</h3><ul class="ppl"><li><img loading="lazy" decoding="async" src="/g9/t-chendao.jpg" alt="陳刀老師" width="480" height="480"><span>陳刀老師</span></li><li><img loading="lazy" decoding="async" src="/g9/t-lujia.jpg" alt="呂佳老師" width="480" height="480"><span>呂佳老師</span></li></ul><small>康軒＋自編講義＋歷屆</small></div>
+  <div class="t" data-z="社" style="--c:var(--so);--k:#1d1716"><h3>社會</h3><ul class="ppl"><li><img loading="lazy" decoding="async" src="/g9/t-youzi.jpg" alt="祐子老師" width="480" height="480"><span>祐子老師</span></li></ul><small>史地公｜自編講義＋歷屆＋迎戰 5 月天</small></div>
+  <div class="t" data-z="自" style="--c:var(--sc)"><h3>自然</h3><ul class="ppl"><li><img loading="lazy" decoding="async" src="/g9/t-dongdong.jpg" alt="東東老師" width="480" height="480"><span>東東老師</span></li></ul><small>物化生科｜自編講義＋歷屆</small></div>
  </div>
+</div></section>
+
+<section class="band velvet" id="play"><div class="wrap">
+ <h2 style="--n:5">練功專區</h2>
+ <p class="lead">免費線上學習・闖關遊戲，點下去就能玩。</p>
+ <a class="lion rv" href="/kinmen/" target="_blank" rel="noopener"><picture><source media="(max-width:760px)" srcset="/img/k9-lions-m.webp" width="1080" height="1080"><img src="/img/k9-lions.webp" width="2080" height="680" loading="lazy" decoding="async" alt="夕陽下，金門風獅爺石像雙眼發光，幾頭獅子從它的金光裡走出來"></picture>
+  <span class="lt"><b>會考衝刺班練功專區</b><img src="/img/k9-title.webp" width="900" height="232" loading="lazy" decoding="async" alt="金門尋獅記"><span class="rule"><i>全科班：全部關卡</i><i>單科班：每科試玩 3 關</i></span><span class="btn">進入闖關 ➜</span></span></a>
+ <div class="games rv">
+  <a style="--c:#1f56b3" href="/english/" target="_blank" rel="noopener"><img src="/img/games/english-tile.webp" width="420" height="560" loading="lazy" decoding="async" alt="英文遊戲 小雪寶"><span><b>小雪寶</b><i>英文</i></span></a>
+  <a style="--c:#1d5a2a" href="/guowen/" target="_blank" rel="noopener"><img src="/img/games/guowen-tile.webp" width="420" height="560" loading="lazy" decoding="async" alt="國文遊戲 蘇軾圈"><span><b>蘇軾圈</b><i>國文</i></span></a>
+  <a style="--c:#7a3f12" href="/bio/" target="_blank" rel="noopener"><img src="/img/games/bio-tile.webp" width="420" height="560" loading="lazy" decoding="async" alt="自然遊戲 阿米寶"><span><b>阿米寶</b><i>自然</i></span></a>
+  <a style="--c:#8a4a10" href="/steve/" target="_blank" rel="noopener"><img src="/img/games/steve-tile.webp" width="420" height="560" loading="lazy" decoding="async" alt="社會遊戲 史帝寶"><span><b>史帝寶</b><i>社會</i></span></a>
+  <a style="--c:#1c2470" href="/math/" target="_blank" rel="noopener"><img src="/img/games/math-tile.webp" width="420" height="560" loading="lazy" decoding="async" alt="數學遊戲 斬妖隊"><span><b>斬妖隊</b><i>數學</i></span></a>
+ </div>
+ <p class="first">第一次玩國文、社會、自然？<a href="/join/" target="_blank" rel="noopener">先點這裡領密碼 ➜</a></p>
+ <p class="credit">獅子、風獅爺照片的作者與授權，寫在遊戲的「故事」頁</p>
 </div></section>
 
 <section class="band ivory" id="week"><div class="wrap">
@@ -356,12 +395,12 @@ footer{background:#170307;color:#d9b9a2;padding:.4rem var(--pad) 1.6rem;text-ali
  <h2 style="--n:8">班規與常見問題</h2>
  <p class="tap">👆 每一題都可以<b>點一下</b>，打開看詳細說明</p>
  <div class="rules">
-  <div><details open><summary>全科生一定要每天到班嗎？</summary><div><ul>
+  <div>
+  <details><summary>全科生一定要每天到班嗎？</summary><div><ul>
    <li>原則上全科生每天到班，17:30～21:00 強迫 K 書，手機統一保管 3.5 小時。</li>
    <li>有「時數」才有「分數」，也幫高中打好讀書習慣。</li>
    <li>區排前 50 或特殊情況，可和班主任協商不必每天到班。</li>
-   <li>回家放鬆半小時，10:30 前準時睡覺：在補習班專心讀書，回家專心休息。</li></ul></div></details></div>
-  <div>
+   <li>回家放鬆半小時，10:30 前準時睡覺：在補習班專心讀書，回家專心休息。</li></ul></div></details>
   <details><summary>手機怎麼處理？</summary><div><ul>
    <li>上課期間都不能用手機，必須繳交、由班上統一保管。</li>
    <li>大廳綠燈區（閱讀區）不能上 IG、玩遊戲、追劇。</li>
@@ -370,7 +409,8 @@ footer{background:#170307;color:#d9b9a2;padding:.4rem var(--pad) 1.6rem;text-ali
   <details><summary>還需要另外補習嗎？</summary><div><ul>
    <li>全科班 5 科全包，不需要再額外補學科。</li>
    <li>如果堅持要補，向班導請假即可；每堂都有錄影可以回看補課。</li>
-   <li>單科同學可以其他科目到別家補習，但唯獨不接受跨科補「摘星」。</li><li>因本班與摘星曾有司法訴訟，為確保升學資訊安全不外流，若要補摘星單科，請完全退出本班。</li></ul></div></details>
+   <li>單科同學可以其他科目到別家補習，但唯獨不接受跨科補「摘星」。</li><li>因本班與摘星曾有司法訴訟，為確保升學資訊安全不外流，若要補摘星單科，請完全退出本班。</li></ul></div></details></div>
+  <div>
   <details><summary>座位與置物櫃</summary><div><ul>
    <li>全科生：100 天固定座位，依網路報名先後選位；每人一個專屬置物櫃（不上鎖，貴重物品請勿放）。</li>
    <li>單科生：不用劃位，選未劃的空位自由入座。</li>
@@ -398,16 +438,18 @@ footer{background:#170307;color:#d9b9a2;padding:.4rem var(--pad) 1.6rem;text-ali
  <h2 class="gap" style="--n:9.5">報名後必做三件事</h2>
  <p class="lead">學生、家長都要加入，訊息才不會漏接。</p>
  <div class="steps">
-  <div class="step"><div class="app ms2" style="--bc:#7b3fe4"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M32 4C16 4 4 14 4 27c0 7 4 13 10 17v8l9-5c3 1 6 1 9 1 16 0 28-10 28-23S48 4 32 4z" fill="#fff"/><circle cx="20" cy="27" r="4" fill="var(--bc)"/><circle cx="32" cy="27" r="4" fill="var(--bc)"/><circle cx="44" cy="27" r="4" fill="var(--bc)"/></svg><div><b>Messenger</b><small>私訊大群</small></div><div class="gav ms in" aria-hidden="true"><span>台金大門</span><b>升9<br>英數自</b></div></div><h3>Messenger 大群</h3><p>學生＋家長加入私訊大群</p></div>
-  <div class="step"><img loading="lazy" decoding="async" class="cover" src="/img/4944a602251e.jpg" alt="臉書社團封面"><h3>臉書私密社團</h3><p>「2027 國三會考衝刺班」社團，學生＋家長</p></div>
-  <div class="step"><div class="app ln" style="--bc:#06c755"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M32 4C16 4 4 14 4 27c0 7 4 13 10 17v8l9-5c3 1 6 1 9 1 16 0 28-10 28-23S48 4 32 4z" fill="#fff"/><circle cx="20" cy="27" r="4" fill="var(--bc)"/><circle cx="32" cy="27" r="4" fill="var(--bc)"/><circle cx="44" cy="27" r="4" fill="var(--bc)"/></svg><div><b>LINE</b><small>群組</small></div><img loading="lazy" decoding="async" class="gav in" src="/img/d1803f9e7cc5.jpg" alt="LINE 群組頭像"></div><h3>LINE 群組</h3><p>2027 國三會考衝刺班群組，學生＋家長</p></div>
+  <div class="step"><div class="app ms2" style="--bc:#7b3fe4"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M32 4C16 4 4 14 4 27c0 7 4 13 10 17v8l9-5c3 1 6 1 9 1 16 0 28-10 28-23S48 4 32 4z" fill="#fff"/><circle cx="20" cy="27" r="4" fill="var(--bc)"/><circle cx="32" cy="27" r="4" fill="var(--bc)"/><circle cx="44" cy="27" r="4" fill="var(--bc)"/></svg><div><b>Messenger</b><small>私訊大群</small></div><div class="gav ms in" aria-hidden="true"><span>台金大門</span><b>升9<br>英數自</b></div></div><h3>Messenger 大群<b class="who">學生＋家長</b></h3><p>加入私訊大群</p></div>
+  <div class="step"><img loading="lazy" decoding="async" class="cover" src="/img/4944a602251e.jpg" alt="臉書社團封面"><h3>臉書私密社團<b class="who">學生＋家長</b></h3><p>「2027 國三會考衝刺班」社團</p></div>
+  <div class="step"><div class="app ln" style="--bc:#06c755"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M32 4C16 4 4 14 4 27c0 7 4 13 10 17v8l9-5c3 1 6 1 9 1 16 0 28-10 28-23S48 4 32 4z" fill="#fff"/><circle cx="20" cy="27" r="4" fill="var(--bc)"/><circle cx="32" cy="27" r="4" fill="var(--bc)"/><circle cx="44" cy="27" r="4" fill="var(--bc)"/></svg><div><b>LINE</b><small>群組</small></div><img loading="lazy" decoding="async" class="gav in" src="/img/d1803f9e7cc5.jpg" alt="LINE 群組頭像"></div><h3>LINE 群組<b class="who">學生＋家長</b></h3><p>2027 國三會考衝刺班群組</p></div>
  </div>
  <h2 class="gap" style="--n:7">有任何問題？</h2>
  <div class="ask">
   <div class="sign"><img loading="lazy" decoding="async" class="pic2" src="/img/579c31439b1d.jpg" alt="陳刀主任"><div class="st"><h3>陳刀主任</h3><p>課程、方案、獎學金的問題，歡迎私訊</p>
    <a class="btn fb" href="https://www.facebook.com/grandpaskitchen" target="_blank" rel="noopener"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M32 2C15 2 3 13 3 27c0 8 4 14 11 18v9l9-5c3 1 6 1 9 1 17 0 29-10 29-23S49 2 32 2z" fill="#1877f2"/><path d="M14 34l13-14 8 7 14-7-13 14-8-7z" fill="#fff"/></svg>私訊陳刀主任 ➜</a><div class="url">facebook.com/grandpaskitchen</div></div></div>
-  <div class="sign"><img loading="lazy" decoding="async" class="pic2" src="/img/0ae5a3edea8b.png" alt="台金大門文理補習班"><div class="st"><h3>台金大門文理補習班</h3><p>粉絲專頁・電話 <span class="nw">08 231 1289</span></p>
-   <a class="btn fb" href="https://www.facebook.com/KINMENTIDA" target="_blank" rel="noopener"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M32 2C15 2 3 13 3 27c0 8 4 14 11 18v9l9-5c3 1 6 1 9 1 17 0 29-10 29-23S49 2 32 2z" fill="#1877f2"/><path d="M14 34l13-14 8 7 14-7-13 14-8-7z" fill="#fff"/></svg>前往粉絲專頁 ➜</a><div class="url">facebook.com/KINMENTIDA</div></div></div>
+  <div class="sign"><div class="pic2 av" aria-hidden="true"><span class="lb">台金大門</span><span class="nm">衝刺班導</span></div><div class="st"><h3>衝刺班導</h3><p>報名的問題，歡迎私訊</p>
+   <a class="btn fb" href="https://www.facebook.com/chong.ci.ban.dao" target="_blank" rel="noopener"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M32 2C15 2 3 13 3 27c0 8 4 14 11 18v9l9-5c3 1 6 1 9 1 17 0 29-10 29-23S49 2 32 2z" fill="#1877f2"/><path d="M14 34l13-14 8 7 14-7-13 14-8-7z" fill="#fff"/></svg>私訊衝刺班導 ➜</a><div class="url">facebook.com/chong.ci.ban.dao</div></div></div>
+  <div class="sign"><img loading="lazy" decoding="async" class="pic2" src="/img/0ae5a3edea8b.png" alt="台金大門文理補習班"><div class="st"><h3>台金大門官網</h3><p>文理補習班・電話 <span class="nw">08 231 1289</span></p>
+   <a class="btn" href="https://taida311289.com/">前往官網 ➜</a><div class="url">taida311289.com</div></div></div>
  </div>
 </div></section>
 
@@ -421,7 +463,7 @@ const S={國:['var(--ch)','c'],英:['var(--en)','w'],數:['var(--ma)','w'],社:[
 const subj=[['國文','var(--ch)',7000,20],['英文','var(--en)',8500,24],['數學','var(--ma)',8500,24],['社會','var(--so)',7000,20],['自然','var(--sc)',8500,24]];
 const fmt=n=>n.toLocaleString('en-US');
 const box=document.getElementById('subs');
-box.innerHTML=subj.map((s,i)=>`<label class="sub" style="--c:${s[1]}"><input type="checkbox" id="s${i}" checked><span class="dot" style="background:${s[1]}"></span><b>${s[0]}</b><span class="n">${s[3]} 堂</span><span class="p">${fmt(s[2])}</span></label>`).join('');
+box.innerHTML=subj.map((s,i)=>`<label class="sub" style="--c:${s[1]}"><input type="checkbox" id="s${i}" checked><span class="dot" style="background:${s[1]}"></span><b>${s[0]}</b><span class="n"><strong>${s[3]} 堂</strong><em>每堂 1.5 小時</em></span><span class="p">${fmt(s[2])}<small>元</small></span></label>`).join('');
 const calc=()=>{
  const on=subj.filter((s,i)=>document.getElementById('s'+i).checked);
  const raw=on.reduce((a,s)=>a+s[2],0);
