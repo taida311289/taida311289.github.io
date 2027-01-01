@@ -21,7 +21,7 @@ const hop=el=>{if(!el)return;el.classList.remove('hop');void el.offsetWidth;el.c
 /* ---------- 圖換成新的 ---------- */
 ITEMS.forEach((x,i)=>{x[1]='<img class="pi" src="'+LX+'i'+i+'.webp" alt="" loading="lazy">';});
 petSVG=function(i,id){const a=id?' id="'+id+'"':'';if(i>=N)return '<img class="pet"'+a+' src="'+src(my(),REC&&REC.look,'ok')+'" alt="蘇寶" draggable="false">';
-  return '<img class="pet"'+a+' src="'+(R2?'r2/p/'+GR+'_'+i:LX+'p'+CH.indexOf(PC[i]))+'.webp" alt="" draggable="false">';};
+  return '<img class="pet"'+a+' src="'+(R2?RD.dir+'/p/'+GR+'_'+i:LX+'p'+CH.indexOf(PC[i]))+'.webp" alt="" draggable="false">';};
 face=function(id,m,an){const s=$(id);if(!s)return;s.classList.remove('jump','shake','droop','idle');void s.offsetWidth;s.classList.add(an||'idle');};
 THIEF='<img id="monster" src="'+LX+'m_idle.webp" alt="忘光光橡皮怪" draggable="false">';
 babySVG=function(stage,items,cls,look){return '<div class="steve" style="width:128px;aspect-ratio:3/4;--p:url('+abs('b5.webp')+')"><img class="who3" src="'+src(stage-1,look,'idle')+'" alt=""></div>';};

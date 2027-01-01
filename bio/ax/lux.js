@@ -16,7 +16,7 @@ Object.assign(FACES,{
  happy:chk+ln('M-14 1.5 Q-9.2 -7 -4.4 1.5 M4.4 1.5 Q9.2 -7 14 1.5',3)+'<path d="M-7.5 5.6 Q0 8 7.5 5.6 Q6.2 16.4 0 16.4 Q-6.2 16.4 -7.5 5.6Z" fill="#7a1f2e"/><path d="M-4.4 13 Q0 9.6 4.4 13 Q2.8 16.4 0 16.4 Q-2.8 16.4 -4.4 13Z" fill="#ff7a86"/>',
  panic:'<circle cx="-9" cy="0" r="7" fill="#fff"/><circle cx="9" cy="0" r="7" fill="#fff"/><circle cx="-8" cy=".8" r="2.6" fill="#2a1a2e"/><circle cx="10" cy=".8" r="2.6" fill="#2a1a2e"/>'+ln('M-7 13.5 Q-3.6 9.4 0 13.5 Q3.6 17.4 7 13.5'),
  sad:chk+eye(-9.2,.9)+eye(9.2,.9)+ln('M-15 -7.5 L-6 -10 M15 -7.5 L6 -10',2.2)+ln('M-5.4 13.4 Q0 8 5.4 13.4')+'<path d="M-13.5 6 q3.8 8.5 0 10.6 q-4.6 -2.1 0 -10.6z" fill="#5cc8ff"/>'});
-petSVG=function(i,id,mood){const p=PETS[i];return '<svg class="pet" '+(id?'id="'+id+'" ':'')+'viewBox="-2 -4 104 106" aria-hidden="true"><image href="'+(R2?'r2/p/':A+'p/')+GR+'_'+i+'.webp" x="-6" y="-8" width="112" height="112"/><g transform="translate('+p[1]+' '+p[2]+')"><g class="bface">'+FACES[mood||'idle']+'</g></g></svg>';};
+petSVG=function(i,id,mood){const p=PETS[i];return '<svg class="pet" '+(id?'id="'+id+'" ':'')+'viewBox="-2 -4 104 106" aria-hidden="true"><image href="'+(R2?RD.dir+'/p/':A+'p/')+GR+'_'+i+'.webp" x="-6" y="-8" width="112" height="112"/><g transform="translate('+p[1]+' '+p[2]+')"><g class="bface">'+FACES[mood||'idle']+'</g></g></svg>';};
 THIEF='<div id="monster"><i class="m0"></i><i class="m1"></i></div>';
 /* ---------- 寶寶：立體人物＋身上和身邊的獎品 ---------- */
 const WR={4:['beanie',4.2],9:['cap',4.2],25:['grad',4.2],39:['crown',4.2],20:['phones',3.2],15:['scarf',3.2],16:['glasses',3.2],21:['medal',3.2]};

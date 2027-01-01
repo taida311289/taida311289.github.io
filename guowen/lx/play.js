@@ -101,7 +101,7 @@ function drawP(dt){pt=pt.filter(p=>(p.l-=dt)>0&&p.y<HT+60);for(const p of pt){p.
 const frm=(F,o,once)=>{const f=F[o.a]||F.i,n=Math.floor((T-o.t)/f[2]);return f[0]+(once?Math.min(f[1]-1,n):n%f[1]);};
 const shadow=(x,w,a)=>{g.fillStyle='rgba(30,16,20,'+a+')';g.beginPath();g.ellipse(x,FOOT+2,w,w*.16,0,0,TAU);g.fill();};
 function cell(i,f,C,x,y,s,rot,sx,sy){if(!ok(i))return false;g.save();g.translate(x,y);if(rot)g.rotate(rot);g.scale(s*(sx||1),s*(sy||1));g.drawImage(i,f%C.n*C.w,Math.floor(f/C.n)*C.h,C.w,C.h,-C.ax,-C.ay,C.w,C.h);g.restore();return true;}
-const petIm=(t,run)=>im(R2?(run?'r2/op/':'r2/p/')+GR+'_'+t+'.webp':(run?'lx/op/p':'lx/p')+CHS.indexOf(PCH[t])+'.webp');
+const petIm=(t,run)=>im(R2?RD.dir+(run?'/op/':'/p/')+GR+'_'+t+'.webp':(run?'lx/op/p':'lx/p')+CHS.indexOf(PCH[t])+'.webp');
 function drawPet(t,x,y,h,o){o=o||{};const run=petIm(t,1),i=o.run||!ok(petIm(t))?run:petIm(t);if(!ok(i))return;const r=o.run;g.save();g.globalAlpha=o.al==null?1:o.al;g.translate(x,y);if(o.rot)g.rotate(o.rot);g.scale(o.sx||1,o.sy||1);const hh=h*(r?1.12:1),w=hh*i.naturalWidth/i.naturalHeight;g.drawImage(i,-w*(r?.52:.5),-hh*.97,w,hh);g.restore();}
 const HS=[.80,.86,.92,.98,1,1.02,1.03];
 /* ---------- 畫一格 ---------- */

@@ -11,7 +11,7 @@ const MON=[['眉山','竹林橡皮怪','140,230,90'],['汴京','燈籠橡皮怪'
 const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const stg=()=>REC?Math.min(6,Math.max(babyNow().stage,+REC.gs||0)):3;
 const suSrc=m=>{const L=lkObj(REC&&REC.look)||{x:'m',k:1};return P+'s'+Math.max(0,stg())+L.x+L.k+'_'+m+'.webp';};
-const petSrc=t=>(R2?'r2/op/'+GR+'_'+t:P+'p'+CH.indexOf(PC[t]))+'.webp',monSrc=(i,m)=>P+'e'+(i>5?'boss':i)+'_'+m+'.webp';
+const petSrc=t=>(R2?RD.dir+'/op/'+GR+'_'+t:P+'p'+CH.indexOf(PC[t]))+'.webp',monSrc=(i,m)=>P+'e'+(i>5?'boss':i)+'_'+m+'.webp';
 
 /* ---------- 動作表：[第幾秒, 往右, 往下, 轉幾度, 大小, 透明度, 這一段的快慢] 單位是畫面寬度的 1/100 ---------- */
 const IN='cubic-bezier(.5,0,.9,.4)',OUT='cubic-bezier(.1,.8,.3,1)';

@@ -57,7 +57,7 @@ h2.sec{font-size:20px;margin:22px 2px 8px}
   <input id="q" placeholder="🔍 找名字">
  </div>
  <div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
- <p class="note">「進入」＝用密碼登入遊戲的次數；「玩」＝打完的關數；「最高分合計」＝每一關最高分加起來。上面可以切換上學期三段、下學期一段，兩次段考的成績分開算；「進入」和「錯題待練」是兩次段考合計。各科成績直接讀各遊戲自己的成績表，這裡不會改到成績。點欄位標題可以排序。</p>
+ <p class="note">「進入」＝用密碼登入遊戲的次數；「玩」＝打完的關數；「最高分合計」＝每一關最高分加起來。上面可以切換上學期三段、下學期一段、下學期二段，每次段考的成績分開算；「進入」和「錯題待練」是全部段考合計。各科成績直接讀各遊戲自己的成績表，這裡不會改到成績。點欄位標題可以排序。</p>
  <p class="note" id="errs"></p>
  <h2 class="sec">📕 全班最常錯的題目 <small id="topsub" style="font-size:14px;color:var(--mute)"></small></h2>
  <div class="tw"><table class="tops" style="min-width:640px"><thead><tr><th>科目・課</th><th>題目</th><th>答案</th><th>幾人錯</th><th>還沒記牢</th></tr></thead><tbody id="tops"></tbody></table></div>
@@ -74,8 +74,8 @@ if(window.ACC_DEMO)$('demo').hidden=false;
 let PW=sessionStorage.getItem('accPw'),D=null,F={rd:'上學期三段',c:'全部',g:'全部',s:'全部',p:'全部',q:'',r:'全部'},SORT={k:'t',d:-1};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ago=t=>{if(!t)return '';const m=(Date.now()-t)/60e3;return m<60?Math.max(1,Math.round(m))+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'};
-/* 兩次段考分開看：直接向各遊戲的成績表要「那一次段考」的成績再算 */
-const RDS={'上學期三段':'115上-3','下學期一段':'115下-1'},P1='【下學期一段】',GAPI={'國文':'https://script.google.com/macros/s/AKfycbzGAOMx9HTMKAD1j3BZxbn8vqdyEtQ-nYNM6hWfTO9zJEvInYRzON0lDT_96Uo4LiuQHA/exec','社會':'https://script.google.com/macros/s/AKfycbyk3Dk5MYB5MQKGezX_ycicdYGpe0_n0D0rDlrCZRAOUmf84JJAHqBf8BcolaCUZgHe/exec','自然':'https://script.google.com/macros/s/AKfycbwwdMItmcx0YTAj8afABh56ZRsTynL7bw_6XpkWoMMC8M3pLTUaq9EmUl9Whjh58WwPHQ/exec'};
+/* 每次段考分開看：直接向各遊戲的成績表要「那一次段考」的成績再算 */
+const RDS={'上學期三段':'115上-3','下學期一段':'115下-1','下學期二段':'115下-2'},rdL=l=>{const m=/^【(.+?)】/.exec(String(l||''));return m&&RDS[m[1]]?m[1]:'上學期三段'},GAPI={'國文':'https://script.google.com/macros/s/AKfycbzGAOMx9HTMKAD1j3BZxbn8vqdyEtQ-nYNM6hWfTO9zJEvInYRzON0lDT_96Uo4LiuQHA/exec','社會':'https://script.google.com/macros/s/AKfycbyk3Dk5MYB5MQKGezX_ycicdYGpe0_n0D0rDlrCZRAOUmf84JJAHqBf8BcolaCUZgHe/exec','自然':'https://script.google.com/macros/s/AKfycbwwdMItmcx0YTAj8afABh56ZRsTynL7bw_6XpkWoMMC8M3pLTUaq9EmUl9Whjh58WwPHQ/exec'};
 async function rounds(){D.byR={};D.rerr={};if(window.ACC_DEMO)return;await Promise.all(Object.keys(RDS).flatMap(k=>S.map(async s=>{try{
   const o=await fetch(GAPI[s],{method:'POST',body:JSON.stringify({fn:'getData',arg:s==='自然'&&k==='上學期三段'?PW:{pw:PW,round:RDS[k]}})}).then(r=>r.json());if(!o.ok)throw new Error(o.error);
   const m={};o.data.forEach(x=>{const a=m[x[1]+'|'+x[2]]||(m[x[1]+'|'+x[2]]={n:0,r:0,w:0,b:{},last:0});a.n++;a.r+=x[4];a.w+=x[5];a.b[x[3]]=Math.max(a.b[x[3]]||0,x[6]);a.last=Math.max(a.last,x[0]);});
@@ -94,7 +94,7 @@ function build(){
  $('stats').innerHTML='<div class="stat"><b>'+tot+'</b><small>報名人數</small></div>'+S.map(sub=>{const w=act.filter(r=>r.s[sub].want).length,p=act.filter(r=>r.s[sub].g).length;return '<div class="stat"><b class="t-'+sub+'">'+p+'<span style="font-size:17px;color:var(--mute)"> / '+w+'</span></b><small>'+sub+'：有玩 / 想玩</small></div>'}).join('')+'<div class="stat"><b>'+ROWS.filter(r=>r.last&&Date.now()-r.last<864e5).length+'</b><small>今天有登入</small></div><div class="stat"><b>'+ROWS.filter(r=>r.rv).length+'</b><small>✍️ 寫了心得（送 10 天）</small></div>';
  const seg=(id,key,opts)=>{$(id).innerHTML=opts.map(o=>'<button data-v="'+o+'" class="'+(F[key]===o?'on':'')+'">'+o+'</button>').join('');$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{F[key]=b.dataset.v;build();render();})};
  seg('fr','rd',Object.keys(RDS));seg('fc','c',['全部','金城','金湖']);seg('fg','g',['全部','7','8','9']);seg('fs','s',['全部',...S]);seg('fp','p',['全部','還沒玩']);
- const errs=Object.keys(D.errs||{}).map(k=>k+'：'+D.errs[k]).concat(S.filter(s=>F.rd==='下學期一段'&&(D.rerr||{})[F.rd+s]).map(s=>s+'的「'+F.rd+'」成績這裡讀不到，請到遊戲登入頁最下面的「管理員登入」看'));$('errs').textContent=errs.length?'⚠️ '+errs.join('；'):'';
+ const errs=Object.keys(D.errs||{}).map(k=>k+'：'+D.errs[k]).concat(S.filter(s=>F.rd!=='上學期三段'&&(D.rerr||{})[F.rd+s]).map(s=>s+'的「'+F.rd+'」成績這裡讀不到，請到遊戲登入頁最下面的「管理員登入」看'));$('errs').textContent=errs.length?'⚠️ '+errs.join('；'):'';
 }
 $('q').oninput=e=>{F.q=e.target.value.trim();render()};
 function list(){return ROWS.filter(r=>(F.c==='全部'||r.campus===F.c)&&(F.g==='全部'||r.grade===F.g)&&(!F.q||r.name.includes(F.q))&&(F.s==='全部'?true:r.s[F.s].open&&(r.s[F.s].want||r.s[F.s].g||r.s[F.s].enter))&&(F.p==='全部'||(F.s==='全部'?S.every(x=>!r.s[x].g):!r.s[F.s].g)))}
@@ -120,7 +120,7 @@ function render(){
   try{const o=await accCall('adminSet',{pw:PW,act:b.dataset.a,key:b.dataset.k});if(o.st)r.st=o.st;if(o.pw){msg(r.name+' 的新密碼：'+o.pw+'（舊密碼已失效）');D.acc.find(a=>a.pw===b.dataset.k).pw=o.pw;}
    D.acc.find(a=>a.name===r.name&&a.campus===r.campus&&a.grade===r.grade).st=r.st;build();render();}catch(e){msg(e.message)}});
 }
-function renderTops(){const T=(D.tops||[]).filter(t=>String(t.lesson||'').startsWith(P1)===(F.rd==='下學期一段')&&(F.s==='全部'||t.subj===F.s)&&(F.g==='全部'||t.grades.split('、').includes(F.g))).slice(0,20);
+function renderTops(){const T=(D.tops||[]).filter(t=>rdL(t.lesson)===F.rd&&(F.s==='全部'||t.subj===F.s)&&(F.g==='全部'||t.grades.split('、').includes(F.g))).slice(0,20);
  $('topsub').textContent=F.rd+'・'+(F.g==='全部'?'':F.g+' 年級・')+(F.s==='全部'?'三科':F.s)+'，前 '+T.length+' 題';
  $('tops').innerHTML=T.length?T.map(t=>'<tr><td class="k"><span class="t-'+t.subj+'">'+t.subj+'</span><br><small style="color:var(--mute)">'+esc(t.lesson)+'</small></td><td class="q">'+esc(t.q)+'</td><td>'+esc(t.a)+'</td><td><b>'+t.who+'</b> 人<small style="display:block;color:var(--mute)">共錯 '+t.n+' 次</small></td><td>'+t.todo+' 人</td></tr>').join(''):'<tr><td colspan="5" class="m">還沒有錯題紀錄</td></tr>';}
 function renderRevs(){const R=(D.revs||[]).filter(v=>(F.c==='全部'||v.campus===F.c)&&(F.g==='全部'||v.grade===F.g)&&(F.s==='全部'||!v.subj||v.subj===F.s)&&(!F.q||v.name.includes(F.q)));

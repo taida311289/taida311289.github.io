@@ -91,7 +91,7 @@ function drawP(dt){pt=pt.filter(p=>(p.l-=dt)>0&&p.y<HT+70);for(const p of pt){p.
  g.globalAlpha=1;}
 /* ---------- 精靈：立體身體＋會變的表情 ---------- */
 const faceIm=m=>im('data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="176" height="152" viewBox="-22 -17 44 38">'+(FACES[m]||FACES.idle)+'</svg>'));
-function petDraw(t,x,y,size,m,rot,qx,qy,al){const p=PETS[t],b=im((R2?'r2/p/':'ax/p/')+GR+'_'+t+'.webp');if(!p||!ok(b))return;const s=size/112;g.save();if(al!=null)g.globalAlpha=al;g.translate(x,y);if(rot)g.rotate(rot);g.scale(s*(qx||1),s*(qy||1));g.drawImage(b,-56,-56,112,112);const f=faceIm(m||'idle');if(ok(f)){const bl=m==='idle'&&(T+t*431)%3300<130;g.translate(p[1]-50,p[2]-48);if(bl)g.scale(1,.2);g.drawImage(f,-22,-17,44,38);}g.restore();}
+function petDraw(t,x,y,size,m,rot,qx,qy,al){const p=PETS[t],b=im((R2?RD.dir+'/p/':'ax/p/')+GR+'_'+t+'.webp');if(!p||!ok(b))return;const s=size/112;g.save();if(al!=null)g.globalAlpha=al;g.translate(x,y);if(rot)g.rotate(rot);g.scale(s*(qx||1),s*(qy||1));g.drawImage(b,-56,-56,112,112);const f=faceIm(m||'idle');if(ok(f)){const bl=m==='idle'&&(T+t*431)%3300<130;g.translate(p[1]-50,p[2]-48);if(bl)g.scale(1,.2);g.drawImage(f,-22,-17,44,38);}g.restore();}
 /* ---------- 探險艇＋寶寶 ---------- */
 function kf(){const d=T-ship.t;switch(ship.a){case'boost':return 7+Math.floor(d/90)%2;case'fire':return 9+Math.min(3,Math.floor(d/80));case'cheer':return 13+Math.floor(d/95)%5;case'hurt':return d<520?18:19+Math.floor(d/420)%2;}return T%3400<140?6:Math.floor(T/135)%6;}
 function sheet(i,f,cols,z,x,y,w){if(!ok(i))return false;g.drawImage(i,(f%cols)*z,Math.floor(f/cols)*z,z,z,x,y,w,w);return true;}
