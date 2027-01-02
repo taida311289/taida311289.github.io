@@ -97,7 +97,7 @@ body.g9{--brand:#1f7ae0;--acc:#e0912b;--sky:#9cc8f5;--sky2:#e2f0ff}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) body.g7{--sky:#123b38;--sky2:#1b4f4a}:root:not([data-theme=light]) body.g8{--sky:#2a2150;--sky2:#3a2f6b}:root:not([data-theme=light]) body.g9{--sky:#12304f;--sky2:#1b4370}}
 h1 .en{font-family:var(--mono);font-size:22px;-webkit-text-stroke:5px #1d1b3a}
 .sub1{display:inline-block;margin-top:4px;background:var(--brand);color:#fff;font-weight:900;font-size:14px;border:2.5px solid #1d1b3a;border-radius:10px;padding:0 8px}
-.grg button.sel{background:var(--brand);color:#fff}
+.grg[hidden]{display:none}.grg button.sel{background:var(--brand);color:#fff}
 .steve{display:block;width:100%;max-width:300px;height:auto;margin:6px auto}.steve.big{max-width:330px}.steve.mini{width:86px;margin:0}
 .sdhead{text-align:center}
 .nextp{display:flex;gap:12px;align-items:center;margin-top:8px;padding:10px;border:3px solid var(--line);border-radius:16px;background:var(--chip2)}
@@ -188,7 +188,7 @@ v.addEventListener('ended',enter);v.addEventListener('error',function(){if(mv.cl
 <nav id="nav" hidden><button data-tab="map">養成日記</button><button data-tab="board">排行榜</button><button data-tab="admin" id="navAdmin" hidden>後台</button></nav>
 <div class="wrap">
 <section id="login" class="sec"><div class="cv"><img src="/img/games/guowen-cover.webp" alt=""></div><div class="card">
-<div class="small" style="text-align:center;font-size:16px"><b>這一輪：<span id="rdName"></span></b><br>答對 1 題拿 1 分，<b>每 20 分領一個獎品</b>！<br>隔天還記得，蘇寶才會長大，一路上學、工作、結婚、買車、買房！</div>
+<div class="small" style="text-align:center;font-size:16px;word-break:keep-all;text-wrap:balance"><b>這一輪：<span id="rdName"></span></b><br>答對 1 題拿 1 分，<b>每 20 分領一個獎品</b>！<br>隔天還記得，蘇寶才會長大，<br>一路上學、工作、結婚、買車、買房！</div>
 <div class="clsgrid grg" id="grg" hidden></div>
 <div class="parade" id="parade" hidden></div><div id="accBox"></div><div class="err" id="loginErr"></div>
 <button class="btn big red" id="goBtn">開始養成蘇寶</button><div class="small" style="text-align:center;margin-top:10px">還沒有密碼？<a href="../join/" style="color:inherit;font-weight:700">先報名拿密碼</a>・<a href="../join/wrong.html" style="color:inherit;font-weight:700">📕 我的錯題本</a></div>
@@ -209,7 +209,7 @@ v.addEventListener('ended',enter);v.addEventListener('error',function(){if(mv.cl
 <footer><button class="linkbtn" id="sndBtn"></button><br>台金大門・<span id="ftG"></span>年級國文</footer></div>
 <canvas id="cf"></canvas>
 <div class="ov" id="bov"><div class="bpop"><div class="rays"></div><div class="nb">拿到新徽章！</div><div class="ic" id="bIc"></div><div class="bn" id="bNm"></div><div class="bd" id="bDs"></div><button class="btn red" id="bOk">太棒了！</button></div></div>
-<script src="../join/api.js?v=5"></script><script src="../join/acc-game.js?v=4"></script><script src="../join/open.js"></script><script src="../join/round.js?v=6" data-key="gwGrade"></script>
+<script src="../join/api.js?v=5"></script><script src="../join/acc-game.js?v=4"></script><script src="../join/open.js"></script><script src="../join/round.js?v=7" data-key="gwGrade"></script>
 <script>
 'use strict';
 /* ===== 國文蘇軾圈（蘇寶養成記）：康軒 7、8、9 年級國文 第三次段考，題目全部自編 ===== */

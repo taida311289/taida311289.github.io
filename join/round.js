@@ -25,8 +25,8 @@ var lack=function(k){var x=of(k);return !!(x&&x.gr&&x.gr.indexOf(g)<0);},no='';
 var DEF=OPEN.filter(function(k){return !lack(k);})[0]||'a3',shut='',clean=function(){try{sessionStorage.removeItem('rdPick');var u=new URL(location.href);if(u.searchParams.has('t')){u.searchParams.delete('t');history.replaceState(null,'',u.toString());}}catch(e){}};
 if(has(t)&&can(t))ss(t);else{if(!has(t))t=ss();if(!has(t))t=DEF;}
 /* 網址或這支手機記著還沒開放的段考：回到現在開放的那一次 */
-if(t!==DEF&&!can(t)){shut=t;t=DEF;clean();}
 if(lack(t)){no=t;t=DEF;}
+if(t!==DEF&&!can(t)){shut=t;t=DEF;clean();}
 var K='#1d1b3a',O=' stroke="'+K+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"',H={
 Tx:function(x,y,t,s,c,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" font-size="'+(s||15)+'" font-weight="900" fill="'+(c||K)+'">'+t+'</text>';},
 Em:function(x,y,e,s){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(s||26)+'">'+e+'</text>';},
@@ -39,11 +39,20 @@ Pa:function(d,f){return '<path d="'+d+'" fill="'+(f||'none')+'"'+O+'/>';}};
 var PAN=['#fff1bf','#e9f6ff','#ffe3ea'],tw=function(s){return Array.from(String(s)).reduce(function(a,c){return a+(c.charCodeAt(0)<256?.56:1);},0);},fsz=function(s,w,m){return Math.max(9,Math.min(m,Math.floor(w/Math.max(1,tw(s)))));};
 var go=function(k){ss(k);var u=new URL(location.href);u.searchParams.set('t',k);u.searchParams.delete('wrong');location.href=u.toString();};
 var say=function(k){return g+' 年級沒有'+of(k).full+'，請選別次段考。';};
-var bar=function(big){var d=document.createElement('div'),L=LIST.filter(function(x){return can(x.k);}),one=L.length<2,msg=no?say(no)+'現在先放'+RD.cur.full+'。':shut?of(shut).full+'現在沒有開放，先練'+RD.cur.full+'。':'';d.className='rdbar'+(big?' big':'');
- if(one&&!msg){d.hidden=true;return d;}
- if(!one){d.setAttribute('role','group');d.setAttribute('aria-label','選段考');}
- d.innerHTML=(one?'':'<div class="rdt">'+(big?'先選你要練哪一次段考':'現在練的段考')+'</div><div class="rdb" style="grid-template-columns:repeat('+Math.min(3,L.length)+',minmax(0,1fr))">'+L.map(function(x){var on=x.k===RD.k,sh=OPEN.indexOf(x.k)<0;return '<button type="button" data-t="'+x.k+'" class="'+(on?'on':'')+(lack(x.k)?' lack':'')+'" aria-pressed="'+on+'"><small>'+x.full.slice(0,3)+'</small><b>'+x.full.slice(3)+'</b>'+(lack(x.k)?'<i>'+g+' 年級沒有</i>':sh?'<i>學生看不到</i>':'')+'</button>';}).join('')+'</div>')+'<div class="rdx" role="status"'+(msg?'':' hidden')+'>'+msg+'</div>'+(big||one?'':'<div class="rdn">每次段考的寶寶、獎品、排行榜分開算，換來換去都不會不見</div>');
- d.querySelectorAll('button').forEach(function(b){b.onclick=function(){var k=b.dataset.t;if(lack(k)){var m=d.querySelector('.rdx');m.hidden=false;m.textContent=say(k);}else if(k!==RD.k||no)go(k);};});return d;};
+/* 學生：開放的那一次放最大；沒開放的排成小小的灰色標籤，點了說明怎麼申請（私訊誰在 join/open.js 設定）。陳刀和老師後台：六次都能按 */
+var ASK=window.RD_ASK||{name:'陳力老師',url:'https://www.facebook.com/grandpaskitchen'};
+var ask=function(k){return k?'<b>'+of(k).full+'還沒開放</b><span>想先挑戰，很棒！私訊時寫上</span><span>名字、年級、想玩哪一次，就能申請。</span>':'<b>想先挑戰？</b><span>認真的你可以申請</span>';};
+var btn=function(x,sub){var on=x.k===RD.k;return '<button type="button" data-t="'+x.k+'" class="'+(on?'on':'')+(lack(x.k)?' lack':'')+'" aria-pressed="'+on+'"><small>'+x.full.slice(0,3)+'</small><b>'+x.full.slice(3)+'</b>'+(sub?'<i>'+sub+'</i>':'')+'</button>';};
+var bar=function(big){var d=document.createElement('div'),me=LIST.filter(function(x){return !lack(x.k);}),op=me.filter(function(x){return can(x.k);}),cl=me.filter(function(x){return !can(x.k);}),one=op.length===1,h='';
+ d.className='rdbar'+(big?' big':'');d.setAttribute('role','group');d.setAttribute('aria-label','選段考');
+ if(no)h+='<div class="rdx" role="status">'+say(no)+'</div>';
+ if(one)h+='<div class="rdone"><small>現在開放</small><b>'+op[0].full+'</b></div>';
+ else h+='<div class="rdt">'+(big?'先選你要練哪一次段考':'現在練的段考')+'</div><div class="rdb" style="grid-template-columns:repeat('+Math.min(3,op.length)+',minmax(0,1fr))">'+op.map(function(x){return btn(x,OPEN.indexOf(x.k)<0?'學生未開放':'');}).join('')+'</div>';
+ if(cl.length)h+='<div class="rdoff"><div class="rdoh">🔒 還沒開放</div>'+['上學期','下學期'].map(function(t){var L=cl.filter(function(x){return x.full.indexOf(t)===0;});return L.length?'<div class="rdor"><span>'+t+'</span>'+L.map(function(x){return '<button type="button" data-t="'+x.k+'" aria-label="'+x.full+'，還沒開放"'+(x.k===shut?' class="pk"':'')+'>'+x.full.slice(3,6)+'</button>';}).join('')+'</div>':'';}).join('')
+  +'<div class="rdask'+(shut?' hot':'')+'"><p role="status">'+ask(shut)+'</p><a href="'+ASK.url+'" target="_blank" rel="noopener">💬 私訊'+ASK.name+'</a></div></div>';
+ if(!big&&!one)h+='<div class="rdn">每次段考的寶寶、獎品、排行榜分開算，換來換去都不會不見</div>';
+ d.innerHTML=h;
+ d.querySelectorAll('button').forEach(function(b){b.onclick=function(){var k=b.dataset.t;if(can(k)){if(k!==RD.k||no)go(k);return;}var q=d.querySelector('.rdask');d.querySelectorAll('.rdor button').forEach(function(e){e.classList.toggle('pk',e===b);});q.querySelector('p').innerHTML=ask(k);q.classList.add('hot');};});return d;};
 var RD=window.RD={k:t,list:LIST,H:H,go:go,
  /* 登入、換人、老師後台登入登出時呼叫：重畫按鈕；學生停在沒開放的段考就帶回開放的那一次 */
  sync:function(u,a){var n=isT(u,a);if(n===tch)return;tch=n;if(!can(RD.k)){clean();location.reload();return;}document.querySelectorAll('.rdbar').forEach(function(e){e.replaceWith(bar(e.classList.contains('big')));});},
@@ -58,8 +67,12 @@ var RD=window.RD={k:t,list:LIST,H:H,go:go,
  mount:function(){var a=document.getElementById('grg'),l=document.getElementById('levels');if(!document.getElementById('rdCss')){var c=document.createElement('style');c.id='rdCss';c.textContent=CSS;document.head.append(c);}
   var bl=document.getElementById('brandLine');if(bl&&RD.R2&&bl.textContent.indexOf(RD.cur.nm)<0)bl.textContent=g+'年級'+bl.textContent.replace(/^.年級/,'').replace('第三次段考',RD.cur.nm);['rdName','rdName2'].forEach(function(i){var e=document.getElementById(i);if(e&&!e.textContent)e.textContent=RD.cur.nm;});
   if(a&&!document.querySelector('.rdbar.big'))a.before(bar(true));if(l&&!document.querySelector('.rdbar:not(.big)'))l.before(bar(false));}};
-var CSS='.rdbar{margin:12px auto;padding:10px 12px 12px;border:3px solid #1d1b3a;border-radius:18px;background:#fff7e0;color:#1d1b3a;max-width:640px;box-sizing:border-box;position:relative;z-index:2}.rdbar .rdt{text-align:center;font-weight:900;font-size:16px;margin-bottom:8px}.rdbar .rdb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}'
- +'.rdbar button{min-width:0;padding:8px 2px 9px;border:3px solid #1d1b3a;border-radius:14px;background:#fff;color:#1d1b3a;font:inherit;font-weight:900;cursor:pointer;line-height:1.25}.rdbar button small{display:block;font-size:13px;font-weight:700;opacity:.8}.rdbar button b{font-size:clamp(12px,3.7vw,17px);white-space:nowrap}.rdbar button.on{background:#ff5a4f;color:#fff;box-shadow:0 4px 0 #1d1b3a}.rdbar button.on small{opacity:1}.rdbar button.lack{background:#e6e3ee;color:#5b5872;border-style:dashed}.rdbar button i{display:block;font-style:normal;font-size:12px;font-weight:700}.rdbar .rdx{margin-top:10px;padding:8px 10px;border-radius:10px;background:#ffd84d;color:#1d1b3a;text-align:center;font-size:15px;font-weight:900}.rdbar .rdx[hidden],.rdbar[hidden]{display:none}.rdbar .rdx:first-child{margin-top:2px}.rdbar .rdn{text-align:center;font-size:13px;font-weight:700;margin-top:10px;color:#565a78}';
+var CSS='.rdbar{margin:14px auto;padding:12px;border:2px solid #e9dcc0;border-radius:18px;background:#fffdf6;color:#1d1b3a;max-width:640px;box-sizing:border-box;position:relative;z-index:2;word-break:keep-all;overflow-wrap:anywhere}.rdbar .rdt{text-align:center;font-weight:900;font-size:16px;margin-bottom:8px}.rdbar .rdb{display:grid;gap:8px}'
+ +'.rdb button{min-width:0;padding:8px 2px 9px;border:3px solid #1d1b3a;border-radius:14px;background:#fff;color:#1d1b3a;font:inherit;font-weight:900;cursor:pointer;line-height:1.25}.rdb button small{display:block;font-size:13px;font-weight:700;opacity:.8}.rdb button b{font-size:clamp(12px,3.7vw,17px);white-space:nowrap}.rdb button i{display:block;font-style:normal;font-size:12px;font-weight:700}.rdb button.on{background:#e5483c;color:#fff;box-shadow:0 4px 0 #1d1b3a}.rdb button.on small{opacity:1}'
+ +'.rdone{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 10px;border-radius:14px;background:#e5483c;color:#fff;line-height:1.3}.rdone small{flex:none;padding:2px 9px;border-radius:99px;background:#fff;color:#c4382d;font-size:13px;font-weight:900}.rdone b{font-size:clamp(15px,4.9vw,19px);font-weight:900;white-space:nowrap}'
+ +'.rdoff{margin-top:12px;color:#5b5872}.rdoh{font-size:14px;font-weight:700;margin-bottom:6px}.rdor{display:grid;grid-template-columns:3.4em repeat(3,minmax(0,1fr));gap:6px;align-items:center;margin-top:6px;font-size:14px;font-weight:700}.rdor button{min-height:38px;padding:0;border:0;border-radius:10px;background:#efedf3;color:#5b5872;font:inherit;cursor:pointer}.rdor button.pk{background:#1d1b3a;color:#fff}'
+ +'.rdask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;margin-top:12px;padding-top:12px;border-top:1px solid #e9dcc0;color:#1d1b3a;font-size:14px;line-height:1.5}.rdask p{margin:0}.rdask p b,.rdask p span{display:block}.rdask p b{font-size:16px;font-weight:900}.rdask a{flex:none;padding:9px 16px;border-radius:99px;background:#1467d6;color:#fff;font-weight:900;font-size:15px;text-decoration:none;white-space:nowrap}.rdask.hot{justify-content:center;text-align:center}.rdask.hot p{flex:1 0 100%}'
+ +'.rdbar .rdx{margin-bottom:10px;padding:8px 10px;border-radius:10px;background:#ffe9a8;text-align:center;font-size:15px;font-weight:900}.rdbar .rdn{text-align:center;font-size:13px;font-weight:700;margin-top:10px;color:#565a78}';
 document.addEventListener('DOMContentLoaded',function(){if(!RD.cur)RD.data();RD.mount();});
 if(of(t).dir)document.write('<script src="'+of(t).dir+'/'+g+'.js?v=1"><\/script>');
 })();
