@@ -231,6 +231,27 @@ button:focus-visible{outline:3px solid #ffe14a;outline-offset:2px}
 #unTitle{justify-content:flex-start;gap:4px}
 @media(min-aspect-ratio:9/16){#login{margin-top:48svh}}
 @media(prefers-reduced-motion:reduce){#stage *{animation:none!important}}
+/* ===== 3 格進度、這星期練會 ===== */
+.g3{display:inline-flex;flex-direction:column;align-items:center;gap:2px;flex:none}.g3 .c{display:flex;gap:3px}
+.g3 i{width:15px;height:15px;border-radius:5px;background:#dfe7f6;border:2px solid #b9c8e6}.g3.ok i{border-color:#5b8def}
+.g3 i.on{background:linear-gradient(#aef3ff,#18a7f0);border-color:#0b6fc4;box-shadow:0 0 6px rgba(40,190,255,.8)}.g3.all i.on{background:linear-gradient(#fff3a0,#ffb01f);border-color:#c97800;box-shadow:0 0 7px rgba(255,190,40,.9)}
+.g3 i.due{background:#fff3c4;border-color:#f08a00;animation:g3d 1.3s ease-in-out infinite}@keyframes g3d{50%{box-shadow:0 0 0 4px rgba(255,170,30,.35)}}
+.g3 i.new{animation:g3n .7s cubic-bezier(.3,1.6,.5,1) both}@keyframes g3n{0%{transform:scale(3);opacity:0}100%{transform:none}}
+.g3 small,.wl .g3 small{font-size:12px;line-height:1.25;font-weight:700;color:#4a5788;white-space:nowrap}
+.wl .g3{min-width:74px;flex:none;color:inherit}.wl b{min-width:86px;overflow-wrap:anywhere}.wl .g3 .c,.rlist .g3 .c{flex:none}
+.fcs .g3{position:absolute;right:16px;top:14px}.fcs .g3 i{width:20px;height:20px;border-radius:7px}.fcs .g3 small{font-size:13px}
+.fg{display:flex;align-items:center;gap:12px;margin-top:8px}.fg .g3 i{width:20px;height:20px;border-radius:7px}.fg b{font-size:17px}
+.rwk{display:inline-block;margin:2px 0 8px;padding:5px 16px;border-radius:99px;background:#24307e;color:#fff;font-weight:800;font-size:17px}.rwk b{color:#ffe14a;font-size:22px}.rwk em{font-style:normal;margin-left:8px;color:#9ff5c0}
+.say{text-wrap:pretty}.rlist div{align-items:center}.rlist div>span:first-child{min-width:0;overflow-wrap:anywhere}.rlist .z{display:block;font-size:14px;font-weight:700;color:#4a5788}.rlist .x .z,.rlist .x .g3 small{color:#991b1b}.rlist .g3{min-width:74px}
+.lvb .pr,.un .mem{position:relative}.lvb .pr u,.lvb .pr i,.un .mem u,.un .mem i{position:absolute;left:0;top:0;height:100%;border-radius:4px}.lvb .pr u,.un .mem u{background:#9cc4ff}.un .mem{height:8px;border-radius:4px;background:#d5e0f4}.un .mem i{background:linear-gradient(90deg,#ffe14a,#ff9a1f)}
+/* 排行榜 */
+.lbt{display:grid;grid-template-columns:1.22fr 1.08fr 1.08fr;gap:2px;padding:4px;margin-bottom:10px;border-radius:18px;background:rgba(12,20,96,.72);border:2px solid rgba(255,255,255,.55)}
+.lbt button{min-height:46px;border:0;border-radius:14px;padding:4px 2px;background:none;color:#e3ecff;font-weight:800;font-size:clamp(13px,3.85vw,15px);line-height:1.25;white-space:nowrap}.lbt button.on{background:linear-gradient(#fff07a,#ffb52a);color:#4a1d00}
+.lbh{margin:0 2px 10px;color:#fff;font-size:14px;font-weight:700;line-height:1.55;text-shadow:0 1px 4px rgba(0,0,60,.7)}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:10px;padding:8px 14px;border-radius:16px;background:#24307e;color:#fff;font-size:14px;font-weight:700}.lbl b{color:#ffe98a}
+.lbr .v{white-space:nowrap}.lbr.nr{opacity:.95;background:linear-gradient(#f3f7ff,#dbe7ff)}.lbr.nr .v{font-size:15px}.lbn{font-size:16px}
+.lbe{padding:22px 14px;border-radius:20px;background:linear-gradient(#fff,#eaf2ff);border:3px solid #fff;text-align:center;font-weight:800;font-size:17px;line-height:1.6}
+.hi .hw{display:block;margin-top:2px;font-size:16px;color:#fff}
 </style>
 <link rel="stylesheet" href="play.css?v=1">
 </head>
@@ -300,7 +321,7 @@ button:focus-visible{outline:3px solid #ffe14a;outline-offset:2px}
  <div class="sec" style="margin-top:0"><span id="lnTitle"></span><button class="linkbtn" id="lnBack">回地圖</button></div>
  <div class="small">先認識這一關的單字：點卡片翻面、按 🔊 聽發音。看完就開始考！</div>
  <div class="dots" id="lnDots"></div>
- <div class="fc" id="fc"><div class="fci"><div class="fcs a"><div class="en" id="fcEn"></div><div class="ps" id="fcPs"></div><div class="tip">點一下看中文</div></div><div class="fcs b"><div class="zh" id="fcZh"></div><div class="ps" id="fcPs2"></div><div class="tip">點一下看英文</div></div></div></div>
+ <div class="fc" id="fc"><div class="fci"><div class="fcs a"><div class="en" id="fcEn"></div><div class="ps" id="fcPs"></div><div id="fcG"></div><div class="tip">點一下看中文</div></div><div class="fcs b"><div class="zh" id="fcZh"></div><div class="ps" id="fcPs2"></div><div id="fcG2"></div><div class="tip">點一下看英文</div></div></div></div>
  <div style="text-align:center;margin:-4px 0 12px"><button class="spk" id="fcSpk">🔊 聽發音</button></div>
  <div class="row"><button class="btn ghost" id="fcPrev">← 上一個</button><button class="btn ghost" id="fcNext">下一個 →</button></div>
  <button class="btn gold" id="fcGo" style="margin-top:12px">我看完了，開始考！</button>
@@ -323,6 +344,7 @@ button:focus-visible{outline:3px solid #ffe14a;outline-offset:2px}
   <div class="stamp" id="rStamp">A</div>
   <div class="stars" id="rStars"></div>
   <div style="font-size:20px;font-weight:900;margin:6px 0" id="rMsg"></div>
+  <div class="rwk" id="rWk"></div>
   <div class="small" id="rSub"></div>
   <div class="up" id="upst"></div>
   <div class="rlist" id="rList"></div>
@@ -334,8 +356,10 @@ button:focus-visible{outline:3px solid #ffe14a;outline-offset:2px}
 <section class="scr" id="board">
  <div class="bud"><span id="lbBud"></span><div class="say" id="lbSay">讀取中…</div></div>
  <span id="demoTag"></span>
+ <div class="lbt" id="lbMet"></div>
  <div class="chips" id="lbCls"></div>
- <div class="chips" id="lbMet"></div>
+ <div class="lbh" id="lbHow"></div>
+ <div id="lbLast"></div>
  <div id="lbList"></div>
 </section>
 
@@ -407,12 +431,26 @@ const unitKey=(l,u)=>l+'-'+u;
 /* 記牢＝隔天、第3天、第7天都答對（跨日才算） */
 const DAY=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000);
 const SR=id=>REC.sr[id]||null;const ST=id=>{const r=SR(id);return r?r.s:0;};
+/* 這星期練會的字：這星期（週一～週日）有往前走一步的字。從 sr 就算得出來，所以以前玩過的也算；
+   同一個字一星期最多 1 個，沒到期的重刷不算，答錯（s=0）就先拿掉。後台 Code.gs 的 wkCount_ 要和這裡一樣 */
+const WMON=t=>t-(t+3)%7;
+const stepDay=r=>!r||!r.s?-1:r.s===1?r.d-1:r.s===2?r.d-2:r.s===3?r.d-4:(r.d||-1);
+const inWk=id=>{const t=DAY(),x=stepDay(SR(id));return x>=WMON(t)&&x<=t;};
+const wkN=()=>Object.keys(REC.sr).filter(inWk).length;
+/* 3 格進度：隔天、第3天、第7天各亮一格，3 格全亮＝記牢 */
+const LIT=id=>Math.max(0,Math.min(4,ST(id))-1);
+const litN=list=>list.reduce((a,w)=>a+LIT(w.id),0);
+const okN=list=>list.filter(w=>ST(w.id)>0).length;
+const toGo=r=>{const w=Math.max(0,r.d-DAY());return r.s===1?w+6:r.s===2?w+4:r.s===3?w:null;};   // 最快再幾天記牢
+function g3(w,old){const r=SR(w.id),s=ST(w.id),n=LIT(w.id),due=!!r&&s>0&&s<4&&r.d<=DAY(),dy=r?r.d-DAY():0;
+ const t=!r?'還沒考過':s===0?'再練會一次':s===4?'記牢了':due?'今天可以亮':dy===1?'明天可以亮':dy+' 天後可以亮';
+ return '<span class="g3'+(s?' ok':'')+(s===4?' all':'')+'" role="img" aria-label="進度 '+n+' 格，共 3 格，'+t+'"><span class="c">'+[0,1,2].map(i=>'<i class="'+(i<n?'on':i===n&&s>0?(due?'nx due':'nx'):'')+(old!=null&&i>=old&&i<n?' new':'')+'"></i>').join('')+'</span><small>'+t+'</small></span>';}
 const memo=list=>list.filter(w=>ST(w.id)>=4).length;
 const seenN=list=>list.filter(w=>SR(w.id)).length;
 const isDue=w=>{const r=SR(w.id);return !!r&&r.s<4&&r.d<=DAY();};
 const dueList=()=>ALLW.filter(isDue);
 function srUpdate(w,ok){const t=DAY(),r=REC.sr[w.id]||(REC.sr[w.id]={s:0,d:0});
- if(ok){if(r.s===0){r.s=1;r.d=t+1;}else if(r.s<4&&t>=r.d){r.s++;r.d=r.s===2?t+2:r.s===3?t+4:0;}}
+ if(ok){if(r.s===0){r.s=1;r.d=t+1;}else if(r.s<4&&t>=r.d){r.s++;r.d=r.s===2?t+2:r.s===3?t+4:t;}}   // 記牢之後 d＝記牢那天，只用來算「這星期」
  else{r.s=0;r.d=t+1;}}
 const SENT=w=>{const S=window.SENTS||{};return S['L'+w.lv+'|'+w.en+'|'+w.ps]||S['L'+w.lv+'|'+w.en]||null;};
 const lvMem=l=>memo(LV[l-1].words);
@@ -446,13 +484,13 @@ let CUR_LV=lsGet('xbLv',1);
 const GRADE=['七上','七上','七下','七下','八上','八上','八下','八下','九上','九上','九下','九下'];
 function recLv(){const m=USER&&USER.cls.match(/([789])年級/);if(!m)return null;const mo=new Date().getMonth()+1,up=mo>=8||mo<=1;const a=(+m[1]-7)*4+(up?0:2)+1;return {a,b:a+1,g:'七八九'[+m[1]-7]+(up?'上':'下')};}
 function goLevels(){if(!USER)return goLogin();show('levels');budAt('lvBud','happy');const tot=ALLW.length,mm=memo(ALLW);
- $('lvSum').textContent='已記牢 '+mm+' 字';
- $('lvSay').innerHTML=mm===0?'從 <b>Level 1</b> 開始！每一關 20 個字，先背再考 💪':'你已經記牢 <b>'+mm+'</b> 個字了！今天再拚一關？';
+ $('lvSum').textContent='這星期練會 '+wkN()+' 字'+(mm?'・記牢 '+mm+' 字':'');
+ $('lvSay').innerHTML=!seenN(ALLW)?'每一關 20 個字，先背再考 💪 打完第一關，今天就能上榜！':homeTip();
  const R=recLv(),dl=dueList();
- $('rvBox').innerHTML=dl.length?'<button class="rvb" id="rvGo"><img src="a/cal.webp" alt="">今日複習 <b>'+dl.length+'</b> 個字<small>隔天、第3天、第7天再答對，才算真的記牢</small></button>':(seenN(ALLW)?'<div class="rvok">✅ 今天的複習都做完了！明天再回來喔</div>':'');
+ $('rvBox').innerHTML=dl.length?'<button class="rvb" id="rvGo"><img src="a/cal.webp" alt="">今日複習 <b>'+dl.length+'</b> 個字<small>答對就再亮 1 格，3 格全亮就是真的記牢</small></button>':(seenN(ALLW)?'<div class="rvok">✅ 今天的複習都做完了！明天再回來喔</div>':'');
  const rg=$('rvGo');if(rg)rg.onclick=()=>{const d=shuf(dueList()).slice(0,QN);CUR_LV=d[0].lv;startRound(d,{wb:true,rv:true,u:-1});};
  if(R)$('lvSay').innerHTML+='<br>你是 <b>'+R.g+'</b>，最適合打 <b>Level '+R.a+'、'+R.b+'</b> ⭐'+(LV[R.a-1].words.length?'':'（快上架了，先複習前面的 Level！）');
- $('lvg').innerHTML=LV.map((l,i)=>{const n=l.words.length,ok=n>0,m=ok?lvMem(l.n):0,rc=R&&(l.n===R.a||l.n===R.b);return '<button class="lvb'+(rc?' rec':'')+'" data-l="'+l.n+'" style="--c:'+LVCOL[i]+'"'+(ok?'':' disabled')+'><img class="lvi" src="a/n'+l.n+'.webp" alt="" loading="lazy">'+(rc?'<span class="rb">⭐推薦你</span>':'')+'Level '+l.n+'<br><span class="gr">適合'+GRADE[i]+'</span><small>'+(ok?n+' 字・記牢 '+m:'即將上架')+'</small>'+(ok?'<span class="pr"><i style="width:'+(m/n*100)+'%"></i></span>':'')+'</button>';}).join('');
+ $('lvg').innerHTML=LV.map((l,i)=>{const n=l.words.length,ok=n>0,m=ok?lvMem(l.n):0,rc=R&&(l.n===R.a||l.n===R.b);return '<button class="lvb'+(rc?' rec':'')+'" data-l="'+l.n+'" style="--c:'+LVCOL[i]+'"'+(ok?'':' disabled')+'><img class="lvi" src="a/n'+l.n+'.webp" alt="" loading="lazy">'+(rc?'<span class="rb">⭐推薦你</span>':'')+'Level '+l.n+'<br><span class="gr">適合'+GRADE[i]+'</span><small>'+(ok?'練會 '+okN(l.words)+' / '+n:'即將上架')+'</small>'+(ok?'<span class="pr"><u style="width:'+(okN(l.words)/n*100)+'%"></u><i style="width:'+(litN(l.words)/n/3*100)+'%"></i></span>':'')+'</button>';}).join('');
  $('gmap').innerHTML=['七上','七下','八上','八下','九上','九下'].map((g,k)=>'<span'+(R&&R.g===g?' class="on"':'')+'>'+g+'｜L'+(k*2+1)+'・L'+(k*2+2)+'</span>').join('');
  $('lvg').querySelectorAll('.lvb').forEach(b=>b.onclick=()=>{CUR_LV=+b.dataset.l;lsSet('xbLv',CUR_LV);goUnits();});}
 $('backLv').onclick=goLevels;
@@ -462,8 +500,8 @@ function goUnits(){if(!USER)return goLogin();const L=LV[CUR_LV-1];show('units');
  $('unTitle').innerHTML='<span style="color:'+LVCOL[CUR_LV-1]+'">Level '+CUR_LV+'</span>・'+L.words.length+' 字';
  $('unSub').textContent='對照書本 OPA-ABC 等級 '+CUR_LV+'（適合'+GRADE[CUR_LV-1]+'）。每關拿 2 顆星，就會打開下一關。';
  const wl=wrongList(CUR_LV);
- let h='<div class="small" style="margin:0 2px 8px">💡 過關＝今天會了；<b>記牢</b>＝隔天、第3天、第7天都答對</div>';h+=wl.length?'<button class="un wb" id="wbBtn"><div class="no"><img src="a/book.webp" alt=""></div><div><div class="tt">我的錯字本</div><div class="dd">'+wl.length+' 個字還沒記牢，再練一次</div></div><div class="st">練 '+Math.min(QN,wl.length)+' 題</div></button>':'';
- h+=L.units.map((u,i)=>{const op=unitOpen(CUR_LV,i),b=REC.best[unitKey(CUR_LV,i)]|0,m=memo(u);return '<button class="un" data-u="'+i+'"'+(op?'':' disabled')+'><div class="no" style="background:'+LVCOL[CUR_LV-1]+'">'+(i+1)+'</div><div><div class="tt">第 '+(i+1)+' 關　'+esc(u[0].en)+' ～ '+esc(u[u.length-1].en)+'</div><div class="dd">'+(op?'考過 '+seenN(u)+'・記牢 '+m+' / '+u.length:'先把第 '+i+' 關拿到 2 顆星就開')+'</div><div class="mem"><i style="width:'+(m/u.length*100)+'%"></i></div></div><div class="st">'+(op?'★'.repeat(b)+'☆'.repeat(3-b):'🔒')+'</div></button>';}).join('');
+ let h='<div class="small" style="margin:0 2px 8px">💡 答對＝今天練會。隔天、第 3 天、第 7 天再答對，各亮 1 格，<b>3 格全亮＝真正記牢</b></div>';h+=wl.length?'<button class="un wb" id="wbBtn"><div class="no"><img src="a/book.webp" alt=""></div><div><div class="tt">我的錯字本</div><div class="dd">'+wl.length+' 個字還沒記牢，再練一次</div></div><div class="st">練 '+Math.min(QN,wl.length)+' 題</div></button>':'';
+ h+=L.units.map((u,i)=>{const op=unitOpen(CUR_LV,i),b=REC.best[unitKey(CUR_LV,i)]|0,m=memo(u);return '<button class="un" data-u="'+i+'"'+(op?'':' disabled')+'><div class="no" style="background:'+LVCOL[CUR_LV-1]+'">'+(i+1)+'</div><div><div class="tt">第 '+(i+1)+' 關　'+esc(u[0].en)+' ～ '+esc(u[u.length-1].en)+'</div><div class="dd">'+(op?'練會 '+okN(u)+' / '+u.length+'・亮 '+litN(u)+' 格'+(m?'・記牢 '+m:''):'先把第 '+i+' 關拿到 2 顆星就開')+'</div><div class="mem"><u style="width:'+(okN(u)/u.length*100)+'%"></u><i style="width:'+(litN(u)/u.length/3*100)+'%"></i></div></div><div class="st">'+(op?'★'.repeat(b)+'☆'.repeat(3-b):'🔒')+'</div></button>';}).join('');
  $('unList').innerHTML=h;
  $('unList').querySelectorAll('.un[data-u]').forEach(b=>b.onclick=()=>startLearn(+b.dataset.u));
  const wb=$('wbBtn');if(wb)wb.onclick=()=>startRound(shuf(wl).slice(0,QN),{wb:true,u:-1});}
@@ -473,9 +511,9 @@ function wrongList(l){return LV[l-1].words.filter(w=>(REC.w[w.id]|0)>0&&ST(w.id)
 let LN=null;
 function startLearn(u){if(!unitOpen(CUR_LV,u)){toast('先把前一關拿到 2 顆星喔！');return;}const list=LV[CUR_LV-1].units[u];
 
- LN={u,list,i:0};show('learn');$('lnList').innerHTML=list.map((w,k)=>'<div><b>'+esc(w.en)+'</b><span>'+posTxt(w.ps)+' '+esc(w.zh)+'</span><button class="sp" data-k="'+k+'" aria-label="念">🔊</button></div>').join('');$('lnList').querySelectorAll('.sp').forEach(b=>b.onclick=()=>say(list[+b.dataset.k].en));$('lnTitle').textContent='Level '+CUR_LV+'・第 '+(u+1)+' 關';showCard();}
-function forceLearn(){const list=LN.list;show('learn');$('lnTitle').textContent='Level '+CUR_LV+'・第 '+(LN.u+1)+' 關';$('lnList').innerHTML=list.map((w,k)=>'<div><b>'+esc(w.en)+'</b><span>'+posTxt(w.ps)+' '+esc(w.zh)+'</span><button class="sp" data-k="'+k+'" aria-label="念">🔊</button></div>').join('');$('lnList').querySelectorAll('.sp').forEach(b=>b.onclick=()=>say(list[+b.dataset.k].en));showCard();}
-function showCard(){const w=LN.list[LN.i];$('fc').classList.remove('flip');$('fcEn').textContent=w.en;$('fcPs').innerHTML=posTxt(w.ps);$('fcZh').textContent=w.zh;$('fcPs2').innerHTML=esc(w.en)+'　'+posTxt(w.ps);
+ LN={u,list,i:0};show('learn');$('lnList').innerHTML=list.map((w,k)=>'<div><b>'+esc(w.en)+'</b><span>'+posTxt(w.ps)+' '+esc(w.zh)+'</span>'+g3(w)+'<button class="sp" data-k="'+k+'" aria-label="念">🔊</button></div>').join('');$('lnList').querySelectorAll('.sp').forEach(b=>b.onclick=()=>say(list[+b.dataset.k].en));$('lnTitle').textContent='Level '+CUR_LV+'・第 '+(u+1)+' 關';showCard();}
+function forceLearn(){const list=LN.list;show('learn');$('lnTitle').textContent='Level '+CUR_LV+'・第 '+(LN.u+1)+' 關';$('lnList').innerHTML=list.map((w,k)=>'<div><b>'+esc(w.en)+'</b><span>'+posTxt(w.ps)+' '+esc(w.zh)+'</span>'+g3(w)+'<button class="sp" data-k="'+k+'" aria-label="念">🔊</button></div>').join('');$('lnList').querySelectorAll('.sp').forEach(b=>b.onclick=()=>say(list[+b.dataset.k].en));showCard();}
+function showCard(){const w=LN.list[LN.i];$('fc').classList.remove('flip');$('fcEn').textContent=w.en;$('fcPs').innerHTML=posTxt(w.ps);$('fcZh').textContent=w.zh;$('fcPs2').innerHTML=esc(w.en)+'　'+posTxt(w.ps);$('fcG').innerHTML=$('fcG2').innerHTML=g3(w);
  $('lnDots').innerHTML=LN.list.map((x,k)=>'<i class="'+(k<LN.i?'on':'')+(k===LN.i?' cur':'')+'"></i>').join('');$('fcPrev').disabled=LN.i===0;$('fcNext').textContent=LN.i===LN.list.length-1?'最後一個了':'下一個 →';say(w.en);}
 $('fc').onclick=()=>$('fc').classList.toggle('flip');
 $('fcSpk').onclick=e=>{e.stopPropagation();say(LN.list[LN.i].en);};
@@ -493,8 +531,8 @@ function pickRound(list){const n=Math.min(QN,list.length);const un=shuf(list.fil
 function modeOf(w){const m=Math.min(3,M(w.id)),c=!!SENT(w);if(/[^A-Za-z\-'. ]/.test(w.en))return 'en2zh';if(G&&G.opt&&G.opt.rv)return c?rnd(['ctx','ctx','spell','zh2en']):rnd(['spell','zh2en','ear']);
  if(m===3&&w.en.replace(/[^A-Za-z]/g,'').length>12)return c?'ctx':'ear';return [rnd(['en2zh','zh2en']),c?rnd(['zh2en','en2zh','ctx']):rnd(['zh2en','en2zh','ear']),c?rnd(['ctx','ear','ctx']):rnd(['ear','zh2en']),c?rnd(['spell','ctx']):'spell'][m];}
 
-let G=null,TM=null;
-function startRound(list,opt){if(!list.length)return;PLAYING=true;G={list:list.map(w=>({w,re:false})),i:0,score:0,combo:0,maxc:0,res:[],opt,t0:Date.now()};show('play');budAt('plBud','happy');$('plSay').textContent=opt.wb?'錯字本特訓！這次一定要記住 💪':'開始囉！看清楚再按～';nextQ();}
+let G=null,TM=null,WK0=0;
+function startRound(list,opt){if(!list.length)return;WK0=wkN();PLAYING=true;G={list:list.map(w=>({w,re:false})),i:0,score:0,combo:0,maxc:0,res:[],opt,t0:Date.now()};show('play');budAt('plBud','happy');$('plSay').textContent=opt.wb?'錯字本特訓！這次一定要記住 💪':'開始囉！看清楚再按～';nextQ();}
 function nextQ(){clearInterval(TM);const total=G.list.length;if(G.i>=total)return finish();const it=G.list[G.i],w=it.w,mode=it.re?'en2zh':modeOf(w);G.cur={w,mode,locked:false};
  $('hQ').textContent=(G.i+1)+'/'+total;$('hPg').style.width=(G.i/total*100)+'%';$('hSc').textContent=G.score;$('fb').innerHTML='';
  const mt=MNAME[mode];$('qType').textContent=mt[0];$('qType').style.background=mt[1];
@@ -522,12 +560,12 @@ function buildSpell(w){const chars=[...w.en];const fixed=chars.map(c=>!/[A-Za-z]
  paint();}
 function addOptSpk(){const o=G.cur.opts;if(!o)return;const enFirst=G.cur.mode!=='en2zh';$('ansArea').querySelectorAll('.opt').forEach(b=>{const x=o[+b.dataset.k];const t=document.createElement('div');t.className='op2';t.textContent=enFirst?(x.zh||''):x.en;b.appendChild(t);if(b.querySelector('.sp'))return;const sp=document.createElement('span');sp.className='sp';sp.textContent='🔊';sp.onclick=e=>{e.stopPropagation();say(x.en);};(enFirst?b:t).appendChild(sp);});}
 function answer(ok,picked,timeout,typedStr){if(G.cur.locked)return;G.cur.locked=true;clearInterval(TM);const w=G.cur.w,mode=G.cur.mode,ms=Date.now()-G.cur.start,it=G.list[G.i];
- const m0=M(w.id);
+ const m0=M(w.id),l0=LIT(w.id),s0=ST(w.id);
  if(ok){const gain=(it.re?0:1);if(!G.cur.hint)REC.m[w.id]=Math.min(4,m0+gain);else REC.m[w.id]=Math.max(m0,Math.min(4,m0));G.combo++;G.maxc=Math.max(G.maxc,G.combo);const add=100+(G.combo>=3?50:0)-(G.cur.hint?60:0);G.score+=Math.max(20,add);SFX.ok();pop('+'+Math.max(20,add));if(G.combo>=3){pop(G.combo+' COMBO!','c');SFX.combo();}budAt('plBud','wow');$('plBud').classList.remove('hop');void $('plBud').offsetWidth;$('plBud').classList.add('hop');$('plSay').textContent=rnd(['秒殺！','太強了！','記住了 ✨','Nice！','完全正確！']);if(G.combo%5===0)confetti();}
  else{REC.m[w.id]=Math.max(0,m0-1);REC.w[w.id]=(REC.w[w.id]|0)+1;G.combo=0;SFX.bad();budAt('plBud','sad');$('qBox').classList.remove('shake');void $('qBox').offsetWidth;$('qBox').classList.add('shake');$('plSay').textContent=timeout?'時間到了！沒關係，記下來～':'差一點！看一下正確答案';
   if(!it.re&&!G.opt.wb)G.list.push({w,re:true});}
  if(!it.re){G.res.push({w,ok,mode});REC.ft.n++;if(ok&&!G.cur.hint)REC.ft.r++;srUpdate(w,ok&&!G.cur.hint);}
- const fb=$('fb');fb.innerHTML='<div class="fb '+(ok?'ok':'bad')+'">'+(ok?'✅ 答對了！':'❌ '+(timeout?'時間到！':'答錯了！')+(typedStr?'你拼的是 '+esc(typedStr)+'<br>':''))+'<div class="w">'+esc(w.en)+'<button class="sp" id="fbSp" aria-label="念">🔊</button>　<span style="font-size:16px">'+posTxt(w.ps)+' '+esc(w.zh)+'</span></div>'+(mode==='ctx'?'<div style="font-size:15px;margin-top:4px">'+esc(SENT(w)[0]).replace('___','<b>'+esc(G.cur.fx(w.en))+'</b>')+'</div>':'')+'</div><button class="btn" id="nxt" style="margin-top:10px">'+(G.i+1>=G.list.length?'看結果 ➜':'下一題 ➜')+'</button>';
+ const fb=$('fb');fb.innerHTML='<div class="fb '+(ok?'ok':'bad')+'">'+(ok?'✅ 答對了！':'❌ '+(timeout?'時間到！':'答錯了！')+(typedStr?'你拼的是 '+esc(typedStr)+'<br>':''))+'<div class="w">'+esc(w.en)+'<button class="sp" id="fbSp" aria-label="念">🔊</button>　<span style="font-size:16px">'+posTxt(w.ps)+' '+esc(w.zh)+'</span></div>'+(mode==='ctx'?'<div style="font-size:15px;margin-top:4px">'+esc(SENT(w)[0]).replace('___','<b>'+esc(G.cur.fx(w.en))+'</b>')+'</div>':'')+'<div class="fg">'+g3(w,l0)+'<b>'+(it.re?'':ok?(ST(w.id)===4?'3 格全亮，真正記牢！':LIT(w.id)>l0?'亮了第 '+LIT(w.id)+' 格！':s0===0&&ST(w.id)>0?'練會了！':''):'')+'</b></div></div><button class="btn" id="nxt" style="margin-top:10px">'+(G.i+1>=G.list.length?'看結果 ➜':'下一題 ➜')+'</button>';
  $('fbSp').onclick=()=>say(w.en);addOptSpk();say(w.en);$('nxt').onclick=()=>{G.i++;nextQ();};saveRec();
  if(ok){const g=G,gi=G.i;setTimeout(()=>{if(G===g&&G.i===gi&&G.cur.locked&&$('nxt'))$('nxt').click();},1100);}}
 
@@ -542,8 +580,9 @@ function finish(){PLAYING=false;clearInterval(TM);const n=G.res.length,r=G.res.f
  const pass=stars>=2,L=LV[CUR_LV-1],nextU=G.opt.u+1;
  $('rMsg').textContent=G.opt.rv?'今日複習完成！跨日答對的字更接近「記牢」了 📅':G.opt.wb?'錯字本練完了！':pass?(nextU<L.units.length?'過關！第 '+(nextU+1)+' 關打開了 🎉':'Level '+CUR_LV+' 全部過關！🏆'):stars===1?'再一點點！拿 2 顆星就過關':'多練幾次，小雪寶陪你！';
  $('rSub').textContent='答對 '+r+' / '+n+'（'+Math.round(acc*100)+'%）・'+G.score+' 分・最高連對 '+G.maxc;
- if(G.opt.u>=0){const U=LV[CUR_LV-1].units[G.opt.u],left=U.filter(w=>!SR(w.id)).length;$('rSub').textContent+=left?'｜這關還有 '+left+' 個字沒考到，下次會先考它們':'';$('rSub').textContent+='｜今天答對的字，明天複習再對才算記牢';}
- $('rList').innerHTML=G.res.map((x,k)=>'<div class="'+(x.ok?'':'x')+'"><span>'+(x.ok?'✅':'❌')+' '+esc(x.w.en)+'<button class="sp" data-k="'+k+'">🔊</button></span><span>'+esc(x.w.zh)+'</span></div>').join('');$('rList').querySelectorAll('.sp').forEach(b=>b.onclick=()=>say(G.res[+b.dataset.k].w.en));
+ if(G.opt.u>=0){const U=LV[CUR_LV-1].units[G.opt.u],left=U.filter(w=>!SR(w.id)).length;$('rSub').textContent+=left?'｜這關還有 '+left+' 個字沒考到，下次會先考它們':'';$('rSub').textContent+='｜今天練會的字，明天再答對就亮第 1 格';}
+ {const wk=wkN(),up=wk-WK0;$('rWk').innerHTML='這星期練會 <b>'+wk+'</b> 個字'+(up>0?'<em>+'+up+'</em>':'');}
+ $('rList').innerHTML=G.res.map((x,k)=>'<div class="'+(x.ok?'':'x')+'"><span>'+(x.ok?'✅':'❌')+' '+esc(x.w.en)+'<button class="sp" data-k="'+k+'">🔊</button><small class="z">'+esc(x.w.zh)+'</small></span>'+g3(x.w)+'</div>').join('');$('rList').querySelectorAll('.sp').forEach(b=>b.onclick=()=>say(G.res[+b.dataset.k].w.en));
  const btns=[];if(!G.opt.wb&&pass&&nextU<L.units.length)btns.push(['btn gold','前往第 '+(nextU+1)+' 關 ➜',()=>startLearn(nextU)]);
  if(!G.opt.wb)btns.push(['btn','再挑戰一次',()=>startRound(pickRound(L.units[G.opt.u]),{u:G.opt.u})]);
  if(!G.opt.wb)btns.push(['btn ghost','📖 再看一次這關的單字卡',()=>{LN={u:G.opt.u,list:L.units[G.opt.u],i:0};forceLearn();}]);btns.push(['btn ghost','回關卡地圖',goUnits]);
@@ -559,20 +598,41 @@ async function call(fn,arg){if(!GAS)throw new Error('preview');const o=await fet
 function goWrong(){const wl=ALLW.filter(w=>(REC.w[w.id]|0)>0&&ST(w.id)<4);if(!wl.length){toast('錯字本是空的，太棒了！');return goLevels();}CUR_LV=wl[0].lv;startRound(shuf(wl).slice(0,QN),{wb:true,u:-1});}
 
 /* ---------- 排行榜 ---------- */
-let LB=null,lbCls=null,lbMet='mem';
-function demoLB(){const nm=['王小明','陳怡君','林冠宇','張雅婷','李承恩','黃品妍','吳柏翰','蔡依潔'];return{demo:true,rows:nm.map((n,i)=>({name:n,cls:CLASSES[i%CLASSES.length],mem:Math.round(160-i*17),acc:Math.round(92-i*4)}))};}
+let LB=null,lbCls=null,lbMet='wk';
+/* 後台還沒換新版時沒有 wk：自己的照樣算得出來 */
+const LBM={wk:['這星期練會的字','這星期新練會的字，加上到期複習又答對的字。同一個字一星期只算 1 次，重複刷不加；答錯會先拿掉。每週一重新開始。'],
+ mem:['真正記牢的字','隔天、第 3 天、第 7 天都答對，3 格全亮才算 1 個。'],
+ acc:['第一次答對率','每個字第一次作答就答對的比例，答滿 20 題才列入。']};
+function demoLB(){const nm=['王小明','陳怡君','林冠宇','張雅婷','李承恩','黃品妍','吳柏翰','蔡依潔'];return{demo:true,last:[{name:'林冠宇',cls:CLASSES[2],wk:96},{name:'王小明',cls:CLASSES[0],wk:84},{name:'蔡依潔',cls:CLASSES[1],wk:60}],rows:nm.map((n,i)=>({name:n,cls:CLASSES[i%CLASSES.length],wk:Math.max(0,88-i*13),mem:Math.max(0,9-i*3),near:i<3?0:i,acc:Math.round(92-i*4)}))};}
+function myRow(){const d=Object.keys(REC.sr).map(k=>toGo(REC.sr[k])).filter(x=>x!=null);return{name:USER.name,cls:USER.cls,wk:wkN(),mem:memo(ALLW),near:d.length?Math.min(...d):null,acc:REC.ft.n>=20?Math.round(REC.ft.r/REC.ft.n*100):0};}
 async function goBoard(){show('board');budAt('lbBud','happy');if(!lbCls)lbCls=USER?USER.cls:'全部';
  if(!LB){if(GAS){try{LB=await call('getLeaderboard',{round:ROUND});}catch(e){$('lbSay').textContent='讀取失敗，等一下再試';return;}}else LB=demoLB();}
- const rows=LB.rows.slice();if(USER&&!rows.some(r=>r.name===USER.name&&r.cls===USER.cls))rows.push({name:USER.name,cls:USER.cls,mem:memo(ALLW),acc:REC.ft.n>=20?Math.round(REC.ft.r/REC.ft.n*100):0});
+ const isMe=r=>!!USER&&r.name===USER.name&&r.cls===USER.cls,rows=LB.rows.filter(r=>!isMe(r));if(USER&&REC)rows.push(myRow());
+ const u=lbMet==='acc'?'%':' 字',V=r=>r[lbMet]|0;
  $('demoTag').innerHTML=LB.demo?'<span class="demo">測試版：排行榜是範例資料</span>':'';
+ $('lbMet').innerHTML=Object.keys(LBM).map(k=>'<button type="button" class="'+(k===lbMet?'on':'')+'" aria-pressed="'+(k===lbMet)+'" data-m="'+k+'">'+LBM[k][0]+'</button>').join('');
  $('lbCls').innerHTML=['全部'].concat(CLASSES).map(c=>'<button class="chip'+(c===lbCls?' on':'')+'" data-c="'+c+'">'+(USER&&c===USER.cls?'我的班':c.replace('英文',''))+'</button>').join('');
- $('lbMet').innerHTML=[['mem','真正記牢的字'],['acc','第一次答對率 %']].map(m=>'<button class="chip'+(m[0]===lbMet?' on':'')+'" data-m="'+m[0]+'">'+m[1]+'</button>').join('');
- $('lbCls').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{lbCls=b.dataset.c;goBoard();});$('lbMet').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{lbMet=b.dataset.m;goBoard();});
- const list=rows.filter(r=>lbCls==='全部'||r.cls===lbCls).sort((a,b)=>(b[lbMet]|0)-(a[lbMet]|0));
- const me=list.findIndex(r=>USER&&r.name===USER.name&&r.cls===USER.cls);
- $('lbSay').innerHTML=me<0?'快去闖關，登上排行榜！':me===0?'你是<b>第 1 名</b>！小雪寶為你驕傲 👑':'你是第 <b>'+(me+1)+'</b> 名！再 '+((list[me-1][lbMet]|0)-(list[me][lbMet]|0)+1)+' 就能超過 '+esc(list[me-1].name)+'！';
- $('lbList').innerHTML=list.slice(0,30).map((r,i)=>'<div class="lbr'+(i===me?' me':'')+'"><div class="rk">'+(['🥇','🥈','🥉'][i]||i+1)+'</div><div>'+esc(r.name)+(i===me?'（你）':'')+'<small>'+esc(r.cls.replace('英文',''))+'</small></div><div class="v">'+(r[lbMet]|0)+(lbMet==='acc'?'%':'')+'</div></div>').join('');
- if(me>=0&&me<3)confetti();}
+ $('lbCls').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{lbCls=b.dataset.c;goBoard();});$('lbMet').querySelectorAll('button').forEach(b=>b.onclick=()=>{lbMet=b.dataset.m;goBoard();});
+ $('lbHow').textContent=LBM[lbMet][1];
+ const all=rows.filter(r=>lbCls==='全部'||r.cls===lbCls),list=all.filter(r=>V(r)>0).sort((a,b)=>V(b)-V(a));
+ list.forEach((r,i)=>{r.rk=i&&V(list[i-1])===V(r)?list[i-1].rk:i+1;});   // 一樣多就同名次
+ const me=list.findIndex(isMe),my=me<0?null:list[me],up=my?list.filter(r=>r.rk<my.rk).pop():null,line=r=>'<small>'+esc(r.cls.replace('英文',''))+'</small>';
+ $('lbSay').innerHTML=!USER?'快去闖關，登上排行榜！':my?(up?'你是第 <b>'+my.rk+'</b> 名！再 '+(V(up)-V(my)+1)+u+'就能超過 '+esc(up.name)+'！':'你是<b>第 1 名</b>！小雪寶為你驕傲 👑')
+  :lbCls!=='全部'&&lbCls!==USER.cls?'這是 '+esc(lbCls.replace('英文',''))+' 的排行榜':lbMet==='wk'?'這星期還沒有你的字，打一關就上榜！':lbMet==='mem'?(myRow().near==null?'先練會一些字，7 天後就有記牢的字':myRow().near===0?'<b>今天複習</b>，就有第一個記牢的字！':'你最快再 <b>'+myRow().near+'</b> 天，就有第一個記牢的字'):'答滿 20 題就會列入';
+ const LS=lbMet==='wk'&&LB.last||[];$('lbLast').innerHTML=LS.length?'<div class="lbl"><b>上星期前 '+LS.length+' 名</b>'+LS.map(r=>'<span>'+esc(r.name)+' '+(r.wk|0)+' 字</span>').join('')+'</div>':'';
+ let h=list.slice(0,30).map(r=>'<div class="lbr'+(isMe(r)?' me':'')+'"><div class="rk">'+(['🥇','🥈','🥉'][r.rk-1]||r.rk)+'</div><div>'+esc(r.name)+(isMe(r)?'（你）':'')+line(r)+'</div><div class="v">'+V(r)+u+'</div></div>').join('');
+ if(!list.length)h='<div class="lbe">'+(lbMet==='wk'?'新的一星期，還沒有人上榜。<br>第一個就是你！':lbMet==='mem'?'還沒有人有記牢的字，第一個會是誰？':'還沒有人答滿 20 題')+'</div>';
+ if(lbMet==='mem'){const nr=all.filter(r=>!V(r)&&r.near!=null&&r.near<=7).sort((a,b)=>a.near-b.near).slice(0,10);
+  if(nr.length)h+='<div class="sec lbn">快要有第一個記牢的字</div>'+nr.map(r=>'<div class="lbr nr'+(isMe(r)?' me':'')+'"><div class="rk"></div><div>'+esc(r.name)+(isMe(r)?'（你）':'')+line(r)+'</div><div class="v">'+(r.near?'最快再 '+r.near+' 天':'今天複習就有')+'</div></div>').join('');}
+ $('lbList').innerHTML=h;
+ if(my&&my.rk<=3)confetti();}
+/* 主畫面和 Level 頁的那一句：看今天做什麼最划算 */
+function homeLine(){const m=memo(ALLW),k=wkN();return !seenN(ALLW)?'準備好了嗎？':k?'這星期練會 <b>'+k+'</b>'+(m?'・記牢 <b>'+m+'</b>':'')+' 個字':m?'已經記牢 <b>'+m+'</b> 個字':'新的一週，再出發！';}
+function homeTip(){if(!seenN(ALLW))return '打完第一關，今天就能上榜！';
+ const q=dueList(),l=q.filter(w=>ST(w.id)>0).length,z=q.length-l;
+ if(l)return '今天複習有 <b>'+l+'</b> 個字可以再亮&nbsp;1&nbsp;格';if(z)return '有 <b>'+z+'</b> 個字上次答錯，今天把它救回來';
+ const g=Object.keys(REC.sr).map(k=>toGo(REC.sr[k])).filter(x=>x!=null);if(!g.length)return '再打一關，練會更多字！';
+ const d=Math.min(...g);return '有 <b>'+g.filter(x=>x===d).length+'</b> 個字，最快再 <b>'+d+'</b> 天就記牢';}
 
 /* ---------- 彩帶 ---------- */
 function confetti(){const c=$('fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const ps=Array.from({length:90},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.3,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:4+Math.random()*5,c:rnd(['#3b82f6','#ec4899','#f59e0b','#22c55e','#a855f7']),a:Math.random()*6}));let f=0;(function tick(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);x.restore();});if(++f<130)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height);})();}
@@ -589,7 +649,7 @@ let STAGE=true,GATE=true,CURS='';
 function onShow(id){CURS=id;STAGE=id==='home'||id==='login';$('stage').classList.toggle('on',STAGE);document.body.classList.toggle('st',STAGE);$('hm').hidden=id!=='home'||GATE;
  const v=$('hv');if(STAGE&&!GATE){const p=v.play();if(p)p.catch(()=>{});}else if(!STAGE)v.pause();bgm();}
 function goHome(){show('home');if(GATE)return;
- $('hmHi').innerHTML=USER?'嗨，<b>'+esc(USER.name)+'</b>！已經記牢 <b>'+memo(ALLW)+'</b> 個字 <button type="button" id="hmSw">換人</button>':'和小雪寶一起，把單字變成你的超能力！';
+ $('hmHi').innerHTML=USER?'嗨，<b>'+esc(USER.name)+'</b>！'+homeLine()+' <button type="button" id="hmSw">換人</button><span class="hw">'+homeTip()+'</span>':'和小雪寶一起，把單字變成你的超能力！';
  const sw=$('hmSw');if(sw)sw.onclick=()=>{USER=null;lsSet('xbUser',null);renderWho();goHome();};
  const n=USER?dueList().length:0;$('hmRvN').hidden=!n;$('hmRvN').textContent=n>99?'99+':n;}
 const need=f=>()=>{SFX.tick();if(!USER)return goLogin();f();};
